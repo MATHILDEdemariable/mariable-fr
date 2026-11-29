@@ -128,6 +128,15 @@ const ProPricingPlans = ({ isEnglish, organisationAnnualDiscount = 0 }: { isEngl
 
   const handleSubscribe = async (planId: Exclude<PlanId, "agence">, forcedInterval?: "month" | "year") => {
     const interval = forcedInterval ?? (isSplitPayment ? "month" : "year");
+    if (interval === "year") {
+      // Annuel = sur facture uniquement (pas de paiement en ligne)
+      const { data: { user } } = await supabase.auth.getUser();
+      const planName = (isEnglish ? TEXT.en : TEXT.fr).plans[planId].name;
+      const subject = encodeURIComponent("Abonnement annuel Mariable Pro");
+      const body = encodeURIComponent(`Bonjour Mathilde,\n\nJe souhaite souscrire à l'abonnement annuel (${planName}) sur facture.\nCompte : ${user?.email ?? ""}\n\nMerci !`);
+      window.location.href = `mailto:mathilde@mariable.fr?subject=${subject}&body=${body}`;
+      return;
+    }
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
       // Étape 1 : création du compte, puis retour ici pour lancer Stripe automatiquement
@@ -207,6 +216,7 @@ const ProPricingPlans = ({ isEnglish, organisationAnnualDiscount = 0 }: { isEngl
                       <p className="font-serif text-4xl">{price.annual} €<span className="text-base opacity-70">{text.perYear}</span></p>
                       <p className="mt-1 text-sm opacity-75">{text.annualSaving(formatEuro(price.annual / 12), formatEuro(Math.round((12 - price.annual / price.monthly) * 10) / 10))}</p>
                       </>)}
+                      <p className="mt-2 text-xs opacity-75">{isEnglish ? "Annual plan payable by invoice (bank transfer): contact Mathilde to receive your invoice." : "Abonnement annuel payable sur facture (virement) : contactez Mathilde pour recevoir votre facture et activer votre compte."}</p>
                     </>
                   )
                 ) : <p className="font-serif text-4xl">{text.onQuote}</p>}
@@ -219,7 +229,7 @@ const ProPricingPlans = ({ isEnglish, organisationAnnualDiscount = 0 }: { isEngl
                 ))}
               </ul>
               <Button asChild className={`min-h-12 rounded-none ${isHighlighted ? "bg-primary-foreground text-editorial-noir hover:bg-primary-foreground/90" : "bg-editorial-noir text-primary-foreground hover:bg-editorial-olive"}`}>
-                <button type="button" disabled={loadingPlanId !== null} onClick={() => planId === "agence" ? setSubscribeSubject("Demande de devis — Agences, écoles & sur-mesure") : handleSubscribe(planId)}>{planId === "agence" ? (isEnglish ? "Request a quote" : "Demander un devis") : text.subscribe} <ArrowRight className="ml-2 h-4 w-4" /></button>
+                <button type="button" disabled={loadingPlanId !== null} onClick={() => planId === "agence" ? setSubscribeSubject("Demande de devis — Agences, écoles & sur-mesure") : handleSubscribe(planId)}>{planId === "agence" ? (isEnglish ? "Request a quote" : "Demander un devis") : isSplitPayment ? text.subscribe : (isEnglish ? "Pay by invoice" : "Régler sur facture")} <ArrowRight className="ml-2 h-4 w-4" /></button>
               </Button>
             </article>
           );

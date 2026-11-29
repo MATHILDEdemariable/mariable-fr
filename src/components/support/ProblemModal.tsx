@@ -1,3 +1,4 @@
+import { PRO_TUTORIAL_EVENT } from '@/components/pro/ProTutorialModal';
 import React, { useState } from 'react';
 import {
   Dialog,
@@ -137,17 +138,23 @@ export const ProblemModal: React.FC<ProblemModalProps> = ({ isOpen, onClose, sho
         </DialogHeader>
 
         {showCalendly && (
-          <a
-            href="https://calendly.com/mathilde-mariable/30min?month=2026-10&date=2026-10-01"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 border border-wedding-olive text-wedding-olive hover:bg-wedding-olive/10 min-h-[44px] text-sm font-medium"
-          >
-            <CalendarDays className="h-4 w-4" />
-            Réserver un point de 30 min avec Mathilde
-          </a>
+          <div className="border border-wedding-olive/40 bg-wedding-olive/5 p-4 space-y-3 text-sm">
+            <p>Tutoriels écrits et vidéo (en français) disponibles dans votre espace : création de mariage, carnet, feuille de route...</p>
+            <button
+              type="button"
+              onClick={() => { onClose(); window.dispatchEvent(new Event(PRO_TUTORIAL_EVENT)); }}
+              className="flex w-full items-center justify-center gap-2 border border-wedding-olive text-wedding-olive hover:bg-wedding-olive/10 min-h-[44px] font-medium"
+            >
+              <CalendarDays className="h-4 w-4" />
+              Voir les tutoriels
+            </button>
+            <p className="text-muted-foreground">
+              Besoin d'aide ou envie de connaître les dates des prochains webinaires groupés ? Écrivez à Mathilde :{' '}
+              <a href="mailto:mathilde@mariable.fr?subject=Webinaires%20Mariable%20Pro" className="text-wedding-olive underline">mathilde@mariable.fr</a>
+            </p>
+          </div>
         )}
-        
+
         <form onSubmit={handleSubmit} className="space-y-4 py-4">
           <div className="space-y-2">
             <Label htmlFor="email">Votre email</Label>
