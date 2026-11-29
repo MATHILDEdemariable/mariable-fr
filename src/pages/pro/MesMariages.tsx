@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-import { Plus, CalendarDays, MapPin, Users, ArrowRight, Building2, Crown, Save, Pencil, Archive, RotateCcw, GraduationCap, BookUser, Settings, Sparkles, Smartphone } from 'lucide-react';
+import { Plus, CalendarDays, MapPin, Users, ArrowRight, Building2, Crown, Save, Pencil, Archive, RotateCcw, GraduationCap, BookUser, Settings, Sparkles, Smartphone, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,7 +22,7 @@ import ProFeuilleDeRoute from '@/components/pro/ProFeuilleDeRoute';
 import proHeroPhoto from '@/assets/editorial/couple-rires-chateau.png.asset.json';
 import ProTrialGate from '@/components/pro/ProTrialGate';
 import FicheGuidePrompt from '@/components/pro/FicheGuidePrompt';
-import { createDemoWedding } from '@/lib/demoWedding';
+import { createDemoWedding, getClientWeddings, isDemoWedding } from '@/lib/demoWedding';
 import { useAuth } from '@/contexts/AuthContext';
 
 interface ProProfileForm {
@@ -57,13 +57,33 @@ const MesMariages: React.FC = () => {
   } = useWedding();
   const { user } = useAuth();
   const [creatingDemo, setCreatingDemo] = useState(false);
+  const [demoVisible, setDemoVisible] = useState(true);
+  const demoVisibilityKey = user ? `mariable_demo_visible_${user.id}` : null;
+
+  useEffect(() => {
+    if (!demoVisibilityKey) return;
+    setDemoVisible(localStorage.getItem(demoVisibilityKey) !== 'hidden');
+  }, [demoVisibilityKey]);
+
+  const handleToggleDemoVisibility = () => {
+    setDemoVisible((current) => {
+      const next = !current;
+      if (demoVisibilityKey) localStorage.setItem(demoVisibilityKey, next ? 'visible' : 'hidden');
+      return next;
+    });
+  };
+
   const handleCreateDemo = async () => {
     if (!user || creatingDemo) return;
     setCreatingDemo(true);
     try {
-      const demoId = await createDemoWedding(user.id);
+      const existingDemo = [...weddings, ...archivedWeddings].find(isDemoWedding);
+      const demoId = existingDemo?.id ?? await createDemoWedding(user.id);
+      if (existingDemo?.archived_at) await setWeddingArchived(existingDemo.id, false);
       await refreshWeddings?.();
       selectWedding(demoId);
+      setDemoVisible(true);
+      if (demoVisibilityKey) localStorage.setItem(demoVisibilityKey, 'visible');
       toast({ title: i18n.language?.startsWith('en') ? 'Sample wedding ready' : 'Mariage exemple prêt', description: i18n.language?.startsWith('en') ? 'Explore the day-of timeline, vendors, seating and budget.' : 'Découvrez le déroulé Jour J, les prestataires, le plan de table et le budget.' });
     } catch (error) {
       console.error('❌ handleCreateDemo failed:', error);
@@ -72,9 +92,10 @@ const MesMariages: React.FC = () => {
       setCreatingDemo(false);
     }
   };
-  // Premier passage d'un Pro sans mariage : on crée automatiquement le mariage exemple (une seule fois)
+  // Chaque compte Pro reçoit une seule démo, y compris s'il a déjà de vrais mariages.
   useEffect(() => {
-    if (loading || !user || accountType !== 'b2b' || weddings.length > 0 || archivedWeddings.length > 0) return;
+    if (loading || !user || accountType !== 'b2b') return;
+    if ([...weddings, ...archivedWeddings].some(isDemoWedding)) return;
     const flagKey = `mariable_demo_wedding_${user.id}`;
     if (localStorage.getItem(flagKey)) return;
     localStorage.setItem(flagKey, '1');
@@ -222,6 +243,10 @@ const MesMariages: React.FC = () => {
 
   const isEnglish = i18n.language?.startsWith('en');
   const dateLocale = isEnglish ? 'en-GB' : 'fr-FR';
+  const demoWedding = weddings.find(isDemoWedding) ?? null;
+  const clientWeddings = getClientWeddings(weddings);
+  const clientArchivedWeddings = getClientWeddings(archivedWeddings);
+  const visibleWeddings = demoVisible && demoWedding ? [demoWedding, ...clientWeddings] : clientWeddings;
   const todayDate = new Date();
   todayDate.setHours(0, 0, 0, 0);
   const getDaysUntil = (date: string | null | undefined) =>
@@ -305,8 +330,8 @@ const MesMariages: React.FC = () => {
             <p className="mt-2 opacity-90 max-w-xl">
               {form.company_name ? `${form.company_name} · ` : ''}
               {isEnglish
-                ? `${weddings.length} wedding${weddings.length > 1 ? 's' : ''} under your coordination. Here is your day.`
-                : `${weddings.length} mariage${weddings.length > 1 ? 's' : ''} en cours. Voici votre feuille de route du jour.`}
+                ? `${clientWeddings.length} wedding${clientWeddings.length > 1 ? 's' : ''} under your coordination. Here is your day.`
+                : `${clientWeddings.length} mariage${clientWeddings.length > 1 ? 's' : ''} en cours. Voici votre feuille de route du jour.`}
             </p>
           </div>
         </header>
@@ -321,7 +346,7 @@ const MesMariages: React.FC = () => {
           </button>
         )}
 
-        {!loading && <ProFeuilleDeRoute weddings={weddings} onOpenWedding={handleOpenWedding} />}
+        {!loading && <ProFeuilleDeRoute weddings={clientWeddings} onOpenWedding={handleOpenWedding} />}
 
         {/* Mes mariages */}
         <section id="mes-mariages" className="scroll-mt-32">
@@ -329,7 +354,7 @@ const MesMariages: React.FC = () => {
             <h2 className="font-serif text-2xl text-foreground">{t('weddings.title')}</h2>
             <Button
               onClick={() => setDialogOpen(true)}
-              disabled={!canCreateMoreWeddings && weddings.length > 0}
+              disabled={!canCreateMoreWeddings && clientWeddings.length > 0}
               className="rounded-none"
             >
               <Plus className="h-4 w-4 mr-2" />
@@ -337,7 +362,7 @@ const MesMariages: React.FC = () => {
             </Button>
           </div>
 
-          {accountType === 'b2b' && !canCreateMoreWeddings && weddings.length > 0 && (
+          {accountType === 'b2b' && !canCreateMoreWeddings && clientWeddings.length > 0 && (
             <div className="mb-4 border border-border bg-background p-4 text-sm text-muted-foreground">
               {t('weddings.limit')}{' '}
               <button className="underline" onClick={() => navigate('/pro/abonnement')}>
@@ -346,11 +371,40 @@ const MesMariages: React.FC = () => {
             </div>
           )}
 
+          {accountType === 'b2b' && (
+            <div className="mb-5 flex flex-col gap-3 border border-wedding-olive/40 bg-wedding-olive/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-wedding-olive">
+                  {isEnglish ? 'SAMPLE WEDDING · DEMO' : 'MARIAGE EXEMPLE · DÉMO'}
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {isEnglish
+                    ? 'Available on every Pro account, without using your wedding allowance.'
+                    : 'Disponible pour tous les comptes Pro, sans utiliser votre quota de mariages.'}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {demoVisible && !demoWedding && (
+                  <Button onClick={handleCreateDemo} disabled={creatingDemo} className="rounded-none min-h-[44px]">
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    {creatingDemo ? '…' : isEnglish ? 'Create the demo' : 'Créer la démo'}
+                  </Button>
+                )}
+                <Button variant="outline" onClick={handleToggleDemoVisibility} aria-pressed={demoVisible} className="rounded-none min-h-[44px]">
+                  {demoVisible ? <EyeOff className="h-4 w-4 mr-2" /> : <Eye className="h-4 w-4 mr-2" />}
+                  {demoVisible
+                    ? (isEnglish ? 'Hide the demo' : "Masquer l'exemple")
+                    : (isEnglish ? 'Show the demo' : "Afficher l'exemple")}
+                </Button>
+              </div>
+            </div>
+          )}
+
           {loading ? (
             <div className="py-16 flex justify-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
             </div>
-          ) : weddings.length === 0 ? (
+          ) : visibleWeddings.length === 0 ? (
             <Card className="rounded-none border-border">
               <CardContent className="py-12 text-center">
                 <p className="text-muted-foreground mb-4">{t('weddings.empty')}</p>
@@ -358,60 +412,61 @@ const MesMariages: React.FC = () => {
                   <Plus className="h-4 w-4 mr-2" />
                   {t('weddings.createFirst')}
                 </Button>
-                <div className="mt-3">
-                  <Button variant="outline" onClick={handleCreateDemo} disabled={creatingDemo} className="rounded-none">
-                    <Sparkles className="h-4 w-4 mr-2" />
-                    {creatingDemo ? '…' : i18n.language?.startsWith('en') ? 'Explore a sample wedding (Chloé & Antoine)' : 'Découvrir un mariage exemple (Chloé & Antoine)'}
-                  </Button>
-                </div>
               </CardContent>
             </Card>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
-              {weddings.map((wedding) => {
+              {visibleWeddings.map((wedding) => {
+                const isDemo = isDemoWedding(wedding);
                 const daysUntil = getDaysUntil(wedding.wedding_date);
                 const isSoon = daysUntil !== null && daysUntil >= 0 && daysUntil <= 30;
                 return (
-                <Card key={wedding.id} className="rounded-none border-border border-t-4 border-t-wedding-olive bg-background transition-shadow hover:shadow-lg overflow-hidden">
+                <Card key={wedding.id} className={`rounded-none border-border border-t-4 ${isDemo ? 'border-t-foreground' : 'border-t-wedding-olive'} bg-background transition-shadow hover:shadow-lg overflow-hidden`}>
                   {wedding.cover_url && <img src={wedding.cover_url} alt={wedding.title} loading="lazy" className="h-36 w-full object-cover" />}
                   <CardContent className="p-5">
-                    <span className="inline-block mb-2 mr-2 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider border border-wedding-olive/40 text-wedding-olive">
-                      {wedding.prestation_type === 'jourJ' ? (isEnglish ? 'Wedding day' : 'Coordination Jour J') : (isEnglish ? 'Full planning' : 'Organisation complète')}
+                    <span className={`inline-block mb-2 mr-2 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider border ${isDemo ? 'border-foreground bg-foreground text-background' : 'border-wedding-olive/40 text-wedding-olive'}`}>
+                      {isDemo
+                        ? (isEnglish ? 'SAMPLE WEDDING · DEMO' : 'MARIAGE EXEMPLE · DÉMO')
+                        : wedding.prestation_type === 'jourJ' ? (isEnglish ? 'Wedding day' : 'Coordination Jour J') : (isEnglish ? 'Full planning' : 'Organisation complète')}
                     </span>
-                    {daysUntil !== null && daysUntil >= 0 && (
+                    {!isDemo && daysUntil !== null && daysUntil >= 0 && (
                       <span className={`inline-block mb-2 px-2 py-0.5 text-xs font-bold uppercase tracking-wider ${isSoon ? 'bg-foreground text-background' : 'bg-wedding-olive/15 text-wedding-olive'}`}>
                         {daysUntil === 0 ? (isEnglish ? "Today's the day" : "C'est le Jour J") : `J-${daysUntil}`}
                       </span>
                     )}
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="font-serif text-2xl font-bold text-foreground flex-1">{wedding.title}</h3>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="rounded-none h-8 w-8 shrink-0"
-                        aria-label={t('weddings.edit')}
-                        onClick={() => setEditingWedding(wedding)}
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </Button>
-                      {isProPremium && (
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="rounded-none h-8 w-8 shrink-0"
-                          aria-label={t('weddings.archive')}
-                          onClick={() => handleArchive(wedding.id, true)}
-                        >
-                          <Archive className="h-4 w-4" />
-                        </Button>
+                      {!isDemo && (
+                        <>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="rounded-none h-8 w-8 shrink-0"
+                            aria-label={t('weddings.edit')}
+                            onClick={() => setEditingWedding(wedding)}
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          {isProPremium && (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="rounded-none h-8 w-8 shrink-0"
+                              aria-label={t('weddings.archive')}
+                              onClick={() => handleArchive(wedding.id, true)}
+                            >
+                              <Archive className="h-4 w-4" />
+                            </Button>
+                          )}
+                        </>
                       )}
                     </div>
                     <div className="mt-3 space-y-1 text-sm text-muted-foreground">
                       <p className="flex items-center gap-2">
                         <CalendarDays className="h-4 w-4" />
                         {wedding.wedding_date ? (
-                          new Date(wedding.wedding_date).toLocaleDateString(i18n.language?.startsWith('en') ? 'en-GB' : 'fr-FR')
-                        ) : (
+                          new Date(wedding.wedding_date).toLocaleDateString(dateLocale)
+                        ) : isDemo ? '—' : (
                           <button
                             type="button"
                             className="underline hover:text-foreground"
@@ -438,7 +493,9 @@ const MesMariages: React.FC = () => {
                       className="mt-5 w-full rounded-none min-h-[44px]"
                       onClick={() => handleOpenWedding(wedding.id)}
                     >
-                      {isEnglish ? 'Open the wedding' : 'Ouvrir le mariage'}
+                      {isDemo
+                        ? (isEnglish ? 'Explore the demo' : 'Explorer la démo')
+                        : (isEnglish ? 'Open the wedding' : 'Ouvrir le mariage')}
                       <ArrowRight className="h-4 w-4 ml-2" />
                     </Button>
                   </CardContent>
@@ -448,11 +505,11 @@ const MesMariages: React.FC = () => {
             </div>
           )}
 
-          {isProPremium && archivedWeddings.length > 0 && (
+          {isProPremium && clientArchivedWeddings.length > 0 && (
             <div className="mt-8">
               <h3 className="font-serif text-lg text-foreground mb-3">{t('weddings.archivedTitle')}</h3>
               <div className="space-y-2">
-                {archivedWeddings.map((wedding) => (
+                {clientArchivedWeddings.map((wedding) => (
                   <div
                     key={wedding.id}
                     className="flex flex-wrap items-center justify-between gap-3 border border-border bg-background p-4"
@@ -480,7 +537,7 @@ const MesMariages: React.FC = () => {
         {/* Ma saison */}
         {!loading && (
           <section id="ma-saison" className="scroll-mt-32">
-            <ProSeasonOverview weddings={weddings} />
+            <ProSeasonOverview weddings={clientWeddings} />
           </section>
         )}
 

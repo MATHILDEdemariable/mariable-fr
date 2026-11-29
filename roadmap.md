@@ -1,5 +1,11 @@
 # Roadmap
 
+## Mariage exemple Pro — 29 novembre 2026
+- [x] Exclure la démo du quota, des compteurs, de la feuille de route et de la saison
+- [x] Créer automatiquement une démo unique pour les nouveaux et anciens comptes, avec badge et affichage masquable
+- [x] Empêcher les doublons de démo ; 49 tests et compilation validés
+- [ ] Vérifier la création et le masquage sur un compte Pro réel : session automatisée indisponible avec Supabase externe
+
 ## Accès abonnement Pro — mobile et ordinateur
 - [x] Regrouper badge, boîte à outils, paramètres et passage Premium vers /pro/abonnement
 - [x] Ajouter Abonnement à la navigation mobile et les outils Pro au menu Plus

@@ -4,11 +4,26 @@ const db = supabase as any;
 
 export const DEMO_WEDDING_TITLE = 'Mariage Exemple — Chloé & Antoine';
 
+export const isDemoWedding = (wedding: { title: string }): boolean =>
+  wedding.title === DEMO_WEDDING_TITLE;
+
+export const getClientWeddings = <T extends { title: string }>(weddings: T[]): T[] =>
+  weddings.filter((wedding) => !isDemoWedding(wedding));
+
 const itemId = () => `item_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
 
-/** Crée un mariage exemple complet (Jour J, prestataires, plan de table, budget) pour un compte Pro. */
+/** Crée ou rouvre l'unique mariage exemple complet d'un compte Pro. */
 export async function createDemoWedding(userId: string): Promise<string> {
   console.log('🚀 createDemoWedding started');
+  const { data: existingDemo, error: existingDemoError } = await db
+    .from('weddings')
+    .select('id')
+    .eq('owner_id', userId)
+    .eq('title', DEMO_WEDDING_TITLE)
+    .maybeSingle();
+  if (existingDemoError) throw existingDemoError;
+  if (existingDemo) return existingDemo.id as string;
+
   const weddingDate = new Date();
   weddingDate.setMonth(weddingDate.getMonth() + 4);
   const dateStr = weddingDate.toISOString().slice(0, 10);

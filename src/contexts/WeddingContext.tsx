@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { getClientWeddings } from '@/lib/demoWedding';
 
 export interface Wedding {
   id: string;
@@ -236,7 +237,9 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, [weddings, accountType, user]);
   const archivedWeddings = useMemo(() => weddings.filter((w) => !!w.archived_at), [weddings]);
 
-  const canCreateMoreWeddings = accountType !== 'b2b' ? false : isPremium || activeWeddings.length < 1;
+  const canCreateMoreWeddings = accountType !== 'b2b'
+    ? false
+    : isPremium || getClientWeddings(activeWeddings).length < 1;
 
   const currentOwnerId = activeWeddings.find((w) => w.id === currentWeddingId)?.owner_id;
   // Seuls les mariés invités sont en lecture seule sur le Jour J ; un wedding planner invité par le couple garde la main
