@@ -17,6 +17,13 @@ const handler = async (_request)=>{
     return new Response(JSON.stringify({ error: 'Rendez-vous introuvable' }), { status: 404, headers: { 'Content-Type': 'application/json' } });
   }
   const id = trackingRow.id;
+  // Un seul email par rendez-vous et par statut : un appel répété ne peut pas renvoyer d'emails
+  const { error: claimError } = await admin.from('system_settings').insert({
+    setting_key: `notify_validate_${id}_${trackingRow.status ?? 'inconnu'}`, setting_value: true, description: 'Email rendez-vous envoyé'
+  });
+  if (claimError) {
+    return new Response(JSON.stringify({ skipped: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  }
   const status = trackingRow.status ?? 'inconnu';
   const emailPresta = trackingRow.email_presta ?? 'inconnu';
   const emailClient = trackingRow.email_client ?? 'inconnu';
