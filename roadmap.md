@@ -1,5 +1,10 @@
 # Roadmap
 
+## Tarifs Pro hors taxes — 1 décembre 2026
+- [x] Ajouter l’astérisque et la mention HT aux offres communes Pro Solutions et Abonnement, en FR/EN
+- [x] Préciser HT dans la FAQ Pro et le comparatif Mariable
+- [x] Vérifier dans l’aperçu les tarifs annuels et mensuels et la FAQ en FR/EN ; compilation OK
+
 ## Mariage exemple Pro — 29 novembre 2026
 - [x] Exclure la démo du quota, des compteurs, de la feuille de route et de la saison
 - [x] Créer automatiquement une démo unique pour les nouveaux et anciens comptes, avec badge et affichage masquable

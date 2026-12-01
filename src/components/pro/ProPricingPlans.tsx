@@ -80,7 +80,7 @@ const getCompareRows = (isEnglish: boolean): { group?: string; label: string; ce
   const fr = !isEnglish;
   return [
     { group: "price", label: fr ? "Prix" : "Price", cells: [
-      { mark: "yes", note: fr ? "Dès 149 €/an" : "From €149/yr" },
+      { mark: "yes", note: fr ? "Dès 149 € HT/an" : "From €149 excl. VAT/yr" },
       { mark: "partial", note: fr ? ">500 € par an selon formules" : ">€500 per year depending on plan" },
       { mark: "partial", note: fr ? ">1000 € par an selon formules" : ">€1000 per year depending on plan" },
       { mark: "partial", note: fr ? "Abonnement" : "Subscription" },
@@ -201,19 +201,19 @@ const ProPricingPlans = ({ isEnglish, organisationAnnualDiscount = 0 }: { isEngl
                 {price ? (
                   isSplitPayment ? (
                     <>
-                      <p className="font-serif text-4xl">{price.monthly} €<span className="text-base opacity-70">{text.perMonth}</span></p>
+                      <p className="font-serif text-4xl">{price.monthly} €*<span className="text-base opacity-70">{text.perMonth}</span></p>
                       <p className="mt-1 text-sm opacity-75">{text.noCommitment}</p>
                     </>
                   ) : (
                     <>
                       {planId === "organisation" && organisationAnnualDiscount > 0 ? (
                         <>
-                          <p className="text-sm line-through opacity-70">{price.annual} €{text.perYear}</p>
-                          <p className="font-serif text-4xl">{formatEuro(price.annual * (1 - organisationAnnualDiscount))} €<span className="text-base opacity-70">{text.perYear}</span></p>
+                          <p className="text-sm line-through opacity-70">{price.annual} €*{text.perYear}</p>
+                          <p className="font-serif text-4xl">{formatEuro(price.annual * (1 - organisationAnnualDiscount))} €*<span className="text-base opacity-70">{text.perYear}</span></p>
                           <p className="mt-1 text-sm font-semibold">-{Math.round(organisationAnnualDiscount * 100)} % offre Wedding Academy</p>
                         </>
                       ) : (<>
-                      <p className="font-serif text-4xl">{price.annual} €<span className="text-base opacity-70">{text.perYear}</span></p>
+                      <p className="font-serif text-4xl">{price.annual} €*<span className="text-base opacity-70">{text.perYear}</span></p>
                       <p className="mt-1 text-sm opacity-75">{text.annualSaving(formatEuro(price.annual / 12), formatEuro(Math.round((12 - price.annual / price.monthly) * 10) / 10))}</p>
                       </>)}
                       <p className="mt-2 text-xs opacity-75">{isEnglish ? "Annual plan payable by invoice (bank transfer): contact Mathilde to receive your invoice." : "Abonnement annuel payable sur facture (virement) : contactez Mathilde pour recevoir votre facture et activer votre compte."}</p>
@@ -242,6 +242,7 @@ const ProPricingPlans = ({ isEnglish, organisationAnnualDiscount = 0 }: { isEngl
           <Link to="/register-gratuit?type=pro">{text.trialCta}</Link>
         </Button>
       </div>
+      <p className="mt-4 text-sm text-editorial-noir/70">{isEnglish ? "* Prices indicated excluding VAT." : "* Tarifs indiqués hors taxes (HT)."}</p>
       <p className="mt-4 text-sm text-editorial-noir/70">{text.renewal}</p>
       <p className="mt-6 text-editorial-noir/75">{text.scope}</p>
 
