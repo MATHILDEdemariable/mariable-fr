@@ -164,6 +164,7 @@
   "pricing": {
     "eyebrow": "Des offres simples",
     "title": "Commencez gratuitement. Avancez selon vos besoins.",
+    "taxNote": "* Tarifs professionnels indiqués hors taxes (HT).",
     "plans": [
       {
         "name": "Couple Découverte",
@@ -199,7 +200,8 @@
       {
         "name": "Mariable Pro",
         "price": "149 €",
-        "frequency": "par an ou dès 16 € / mois sans engagement",
+        "priceAsterisk": true,
+        "frequency": "par an ou dès 16 € / mois, hors taxes, sans engagement",
         "description": "Le logiciel de gestion pour wedding planners, coordinatrices et agences.",
         "features": [
           "1 mois d'essai complet offert sans carte bancaire",
@@ -292,7 +294,7 @@
       },
       {
         "q": "Mariable Pro permet-il de gérer plusieurs mariages ?",
-        "a": "Oui. L’offre Pro à 149 € par an donne accès à un nombre de mariages illimité depuis un même espace professionnel."
+        "a": "Oui. L’offre Pro à 149 € HT par an donne accès à un nombre de mariages illimité depuis un même espace professionnel."
       },
       {
         "q": "Mariable est-il une application mobile ?",

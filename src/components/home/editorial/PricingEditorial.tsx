@@ -8,6 +8,7 @@ const PricingEditorial: React.FC = () => {
   const plans = t('pricing.plans', { returnObjects: true }) as Array<{
     name: string;
     price: string; priceOld?: string; tag?: string; badge?: string;
+    priceAsterisk?: boolean;
     frequency: string;
     description: string;
     features: string[];
@@ -33,10 +34,13 @@ const PricingEditorial: React.FC = () => {
               {plan.tag && <p className="mb-2 text-[11px] uppercase tracking-[0.25em] opacity-60">{plan.tag}</p>}
               <h3 className="font-serif text-2xl">{plan.name}</h3>
               {plan.badge && <p className="mt-3 self-start border border-editorial-olive px-2 py-1 text-[11px] uppercase tracking-widest text-editorial-olive">{plan.badge}</p>}
-              <div className="mt-5 flex min-h-16 items-baseline gap-2">
-                {plan.priceOld && <span className={/\d/.test(plan.priceOld) ? 'font-serif text-xl line-through opacity-50' : 'text-sm opacity-70'}>{plan.priceOld}</span>}
-                <span className="font-serif text-4xl">{plan.price}</span>
-                <span className={index === 1 ? 'text-xs text-primary-foreground/60' : 'text-xs text-editorial-noir/55'}>{plan.frequency}</span>
+              <div className="mt-5 flex min-h-16 flex-wrap items-baseline gap-x-2 gap-y-1">
+                {plan.priceOld && <span className={`shrink-0 whitespace-nowrap ${/\d/.test(plan.priceOld) ? 'font-serif text-xl line-through opacity-50' : 'text-sm opacity-70'}`}>{plan.priceOld}</span>}
+                <span className="shrink-0 whitespace-nowrap font-serif text-4xl">
+                  {plan.price}
+                  {plan.priceAsterisk && <span className="align-super text-2xl">*</span>}
+                </span>
+                <span className={`min-w-0 flex-1 ${index === 1 ? 'text-xs text-primary-foreground/60' : 'text-xs text-editorial-noir/55'}`}>{plan.frequency}</span>
               </div>
               <p className={index === 1 ? 'mt-4 text-sm leading-relaxed text-primary-foreground/70' : 'mt-4 text-sm leading-relaxed text-editorial-noir/65'}>{plan.description}</p>
               <ul className="my-8 flex-1 space-y-3">
@@ -54,6 +58,10 @@ const PricingEditorial: React.FC = () => {
             </article>
           ))}
         </div>
+
+        <p className="mx-auto mt-6 max-w-6xl text-center text-xs leading-relaxed text-editorial-noir/55 md:text-left">
+          {t('pricing.taxNote')}
+        </p>
       </div>
     </section>
   );

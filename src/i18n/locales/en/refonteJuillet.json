@@ -164,6 +164,7 @@
   "pricing": {
     "eyebrow": "Simple offers",
     "title": "Start free. Move forward at your own pace.",
+    "taxNote": "* Professional rates are shown excluding VAT.",
     "plans": [
       {
         "name": "Couple Discovery",
@@ -199,7 +200,8 @@
       {
         "name": "Mariable Pro",
         "price": "€149",
-        "frequency": "per year or from €16 / month, cancel anytime",
+        "priceAsterisk": true,
+        "frequency": "per year or from €16 / month, excl. VAT, cancel anytime",
         "description": "Management software for wedding planners, coordinators and agencies.",
         "features": [
           "1-month full free trial, no credit card",
@@ -292,7 +294,7 @@
       },
       {
         "q": "Can Mariable Pro manage multiple weddings?",
-        "a": "Yes. The €149 annual Pro offer includes unlimited weddings in one professional space."
+        "a": "Yes. The €149 excl. VAT annual Pro offer includes unlimited weddings in one professional space."
       },
       {
         "q": "Is Mariable a mobile app?",
