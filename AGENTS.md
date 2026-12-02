@@ -31,3 +31,4 @@
 - Excel/CSV imports go through `ExcelImportDialog` + per-module configs in `src/lib/importModules.ts` (template, header aliases, duplicate key); each module keeps its own insert — one preview/dedup UX for every module.
 
 - All Pro subscription entry points (desktop/mobile navigation, toolbox, settings and legacy #mon-offre) target /pro/abonnement; keep one payment/formula page to prevent divergent upgrade flows.
+- Couple onboarding emails run in `couple-onboarding-sequence` (daily pg_cron, history in profiles.couple_onboarding_sequence, only accounts created after launch) — mirrors the Pro sequence so both stay one pattern.
