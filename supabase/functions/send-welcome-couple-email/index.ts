@@ -33,74 +33,38 @@ const handler = async (req: Request): Promise<Response> => {
       throw new Error("Email is required");
     }
 
-    const displayName = firstName || "futur(e) marié(e)";
 
     console.log("📧 Envoi email de bienvenue");
 
-    const emailContent = `
-      <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h1 style="color: #1a1a1a; font-size: 24px; margin-bottom: 20px;">
-          💍 Bienvenue dans votre espace Mariable, ${escapeEmailHtml(displayName)} !
-        </h1>
-        
-        <p style="font-size: 18px; color: #333;">
-          <strong>Félicitations ${escapeEmailHtml(displayName)} !</strong> 🎉
-        </p>
-        
-        <p style="color: #555; line-height: 1.6;">
-          Vous venez de débloquer l'accès à votre espace Mariable – votre allié pour organiser votre mariage facilement et vivre une belle expérience!
-        </p>
-
-        <h2 style="color: #1a1a1a; font-size: 18px; margin-top: 30px;">📱 Comment l'utiliser ?</h2>
-        <p style="color: #555; line-height: 1.6;">
-          Pour une expérience optimale, on vous conseille l'ordinateur – c'est là que tous les outils donnent leur pleine puissance. Mais tout est mobile-friendly, donc vous pouvez aussi avancer sur votre téléphone.
-        </p>
-        <p style="color: #555; line-height: 1.6; font-style: italic;">
-          (Surtout le module Jour-J spécialement pensé pour le mobile et parfait pour utiliser le jour venu avec vos témoins, prestataires ou autres)
-        </p>
-
-        <h2 style="color: #1a1a1a; font-size: 18px; margin-top: 30px;">Ce qui vous attend :</h2>
-        <ul style="color: #555; line-height: 1.8; list-style: none; padding-left: 0;">
-          <li>✨ <strong>Tableau de bord</strong> – Vue d'ensemble de votre organisation</li>
-          <li>✅ <strong>Check-list intelligente</strong> – Pour ne rien oublier</li>
-          <li>📅 <strong>Retroplanning</strong> – Savez exactement quoi faire et quand</li>
-          <li>💰 <strong>Budget boosté à l'IA</strong> – Gérez vos finances sereinement</li>
-          <li>🎯 <strong>Planning Jour-J</strong> – Minute par minute pour le grand jour</li>
-          <li>👥 <strong>Gestion des invités & RSVP</strong> – Suivez les confirmations en temps réel</li>
-          <li>🪑 <strong>Plan de table</strong> – Créez l'harmonie parfaite</li>
-          <li>💎 <strong>Panier de prestataires</strong> – Calculez et comparez les devis</li>
-          <li>📋 <strong>Infos & guide</strong> – Pour la cérémonie civile, laïque, catholique</li>
-        </ul>
-
-        <div style="background-color: #f5f5f0; padding: 20px; margin: 30px 0; border-left: 3px solid #6B7280;">
-          <h3 style="color: #1a1a1a; margin-top: 0;">💬 Petit conseil :</h3>
-          <p style="color: #555; line-height: 1.6; margin-bottom: 0;">
-            Quand vous contactez des prestataires, utilisez notre messagerie intégrée (ou mentionnez Mariable) – ça nous aide énormément à continuer de développer ces outils gratuits pour vous ! 🙏
-          </p>
-        </div>
-
-        <p style="color: #555; line-height: 1.6;">
-          Des questions ? N'hésitez pas à nous contacter !!
-        </p>
-
-        <p style="font-size: 18px; color: #333; margin-top: 30px;">
-          Que l'aventure commence ! 🥂
-        </p>
-
-        <p style="color: #555;">
-          <strong>L'équipe Mariable</strong>
-        </p>
-
-        <p style="color: #888; font-size: 14px; margin-top: 30px; font-style: italic;">
-          P.S. : Suivez-nous sur Instagram <a href="https://instagram.com/mariable.fr" style="color: #6B7280;">@mariable.fr</a> pour des tips, inspirations et coulisses !
-        </p>
-      </div>
-    `;
+    const safeName = escapeEmailHtml(firstName || "");
+    const btn = (label: string) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0;"><tr><td bgcolor="#63745A"><a href="https://mariable.fr/dashboard" style="display:inline-block;background:#63745A;color:#ffffff !important;padding:14px 28px;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:15px;"><span style="color:#ffffff;">${label}</span></a></td></tr></table>`;
+    const emailContent = `<div style="background:#F8F5EF;padding:32px 12px;font-family:'Playfair Display',Georgia,serif;color:#1a1a1a;">
+<div style="max-width:580px;margin:0 auto;background:#ffffff;border:1px solid #e8e2d5;padding:36px 28px;line-height:1.7;font-size:15px;">
+<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#63745A;margin-bottom:8px;">Mariable · L'organisation sans le stress</div>
+<div style="font-size:12px;color:#888;font-style:italic;margin-bottom:20px;">🇬🇧 English version below</div>
+<h1 style="font-size:22px;font-weight:normal;margin:0 0 16px;">Félicitations ! Votre espace Mariable est prêt</h1>
+<p>Bonjour${safeName ? " " + safeName : ""},</p>
+<p>Toutes mes félicitations pour cette merveilleuse nouvelle ! Préparer son mariage est une aventure unique, mais cela peut vite ressembler à un second travail.</p>
+<p>C'est pour cela que nous avons conçu Mariable : vous donner <strong>les mêmes méthodes que les wedding planners professionnels</strong>, dans une interface épurée et sans publicité : rétroplanning, budget, invités &amp; RSVP, plan de table et déroulé du jour J partageable avec vos proches.</p>
+<div style="background:#F8F5EF;border-left:3px solid #63745A;padding:14px 16px;margin:20px 0;font-size:14px;">💡 <strong>Le conseil de Mathilde :</strong> connectez-vous plutôt sur ordinateur pour poser les bases (budget et rétroplanning). Votre téléphone sera ensuite idéal pour cocher vos tâches au quotidien et pour le jour J.</div>
+${btn("Découvrir mon tableau de bord")}
+<p>Avec toute ma bienveillance pour vos préparatifs,<br/><strong>Mathilde de Mariable</strong></p>
+<hr style="border:none;border-top:1px solid #d8d2c4;margin:32px 0;"/>
+<div style="color:#444;font-size:14px;"><h2 style="font-size:18px;font-weight:normal;margin:0 0 12px;">Congratulations! Your Mariable space is ready</h2>
+<p>Hello${safeName ? " " + safeName : ""},</p>
+<p>Congratulations on this wonderful news! Planning a wedding is a unique adventure, but it can quickly feel like a second job.</p>
+<p>That's why we built Mariable: to give you <strong>the same methods as professional wedding planners</strong>, in a clean, ad-free interface: timeline, budget, guests &amp; RSVP, seating plan and a wedding day schedule you can share with your loved ones.</p>
+<div style="background:#F8F5EF;border-left:3px solid #63745A;padding:14px 16px;margin:20px 0;font-size:14px;">💡 <strong>Mathilde's tip:</strong> use a computer to set up the basics (budget and timeline). Your phone is then perfect for ticking off tasks day to day and on the wedding day.</div>
+${btn("Open my dashboard")}
+<p>Warmly,<br/><strong>Mathilde from Mariable</strong></p></div>
+</div></div>`;
 
     const emailResponse = await resend.emails.send({
-      from: "Mariable <noreply@mariable.fr>",
+      from: "Mathilde de Mariable <noreply@mariable.fr>",
+      reply_to: "mathilde@mariable.fr",
       to: [email],
-      subject: `💍 Bienvenue dans votre espace Mariable, ${displayName} !`,
+      bcc: ["mathilde@mariable.fr"],
+      subject: "💍 Félicitations ! Votre espace Mariable est prêt · Your Mariable space is ready",
       html: emailContent,
     });
 

@@ -2872,6 +2872,7 @@ export type Database = {
           account_type: string
           city: string | null
           company_name: string | null
+          couple_onboarding_sequence: NonNullable<Json>
           created_at: string
           first_name: string | null
           guest_count: number | null
@@ -2897,6 +2898,7 @@ export type Database = {
           account_type?: string
           city?: string | null
           company_name?: string | null
+          couple_onboarding_sequence?: NonNullable<Json>
           created_at?: string
           first_name?: string | null
           guest_count?: number | null
@@ -2921,6 +2923,7 @@ export type Database = {
           account_type?: string
           city?: string | null
           company_name?: string | null
+          couple_onboarding_sequence?: NonNullable<Json>
           created_at?: string
           first_name?: string | null
           guest_count?: number | null

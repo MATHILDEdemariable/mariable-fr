@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS couple_onboarding_sequence jsonb NOT NULL DEFAULT '{}'::jsonb;
