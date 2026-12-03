@@ -9,10 +9,115 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-interface WelcomePremiumEmailRequest {
+const BCC_EMAIL = "mathilde@mariable.fr";
+const SITE_URL = "https://mariable.fr";
+
+interface WelcomeEmailRequest {
   userEmail: string;
   firstName?: string;
   lastName?: string;
+  kind?: "couple" | "pro";
+  proPlan?: "pro_premium" | "pro_jour_j";
+}
+
+const renderList = (items: string[]) =>
+  `<ul style="padding-left:20px;margin:16px 0;">${items
+    .map((item) => `<li style="margin:0 0 10px;line-height:1.6;">${item}</li>`)
+    .join("")}</ul>`;
+
+const renderButton = (label: string, href: string) =>
+  `<p style="text-align:center;margin:28px 0;"><a href="${href}" style="display:inline-block;background:#63745A;color:#ffffff;text-decoration:none;padding:14px 28px;font-family:Arial,sans-serif;font-size:15px;">${label}</a></p>`;
+
+const renderLayout = (frBody: string, enBody: string) => `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background:#F5F0E8;">
+<div style="max-width:600px;margin:0 auto;padding:32px 16px;">
+  <p style="font-family:Arial,sans-serif;font-size:13px;color:#6b6b6b;text-align:center;margin:0 0 16px;">🇬🇧 English version below</p>
+  <div style="background:#ffffff;padding:36px 32px;color:#1a1a1a;font-family:Arial,sans-serif;font-size:15px;">
+    <p style="font-family:'Playfair Display',Georgia,serif;font-size:26px;text-align:center;margin:0 0 28px;">Mariable</p>
+    ${frBody}
+    <hr style="border:none;border-top:1px solid #e5ded2;margin:36px 0;">
+    ${enBody}
+  </div>
+  <p style="font-family:Arial,sans-serif;font-size:12px;color:#8a8a8a;text-align:center;margin-top:20px;">Mariable · <a href="${SITE_URL}" style="color:#63745A;">mariable.fr</a></p>
+</div></body></html>`;
+
+const heading = (text: string) =>
+  `<h1 style="font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:normal;margin:0 0 16px;">${text}</h1>`;
+
+function buildCoupleEmail(name: string) {
+  const fr = `${heading(`Bonjour ${name},`)}
+<p style="line-height:1.6;">Un immense merci pour votre confiance ! Votre accès <strong>Mariable Premium</strong> est désormais actif, à vie.</p>
+<p style="line-height:1.6;">Voici tout ce qui est maintenant débloqué pour vous :</p>
+${renderList([
+  "<strong>Toutes les fonctions sans limite</strong> dans l'application en ligne : budget, invités, plan de table, rétroplanning.",
+  "<strong>IA illimitée</strong> pour vous aider à chaque étape de l'organisation.",
+  "<strong>Cockpit Jour J</strong> : votre déroulé du jour J facilement partageable avec votre équipe de pros et vos proches, qui fonctionne comme une mini appli de votre planning.",
+  "<strong>Exports PDF et stockage</strong> pour garder et imprimer tous vos documents.",
+  "<strong>Les 8 guides PDF inclus</strong>, à garder pour vous et à partager avec vos proches.",
+])}
+${renderButton("Ouvrir mon espace mariage", `${SITE_URL}/dashboard`)}
+<p style="line-height:1.6;"><em>Je reste disponible si vous avez la moindre question : il suffit de répondre à cet email.</em></p>
+<p style="line-height:1.6;">Belle organisation à vous deux,<br><strong>Mathilde de Mariable</strong></p>`;
+
+  const en = `${heading(`Hello ${name},`)}
+<p style="line-height:1.6;">Thank you so much for your trust! Your <strong>Mariable Premium</strong> access is now active, for life.</p>
+<p style="line-height:1.6;">Here is everything that is now unlocked for you:</p>
+${renderList([
+  "<strong>Every feature with no limits</strong> in the online app: budget, guests, seating plan, wedding timeline.",
+  "<strong>Unlimited AI</strong> to help you at every step of your planning.",
+  "<strong>D-Day Cockpit</strong>: your wedding day schedule, easy to share with your team of vendors and loved ones, working like a mini app of your planning.",
+  "<strong>PDF exports and storage</strong> to keep and print all your documents.",
+  "<strong>All 8 PDF guides included</strong>, to keep for yourselves and share with your loved ones.",
+])}
+${renderButton("Open my wedding space", `${SITE_URL}/dashboard`)}
+<p style="line-height:1.6;"><em>I am always here if you have any question: simply reply to this email.</em></p>
+<p style="line-height:1.6;">Happy planning to you both,<br><strong>Mathilde from Mariable</strong></p>`;
+
+  return {
+    subject: "🎉 Bienvenue dans Mariable Premium · Welcome to Mariable Premium!",
+    html: renderLayout(fr, en),
+  };
+}
+
+function buildProEmail(name: string, proPlan: "pro_premium" | "pro_jour_j") {
+  const planFr = proPlan === "pro_jour_j" ? "Coordination Jour J" : "Organisation complète";
+  const planEn = proPlan === "pro_jour_j" ? "Day-Of Coordination" : "Full Planning";
+
+  const fr = `${heading(`Bonjour ${name},`)}
+<p style="line-height:1.6;">C'est officiel : votre agence passe à la vitesse supérieure avec <strong>Mariable Pro</strong> ! Votre formule <strong>${planFr}</strong> est désormais active.</p>
+<p style="line-height:1.6;">L'ensemble de vos fonctionnalités professionnelles est immédiatement débloqué :</p>
+${renderList([
+  "<strong>Multi-mariages illimité</strong> : pilotez tous les mariages de votre saison depuis un tableau de bord unique.",
+  "<strong>Cockpit Jour J mobile</strong> : votre déroulé en direct sur le terrain le jour du mariage, partagé en un clic avec vos prestataires (DJ, traiteur, photographe), sans téléchargement d'application.",
+  "<strong>Espaces couples partagés</strong> : invitez vos mariés en coédition complète ou en consultation selon votre organisation.",
+  "<strong>Exports PDF et feuilles de route</strong> : générez des documents élégants et prêts à imprimer pour chaque moment clé.",
+  "<strong>Carnet d'adresses et Fiche Guide</strong> : référencez votre agence pour être visible et contactée par de futurs couples.",
+  "<strong>Support WhatsApp dédié inclus</strong> : un canal direct avec moi pour vos questions rapides et un accompagnement le jour J si besoin.",
+])}
+${renderButton("Ouvrir mon tableau de bord Pro", `${SITE_URL}/pro`)}
+<p style="line-height:1.6;"><em>Je reste à votre entière disposition pour vous accompagner dans la prise en main de vos outils ou écouter vos suggestions.</em></p>
+<p style="line-height:1.6;">Excellente saison de mariages à vous,<br><strong>Mathilde de Mariable</strong></p>`;
+
+  const en = `${heading(`Hello ${name},`)}
+<p style="line-height:1.6;">It's official: your agency is leveling up with <strong>Mariable Pro</strong>! Your <strong>${planEn}</strong> plan is now active.</p>
+<p style="line-height:1.6;">All your professional features are immediately unlocked:</p>
+${renderList([
+  "<strong>Unlimited weddings</strong>: manage every wedding of your season from a single dashboard.",
+  "<strong>Mobile D-Day Cockpit</strong>: your live on-site schedule on the wedding day, shared in one click with your vendors (DJ, caterer, photographer), with no app to download.",
+  "<strong>Shared couple spaces</strong>: invite your couples in full co-editing or view-only mode depending on your workflow.",
+  "<strong>PDF exports and roadmaps</strong>: generate elegant, print-ready documents for every key moment.",
+  "<strong>Address book and Guide listing</strong>: list your agency to be seen and contacted by future couples.",
+  "<strong>Dedicated WhatsApp support included</strong>: a direct line to me for quick questions and support on the wedding day if needed.",
+])}
+${renderButton("Open my Pro dashboard", `${SITE_URL}/pro`)}
+<p style="line-height:1.6;"><em>I remain fully available to help you get started with your tools or to hear your suggestions.</em></p>
+<p style="line-height:1.6;">Wishing you a wonderful wedding season,<br><strong>Mathilde from Mariable</strong></p>`;
+
+  return {
+    subject: "✨ Votre abonnement Mariable Pro est actif · Your Mariable Pro subscription is active",
+    html: renderLayout(fr, en),
+  };
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -21,232 +126,44 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    console.log('📧 Sending welcome premium email...');
-
     const isInternalCall = req.headers.get('Authorization') === `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`;
     if (!isInternalCall) {
       return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
-    const { userEmail, firstName, lastName }: WelcomePremiumEmailRequest = await req.json();
 
-    if (!userEmail) {
-      throw new Error("Email requis");
+    const { userEmail, firstName, kind, proPlan }: WelcomeEmailRequest = await req.json();
+    if (!userEmail || typeof userEmail !== "string" || !userEmail.includes("@")) {
+      return new Response(JSON.stringify({ error: "Email requis" }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
-    const userName = firstName && lastName 
-      ? `${firstName} ${lastName}` 
-      : firstName || "Membre premium";
+    const emailKind = kind === "pro" ? "pro" : "couple";
+    console.log('🚀 send-welcome-premium-email started:', { kind: emailKind });
 
-    console.log('✅ Sending welcome premium email');
+    const safeName = escapeEmailHtml((firstName || "").trim()) || (emailKind === "pro" ? "et bienvenue" : "à vous deux");
+    const { subject, html } = emailKind === "pro"
+      ? buildProEmail(safeName, proPlan === "pro_jour_j" ? "pro_jour_j" : "pro_premium")
+      : buildCoupleEmail(safeName);
 
     const emailResponse = await resend.emails.send({
-      from: "Mariable <mathilde@mariable.fr>",
+      from: "Mathilde de Mariable <mathilde@mariable.fr>",
       to: [userEmail],
-      subject: "🎉 Bienvenue dans Mariable Premium !",
-      html: `
-        <!DOCTYPE html>
-        <html lang="fr">
-        <head>
-          <meta charset="UTF-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <style>
-            body {
-              margin: 0;
-              padding: 0;
-              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-              background-color: #f9fafb;
-            }
-            .container {
-              max-width: 600px;
-              margin: 0 auto;
-              background-color: #ffffff;
-            }
-            .header {
-              background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
-              padding: 40px 20px;
-              text-align: center;
-            }
-            .header h1 {
-              color: #ffffff;
-              margin: 0;
-              font-size: 28px;
-              font-weight: 600;
-            }
-            .content {
-              padding: 40px 30px;
-            }
-            .greeting {
-              font-size: 18px;
-              color: #1a1a1a;
-              margin-bottom: 20px;
-            }
-            .message {
-              font-size: 16px;
-              line-height: 1.6;
-              color: #4b5563;
-              margin-bottom: 30px;
-            }
-            .features {
-              background-color: #f9fafb;
-              border-radius: 12px;
-              padding: 30px;
-              margin: 30px 0;
-            }
-            .features h2 {
-              color: #1a1a1a;
-              font-size: 20px;
-              margin-top: 0;
-              margin-bottom: 20px;
-            }
-            .feature-item {
-              display: flex;
-              align-items: start;
-              margin-bottom: 15px;
-              font-size: 15px;
-              line-height: 1.5;
-            }
-            .feature-item:last-child {
-              margin-bottom: 0;
-            }
-            .feature-icon {
-              color: #000000;
-              font-size: 20px;
-              margin-right: 12px;
-              flex-shrink: 0;
-            }
-            .feature-text {
-              color: #4b5563;
-            }
-            .cta-button {
-              display: inline-block;
-              background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
-              color: #ffffff;
-              text-decoration: none;
-              padding: 16px 32px;
-              border-radius: 8px;
-              font-weight: 600;
-              font-size: 16px;
-              margin: 20px 0;
-              text-align: center;
-            }
-            .footer {
-              background-color: #f9fafb;
-              padding: 30px;
-              text-align: center;
-              font-size: 14px;
-              color: #6b7280;
-              border-top: 1px solid #e5e7eb;
-            }
-            .footer a {
-              color: #1a1a1a;
-              text-decoration: none;
-            }
-          </style>
-        </head>
-        <body>
-          <div class="container">
-            <div class="header">
-              <h1>🎉 Bienvenue dans Mariable Premium !</h1>
-            </div>
-            
-            <div class="content">
-              <p class="greeting">Bonjour ${escapeEmailHtml(userName)},</p>
-              
-              <p class="message">
-                Félicitations ! Vous faites désormais partie de la communauté Premium Mariable. 
-                Nous sommes ravis de vous accompagner dans l'organisation de votre mariage avec 
-                tous nos outils avancés.
-              </p>
-
-              <div class="features">
-                <h2>✨ Vos nouvelles fonctionnalités débloquées :</h2>
-                
-                <div class="feature-item">
-                  <span class="feature-icon">🤖</span>
-                  <span class="feature-text"><strong>Assistant IA illimité</strong> - Générez votre planning de mariage personnalisé avec l'intelligence artificielle</span>
-                </div>
-                
-                <div class="feature-item">
-                  <span class="feature-icon">📋</span>
-                  <span class="feature-text"><strong>Coordination Jour-J</strong> - Gérez tous les détails de votre grand jour avec notre outil de coordination avancé</span>
-                </div>
-                
-                <div class="feature-item">
-                  <span class="feature-icon">📊</span>
-                  <span class="feature-text"><strong>Budget détaillé</strong> - Suivez vos dépenses avec précision catégorie par catégorie</span>
-                </div>
-                
-                <div class="feature-item">
-                  <span class="feature-icon">👥</span>
-                  <span class="feature-text"><strong>Plan de table illimité</strong> - Créez et modifiez votre plan de table sans restriction</span>
-                </div>
-                
-                <div class="feature-item">
-                  <span class="feature-icon">📧</span>
-                  <span class="feature-text"><strong>Invitations personnalisées</strong> - Envoyez des invitations élégantes directement depuis la plateforme</span>
-                </div>
-                
-                <div class="feature-item">
-                  <span class="feature-icon">🎯</span>
-                  <span class="feature-text"><strong>Liste des tâches avancée</strong> - Planifiez chaque étape avec nos checklists complètes</span>
-                </div>
-              </div>
-
-              <center>
-                <a href="https://mariable.fr/dashboard" class="cta-button">
-                  Accéder à mon dashboard Premium
-                </a>
-              </center>
-
-              <p class="message" style="margin-top: 30px;">
-                Besoin d'aide pour démarrer ? N'hésitez pas à me contacter directement à 
-                <a href="mailto:mathilde@mariable.fr" style="color: #1a1a1a; text-decoration: none; font-weight: 600;">mathilde@mariable.fr</a>
-              </p>
-
-              <p class="message">
-                Encore merci pour votre confiance et bon mariage ! 💍
-              </p>
-
-              <p class="message" style="margin-top: 30px; font-style: italic;">
-                Mathilde<br>
-                Fondatrice de Mariable
-              </p>
-            </div>
-
-            <div class="footer">
-              <p>
-                <strong>Mariable</strong><br>
-                Votre assistant intelligent pour organiser votre mariage
-              </p>
-              <p style="margin-top: 15px;">
-                <a href="https://mariable.fr">mariable.fr</a> • 
-                <a href="mailto:mathilde@mariable.fr">mathilde@mariable.fr</a>
-              </p>
-            </div>
-          </div>
-        </body>
-        </html>
-      `,
+      bcc: [BCC_EMAIL],
+      reply_to: BCC_EMAIL,
+      subject,
+      html,
     });
 
-    console.log('✅ Email sent successfully:', emailResponse?.data?.id);
-
-    return new Response(JSON.stringify({ success: true, emailResponse }), {
+    console.log('✅ send-welcome-premium-email completed:', { kind: emailKind });
+    return new Response(JSON.stringify({ success: true, data: emailResponse }), {
       status: 200,
-      headers: {
-        "Content-Type": "application/json",
-        ...corsHeaders,
-      },
+      headers: { "Content-Type": "application/json", ...corsHeaders },
     });
   } catch (error: any) {
-    console.error('❌ Error sending welcome premium email:', error);
-    return new Response(
-      JSON.stringify({ error: error.message }),
-      {
-        status: 500,
-        headers: { "Content-Type": "application/json", ...corsHeaders },
-      }
-    );
+    console.error("❌ send-welcome-premium-email failed:", error?.message);
+    return new Response(JSON.stringify({ error: "Impossible d'envoyer l'email" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json", ...corsHeaders },
+    });
   }
 };
 

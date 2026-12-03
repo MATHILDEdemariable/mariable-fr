@@ -304,7 +304,8 @@ async function handleCheckoutCompleted(event: Stripe.Event, supabaseClient: any)
       body: {
         userEmail: session.customer_details?.email,
         firstName: updatedProfile?.first_name,
-        lastName: updatedProfile?.last_name
+        lastName: updatedProfile?.last_name,
+        kind: 'couple'
       }
     });
 
@@ -527,6 +528,25 @@ async function handleProCheckoutCompleted(session: Stripe.Checkout.Session, supa
     .eq('id', userId);
   if (error) throw error;
   logStep("Profile updated to pro plan", { userId, proPlan });
+
+  // Email de bienvenue Pro (non bloquant)
+  try {
+    const { data: proProfile } = await supabaseClient
+      .from('profiles')
+      .select('first_name')
+      .eq('id', userId)
+      .maybeSingle();
+    const proEmail = session.customer_details?.email || session.customer_email;
+    if (proEmail) {
+      const { error: emailError } = await supabaseClient.functions.invoke('send-welcome-premium-email', {
+        body: { userEmail: proEmail, firstName: proProfile?.first_name, kind: 'pro', proPlan },
+      });
+      if (emailError) logStep("ERROR: Failed to send pro welcome email (non-blocking)", { error: emailError });
+      else logStep("Pro welcome email sent", { userId });
+    }
+  } catch (emailError) {
+    logStep("ERROR: Failed to send pro welcome email (non-blocking)", { error: emailError });
+  }
 }
 
 // ============ EBOOK PURCHASES ============
