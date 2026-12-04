@@ -5,17 +5,45 @@
     "keywords": "wedding day app, wedding timeline, wedding coordination, wedding planning, wedding planner software"
   },
   "header": {
+    "mainNavigation": "Main navigation",
+    "menuNavigation": "Explore Mariable",
+    "menuLabel": "Menu",
+    "menuTitle": "All of Mariable, simply.",
+    "menuIntro": "Tools designed for wedding planners, open to couples who love a beautifully organised celebration.",
+    "nav": {
+      "planners": "Wedding Planners",
+      "couples": "Couples"
+    },
     "menu": {
-      "selection": "OUR RECOMMENDATIONS",
-      "app": "THE APP",
-      "ebooks": "EBOOKS",
-      "pros": "FOR PROFESSIONALS",
-      "contact": "CONTACT"
+      "pros": {
+        "title": "Wedding Planners & Pros",
+        "tool": "The planning tool & wedding-day app",
+        "pricing": "Pro plans & pricing",
+        "guide": "List your agency — Guide profile"
+      },
+      "couples": {
+        "title": "Engaged couples",
+        "space": "Create my free workspace",
+        "tools": "Planning tools",
+        "guides": "PDF guides"
+      },
+      "selection": {
+        "title": "The Mariable selection",
+        "venues": "Exceptional venues",
+        "planners": "Find your wedding planner"
+      },
+      "house": {
+        "title": "The House",
+        "story": "Our story & philosophy",
+        "contact": "Contact us directly"
+      }
     },
     "instagram": "Instagram",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "login": "Sign in",
+    "account": "My account",
+    "logout": "Sign out",
     "prosFooter": "For professionals"
   },
   "hero": {

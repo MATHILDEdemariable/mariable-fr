@@ -1,5 +1,10 @@
 # Roadmap
 
+## Refonte du header — 4 décembre 2026
+- [x] Conserver le logo à gauche et ajouter les accès Wedding Planners / Couples au centre
+- [x] Rendre FR/EN plus visible et ouvrir un menu en quatre univers, adapté au mobile
+- [x] Vérifier la navigation, la bascule FR/EN, le focus clavier et le menu sur ordinateur et mobile
+
 ## Tarifs Pro hors taxes — 1 décembre 2026
 - [x] Ajouter l’astérisque et la mention HT aux offres communes Pro Solutions et Abonnement, en FR/EN
 - [x] Préciser HT dans la FAQ Pro et le comparatif Mariable

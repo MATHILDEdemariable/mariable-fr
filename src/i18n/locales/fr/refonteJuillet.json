@@ -5,17 +5,45 @@
     "keywords": "application jour J mariage, planning mariage, coordination jour J, organisation mariage, wedding planner digital, planning prestataires mariage"
   },
   "header": {
+    "mainNavigation": "Navigation principale",
+    "menuNavigation": "Explorer les univers Mariable",
+    "menuLabel": "Menu",
+    "menuTitle": "Tout Mariable, simplement.",
+    "menuIntro": "Des outils pensés pour les wedding planners, ouverts aux couples qui aiment les belles organisations.",
+    "nav": {
+      "planners": "Wedding Planners",
+      "couples": "Couples"
+    },
     "menu": {
-      "selection": "NOS RECOMMANDATIONS",
-      "app": "L'APPLI",
-      "ebooks": "EBOOKS",
-      "pros": "ESPACE PROFESSIONNELS",
-      "contact": "CONTACT"
+      "pros": {
+        "title": "Wedding Planners & Pros",
+        "tool": "L’outil métier & l’app Jour J",
+        "pricing": "Tarifs & formules Pro",
+        "guide": "Référencer son agence — Fiche Guide"
+      },
+      "couples": {
+        "title": "Futurs mariés",
+        "space": "Créer mon espace gratuit",
+        "tools": "Les outils d’organisation",
+        "guides": "Les guides PDF"
+      },
+      "selection": {
+        "title": "La sélection Mariable",
+        "venues": "Les lieux d’exception",
+        "planners": "Trouver sa wedding planner"
+      },
+      "house": {
+        "title": "La Maison",
+        "story": "L’histoire & l’esprit Mariable",
+        "contact": "Contact direct"
+      }
     },
     "instagram": "Instagram",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "login": "Se connecter",
+    "account": "Mon compte",
+    "logout": "Déconnexion",
     "prosFooter": "Espace professionnels"
   },
   "hero": {

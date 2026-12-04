@@ -1,4 +1,5 @@
 import React from 'react';
+import { Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
@@ -7,60 +8,53 @@ interface LanguageToggleProps {
   className?: string;
 }
 
-/**
- * Compact FR/EN language toggle.
- * - variant 'light' = white text (used over dark/video backgrounds, e.g. homepage hero header)
- * - variant 'dark'  = noir text (used on white headers)
- */
+/** Sélecteur de langue visible et utilisable au clavier, sur fond clair ou en surimpression. */
 const LanguageToggle: React.FC<LanguageToggleProps> = ({ variant = 'dark', className }) => {
   const { i18n, t } = useTranslation('common');
   const current = i18n.language?.startsWith('en') ? 'en' : 'fr';
 
-  const setLang = (lng: 'fr' | 'en') => {
-    if (lng === current) return;
+  const setLang = (language: 'fr' | 'en') => {
+    if (language === current) return;
     try {
-      window.localStorage.setItem('mariable_lang', lng);
-    } catch {}
-    document.documentElement.lang = lng;
-    i18n.changeLanguage(lng);
+      window.localStorage.setItem('mariable_lang', language);
+    } catch (error) {
+      console.error('❌ LanguageToggle: langue non mémorisée', error);
+    }
+    document.documentElement.lang = language;
+    i18n.changeLanguage(language);
   };
-
-  const baseText =
-    variant === 'light'
-      ? 'text-white/70 hover:text-white'
-      : 'text-editorial-noir/60 hover:text-editorial-noir';
-  const activeText =
-    variant === 'light' ? 'text-white font-semibold' : 'text-editorial-noir font-semibold';
-  const separator = variant === 'light' ? 'text-white/40' : 'text-editorial-noir/30';
 
   return (
     <div
       className={cn(
-        'flex items-center gap-1 text-[11px] tracking-[0.15em] uppercase font-sans',
-        className
+        'flex min-h-11 items-center border p-0.5',
+        variant === 'light' ? 'border-primary-foreground/30 bg-primary-foreground/10' : 'border-editorial-noir/15 bg-editorial-beige/70',
+        className,
       )}
       role="group"
       aria-label={t('language.label')}
     >
-      <button
-        type="button"
-        onClick={() => setLang('fr')}
-        aria-label={t('language.switchTo', { lang: 'Français' })}
-        aria-pressed={current === 'fr'}
-        className={cn('transition-colors px-1', current === 'fr' ? activeText : baseText)}
-      >
-        {t('language.fr')}
-      </button>
-      <span className={separator} aria-hidden="true">|</span>
-      <button
-        type="button"
-        onClick={() => setLang('en')}
-        aria-label={t('language.switchTo', { lang: 'English' })}
-        aria-pressed={current === 'en'}
-        className={cn('transition-colors px-1', current === 'en' ? activeText : baseText)}
-      >
-        {t('language.en')}
-      </button>
+      <Globe className={cn('ml-2 h-3.5 w-3.5 shrink-0', variant === 'light' ? 'text-primary-foreground/70' : 'text-editorial-noir/50')} strokeWidth={1.25} aria-hidden="true" />
+      {(['fr', 'en'] as const).map((language) => {
+        const isActive = current === language;
+        return (
+          <button
+            key={language}
+            type="button"
+            onClick={() => setLang(language)}
+            aria-label={t('language.switchTo', { lang: language === 'fr' ? 'Français' : 'English' })}
+            aria-pressed={isActive}
+            className={cn(
+              'min-h-9 min-w-9 px-1.5 text-[11px] uppercase tracking-[0.12em] transition-colors',
+              isActive
+                ? variant === 'light' ? 'bg-primary-foreground font-semibold text-editorial-noir' : 'bg-editorial-noir font-semibold text-primary-foreground'
+                : variant === 'light' ? 'text-primary-foreground/70 hover:text-primary-foreground' : 'text-editorial-noir/55 hover:text-editorial-noir',
+            )}
+          >
+            {t(`language.${language}`)}
+          </button>
+        );
+      })}
     </div>
   );
 };
