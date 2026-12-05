@@ -11,11 +11,6 @@ interface Props {
   transparent?: boolean;
 }
 
-interface MenuLink {
-  label: string;
-  to: string;
-}
-
 const FOCUSABLE_ELEMENTS = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const EditorialHeader: React.FC<Props> = ({ transparent = false }) => {
@@ -27,37 +22,11 @@ const EditorialHeader: React.FC<Props> = ({ transparent = false }) => {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const menuSections: { title: string; links: MenuLink[] }[] = [
-    {
-      title: t('header.menu.pros.title'),
-      links: [
-        { label: t('header.menu.pros.tool'), to: '/pro-solutions' },
-        { label: t('header.menu.pros.pricing'), to: '/pro-solutions#tarifs' },
-        { label: t('header.menu.pros.guide'), to: '/pro/fiche-guide' },
-      ],
-    },
-    {
-      title: t('header.menu.couples.title'),
-      links: [
-        { label: t('header.menu.couples.space'), to: '/register-gratuit' },
-        { label: t('header.menu.couples.tools'), to: '/outils-planning-mariage' },
-        { label: t('header.menu.couples.guides'), to: '/guides' },
-      ],
-    },
-    {
-      title: t('header.menu.selection.title'),
-      links: [
-        { label: t('header.menu.selection.venues'), to: '/professionnelsmariable' },
-        { label: t('header.menu.selection.planners'), to: '/professionnelsmariable' },
-      ],
-    },
-    {
-      title: t('header.menu.house.title'),
-      links: [
-        { label: t('header.menu.house.story'), to: '/about/histoire' },
-        { label: t('header.menu.house.contact'), to: '/contact' },
-      ],
-    },
+  const menuSections: { title: string; description: string; to: string }[] = [
+    { title: t('header.menu.pros.title'), description: t('header.menu.pros.tool'), to: '/pro-solutions' },
+    { title: t('header.menu.couples.title'), description: t('header.menu.couples.space'), to: '/register-gratuit' },
+    { title: t('header.menu.selection.title'), description: t('header.menu.selection.planners'), to: '/professionnelsmariable' },
+    { title: t('header.menu.house.title'), description: t('header.menu.house.contact'), to: '/contact' },
   ];
 
   const closeMenu = () => setOpen(false);
@@ -196,8 +165,8 @@ const EditorialHeader: React.FC<Props> = ({ transparent = false }) => {
           </div>
 
           <div className="flex-1 overflow-y-auto">
-            <div className="container mx-auto px-4 py-8 md:px-8 md:py-12">
-              <div className="mb-8 max-w-2xl md:mb-12">
+            <div className="container mx-auto px-4 py-6 md:px-8 md:py-12">
+              <div className="mb-6 max-w-2xl md:mb-12">
                 <p className="mb-3 text-[11px] uppercase tracking-[0.22em] text-editorial-olive">Mariable</p>
                 <h2 id="editorial-menu-title" className="font-serif text-3xl leading-tight md:text-5xl">{t('header.menuTitle')}</h2>
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-editorial-noir/65 md:text-base">{t('header.menuIntro')}</p>
@@ -205,22 +174,16 @@ const EditorialHeader: React.FC<Props> = ({ transparent = false }) => {
 
               <nav aria-label={t('header.menuNavigation')} className="grid border-t border-editorial-noir/15 md:grid-cols-2 lg:grid-cols-4">
                 {menuSections.map((section, sectionIndex) => (
-                  <section key={section.title} className="border-b border-editorial-noir/15 py-6 md:px-6 lg:min-h-64 lg:border-b-0 lg:border-r lg:px-7 lg:py-8 lg:first:pl-0 lg:last:border-r-0">
-                    <div className="mb-4 flex items-baseline gap-3">
+                  <Link key={section.to} to={section.to} onClick={closeMenu} className="group flex min-h-11 items-center justify-between gap-3 border-b border-editorial-noir/15 py-4 transition-colors hover:text-editorial-olive md:px-6 lg:border-b-0 lg:border-r lg:py-8 lg:first:pl-0 lg:last:border-r-0">
+                    <span className="flex items-baseline gap-3">
                       <span className="text-[10px] tracking-[0.18em] text-editorial-olive">0{sectionIndex + 1}</span>
-                      <h3 className="font-serif text-xl md:text-2xl">{section.title}</h3>
-                    </div>
-                    <ul>
-                      {section.links.map((link) => (
-                        <li key={link.label}>
-                          <Link to={link.to} onClick={closeMenu} className="group flex min-h-11 items-center justify-between gap-3 border-b border-editorial-noir/10 py-3 text-sm leading-snug text-editorial-noir/75 transition-colors hover:text-editorial-olive">
-                            <span>{link.label}</span>
-                            <ArrowRight className="h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" strokeWidth={1.25} aria-hidden="true" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
+                      <span>
+                        <span className="block font-serif text-xl md:text-2xl">{section.title}</span>
+                        <span className="mt-1 block text-sm text-editorial-noir/65">{section.description}</span>
+                      </span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.25} aria-hidden="true" />
+                  </Link>
                 ))}
               </nav>
 

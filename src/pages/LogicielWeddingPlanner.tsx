@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import proVideoFr from "@/assets/mariable-pro-9x16-FR-mathilde.mp4.asset.json";
 import proVideoEn from "@/assets/mariable-pro-9x16-EN-mathilde.mp4.asset.json";
-import PremiumHeader from "@/components/home/PremiumHeader";
+import EditorialHeader from "@/components/home/editorial/EditorialHeader";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -263,7 +263,7 @@ const LogicielWeddingPlanner = () => {
         <script type="application/ld+json">{JSON.stringify(softwareSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </SEO>
-      <PremiumHeader />
+      <EditorialHeader />
       <main className="page-content bg-background text-editorial-noir">
         <section className="bg-editorial-beige/40 px-4 pb-12 pt-10 md:pb-16 md:pt-16">
           <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.3fr_1fr]">
@@ -290,6 +290,14 @@ const LogicielWeddingPlanner = () => {
           </div>
         </section>
 
+        <section aria-label={isEnglish ? "Key figures" : "Chiffres clés"} className="border-y border-editorial-noir/10 px-4 py-6">
+          <ul className="mx-auto grid max-w-5xl grid-cols-2 gap-4 text-center text-sm md:grid-cols-4">
+            {(isEnglish ? ["2,000+ users", "6,000+ Instagram followers", "Free listing in the Mariable selection", "WhatsApp support with Mathilde"] : ["+2 000 utilisateurs", "+6 000 abonnés Instagram", "Référencement offert dans la Sélection Mariable", "Support WhatsApp avec Mathilde"]).map((item) => (
+              <li key={item} className="font-serif text-editorial-noir/80">{item}</li>
+            ))}
+          </ul>
+        </section>
+
         <section id="demo" aria-labelledby="demo-title" className="scroll-mt-24 px-4 py-16 md:py-20">
           <div className="mx-auto max-w-5xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-editorial-olive">{isEnglish ? "Discover · Video" : "Découverte · En vidéo"}</p>
@@ -308,13 +316,13 @@ const LogicielWeddingPlanner = () => {
               </div>
               <div className="space-y-8">
                 {(isEnglish ? [
-                  ["01", "Centralise and coordinate the wedding timeline", "One timeline, always up to date, shared by link with every vendor — no account needed."],
-                  ["02", "Collaboration mode with your couples", "Couples fill in guests, speeches and preferences without touching your pro logistics."],
-                  ["03", "Advanced, AI-powered tools", "Budget management, seating plan, smart planning and checklist."],
+                  ["01", "One timeline. Not six versions.", "One always up-to-date schedule, shared by link with every vendor — no account needed."],
+                  ["02", "Your couples take part, your logistics stay yours", "Couples fill in guests, speeches and preferences without touching your pro logistics."],
+                  ["03", "AI drafts, you stay in control", "Budget, seating plan, retro-planning and checklist prepared in seconds, refined by you."],
                 ] : [
-                  ["01", "Mariable centralise et coordonne le déroulé des mariages", "Un déroulé unique toujours à jour, partagé par lien avec chaque prestataire, sans compte à créer."],
-                  ["02", "Mode collaboration avec les couples", "Les mariés renseignent invités, discours et préférences sans toucher à votre logistique pro."],
-                  ["03", "Outils avancés et boostés à l'IA", "Gestion du budget, plan de table, rétroplanning et checklist."],
+                  ["01", "Un déroulé. Pas six versions.", "Un déroulé unique toujours à jour, partagé par lien avec chaque prestataire, sans compte à créer."],
+                  ["02", "Vos couples participent, votre logistique reste à vous", "Les mariés renseignent invités, discours et préférences sans toucher à votre logistique pro."],
+                  ["03", "L'IA fait le brouillon, vous gardez la main", "Budget, plan de table, rétroplanning et checklist préparés en quelques secondes, ajustés par vous."],
                 ]).map(([number, heading, copy]) => (
                   <article key={number} className="border-l border-editorial-olive pl-5">
                     <p className="text-xs tracking-widest text-editorial-olive">{number}</p>
