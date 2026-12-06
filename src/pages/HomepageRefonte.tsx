@@ -79,11 +79,15 @@ const COPY = {
     supportTitle: 'Un support humain et réactif',
     supportText: 'Une question ? Mathilde vous répond directement sur WhatsApp, rapidement et avec le sourire.',
     faqTitle: 'Questions fréquentes',
+    faqCategories: ['Invités & plan de table', 'Collaboration & professionnels', 'Tarifs & accès'],
+    faqLinks: ['Offres professionnels', 'Offres couples', 'Contacter Mathilde'],
     faq: [
-      ['C’est pour les couples ou pour les wedding planners ?', "Mariable a été conçu pour les wedding planners, mais il est assez simple et intuitif pour être ouvert aux couples, en particulier pour collaborer avec votre wedding planner, par exemple pour coordonner le jour J si vous n'avez pas pris une formule complète."],
+      ["Comment importer ma liste d’invités dans Mariable ?", "Vous pouvez importer une liste existante depuis un fichier Excel ou CSV : choisissez le fichier, associez les colonnes si nécessaire, vérifiez l’aperçu et les doublons, puis confirmez l’import. Vous pouvez aussi partager votre RSVP digital pour collecter les réponses de vos invités dans Mariable."],
+      ["Puis-je créer mon plan de table à partir de ma liste d’invités ?", "Oui. Votre liste d’invités Mariable est disponible dans le plan de table : vous n’avez pas à ressaisir les noms. Créez vos tables, puis placez vos invités par glisser-déposer. Les réponses RSVP et les régimes alimentaires vous aident à préparer la répartition et le repas."],
+      ['Mariable est-il destiné aux couples ou aux wedding planners ? Comment collaborer ?', "Mariable réunit les outils d’organisation de mariage pour les wedding planners et les couples. Les couples peuvent démarrer seuls. Pour travailler ensemble sur un espace partagé, le ou la wedding planner doit disposer d’un abonnement professionnel payant : la collaboration est prise en charge par cet abonnement, sans supplément pour les mariés. Les droits de modification dépendent des modules partagés."],
+      ['Je suis wedding planner : comment transférer mes données ?', "Un guide pas à pas et des modèles de fichiers vous accompagnent. Depuis chaque module, importez vos listes d’invités, budgets, prestataires ou rétroplannings depuis Excel ou CSV. Associez les colonnes, vérifiez les lignes et les doublons dans l’aperçu, puis validez. Si vos données sont dans un autre outil, exportez-les d’abord au format tableur compatible."],
       ['Les prestataires invités doivent-ils créer un compte ?', 'Non. Chaque prestataire reçoit un simple lien vers le déroulé du jour J, toujours à jour.'],
-      ['Je suis wedding planner : comment transférer mes données ?', "Un guide pas à pas et des imports rapides depuis Excel vous permettent de reprendre vos invités, budgets, prestataires et rétroplannings en quelques minutes."],
-      ['Puis-je arrêter quand je veux ?', "Oui, c'est sans engagement. Les pros profitent d'un mois offert sans carte bancaire, puis choisissent librement de continuer."],
+      ['Quels sont les tarifs de Mariable ?', "Plusieurs options existent : gratuit pour démarrer avec des limites d’entrées, de stockage et d’utilisation IA, puis Premium à vie pour les couples ; abonnements Coordination Jour J ou Organisation complète pour les professionnels, avec un essai de 30 jours sans carte bancaire. Les tarifs professionnels sont affichés hors taxes. Consultez la rubrique dédiée à votre profil ou contactez Mathilde pour une demande spécifique."],
     ],
   },
   en: {
@@ -145,11 +149,15 @@ const COPY = {
     supportTitle: 'Human, responsive support',
     supportText: 'A question? Mathilde answers you directly on WhatsApp, quickly and with a smile.',
     faqTitle: 'Frequently asked questions',
+    faqCategories: ['Guests & seating plan', 'Collaboration & professionals', 'Pricing & access'],
+    faqLinks: ['Professional plans', 'Couple plans', 'Contact Mathilde'],
     faq: [
-      ['Is it for couples or for wedding planners?', 'Mariable was built for wedding planners, but it is simple and intuitive enough to be open to couples, especially to collaborate with your wedding planner, for instance to coordinate the day itself if you did not book full planning.'],
+      ['How can I import my guest list into Mariable?', 'Import an existing Excel or CSV file: choose your file, match the columns if needed, review the preview and duplicates, then confirm the import. You can also share your digital RSVP to collect guest responses directly in Mariable.'],
+      ['Can I create my seating plan from my guest list?', 'Yes. Your Mariable guest list is available in the seating plan, so you do not need to enter names again. Create your tables, then drag and drop guests into place. RSVP responses and dietary needs help you organise seating and meals.'],
+      ['Is Mariable for couples or wedding planners? How does collaboration work?', 'Mariable brings wedding planning tools together for both wedding planners and couples. Couples can start independently. To work together in a shared space, the wedding planner needs a paid professional subscription: collaboration is covered by that subscription, at no extra cost to the couple. Editing permissions depend on the shared modules.'],
+      ["I'm a wedding planner: how do I transfer my existing data?", 'A step-by-step guide and file templates help you get started. Import guest lists, budgets, vendors or planning timelines from Excel or CSV in each module. Match columns, review rows and duplicates in the preview, then confirm. If your data is in another tool, first export it to a compatible spreadsheet format.'],
       ['Do invited vendors need an account?', 'No. Each vendor simply receives a link to the always up-to-date run of show.'],
-      ["I'm a wedding planner: how do I move my data?", 'A step-by-step guide and quick Excel imports bring in your guests, budgets, vendors and timelines in minutes.'],
-      ['Can I stop whenever I want?', 'Yes, there is no commitment. Pros get one month free with no credit card, then choose freely whether to continue.'],
+      ['What are Mariable’s pricing options?', 'Couples can start free with limits on entries, storage and AI usage, then choose lifetime Premium. Professionals can choose Wedding-day Coordination or Full Planning, with a 30-day trial and no credit card required. Professional prices exclude VAT. See the section for your profile or contact Mathilde for a specific request.'],
     ],
   },
 };
@@ -168,7 +176,13 @@ const HomepageRefonte: React.FC = () => {
 
   return (
     <SelectionLockProvider>
-      <SEO title={copy.seoTitle} description={copy.seoDescription} canonical="/homepage" />
+      <SEO title={copy.seoTitle} description={copy.seoDescription} canonical="/">
+        <script type="application/ld+json">{JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: copy.faq.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+        }).replace(/</g, '\\u003c')}</script>
+      </SEO>
       <div className="min-h-screen bg-editorial-beige text-editorial-noir">
         <EditorialHeader transparent languagePreferenceKey="mariable_homepage_lang" />
         <main>
@@ -268,14 +282,24 @@ const HomepageRefonte: React.FC = () => {
           <section className="py-20 md:py-28">
             <div className="container mx-auto max-w-3xl px-4 md:px-8">
               <h2 className="text-center font-serif text-3xl md:text-5xl">{copy.faqTitle}</h2>
-              <Accordion type="single" collapsible className="mt-10">
-                {copy.faq.map(([question, answer]) => (
+              {copy.faqCategories.map((category, categoryIndex) => (
+                <section key={category} className="mt-10" aria-labelledby={`faq-category-${categoryIndex}`}>
+                  <h3 id={`faq-category-${categoryIndex}`} className="font-serif text-xl text-editorial-olive">{category}</h3>
+                  <Accordion type="single" collapsible className="mt-3">
+                {copy.faq.slice(categoryIndex === 0 ? 0 : categoryIndex === 1 ? 2 : 5, categoryIndex === 0 ? 2 : categoryIndex === 1 ? 5 : 6).map(([question, answer]) => (
                   <AccordionItem key={question} value={question}>
                     <AccordionTrigger className="text-left font-serif text-lg">{question}</AccordionTrigger>
-                    <AccordionContent className="text-base text-editorial-noir/75">{answer}</AccordionContent>
+                    <AccordionContent className="text-base text-editorial-noir/75">
+                      <p>{answer}</p>
+                      {categoryIndex === 2 && <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                        {['/pro-solutions#tarifs', '/organiser-mon-mariage', '/contact'].map((destination, index) => <Button asChild variant="link" key={destination} className="h-auto min-h-11 whitespace-normal px-0 text-editorial-olive"><Link to={destination}>{copy.faqLinks[index]}<ArrowRight aria-hidden="true" /></Link></Button>)}
+                      </div>}
+                    </AccordionContent>
                   </AccordionItem>
                 ))}
-              </Accordion>
+                  </Accordion>
+                </section>
+              ))}
             </div>
           </section>
         </main>

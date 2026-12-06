@@ -220,7 +220,7 @@ function App() {
                   {/* Copilot hidden; its component and server function are retained for later reactivation. */}
                   <Suspense fallback={<PageLoader />}>
                   <Routes>
-                 <Route path="/" element={<RefonteJuillet />} />
+                 <Route path="/" element={<HomepageRefonte />} />
                  <Route path="/homepage2026" element={<RefonteJuillet />} />
                  <Route path="/homepage" element={<HomepageRefonte />} />
                  <Route path="/organiser-mon-mariage" element={<OrganiserMonMariage />} />

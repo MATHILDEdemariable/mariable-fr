@@ -1,5 +1,10 @@
 # Roadmap
 
+## Accueil principal et FAQ — 6 décembre 2026
+- [x] Afficher Homepage à l'accueil principal et conserver /homepage
+- [x] Ajouter six questions FR/EN en trois catégories avec liens tarifs et contact, et données FAQ SEO
+- [x] Vérifier accueil, langues, accordéons et affichages 390/785/1280 px : aucun débordement ni erreur ; deux tests langue passent avec Vitest 3 compatible et compilation OK
+
 ## Photos du guide et offres couples — 6 décembre 2026
 - [x] Afficher les photos des planners sur Homepage, prioriser les profils illustrés et conserver les monogrammes en secours
 - [x] Ajouter le portrait en secours aux cartes chargées progressivement ; préserver les photos déjà visibles dans le catalogue
