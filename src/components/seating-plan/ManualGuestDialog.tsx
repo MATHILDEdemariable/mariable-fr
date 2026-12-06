@@ -83,7 +83,7 @@ const ManualGuestDialog = ({ open, onOpenChange, planId, tables, onAdded, existi
             guest_last_name: lastNameParts.join(' ') || '-',
             guest_type: guestType === 'child' ? 'child' : 'adult',
             notes: dietaryRestrictions ? `Régime : ${dietaryRestrictions}` : null,
-            source: 'seating_plan',
+            source: 'manual',
           }) as any);
           if (guestListError) console.error('❌ ManualGuestDialog: ajout liste invités échoué', guestListError);
         }

@@ -65,7 +65,7 @@ const GuestListManager: React.FC = () => {
       guest_address: r.address || null,
       guest_type: /enfant|child|kid/i.test(r.type) ? 'child' : 'adult',
       notes: [r.diet, r.group && `Groupe : ${r.group}`, r.notes].filter(Boolean).join(' · ') || null,
-      source: 'import',
+      source: 'excel',
     }));
     if (records.length) {
       const { error } = await supabase.from('wedding_guest_list').insert(records);

@@ -172,7 +172,7 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
       budget: r.budget || null,
       website: r.website || null,
       notes: r.notes || null,
-      source: 'import',
+      source: 'personal',
     }));
     if (records.length) {
       const { error } = await supabase.from('vendors_tracking_preprod').insert(records);

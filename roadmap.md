@@ -1,5 +1,11 @@
 # Roadmap
 
+## Correctif imports — 6 décembre 2026
+- [x] Corriger les sources des invités Excel, prestataires Excel et invités ajoutés au plan de table
+- [x] Vérifier les trois insertions : 7 tests passent et les 77 lignes du fichier fourni passent en simulation
+- [x] Garder les optimisations sans rapport inchangées ; périmètre expliqué après la question
+- [ ] Vérifier l’import connecté : aucune session disponible sur le Supabase externe
+
 ## Refonte du header — 4 décembre 2026
 - [x] Conserver le logo à gauche et ajouter les accès Wedding Planners / Couples au centre
 - [x] Rendre FR/EN plus visible et ouvrir un menu en quatre univers, adapté au mobile
