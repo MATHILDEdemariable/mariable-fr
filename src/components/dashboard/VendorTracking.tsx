@@ -537,8 +537,8 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
           )}
           
           {/* Boutons d'action - Mobile */}
-          {isMobile && (
-            <div className="grid grid-cols-2 gap-2">
+          {(
+            <div className="grid grid-cols-2 gap-2 sm:hidden">
               <Button 
                 variant="outline"
                 size="sm"
@@ -590,9 +590,8 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
             </div>
           )}
 
-          {isMobile ? (
-            // Version mobile avec cards
-            <div className="space-y-4">
+          {/* Cartes sur mobile/tablette, tableau sur grand écran (CSS pur, pas de bascule JS) */}
+          <div className="space-y-4 lg:hidden">
               {isLoading ? (
                 <div className="flex justify-center py-6">
                   <RefreshCw className="h-5 w-5 animate-spin" />
@@ -608,11 +607,11 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
                 filteredVendors.map((vendor) => (
                   <Card key={vendor.id} className="border border-gray-200">
                     <CardContent className="p-4">
-                      <div className="flex justify-between items-start mb-3">
-                        <div className="flex-1">
-                          <h3 className="font-medium text-lg">{vendor.vendor_name}</h3>
+                      <div className="flex flex-col gap-2 mb-3">
+                        <div className="min-w-0">
+                          <h3 className="font-medium text-lg break-words">{vendor.vendor_name}</h3>
                           <VendorLinks vendor={vendor} label={tr("Site web", "Website")} />
-                          <div className="flex gap-2 mt-1">
+                          <div className="flex flex-wrap gap-2 mt-1">
                             <Badge variant="outline" className="text-xs">{vendor.category}</Badge>
                             <Badge 
                               variant={vendor.source === 'personal' ? 'secondary' : 'default'}
@@ -625,7 +624,7 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
                             </Badge>
                           </div>
                         </div>
-                        <Badge className={cn("flex items-center gap-1 text-xs px-2 py-1", statusColorMap[vendor.status])}>
+                        <Badge className={cn("flex w-fit items-center gap-1 text-xs px-2 py-1", statusColorMap[vendor.status])}>
                           {statusIconMap[vendor.status]}
                           {getStatusLabel(vendor.status)}
                         </Badge>
@@ -660,16 +659,16 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
                       {(vendor.email || vendor.phone || vendor.location) && (
                         <div className="mb-4 p-2 bg-gray-50 rounded text-xs">
                           {vendor.email && (
-                            <div className="flex items-center gap-1 mb-1">
-                              <Mail className="h-3 w-3" />
-                              <span>{vendor.email}</span>
-                            </div>
+                            <a href={`mailto:${vendor.email}`} className="flex items-start gap-1 mb-1 hover:underline">
+                              <Mail className="h-3 w-3 mt-0.5 flex-shrink-0" />
+                              <span className="break-all">{vendor.email}</span>
+                            </a>
                           )}
                           {vendor.phone && (
-                            <div className="flex items-center gap-1 mb-1">
-                              <Phone className="h-3 w-3" />
+                            <a href={`tel:${vendor.phone.replace(/\s/g, '')}`} className="flex items-center gap-1 mb-1 hover:underline">
+                              <Phone className="h-3 w-3 flex-shrink-0" />
                               <span>{vendor.phone}</span>
-                            </div>
+                            </a>
                           )}
                           {vendor.location && (
                             <div className="flex items-center gap-1">
@@ -680,7 +679,7 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
                       )}
 
                       {(vendor.user_notes || vendor.points_forts || vendor.points_faibles || vendor.notes) && (
-                        <div className="mb-4 text-xs space-y-1">
+                        <div className="mb-4 text-xs space-y-1 break-words">
                           {vendor.user_notes && (
                             <div className="text-gray-600">
                               📝 {vendor.user_notes}
@@ -724,8 +723,8 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
                           </SelectContent>
                         </Select>
                         
-                        <div className="flex gap-2">
-                          <Button variant="outline" size="sm" className="flex-1" onClick={() => setDocumentsVendorName(vendor.vendor_name)}>
+                        <div className="flex flex-wrap gap-2">
+                          <Button variant="outline" size="sm" className="flex-1 min-w-[120px]" onClick={() => setDocumentsVendorName(vendor.vendor_name)}>
                             <FileText className="h-4 w-4 mr-1" />
                             {tr('Documents', 'Documents')}{documentCounts[vendor.vendor_name] ? ` (${documentCounts[vendor.vendor_name]})` : ''}
                           </Button>
@@ -737,7 +736,7 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
                               setVendorToEdit(vendor);
                               setEditDialogOpen(true);
                             }}
-                            className="flex-1"
+                            className="flex-1 min-w-[100px]"
                           >
                             <Edit className="h-4 w-4 mr-1" />
                             {tr('Modifier', 'Edit')}
@@ -749,10 +748,11 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
                               setVendorToDelete(vendor.id);
                               setDeleteDialogOpen(true);
                             }}
-                            className="flex-1 text-red-600 hover:text-red-700"
+                            className="px-3 text-destructive hover:text-destructive"
+                            aria-label={tr('Supprimer', 'Delete')}
+                            title={tr('Supprimer', 'Delete')}
                           >
-                            <Trash className="h-4 w-4 mr-1" />
-                            {tr('Supprimer', 'Delete')}
+                            <Trash className="h-4 w-4" />
                           </Button>
                           </>)}
                         </div>
@@ -762,9 +762,7 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
                 ))
               )}
             </div>
-          ) : (
-            // Version desktop avec table
-            <div className="rounded-md border overflow-x-auto">
+            <div className="hidden lg:block rounded-md border overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -922,7 +920,6 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
                 </TableBody>
               </Table>
             </div>
-          )}
         </div>
       </CardContent>
       

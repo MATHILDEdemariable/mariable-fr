@@ -55,7 +55,7 @@ async function fetchVendorsByCategory(category: 'Lieu de réception' | 'Traiteur
   });
 
   return mapped
-    .sort((a: any, b: any) => b._priority - a._priority)
+    .sort((a: any, b: any) => (Number(!!b.photo) - Number(!!a.photo)) || (b._priority - a._priority))
     .slice(0, limit);
 }
 
@@ -136,8 +136,11 @@ const Carousel: React.FC<{ label: string; items: VendorCard[]; loading: boolean 
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-white/50 text-xs uppercase tracking-widest">
-                    Sans image
+                  <div className="w-full h-full flex flex-col items-center justify-center gap-4 border border-white/25 bg-white/5 p-6 text-center">
+                    <span className="flex h-20 w-20 items-center justify-center rounded-full border border-white/50 font-serif text-3xl text-white">
+                      {item.nom.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]?.toUpperCase()).join('')}
+                    </span>
+                    <span className="text-[10px] uppercase tracking-[0.3em] text-white/70">{item.ville ?? 'Mariable'}</span>
                   </div>
                 )}
               </div>

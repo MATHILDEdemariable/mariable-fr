@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowDown, ArrowRight, CalendarDays, Users, Wallet, Handshake, LayoutGrid, Wrench } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import proVideoFr from "@/assets/mariable-pro-9x16-FR-mathilde.mp4.asset.json";
 import proVideoEn from "@/assets/mariable-pro-9x16-EN-mathilde.mp4.asset.json";
 import EditorialHeader from "@/components/home/editorial/EditorialHeader";
@@ -9,33 +9,14 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import ProPricingPlans from "@/components/pro/ProPricingPlans";
+import dashboardBudgetShot from "@/assets/dashboard-budget.jpg.asset.json";
+import dashboardSeatingShot from "@/assets/dashboard-plan-de-table.jpg.asset.json";
+import dashboardPlanningShot from "@/assets/dashboard-planning.jpg.asset.json";
 import heroPlannerPhoto from "@/assets/editorial/wedding-planner-chateau.png.asset.json";
 
 
-const PREP_TOOLS = [["planning", CalendarDays], ["budget", Wallet], ["guests", Users], ["seating", LayoutGrid], ["vendors", Handshake], ["practical", Wrench]] as const;
 
 // Même bloc "Une seule plateforme des préparatifs au jour J" que la page d'accueil.
-const PreparationOverview = () => {
-  const { t } = useTranslation("refonteJuillet");
-  return (
-    <section aria-labelledby="preparation-title" className="px-4 py-16 md:py-20">
-      <div className="mx-auto max-w-5xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-editorial-olive">{t("preparation.eyebrow")}</p>
-        <h2 id="preparation-title" className="mt-3 text-3xl md:text-4xl">{t("preparation.title")}</h2>
-        <p className="mt-4 max-w-3xl text-editorial-noir/75">{t("preparation.intro")}</p>
-        <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {PREP_TOOLS.map(([tool, Icon]) => (
-            <article key={tool} className="border-t border-editorial-noir/15 pt-4">
-              <Icon className="h-5 w-5 text-editorial-olive" strokeWidth={1.4} aria-hidden="true" />
-              <h3 className="mt-3 font-serif text-xl">{t(`preparation.tools.${tool}.title`)}</h3>
-              <p className="mt-2 text-sm text-editorial-noir/70">{t(`preparation.tools.${tool}.body`)}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
 
 const PAGE_PATH = "/pro-solutions";
 const SITE_URL = "https://mariable.fr";
@@ -367,12 +348,23 @@ const LogicielWeddingPlanner = () => {
           </div>
         </section>
 
-        <PreparationOverview />
 
         <section id="fonctionnalites" aria-labelledby="fonctionnalites-title" className="scroll-mt-24 bg-editorial-beige/40 px-4 py-16 md:py-20">
           <div className="mx-auto max-w-5xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-editorial-olive">{isEnglish ? "In detail" : "En détail"}</p>
             <h2 id="fonctionnalites-title" className="mt-3 text-3xl md:text-4xl">{isEnglish ? "Everything you need, from the first meeting to the last dance" : "Tout ce qu'il vous faut, du premier rendez-vous au dernier slow"}</h2>
+            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              {[
+                [dashboardBudgetShot.url, isEnglish ? "Budget & deposits" : "Budget & acomptes"],
+                [dashboardSeatingShot.url, isEnglish ? "Seating plan" : "Plan de table"],
+                [dashboardPlanningShot.url, isEnglish ? "Day-of run of show" : "Déroulé du jour J"],
+              ].map(([src, label]) => (
+                <figure key={label} className="border border-editorial-noir/10 bg-background p-2 shadow-sm">
+                  <img src={src} alt={isEnglish ? `Mariable preview: ${label}` : `Aperçu Mariable : ${label}`} loading="lazy" className="aspect-[4/3] w-full object-cover object-top" />
+                  <figcaption className="px-1 pt-2 text-xs uppercase tracking-widest text-editorial-noir/60">{label}</figcaption>
+                </figure>
+              ))}
+            </div>
             <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
               {(isEnglish ? [
                 ["Day-of cockpit", "A mobile run of show, a personalised view per vendor and team member, steps ticked off live."],

@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, CalendarDays, Users, Wallet, Handshake, LayoutGrid, Wrench } from 'lucide-react';
+import { ArrowRight, CalendarDays, Users, Wallet, Handshake, LayoutGrid, Wrench, MessageCircle, Smartphone } from 'lucide-react';
 import SEO from '@/components/SEO';
 import EditorialHeader from '@/components/home/editorial/EditorialHeader';
 import Footer from '@/components/Footer';
@@ -11,7 +11,9 @@ import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '@/components/ui/accordion';
 import coupleParcAsset from '@/assets/home/couple-parc.jpg.asset.json';
-import dashboardMockupAsset from '@/assets/dashboard-mockup.jpg.asset.json';
+import dashboardBudgetAsset from '@/assets/dashboard-budget.jpg.asset.json';
+import dashboardSeatingAsset from '@/assets/dashboard-plan-de-table.jpg.asset.json';
+import dashboardPlanningAsset from '@/assets/dashboard-planning.jpg.asset.json';
 
 // Nouvelle page d'accueil (brief "qui dit quoi") : hub de marque, une langue par version, pas de prix chiffré.
 const HERO_VIDEO_URL = 'https://bgidfcqktsttzlwlumtz.supabase.co/storage/v1/object/public/background-videos/freepik__wideangle-shot-a-joyful-couple-dances-at-their-wed__74093%20(1).mp4';
@@ -38,12 +40,16 @@ const COPY = {
       ['Gérer les invités', 'Liste d\'invités, réponses en ligne, régimes alimentaires et plan de table.'],
       ['Collaborer', 'Un même mariage partagé en direct entre le couple et son équipe de pros.'],
     ],
-    solutionHeading: 'La solution pensée pour les exigences des professionnels, ouverte aux couples bien organisés.',
-    dashboardAlt: "Aperçu du tableau de bord Mariable",
+    solutionEyebrowShort: 'Une seule plateforme, des préparatifs au jour J',
+    solutionHeading: "Bien plus qu'un Google Drive : l'application métier du mariage.",
+    solutionIntro: "Conçue avec des wedding planners, pour les wedding planners et les couples bien organisés. Tout le mariage se gère de A à Z au même endroit : rétroplanning, budget, invités, plan de table, prestataires.",
+    dashboardAlt: "Aperçu de l'espace Mariable",
+    screens: ['Budget & acomptes', 'Plan de table', 'Déroulé du jour J'],
+    phoneTitle: 'Jour J · en direct',
+    phoneItems: [['14:30', 'Cérémonie'], ['16:00', "Vin d'honneur"], ['19:30', 'Dîner']],
     highlights: [
-      ['Coédition avec les mariés', 'Le couple et son wedding planner travaillent sur le même mariage, en direct.'],
-      ['Acomptes gérés automatiquement', 'Échéancier du budget et rappels d’acomptes envoyés tout seuls.'],
-      ['Collaboration facile le jour J', 'Chaque pro reçoit son déroulé par lien, sans compte à créer.'],
+      ['Coédition avec les mariés', 'Le couple et son wedding planner travaillent sur le même mariage, en direct. Acomptes et rappels gérés tout seuls.'],
+      ["Une appli dédiée au jour J, boostée à l'IA", "Le déroulé se synchronise sur le téléphone de chaque pro et de chaque proche, par simple lien. Pensé pour le terrain, pas seulement pour le bureau."],
     ],
     highlightsCta: 'Voir toutes les fonctionnalités',
     dayEyebrow: 'Le jour J',
@@ -63,13 +69,15 @@ const COPY = {
     guideText: "Mariable, ce n'est pas que des outils : c'est aussi une sélection d'agences pour orchestrer votre mariage, en entier, en partie ou seulement le jour J.",
     guideCta: 'Voir tout le Guide',
     guideJoin: 'Référencer mon agence',
-    testimonialsTitle: 'Ils organisent avec Mariable',
+    testimonialsEyebrow: 'Ils en parlent',
+    testimonialsTitle: 'Plus de 2 000 utilisateurs',
     testimonials: [
-      ['« Le prix d’un forfait de téléphone pour un outil qui a changé ma saison. Mes prestataires reçoivent juste un lien. »', 'Sol, wedding planner à Tours'],
-      ['« On a fait notre budget et notre plan de table ensemble, puis le déroulé partagé avec nos témoins. Le jour J, personne ne nous a appelés. »', 'Un couple marié en 2026'],
-      ['« Le plan de table et les régimes alimentaires envoyés au traiteur en un seul PDF. »', 'Amélie, wedding planner à Tours'],
+      ['« Je collabore avec mes mariés en français comme en anglais, sur le même espace. Fini les fichiers en double, c’est génial. »', 'Wedding planner, mariages internationaux'],
+      ['« Nos 140 invités ont répondu en ligne et on a fait le plan de table en une soirée. Hyper simple, vraiment cool. »', 'Un couple marié en 2026'],
+      ['« Le jour J, chaque prestataire a le déroulé sur son téléphone. Je gagne un temps fou sur le terrain, zéro appel de panique. »', 'Coordinatrice jour J'],
     ],
-    proof: 'Plus de 2 000 utilisateurs · Mathilde vous répond',
+    supportTitle: 'Un support humain et réactif',
+    supportText: 'Une question ? Mathilde vous répond directement sur WhatsApp, rapidement et avec le sourire.',
     faqTitle: 'Questions fréquentes',
     faq: [
       ['C’est pour les couples ou pour les wedding planners ?', "Mariable a été conçu pour les wedding planners, mais il est assez simple et intuitif pour être ouvert aux couples, en particulier pour collaborer avec votre wedding planner, par exemple pour coordonner le jour J si vous n'avez pas pris une formule complète."],
@@ -97,12 +105,16 @@ const COPY = {
       ['Manage guests', 'Guest list, online RSVP, dietary needs and seating plan.'],
       ['Collaborate', 'One wedding shared live between the couple and their team of pros.'],
     ],
-    solutionHeading: 'Built for professional standards, open to well-organised couples.',
-    dashboardAlt: 'Preview of the Mariable dashboard',
+    solutionEyebrowShort: 'One platform, from planning to the big day',
+    solutionHeading: 'Much more than a Google Drive: the professional wedding app.',
+    solutionIntro: 'Built with wedding planners, for wedding planners and well-organised couples. Manage the whole wedding from A to Z in one place: timeline, budget, guests, seating plan, vendors.',
+    dashboardAlt: 'Preview of the Mariable workspace',
+    screens: ['Budget & deposits', 'Seating plan', 'Day-of run of show'],
+    phoneTitle: 'Wedding day · live',
+    phoneItems: [['14:30', 'Ceremony'], ['16:00', 'Cocktail hour'], ['19:30', 'Dinner']],
     highlights: [
-      ['Co-editing with the couple', 'The couple and their wedding planner work on the same wedding, live.'],
-      ['Deposits handled automatically', 'Budget installment schedule and deposit reminders sent on their own.'],
-      ['Easy teamwork on the day', 'Every vendor gets the run of show by link, no account needed.'],
+      ['Co-editing with the couple', 'The couple and their wedding planner work on the same wedding, live. Deposits and reminders handled on their own.'],
+      ['A dedicated, AI-boosted wedding-day app', 'The run of show syncs to every vendor’s and loved one’s phone by simple link. Built for the field, not just the office.'],
     ],
     highlightsCta: 'See all features',
     dayEyebrow: 'The wedding day',
@@ -122,13 +134,15 @@ const COPY = {
     guideText: 'Mariable is not just tools: it is also a selection of agencies to orchestrate your wedding, in full, in part or just on the day.',
     guideCta: 'See the full Guide',
     guideJoin: 'List my agency',
-    testimonialsTitle: 'They plan with Mariable',
+    testimonialsEyebrow: 'What they say',
+    testimonialsTitle: 'Over 2,000 users',
     testimonials: [
-      ['“The price of a phone plan for a tool that changed my season. My vendors just get a link.”', 'Sol, wedding planner in Tours'],
-      ['“We built our budget and seating plan together, then shared the run of show with our witnesses. On the day, nobody called us.”', 'A couple married in 2026'],
-      ['“The seating plan and dietary needs sent to the caterer in a single PDF.”', 'Amélie, wedding planner in Tours'],
+      ['“I work with my couples in French and in English, in the same space. No more duplicate files, it’s brilliant.”', 'Wedding planner, international weddings'],
+      ['“Our 140 guests replied online and we did the seating plan in one evening. Super simple, really cool.”', 'A couple married in 2026'],
+      ['“On the day, every vendor has the run of show on their phone. I save so much time on site, zero panic calls.”', 'Day-of coordinator'],
     ],
-    proof: 'Over 2,000 users · Mathilde answers you',
+    supportTitle: 'Human, responsive support',
+    supportText: 'A question? Mathilde answers you directly on WhatsApp, quickly and with a smile.',
     faqTitle: 'Frequently asked questions',
     faq: [
       ['Is it for couples or for wedding planners?', 'Mariable was built for wedding planners, but it is simple and intuitive enough to be open to couples, especially to collaborate with your wedding planner, for instance to coordinate the day itself if you did not book full planning.'],
@@ -137,6 +151,52 @@ const COPY = {
       ['Can I stop whenever I want?', 'Yes, there is no commitment. Pros get one month free with no credit card, then choose freely whether to continue.'],
     ],
   },
+};
+
+type HomeCopy = typeof COPY.fr;
+
+// Aperçu produit animé : 3 écrans en fondu + téléphone « jour J » flottant (inspiré de la vidéo démo)
+const ProductShowcase: React.FC<{ copy: HomeCopy }> = ({ copy }) => {
+  const screens = [dashboardBudgetAsset.url, dashboardSeatingAsset.url, dashboardPlanningAsset.url];
+  const [activeScreen, setActiveScreen] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => setActiveScreen((index) => (index + 1) % screens.length), 3500);
+    return () => window.clearInterval(timer);
+  }, [screens.length]);
+
+  return (
+    <div className="relative pb-10 pr-6 md:pr-12">
+      <div className="overflow-hidden border border-editorial-noir/10 bg-background shadow-2xl">
+        <div className="flex items-center gap-1.5 border-b border-editorial-noir/10 px-4 py-2.5">
+          {[0, 1, 2].map((dot) => <span key={dot} className="h-2 w-2 rounded-full bg-editorial-noir/15" />)}
+          <span className="ml-3 text-[11px] uppercase tracking-[0.2em] text-editorial-noir/50">{copy.screens[activeScreen]}</span>
+        </div>
+        <div className="relative aspect-[4/3]">
+          {screens.map((src, index) => (
+            <img key={src} src={src} alt={`${copy.dashboardAlt} : ${copy.screens[index]}`} loading="lazy" className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-1000 ${index === activeScreen ? 'opacity-100' : 'opacity-0'}`} />
+          ))}
+        </div>
+      </div>
+      <div className="absolute bottom-0 right-0 w-36 border-[6px] border-editorial-noir bg-background p-3 shadow-2xl md:w-44" aria-hidden="true">
+        <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-editorial-olive"><Smartphone className="h-3 w-3" />{copy.phoneTitle}</p>
+        <ul className="mt-2 space-y-2">
+          {copy.phoneItems.map(([time, label], index) => (
+            <li key={time} className="flex items-center gap-2 border-b border-editorial-noir/10 pb-1.5 text-[11px]">
+              <span className={`h-2 w-2 rounded-full ${index === 0 ? 'bg-editorial-olive' : 'border border-editorial-olive'}`} />
+              <span className="font-medium text-editorial-olive">{time}</span>
+              <span className="truncate">{label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="mt-4 flex justify-center gap-2">
+        {screens.map((src, index) => (
+          <button key={src} type="button" onClick={() => setActiveScreen(index)} aria-label={copy.screens[index]} className={`h-1.5 transition-all ${index === activeScreen ? 'w-8 bg-editorial-olive' : 'w-4 bg-editorial-noir/20'}`} />
+        ))}
+      </div>
+    </div>
+  );
 };
 
 const HomepageRefonte: React.FC = () => {
@@ -169,24 +229,24 @@ const HomepageRefonte: React.FC = () => {
             </div>
           </section>
 
-          {/* 2. La solution : aperçu du dashboard + points forts */}
-          <section className="container mx-auto grid items-center gap-10 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-            <div className="border border-editorial-noir/15 bg-background p-2 shadow-xl">
-              <img src={dashboardMockupAsset.url} alt={copy.dashboardAlt} loading="lazy" className="w-full object-cover" />
-            </div>
+          {/* 2. Vue d'ensemble produit : écrans animés + appli jour J */}
+          <section className="container mx-auto grid items-center gap-12 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+            <ProductShowcase copy={copy} />
             <div>
-              <h2 className="font-serif text-3xl leading-tight md:text-4xl">{copy.solutionHeading}</h2>
+              <p className="text-xs uppercase tracking-[0.3em] text-editorial-noir/60">{copy.solutionEyebrowShort}</p>
+              <h2 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">{copy.solutionHeading}</h2>
+              <p className="mt-4 leading-relaxed text-editorial-noir/75">{copy.solutionIntro}</p>
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-editorial-olive">
+                {PREP_TOOLS.map(([tool, Icon]) => (
+                  <span key={tool} className="inline-flex items-center gap-2 text-sm"><Icon className="h-4 w-4" strokeWidth={1.4} aria-hidden="true" />{t(`preparation.tools.${tool}.title`)}</span>
+                ))}
+              </div>
               <div className="mt-8 space-y-6">
                 {copy.highlights.map(([title, text]) => (
                   <article key={title} className="border-t border-editorial-noir/20 pt-4">
                     <h3 className="font-serif text-xl">{title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-editorial-noir/70">{text}</p>
                   </article>
-                ))}
-              </div>
-              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-editorial-olive">
-                {PREP_TOOLS.map(([tool, Icon]) => (
-                  <span key={tool} className="inline-flex items-center gap-2 text-sm"><Icon className="h-4 w-4" strokeWidth={1.4} aria-hidden="true" />{t(`preparation.tools.${tool}.title`)}</span>
                 ))}
               </div>
               <Link to="/pro-solutions#fonctionnalites" className="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-editorial-noir py-2 text-sm uppercase tracking-[0.15em] hover:text-editorial-olive">
@@ -238,19 +298,26 @@ const HomepageRefonte: React.FC = () => {
             <Link to="/register-gratuit?type=pro" className="text-sm underline underline-offset-4">{copy.guideJoin}</Link>
           </div>
 
-          {/* 6. Témoignages mixtes */}
-          <section className="bg-editorial-noir py-20 text-primary-foreground md:py-28">
+          {/* 6. Témoignages + support humain */}
+          <section className="bg-background py-20 md:py-28">
             <div className="container mx-auto px-4 md:px-8">
-              <h2 className="text-center font-serif text-3xl md:text-5xl">{copy.testimonialsTitle}</h2>
-              <div className="mt-12 grid gap-8 md:grid-cols-3">
+              <p className="text-center text-xs uppercase tracking-[0.3em] text-editorial-noir/60">{copy.testimonialsEyebrow}</p>
+              <h2 className="mt-3 text-center font-serif text-3xl md:text-5xl">{copy.testimonialsTitle}</h2>
+              <div className="mt-12 grid gap-6 md:grid-cols-3">
                 {copy.testimonials.map(([quote, author]) => (
-                  <figure key={author} className="border-t border-primary-foreground/30 pt-6">
+                  <figure key={author} className="border border-editorial-noir/10 bg-editorial-beige p-6">
                     <blockquote className="font-serif text-lg leading-relaxed">{quote}</blockquote>
-                    <figcaption className="mt-4 text-xs uppercase tracking-[0.15em] opacity-70">{author}</figcaption>
+                    <figcaption className="mt-4 text-xs uppercase tracking-[0.15em] text-editorial-olive">{author}</figcaption>
                   </figure>
                 ))}
               </div>
-              <p className="mt-12 text-center text-sm uppercase tracking-[0.15em] opacity-80">{copy.proof}</p>
+              <a href="https://wa.me/33760108189" target="_blank" rel="noopener noreferrer" className="mx-auto mt-10 flex max-w-2xl items-center gap-4 border border-editorial-olive/40 bg-editorial-beige p-5 hover:border-editorial-olive">
+                <span className="flex h-12 w-12 flex-none items-center justify-center bg-editorial-olive text-primary-foreground"><MessageCircle className="h-5 w-5" aria-hidden="true" /></span>
+                <span>
+                  <span className="block font-serif text-lg">{copy.supportTitle}</span>
+                  <span className="block text-sm text-editorial-noir/70">{copy.supportText}</span>
+                </span>
+              </a>
             </div>
           </section>
 
