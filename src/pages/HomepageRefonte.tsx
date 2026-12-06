@@ -14,10 +14,11 @@ import { Button } from '@/components/ui/button';
 import { getHomepageLanguage } from '@/lib/homepageLanguage';
 import demoVideoAsset from '@/assets/home/mariable-EN-demo-9x16.mp4.asset.json';
 import phoneShareAsset from '@/assets/home/mariable-pro-phone-share.png.asset.json';
-import whyPhotoAsset from '@/assets/home/couple-jardin.png.asset.json';
+import whyPhotoAsset from '@/assets/home/why-mariable-escalier.png.asset.json';
+import heroVideoAsset from '@/assets/home/mariable-hero-couple.mp4.asset.json';
 
 // Nouvelle page d'accueil (brief "qui dit quoi") : hub de marque, une langue par version, pas de prix chiffré.
-const HERO_VIDEO_URL = 'https://bgidfcqktsttzlwlumtz.supabase.co/storage/v1/object/public/background-videos/freepik__wideangle-shot-a-joyful-couple-dances-at-their-wed__74093%20(1).mp4';
+const HERO_VIDEO_URL = heroVideoAsset.url;
 
 
 const COPY = {
@@ -188,9 +189,10 @@ const HomepageRefonte: React.FC = () => {
         <EditorialHeader transparent languagePreferenceKey="mariable_homepage_lang" />
         <main>
           {/* 1. Entrée */}
-          <section className="relative flex min-h-[92svh] items-center justify-center overflow-hidden">
-            <video src={HERO_VIDEO_URL} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" aria-hidden="true" />
+          <section className="relative flex min-h-[92svh] items-end justify-center overflow-hidden pb-14">
+            <video src={HERO_VIDEO_URL} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover object-[center_25%]" aria-hidden="true" />
             <div className="absolute inset-0 bg-editorial-noir/45" aria-hidden="true" />
+            <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-editorial-noir/90 via-editorial-noir/45 to-transparent" aria-hidden="true" />
             <div className="relative z-10 mx-auto max-w-3xl px-6 text-center text-primary-foreground">
               <h1 className="font-serif text-4xl leading-tight md:text-6xl">{copy.heroTitle}</h1>
               <p className="mt-5 font-serif text-xl italic md:text-2xl">{copy.heroTagline}</p>
@@ -232,7 +234,7 @@ const HomepageRefonte: React.FC = () => {
           {/* 4. Pourquoi Mariable */}
           <section className="bg-editorial-beige py-20 md:py-28">
             <div className="container mx-auto grid items-center gap-10 px-4 md:grid-cols-2 md:gap-16 md:px-8">
-              <img src={whyPhotoAsset.url} alt={i18n.language?.startsWith('en') ? 'Newlywed couple in a garden' : 'Jeunes mariés dans un jardin'} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+              <img src={whyPhotoAsset.url} alt={i18n.language?.startsWith('en') ? 'Newlywed couple descending a stone staircase facing the sea' : 'Jeunes mariés descendant un escalier de pierre face à la mer'} loading="lazy" className="aspect-square w-full object-cover object-bottom" />
               <div>
                 <h2 className="font-serif text-3xl md:text-5xl">{copy.whyTitle}</h2>
                 <div className="mt-10 space-y-6">
