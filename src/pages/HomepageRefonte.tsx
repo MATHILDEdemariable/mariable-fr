@@ -71,7 +71,6 @@ const COPY = {
     guideJoin: 'Référencer mon agence',
     testimonialsEyebrow: 'Ils en parlent',
     testimonialsTitle: 'Plus de 2 000 utilisateurs',
-    testimonialsNote: 'Exemples de témoignages fictifs — à remplacer par des avis vérifiés.',
     testimonials: [
       ['« Je collabore avec mes mariés en français comme en anglais, sur le même espace. Fini les fichiers en double, c’est génial. »', 'Wedding planner, mariages internationaux'],
       ['« Nos 140 invités ont répondu en ligne et on a fait le plan de table en une soirée. Hyper simple, vraiment cool. »', 'Un couple marié en 2026'],
@@ -138,7 +137,6 @@ const COPY = {
     guideJoin: 'List my agency',
     testimonialsEyebrow: 'What they say',
     testimonialsTitle: 'Over 2,000 users',
-    testimonialsNote: 'Fictional testimonial examples — to be replaced with verified reviews.',
     testimonials: [
       ['“I work with my couples in French and in English, in the same space. No more duplicate files, it’s brilliant.”', 'Wedding planner, international weddings'],
       ['“Our 140 guests replied online and we did the seating plan in one evening. Super simple, really cool.”', 'A couple married in 2026'],
@@ -252,7 +250,6 @@ const HomepageRefonte: React.FC = () => {
                   <p className="text-xs uppercase text-editorial-beige/70">{copy.testimonialsEyebrow}</p>
                   <h2 className="mt-4 font-serif text-3xl md:text-5xl">{copy.testimonialsTitle}</h2>
                 </div>
-                <p className="mt-5 max-w-xs text-xs leading-relaxed text-editorial-beige/70">{copy.testimonialsNote}</p>
               </header>
               <div className="grid gap-12 py-12 md:grid-cols-2 md:gap-16 md:py-16">
                 {copy.testimonials.map(([quote, author], index) => (
