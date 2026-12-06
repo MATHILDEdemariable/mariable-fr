@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import SEO from '@/components/SEO';
 import EditorialHeader from '@/components/home/editorial/EditorialHeader';
 import Footer from '@/components/Footer';
@@ -264,16 +264,6 @@ const HomepageRefonte: React.FC = () => {
                   </figure>
                 ))}
               </div>
-              <Button asChild variant="ghost" className="h-auto w-full justify-start gap-5 whitespace-normal border-t border-editorial-beige/25 px-0 pt-8 text-left text-editorial-beige hover:bg-transparent hover:text-editorial-beige/80">
-                <a href="https://wa.me/33760108189" target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="h-6 w-6 flex-none" aria-hidden="true" />
-                  <span className="flex-1">
-                    <span className="block font-serif text-xl">{copy.supportTitle}</span>
-                    <span className="mt-2 block text-sm font-normal leading-relaxed text-editorial-beige/70">{copy.supportText}</span>
-                  </span>
-                  <ArrowRight className="h-5 w-5 flex-none" aria-hidden="true" />
-                </a>
-              </Button>
             </div>
           </section>
 
