@@ -189,11 +189,9 @@ const HomepageRefonte: React.FC = () => {
         <EditorialHeader transparent languagePreferenceKey="mariable_homepage_lang" />
         <main>
           {/* 1. Entrée */}
-          <section className="relative flex min-h-[92svh] items-end justify-center overflow-hidden pb-14">
+          <section className="relative flex min-h-[92svh] items-end justify-center overflow-hidden pb-14 md:items-center md:pb-0">
             <video src={HERO_VIDEO_URL} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover object-[center_25%]" aria-hidden="true" />
-            <div className="absolute inset-0 bg-editorial-noir/45" aria-hidden="true" />
-            <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-editorial-noir/90 via-editorial-noir/45 to-transparent" aria-hidden="true" />
-            <div className="relative z-10 mx-auto max-w-3xl px-6 text-center text-primary-foreground">
+            <div className="relative z-10 mx-auto max-w-3xl px-6 text-center text-primary-foreground [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
               <h1 className="font-serif text-4xl leading-tight md:text-6xl">{copy.heroTitle}</h1>
               <p className="mt-5 font-serif text-xl italic md:text-2xl">{copy.heroTagline}</p>
               <Button type="button" className="mt-9 min-h-12 bg-editorial-olive px-8 text-sm uppercase tracking-widest text-primary-foreground hover:bg-editorial-olive/90" onClick={() => document.getElementById('discover')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>
