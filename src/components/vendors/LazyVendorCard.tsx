@@ -12,6 +12,7 @@ import { useVendorPhotos } from "@/hooks/useOptimizedVendors";
 import AuthRequiredModal from "@/components/auth/AuthRequiredModal";
 import { useAuth } from "@/contexts/AuthContext";
 import { useVendorTrackingList } from "@/hooks/useVendorTrackingList";
+import { getVendorImage } from '@/lib/vendorImages';
 
 type Prestataire = Database["public"]["Tables"]["prestataires_rows"]["Row"];
 
@@ -125,11 +126,7 @@ const LazyVendorCard: React.FC<LazyVendorCardProps> = ({
   };
 
   const getMainImage = () => {
-    if (photos && photos.length > 0) {
-      const mainPhoto = photos.find(p => p.is_cover || p.principale) || photos[0];
-      return mainPhoto.thumbnail_url || mainPhoto.url;
-    }
-    return "/placeholder.svg";
+    return getVendorImage(photos ?? [], vendor.photo_portrait_url) || "/placeholder.svg";
   };
 
   return (

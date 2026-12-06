@@ -33,3 +33,4 @@
 - All Pro subscription entry points (desktop/mobile navigation, toolbox, settings and legacy #mon-offre) target /pro/abonnement; keep one payment/formula page to prevent divergent upgrade flows.
 - Couple onboarding emails run in `couple-onboarding-sequence` (daily pg_cron, history in profiles.couple_onboarding_sequence, only accounts created after launch) — mirrors the Pro sequence so both stay one pattern.
 - Homepage language uses a page-specific explicit preference through the existing language toggle, independent of automatic browser detection — keeps its default isolated from other pages.
+- Editorial vendor cards and lazy cards resolve gallery images with portrait fallback via vendorImages; editorial selections sort photographed profiles before partner/featured priority so image-less cards remain secondary.

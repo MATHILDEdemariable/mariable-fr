@@ -31,15 +31,15 @@ const COPY = {
       ['Le plan de table visuel', 'Placez vos invités en glissant leur nom, puis envoyez le plan au traiteur.'],
       ['Le déroulé du jour J dans la poche', 'Votre planning sur le téléphone de vos témoins et proches, sans compte à créer.'],
     ],
-    plannerTitle: 'Et si vous avez une wedding planner ?',
-    plannerText: "Invitez-la dans votre espace : elle reprend vos informations sans rien perdre, pour toute l'organisation ou seulement pour coordonner le jour J.",
-    pricingTitle: 'Gratuit ou Premium : à vous de choisir',
+    plannerTitle: 'Vous avez un ou une wedding planner ?',
+    plannerText: "Invitez votre wedding planner dans votre espace pour lui transmettre vos informations sans rien perdre. Son abonnement professionnel permet de collaborer sur un espace partagé, pour toute l'organisation ou seulement le jour J. Cette collaboration est prise en charge par le professionnel, sans supplément pour vous ; elle n'est pas incluse dans l'offre gratuite seule.",
+    pricingTitle: 'Gratuit pour démarrer, Premium à vie',
     plans: [
-      { name: 'Gratuit', price: '0 €', note: 'pour toujours', items: ['Budget, invités et plan de table', 'Rétroplanning et checklist', 'Déroulé du jour J partageable', 'Invitation de votre wedding planner', 'Quelques demandes IA par jour'], cta: 'Créer mon espace gratuit' },
-      { name: 'Premium', price: '29 € TTC', note: 'paiement unique, à vie', items: ['Toutes les fonctions sans limite', 'IA illimitée', 'Exports PDF (budget, plan de table)', 'Cockpit jour J complet', '8 guides PDF pour vous et vos proches'], cta: 'Commencer gratuitement' },
+      { name: 'Gratuit', price: '0 €', note: 'pour toujours', items: ['Toutes les fonctionnalités de base : budget, invités, plan de table…', 'Rétroplanning et checklist', 'Déroulé du jour J partageable avec vos proches', 'Nombre d’entrées et stockage limités', 'Utilisation IA limitée'], cta: 'Créer mon espace gratuit' },
+      { name: 'Premium', price: '29 € TTC', note: 'paiement unique, à vie', items: ['Toutes les fonctionnalités sans limite', 'IA illimitée', 'Exports PDF et CSV', 'Cockpit jour J complet', 'Guides PDF inclus pour vous et vos proches'], cta: 'Commencer gratuitement' },
     ],
-    offerTitle: 'Gratuit pour démarrer',
-    offerText: "L'espace couples est gratuit. Premium, un paiement unique de 29 € à vie, débloque les fonctions sans limite, l'IA illimitée et 8 guides PDF pour vous et vos proches.",
+    offerTitle: 'Gratuit pour démarrer, Premium à vie',
+    offerText: "Commencez gratuitement avec toutes les fonctionnalités de base, dans la limite des entrées, du stockage et de l'utilisation IA inclus. Pour 29 € TTC en paiement unique, Premium débloque les fonctionnalités sans limite, l'IA illimitée, les exports, le cockpit jour J complet et les guides PDF inclus, à vie.",
   },
   en: {
     seoTitle: 'Plan your wedding simply — Mariable couples space',
@@ -59,14 +59,14 @@ const COPY = {
       ['The day-of run of show in your pocket', 'Your schedule on your witnesses’ and family’s phones, no account needed.'],
     ],
     plannerTitle: 'Working with a wedding planner?',
-    plannerText: 'Invite her into your space: she picks up your information without losing anything, for the full planning or just to coordinate the day.',
-    pricingTitle: 'Free or Premium: your choice',
+    plannerText: 'Invite your wedding planner into your space to share your information without losing anything. Their professional subscription enables collaboration in a shared space, for full planning or day-of coordination. This collaboration is covered by the professional, at no extra cost to you; it is not included in the standalone free plan.',
+    pricingTitle: 'Free to start, Premium for life',
     plans: [
-      { name: 'Free', price: '€0', note: 'forever', items: ['Budget, guests and seating plan', 'Timeline and checklist', 'Shareable run of show for the day', 'Invite your wedding planner', 'A few AI requests per day'], cta: 'Create my free space' },
-      { name: 'Premium', price: '€29 incl. VAT', note: 'one-time payment, for life', items: ['All features, no limits', 'Unlimited AI', 'PDF exports (budget, seating plan)', 'Full day-of cockpit', '8 PDF guides for you and your loved ones'], cta: 'Start for free' },
+      { name: 'Free', price: '€0', note: 'forever', items: ['All core features: budget, guests, seating plan…', 'Timeline and checklist', 'Day-of schedule shared with your loved ones', 'Limited entries and storage', 'Limited AI usage'], cta: 'Create my free space' },
+      { name: 'Premium', price: '€29 incl. VAT', note: 'one-time payment, for life', items: ['All features, no limits', 'Unlimited AI', 'PDF and CSV exports', 'Full day-of cockpit', 'PDF guides included for you and your loved ones'], cta: 'Start for free' },
     ],
-    offerTitle: 'Free to start',
-    offerText: 'The couples space is free. Premium, a one-time €29 for life, unlocks unlimited features, unlimited AI and 8 PDF guides for you and your loved ones.',
+    offerTitle: 'Free to start, Premium for life',
+    offerText: 'Start for free with all core features, within the included entry, storage and AI usage limits. A one-time €29 incl. VAT unlocks unlimited features, unlimited AI, exports, the full day-of cockpit and included PDF guides, for life.',
   },
 };
 
@@ -95,6 +95,7 @@ const OrganiserMonMariage: React.FC = () => {
             <p className="text-xs uppercase tracking-[0.3em] text-editorial-olive">{copy.eyebrow}</p>
             <h1 className="mt-4 font-serif text-4xl leading-tight md:text-6xl">{copy.title}</h1>
             <p className="mt-6 text-base text-editorial-noir/75 md:text-lg">{copy.subtitle}</p>
+            <p className="mt-5 font-serif text-xl text-editorial-olive">{copy.offerTitle}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               {ctaLink}
               <button type="button" onClick={() => setIsDemoOpen(true)} className="inline-flex min-h-12 items-center justify-center gap-2 border border-editorial-noir px-7 text-sm uppercase tracking-[0.15em] hover:bg-editorial-noir/5">
@@ -120,21 +121,10 @@ const OrganiserMonMariage: React.FC = () => {
           </div>
         </section>
 
-        <section className="container mx-auto grid gap-10 px-4 py-16 md:grid-cols-2 md:px-8 md:py-24">
-          <article>
-            <h2 className="font-serif text-2xl md:text-3xl">{copy.plannerTitle}</h2>
-            <p className="mt-4 text-editorial-noir/75">{copy.plannerText}</p>
-          </article>
-          <article>
-            <h2 className="font-serif text-2xl md:text-3xl">{copy.offerTitle}</h2>
-            <p className="mt-4 text-editorial-noir/75">{copy.offerText}</p>
-            <div className="mt-6">{ctaLink}</div>
-          </article>
-        </section>
-
         <section aria-labelledby="pricing-title" className="bg-background py-16 md:py-24">
           <div className="container mx-auto max-w-5xl px-4 md:px-8">
             <h2 id="pricing-title" className="text-center font-serif text-3xl md:text-5xl">{copy.pricingTitle}</h2>
+            <p className="mx-auto mt-5 max-w-3xl text-center text-editorial-noir/75">{copy.offerText}</p>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               {copy.plans.map((plan, index) => (
                 <article key={plan.name} className={index === 1 ? 'border-2 border-editorial-olive bg-editorial-beige p-8' : 'border border-editorial-noir/15 p-8'}>
@@ -151,6 +141,11 @@ const OrganiserMonMariage: React.FC = () => {
               ))}
             </div>
           </div>
+        </section>
+
+        <section className="container mx-auto max-w-5xl px-4 py-12 md:px-8 md:py-16">
+          <h2 className="font-serif text-2xl md:text-3xl">{copy.plannerTitle}</h2>
+          <p className="mt-4 max-w-3xl text-editorial-noir/75">{copy.plannerText}</p>
         </section>
 
         {/* Sélection Mariable + Conseils & contenus (mêmes blocs que la page d'accueil) */}

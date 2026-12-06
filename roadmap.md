@@ -1,5 +1,12 @@
 # Roadmap
 
+## Photos du guide et offres couples — 6 décembre 2026
+- [x] Afficher les photos des planners sur Homepage, prioriser les profils illustrés et conserver les monogrammes en secours
+- [x] Ajouter le portrait en secours aux cartes chargées progressivement ; préserver les photos déjà visibles dans le catalogue
+- [x] Clarifier les offres FR/EN sur Organiser mon mariage et placer la collaboration après les tarifs
+- [x] Vérifier les photos réelles, leur ordre (8 illustrés avant 4 monogrammes), FR/EN et 390/694/1565 px ; 7 tests passent et compilation OK
+- [ ] Vérifier le catalogue connecté : session indisponible pour ce Supabase externe ; affichage existant conservé
+
 ## Correctif imports — 6 décembre 2026
 - [x] Corriger les sources des invités Excel, prestataires Excel et invités ajoutés au plan de table
 - [x] Vérifier les trois insertions : 7 tests passent et les 77 lignes du fichier fourni passent en simulation

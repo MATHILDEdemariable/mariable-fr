@@ -1,10 +1,11 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useSelectionLock } from './SelectionLockModal';
 import { Button } from '@/components/ui/button';
+import { compareVendorImagePriority, getVendorImage } from '@/lib/vendorImages';
 
 interface VendorCard {
   id: string;
@@ -26,7 +27,7 @@ const CAROUSEL_CATEGORIES: { key: string; label: string; category?: string; regi
 async function fetchVendorsByCategory(category: 'Lieu de réception' | 'Traiteur' | 'Photographe' | 'Coordination', limit: number): Promise<VendorCard[]> {
   const { data, error } = await supabase
     .from('prestataires_rows')
-    .select('id, nom, ville, regions, categorie, slug, description, partner, featured, prestataires_photos_preprod(url, principale, is_cover, ordre)')
+    .select('id, nom, ville, regions, categorie, slug, description, partner, featured, photo_portrait_url, prestataires_photos_preprod(url, thumbnail_url, principale, is_cover, ordre)')
     .eq('visible', true)
     .eq('categorie', category as any)
     .limit(24);
@@ -38,10 +39,7 @@ async function fetchVendorsByCategory(category: 'Lieu de réception' | 'Traiteur
 
   const mapped = (data ?? []).map((row: any) => {
     const photos = row.prestataires_photos_preprod ?? [];
-    const cover =
-      photos.find((p: any) => p.is_cover)?.url ||
-      photos.find((p: any) => p.principale)?.url ||
-      photos[0]?.url;
+    const cover = getVendorImage(photos, row.photo_portrait_url);
     return {
       id: row.id,
       nom: row.nom,
@@ -56,7 +54,7 @@ async function fetchVendorsByCategory(category: 'Lieu de réception' | 'Traiteur
   });
 
   return mapped
-    .sort((a: any, b: any) => (Number(!!b.photo) - Number(!!a.photo)) || (b._priority - a._priority))
+    .sort(compareVendorImagePriority)
     .slice(0, limit);
 }
 
@@ -78,6 +76,7 @@ const Carousel: React.FC<{ label: string; items: VendorCard[]; loading: boolean;
 }) => {
   const { t } = useTranslation('refonteJuillet');
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [failedPhotoIds, setFailedPhotoIds] = useState<string[]>([]);
   const { requestAccess } = useSelectionLock();
 
   const scroll = (dir: 'left' | 'right') => {
@@ -128,13 +127,13 @@ const Carousel: React.FC<{ label: string; items: VendorCard[]; loading: boolean;
               key={item.id}
               variant="ghost"
               onClick={() => requestAccess()}
-              className={`group h-auto flex-none snap-start whitespace-normal text-left ${editorial ? 'flex min-h-[300px] w-[min(82vw,340px)] flex-col items-start justify-between border border-primary-foreground/30 p-6 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground' : 'block w-[62vw] max-w-[240px] p-0 md:max-w-none md:w-[300px]'}`}
+              className={`group h-auto flex-none snap-start whitespace-normal text-left ${editorial && (!item.photo || failedPhotoIds.includes(item.id)) ? 'flex min-h-[300px] w-[62vw] max-w-[240px] flex-col items-start justify-between border border-primary-foreground/30 p-6 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground md:max-w-none md:w-[300px]' : 'block w-[62vw] max-w-[240px] p-0 md:max-w-none md:w-[300px] text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground'}`}
             >
-              {editorial ? (
+              {editorial && (!item.photo || failedPhotoIds.includes(item.id)) ? (
                 <>
                   <span className="flex w-full items-center justify-between gap-4 border-b border-primary-foreground/25 pb-5">
                     <span className="font-serif text-4xl italic text-primary-foreground/75">{item.nom.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]?.toUpperCase()).join('')}</span>
-                    <span className="text-[10px] uppercase tracking-widest text-primary-foreground/70">Sélection Mariable</span>
+                    <span className="text-[10px] uppercase tracking-widest text-primary-foreground/70">{t('carousels.eyebrow')}</span>
                   </span>
                   <span className="my-6 block w-full">
                     <span className="block break-words font-serif text-2xl leading-snug">{item.nom}</span>
@@ -145,11 +144,12 @@ const Carousel: React.FC<{ label: string; items: VendorCard[]; loading: boolean;
               ) : (
                 <>
               <div className="relative aspect-[3/4] md:aspect-[4/5] w-full overflow-hidden bg-primary-foreground/10">
-                {item.photo ? (
+                {item.photo && !failedPhotoIds.includes(item.id) ? (
                   <img
                     src={item.photo}
                     alt={item.nom}
                     loading="lazy"
+                    onError={() => setFailedPhotoIds((previous) => previous.includes(item.id) ? previous : [...previous, item.id])}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (
