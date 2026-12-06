@@ -50,6 +50,7 @@ const Index = lazy(() => import("./pages/Index"));
 const VersionJuin26 = lazy(() => import("./pages/VersionJuin26"));
 const RefonteJuillet = lazy(() => import("./pages/RefonteJuillet"));
 const HomepageRefonte = lazy(() => import("./pages/HomepageRefonte"));
+const OrganiserMonMariage = lazy(() => import("./pages/OrganiserMonMariage"));
 const MediaKit = lazy(() => import("./pages/MediaKit"));
 const SalonDuMariageParis = lazy(() => import("./pages/SalonDuMariageParis"));
 const GuidesShop = lazy(() => import("./pages/GuidesShop"));
@@ -222,6 +223,7 @@ function App() {
                  <Route path="/" element={<RefonteJuillet />} />
                  <Route path="/homepage2026" element={<RefonteJuillet />} />
                  <Route path="/homepage" element={<HomepageRefonte />} />
+                 <Route path="/organiser-mon-mariage" element={<OrganiserMonMariage />} />
                  <Route path="/refontejuillet" element={<Navigate to="/" replace />} />
                  <Route path="/versionjuin26" element={<VersionJuin26 />} />
                   <Route path="/accueil" element={<LandingCouple />} />

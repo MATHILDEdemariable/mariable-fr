@@ -1,65 +1,117 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CalendarDays, Users, Wallet, Handshake } from 'lucide-react';
 import SEO from '@/components/SEO';
 import EditorialHeader from '@/components/home/editorial/EditorialHeader';
 import Footer from '@/components/Footer';
 import { SelectionLockProvider } from '@/components/home/editorial/SelectionLockModal';
 import { JourJProductFocus } from '@/components/home/editorial/JourJHomeSections';
-import dinerChateauAsset from '@/assets/home/diner-chateau.png.asset.json';
-import coupleJardinAsset from '@/assets/home/couple-jardin.png.asset.json';
-import plannerAsset from '@/assets/editorial/wedding-planner-chateau.png.asset.json';
+import VendorPreviewWidget from '@/components/home/VendorPreviewWidget';
+import {
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
+} from '@/components/ui/accordion';
+import coupleParcAsset from '@/assets/home/couple-parc.jpg.asset.json';
 
-// Nouvelle page d'accueil en préparation (brief de refonte v5) : une entrée, deux portes, pas de prix.
+// Nouvelle page d'accueil (brief "qui dit quoi") : hub de marque, une langue par version, pas de prix chiffré.
 const HERO_VIDEO_URL = 'https://bgidfcqktsttzlwlumtz.supabase.co/storage/v1/object/public/background-videos/freepik__wideangle-shot-a-joyful-couple-dances-at-their-wed__74093%20(1).mp4';
+
+const FEATURE_ICONS = [Wallet, CalendarDays, Users, Handshake];
 
 const COPY = {
   fr: {
     seoTitle: "Mariable — L'art d'organiser un mariage, en toute simplicité",
-    seoDescription: 'Les outils pros des wedding planners, partagés avec leurs couples : déroulé du jour J, planning, budget, invités et la Sélection Mariable.',
+    seoDescription: "L'espace de gestion du projet mariage : budget, planning, invités, collaboration et cockpit du jour J, pour les wedding planners et les couples.",
     heroTitle: "L'art d'organiser un mariage, en toute simplicité.",
-    heroSubtitle: 'Les outils pros des wedding planners, partagés avec leurs couples.',
-    plannerDoor: 'Je suis wedding planner',
+    heroTagline: 'Sublimez votre organisation.',
+    heroSubtitle: "L'espace collaboratif pensé pour les exigences des professionnels, ouvert aux couples bien organisés.",
+    proDoor: 'Je suis professionnel',
     coupleDoor: "J'organise mon mariage",
-    venueLink: 'Vous coordonnez des mariages dans votre lieu ?',
-    proofs: ['Plus de 2 000 utilisateurs', 'Plus de 6 000 abonnés sur Instagram', 'Gratuit pour les couples', '1 mois offert aux pros'],
-    houseTitle: 'Un beau mariage commence par une belle organisation.',
-    houseText: "Mariable rend l'organisation plus simple et plus efficace, pour garder votre énergie pour ce qui compte vraiment. Et le jour J, un seul déroulé partagé avec chacun : tout le monde sait quoi faire.",
-    houseAlt: 'Dîner de mariage dressé dans un château',
-    selectionTitle: 'La Sélection Mariable',
-    selectionText: "Besoin d'être accompagnés ? Voici les wedding planners que nous avons choisis. Pour tout votre mariage, une partie seulement ou le jour J : il existe toujours une formule adaptée à votre budget et à vos envies.",
-    selectionCta: 'Découvrir la Sélection',
-    plannersLabel: 'Pour les wedding planners',
-    plannersTitle: 'Sublimez votre organisation.',
-    couplesLabel: 'Pour les couples',
-    couplesTitle: 'Organisez votre mariage comme un pro.',
-    enter: 'Entrer',
-    plannerAlt: 'Wedding planner devant un château',
-    coupleAlt: 'Couple préparant son mariage dans un jardin',
+    venueLink: 'Vous coordonnez des mariages dans un lieu ou une agence ?',
+    solutionEyebrow: "Bien plus qu'une plateforme",
+    solutionTitle: 'Un beau mariage commence par une belle organisation.',
+    solutionText: "Mariable est l'espace de gestion du projet mariage, avec les outils essentiels réunis au même endroit, de la première idée à la coordination finale.",
+    solutionAlt: 'Couple de mariés marchant main dans la main dans un parc',
+    features: [
+      ['Budgéter', 'Budget, échéancier des acomptes, rappels automatiques et calculateur de boissons.'],
+      ['Planifier', "Rétroplanning et checklist assistés par l'IA, suivi des prestataires."],
+      ['Gérer les invités', 'Liste d\'invités, réponses en ligne, régimes alimentaires et plan de table.'],
+      ['Collaborer', 'Un même mariage partagé en direct entre le couple et son équipe de pros.'],
+    ],
+    whyTitle: 'Pourquoi Mariable ?',
+    why: [
+      ['Intuitif', 'Une prise en main immédiate, sur téléphone, tablette et ordinateur. Rien à installer pour vos prestataires.'],
+      ["Efficace grâce à l'IA", "Une information saisie une fois, à jour partout. L'IA prépare le brouillon, vous gardez la main."],
+      ['Accessible', 'Des tarifs qui défient le marché : gratuit pour les couples, une formule pro amortie dès le premier mariage.'],
+    ],
+    whyProCta: 'Découvrir les offres pros',
+    whyCoupleCta: "Découvrir l'espace couples",
+    guideEyebrow: 'Le Guide Mariable',
+    guideTitle: 'Retrouvez les meilleurs wedding planners de Mariable.',
+    guideText: "Mariable, ce n'est pas que des outils : c'est aussi une sélection d'agences pour orchestrer votre mariage, en entier, en partie ou seulement le jour J.",
+    guideCta: 'Voir tout le Guide',
+    guideJoin: 'Référencer mon agence',
+    testimonialsTitle: 'Ils organisent avec Mariable',
+    testimonials: [
+      ['« Le prix d’un forfait de téléphone pour un outil qui a changé ma saison. Mes prestataires reçoivent juste un lien. »', 'Sol, wedding planner à Tours'],
+      ['« On a fait notre budget et notre plan de table ensemble, puis le déroulé partagé avec nos témoins. Le jour J, personne ne nous a appelés. »', 'Un couple marié en 2026'],
+      ['« Le plan de table et les régimes alimentaires envoyés au traiteur en un seul PDF. »', 'Amélie, wedding planner à Tours'],
+    ],
+    proof: 'Plus de 2 000 utilisateurs · Mathilde vous répond',
+    faqTitle: 'Questions fréquentes',
+    faq: [
+      ['C’est pour les couples ou pour les wedding planners ?', "Mariable a été conçu pour les wedding planners, mais il est assez simple et intuitif pour être ouvert aux couples, en particulier pour collaborer avec votre wedding planner, par exemple pour coordonner le jour J si vous n'avez pas pris une formule complète."],
+      ['Les prestataires invités doivent-ils créer un compte ?', 'Non. Chaque prestataire reçoit un simple lien vers le déroulé du jour J, toujours à jour.'],
+      ['Je suis wedding planner : comment transférer mes données ?', "Un guide pas à pas et des imports rapides depuis Excel vous permettent de reprendre vos invités, budgets, prestataires et rétroplannings en quelques minutes."],
+      ['Puis-je arrêter quand je veux ?', "Oui, c'est sans engagement. Les pros profitent d'un mois offert sans carte bancaire, puis choisissent librement de continuer."],
+    ],
   },
   en: {
     seoTitle: 'Mariable — The art of wedding planning, made simple',
-    seoDescription: "Wedding planners' pro tools, shared with their couples: day-of run of show, planning, budget, guests and the Mariable Selection.",
+    seoDescription: 'The wedding project workspace: budget, planning, guests, collaboration and a day-of cockpit, for wedding planners and couples.',
     heroTitle: 'The art of wedding planning, made simple.',
-    heroSubtitle: "Wedding planners' pro tools, shared with their couples.",
-    plannerDoor: "I'm a wedding planner",
+    heroTagline: 'Elevate your planning.',
+    heroSubtitle: 'The collaborative workspace built for professional standards, open to well-organised couples.',
+    proDoor: "I'm a wedding professional",
     coupleDoor: "I'm planning my wedding",
-    venueLink: 'Do you coordinate weddings at your venue?',
-    proofs: ['Over 2,000 users', 'Over 6,000 Instagram followers', 'Free for couples', '1 month free for pros'],
-    houseTitle: 'Beautiful weddings start with great planning.',
-    houseText: 'Mariable makes wedding planning simpler and more efficient, so you can focus on what truly matters. And on the day, one shared run of show: everyone knows what to do.',
-    houseAlt: 'Wedding dinner set in a château',
-    selectionTitle: 'The Mariable Selection',
-    selectionText: "Need a hand? Meet the wedding planners we've chosen. For the whole wedding, just one part, or the day itself: there's always an option that fits your budget and your vision.",
-    selectionCta: 'Discover the Selection',
-    plannersLabel: 'For wedding planners',
-    plannersTitle: 'Elevate your planning.',
-    couplesLabel: 'For couples',
-    couplesTitle: 'Plan your wedding like a pro.',
-    enter: 'Enter',
-    plannerAlt: 'Wedding planner in front of a château',
-    coupleAlt: 'Couple planning their wedding in a garden',
+    venueLink: 'Do you coordinate weddings at a venue or agency?',
+    solutionEyebrow: 'Much more than a platform',
+    solutionTitle: 'Beautiful weddings start with great planning.',
+    solutionText: 'Mariable is the wedding project workspace, with every essential tool in one place, from the first idea to the final coordination.',
+    solutionAlt: 'Bride and groom walking hand in hand in a park',
+    features: [
+      ['Budget', 'Budget, deposit schedule, automatic reminders and drinks calculator.'],
+      ['Plan', 'AI-assisted retro-planning and checklist, vendor tracking.'],
+      ['Manage guests', 'Guest list, online RSVP, dietary needs and seating plan.'],
+      ['Collaborate', 'One wedding shared live between the couple and their team of pros.'],
+    ],
+    whyTitle: 'Why Mariable?',
+    why: [
+      ['Intuitive', 'Ready to use straight away, on phone, tablet and computer. Nothing for your vendors to install.'],
+      ['Efficient with AI', 'Enter information once, up to date everywhere. AI drafts, you stay in control.'],
+      ['Affordable', 'Pricing that beats the market: free for couples, a pro plan that pays for itself from the first wedding.'],
+    ],
+    whyProCta: 'See pro plans',
+    whyCoupleCta: 'See the couples space',
+    guideEyebrow: 'The Mariable Guide',
+    guideTitle: "Meet Mariable's finest wedding planners.",
+    guideText: 'Mariable is not just tools: it is also a selection of agencies to orchestrate your wedding, in full, in part or just on the day.',
+    guideCta: 'See the full Guide',
+    guideJoin: 'List my agency',
+    testimonialsTitle: 'They plan with Mariable',
+    testimonials: [
+      ['“The price of a phone plan for a tool that changed my season. My vendors just get a link.”', 'Sol, wedding planner in Tours'],
+      ['“We built our budget and seating plan together, then shared the run of show with our witnesses. On the day, nobody called us.”', 'A couple married in 2026'],
+      ['“The seating plan and dietary needs sent to the caterer in a single PDF.”', 'Amélie, wedding planner in Tours'],
+    ],
+    proof: 'Over 2,000 users · Mathilde answers you',
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      ['Is it for couples or for wedding planners?', 'Mariable was built for wedding planners, but it is simple and intuitive enough to be open to couples, especially to collaborate with your wedding planner, for instance to coordinate the day itself if you did not book full planning.'],
+      ['Do invited vendors need an account?', 'No. Each vendor simply receives a link to the always up-to-date run of show.'],
+      ["I'm a wedding planner: how do I move my data?", 'A step-by-step guide and quick Excel imports bring in your guests, budgets, vendors and timelines in minutes.'],
+      ['Can I stop whenever I want?', 'Yes, there is no commitment. Pros get one month free with no credit card, then choose freely whether to continue.'],
+    ],
   },
 };
 
@@ -71,77 +123,121 @@ const HomepageRefonte: React.FC = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const universes = [
-    { label: copy.plannersLabel, title: copy.plannersTitle, image: plannerAsset.url, alt: copy.plannerAlt, to: '/pro-solutions' },
-    { label: copy.couplesLabel, title: copy.couplesTitle, image: coupleJardinAsset.url, alt: copy.coupleAlt, to: '/register-gratuit' },
-  ];
-
   return (
     <SelectionLockProvider>
       <SEO title={copy.seoTitle} description={copy.seoDescription} canonical="/homepage" />
       <div className="min-h-screen bg-editorial-beige text-editorial-noir">
         <EditorialHeader transparent />
         <main>
-          {/* 1. L'entrée */}
+          {/* 1. Entrée */}
           <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden">
             <video src={HERO_VIDEO_URL} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" aria-hidden="true" />
             <div className="absolute inset-0 bg-editorial-noir/45" aria-hidden="true" />
             <div className="relative z-10 mx-auto max-w-3xl px-6 text-center text-primary-foreground">
               <h1 className="font-serif text-4xl leading-tight md:text-6xl">{copy.heroTitle}</h1>
-              <p className="mx-auto mt-5 max-w-xl text-base md:text-lg">{copy.heroSubtitle}</p>
+              <p className="mt-5 font-serif text-xl italic md:text-2xl">{copy.heroTagline}</p>
+              <p className="mx-auto mt-3 max-w-xl text-base md:text-lg">{copy.heroSubtitle}</p>
               <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-                <Link to="/pro-solutions" className="inline-flex min-h-12 items-center justify-center bg-editorial-olive px-7 text-sm uppercase tracking-[0.15em] text-primary-foreground hover:opacity-90">{copy.plannerDoor}</Link>
-                <Link to="/register-gratuit" className="inline-flex min-h-12 items-center justify-center border border-primary-foreground px-7 text-sm uppercase tracking-[0.15em] hover:bg-primary-foreground/10">{copy.coupleDoor}</Link>
+                <Link to="/pro-solutions" className="inline-flex min-h-12 items-center justify-center bg-editorial-olive px-7 text-sm uppercase tracking-[0.15em] text-primary-foreground hover:opacity-90">{copy.proDoor}</Link>
+                <Link to="/organiser-mon-mariage" className="inline-flex min-h-12 items-center justify-center border border-primary-foreground px-7 text-sm uppercase tracking-[0.15em] hover:bg-primary-foreground/10">{copy.coupleDoor}</Link>
               </div>
-              <Link to="/contact" className="mt-6 inline-block text-sm underline underline-offset-4 opacity-90 hover:opacity-100">{copy.venueLink}</Link>
+              <Link to="/pro-solutions" className="mt-6 inline-block text-sm underline underline-offset-4 opacity-90 hover:opacity-100">{copy.venueLink}</Link>
             </div>
           </section>
 
-          {/* 2. Barre de preuves */}
-          <section aria-label="Mariable" className="border-b border-editorial-noir/10 bg-background">
-            <ul className="container mx-auto grid grid-cols-2 gap-px px-4 py-6 text-center md:grid-cols-4 md:px-8">
-              {copy.proofs.map((proof) => (
-                <li key={proof} className="px-2 py-2 text-xs uppercase tracking-[0.14em] text-editorial-noir/80 md:text-sm">{proof}</li>
-              ))}
-            </ul>
-          </section>
-
-          {/* 3. La maison */}
+          {/* 2. La solution */}
           <section className="container mx-auto grid items-center gap-10 px-4 py-20 md:grid-cols-2 md:px-8 md:py-28">
-            <img src={dinerChateauAsset.url} alt={copy.houseAlt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+            <img src={coupleParcAsset.url} alt={copy.solutionAlt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
             <div>
-              <h2 className="font-serif text-3xl leading-tight md:text-5xl">{copy.houseTitle}</h2>
-              <p className="mt-6 text-base leading-relaxed text-editorial-noir/75 md:text-lg">{copy.houseText}</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-editorial-olive">{copy.solutionEyebrow}</p>
+              <h2 className="mt-4 font-serif text-3xl leading-tight md:text-5xl">{copy.solutionTitle}</h2>
+              <p className="mt-6 text-base leading-relaxed text-editorial-noir/75 md:text-lg">{copy.solutionText}</p>
+              <ul className="mt-8 space-y-5">
+                {copy.features.map(([title, text], index) => {
+                  const Icon = FEATURE_ICONS[index];
+                  return (
+                    <li key={title} className="flex gap-4 border-t border-editorial-noir/10 pt-5">
+                      <Icon className="mt-1 h-5 w-5 flex-none text-editorial-olive" strokeWidth={1.5} aria-hidden="true" />
+                      <div>
+                        <h3 className="font-serif text-xl">{title}</h3>
+                        <p className="mt-1 text-sm text-editorial-noir/70 md:text-base">{text}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </section>
 
-          {/* 4. Le jour J */}
+          {/* 3. Coordination jour J */}
           <JourJProductFocus />
 
-          {/* 5. La Sélection Mariable */}
+          {/* 4. Pourquoi Mariable */}
           <section className="bg-background py-20 md:py-28">
-            <div className="container mx-auto max-w-3xl px-4 text-center md:px-8">
-              <h2 className="font-serif text-3xl md:text-5xl">{copy.selectionTitle}</h2>
-              <p className="mt-6 text-base leading-relaxed text-editorial-noir/75 md:text-lg">{copy.selectionText}</p>
-              <Link to="/professionnelsmariable" className="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-editorial-noir py-2 text-sm uppercase tracking-[0.15em] hover:text-editorial-olive">
-                {copy.selectionCta}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
-              </Link>
+            <div className="container mx-auto px-4 md:px-8">
+              <h2 className="text-center font-serif text-3xl md:text-5xl">{copy.whyTitle}</h2>
+              <div className="mt-12 grid gap-8 md:grid-cols-3">
+                {copy.why.map(([title, text]) => (
+                  <article key={title} className="border-t border-editorial-olive pt-6">
+                    <h3 className="font-serif text-2xl">{title}</h3>
+                    <p className="mt-3 text-editorial-noir/75">{text}</p>
+                  </article>
+                ))}
+              </div>
+              <div className="mt-12 flex flex-col items-stretch justify-center gap-3 sm:flex-row">
+                <Link to="/pro-solutions" className="inline-flex min-h-12 items-center justify-center bg-editorial-olive px-7 text-sm uppercase tracking-[0.15em] text-primary-foreground hover:opacity-90">{copy.whyProCta}</Link>
+                <Link to="/organiser-mon-mariage" className="inline-flex min-h-12 items-center justify-center border border-editorial-noir px-7 text-sm uppercase tracking-[0.15em] hover:bg-editorial-noir/5">{copy.whyCoupleCta}</Link>
+              </div>
             </div>
           </section>
 
-          {/* 6. Les deux univers */}
-          <section className="grid md:grid-cols-2">
-            {universes.map((universe) => (
-              <Link key={universe.to} to={universe.to} className="group relative block aspect-[4/5] overflow-hidden md:aspect-[3/4]">
-                <img src={universe.image} alt={universe.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-editorial-noir/35" aria-hidden="true" />
-                <div className="absolute inset-x-0 bottom-0 p-8 text-primary-foreground md:p-12">
-                  <p className="text-xs uppercase tracking-[0.2em]">{universe.label}</p>
-                  <h2 className="mt-3 font-serif text-3xl md:text-4xl">{universe.title}</h2>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm uppercase tracking-[0.15em]">{copy.enter}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" /></span>
-                </div>
-              </Link>
-            ))}
+          {/* 5. Le Guide des wedding planners */}
+          <section className="py-20 md:py-28">
+            <div className="container mx-auto px-4 md:px-8">
+              <div className="mx-auto max-w-3xl text-center">
+                <p className="text-xs uppercase tracking-[0.3em] text-editorial-olive">{copy.guideEyebrow}</p>
+                <h2 className="mt-4 font-serif text-3xl md:text-5xl">{copy.guideTitle}</h2>
+                <p className="mt-6 text-base leading-relaxed text-editorial-noir/75 md:text-lg">{copy.guideText}</p>
+              </div>
+              <div className="mt-12"><VendorPreviewWidget category="Coordination" /></div>
+              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8">
+                <Link to="/professionnelsmariable" className="inline-flex min-h-11 items-center gap-2 border-b border-editorial-noir py-2 text-sm uppercase tracking-[0.15em] hover:text-editorial-olive">
+                  {copy.guideCta}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
+                </Link>
+                <Link to="/register-gratuit?type=pro" className="text-sm underline underline-offset-4 hover:text-editorial-olive">{copy.guideJoin}</Link>
+              </div>
+            </div>
+          </section>
+
+          {/* 6. Témoignages mixtes */}
+          <section className="bg-editorial-noir py-20 text-primary-foreground md:py-28">
+            <div className="container mx-auto px-4 md:px-8">
+              <h2 className="text-center font-serif text-3xl md:text-5xl">{copy.testimonialsTitle}</h2>
+              <div className="mt-12 grid gap-8 md:grid-cols-3">
+                {copy.testimonials.map(([quote, author]) => (
+                  <figure key={author} className="border-t border-primary-foreground/30 pt-6">
+                    <blockquote className="font-serif text-lg leading-relaxed">{quote}</blockquote>
+                    <figcaption className="mt-4 text-xs uppercase tracking-[0.15em] opacity-70">{author}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="mt-12 text-center text-sm uppercase tracking-[0.15em] opacity-80">{copy.proof}</p>
+            </div>
+          </section>
+
+          {/* 7. FAQ */}
+          <section className="py-20 md:py-28">
+            <div className="container mx-auto max-w-3xl px-4 md:px-8">
+              <h2 className="text-center font-serif text-3xl md:text-5xl">{copy.faqTitle}</h2>
+              <Accordion type="single" collapsible className="mt-10">
+                {copy.faq.map(([question, answer]) => (
+                  <AccordionItem key={question} value={question}>
+                    <AccordionTrigger className="text-left font-serif text-lg">{question}</AccordionTrigger>
+                    <AccordionContent className="text-base text-editorial-noir/75">{answer}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
           </section>
         </main>
         <Footer />

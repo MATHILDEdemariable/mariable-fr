@@ -292,7 +292,7 @@ const LogicielWeddingPlanner = () => {
 
         <section aria-label={isEnglish ? "Key figures" : "Chiffres clés"} className="border-y border-editorial-noir/10 px-4 py-6">
           <ul className="mx-auto grid max-w-5xl grid-cols-2 gap-4 text-center text-sm md:grid-cols-4">
-            {(isEnglish ? ["2,000+ users", "6,000+ Instagram followers", "Free listing in the Mariable selection", "WhatsApp support with Mathilde"] : ["+2 000 utilisateurs", "+6 000 abonnés Instagram", "Référencement offert dans la Sélection Mariable", "Support WhatsApp avec Mathilde"]).map((item) => (
+            {(isEnglish ? ["Unlimited weddings in one space", "Day-of run of show shared by link, no account", "Excel import for guests, budget and planning", "1 month free · WhatsApp support"] : ["Mariages illimités dans un seul espace", "Déroulé jour J partagé par lien, sans compte", "Import Excel invités, budget et planning", "1 mois offert · Support WhatsApp"]).map((item) => (
               <li key={item} className="font-serif text-editorial-noir/80">{item}</li>
             ))}
           </ul>
@@ -337,6 +337,39 @@ const LogicielWeddingPlanner = () => {
                   <a href="#tarifs" className="text-sm underline underline-offset-4">{isEnglish ? "See pricing ↓" : "Voir les tarifs ↓"}</a>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="fonctionnalites" aria-labelledby="fonctionnalites-title" className="scroll-mt-24 bg-editorial-beige/40 px-4 py-16 md:py-20">
+          <div className="mx-auto max-w-5xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-editorial-olive">{isEnglish ? "In detail" : "En détail"}</p>
+            <h2 id="fonctionnalites-title" className="mt-3 text-3xl md:text-4xl">{isEnglish ? "Everything you need, from the first meeting to the last dance" : "Tout ce qu'il vous faut, du premier rendez-vous au dernier slow"}</h2>
+            <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+              {(isEnglish ? [
+                ["Day-of cockpit", "A mobile run of show, a personalised view per vendor and team member, steps ticked off live."],
+                ["Couple co-editing", "Invite your couples on the full planning or only for the day; choose what they can edit."],
+                ["Budget & deposits", "Installment schedule, automatic deposit reminders and cash envelopes for the day."],
+                ["Guests, RSVP & seating", "Online RSVP, dietary colour codes, drag-and-drop seating plan and PDF for the caterer."],
+                ["AI retro-planning", "A first draft of checklist and timeline in seconds, filtered by phase, adjusted by you."],
+                ["Vendors & address book", "Vendor tracking, comparison view and your address book reused on every wedding."],
+                ["Client questionnaires", "Shareable forms for your couples, answers gathered in a clean one-pager."],
+                ["Quick import", "Bring your existing Excel files for guests, budget, vendors and planning."],
+              ] : [
+                ["Cockpit jour J", "Un déroulé mobile, une vue personnalisée par prestataire et par membre de l'équipe, des étapes cochées en direct."],
+                ["Coédition avec les couples", "Invitez vos mariés sur toute l'organisation ou seulement pour le jour J, en choisissant ce qu'ils modifient."],
+                ["Budget & acomptes", "Échéancier, rappels automatiques d'acomptes et enveloppes à remettre le jour J."],
+                ["Invités, RSVP & plan de table", "Réponses en ligne, code couleur des régimes, plan de table glisser-déposer et PDF pour le traiteur."],
+                ["Rétroplanning assisté par l'IA", "Un premier jet de checklist et de rétroplanning en quelques secondes, filtré par étape, ajusté par vous."],
+                ["Prestataires & carnet d'adresses", "Suivi des prestataires, vue comparatif et carnet d'adresses réutilisé sur chaque mariage."],
+                ["Questionnaires clients", "Des formulaires à partager à vos couples, réponses réunies dans une synthèse claire."],
+                ["Import rapide", "Reprenez vos fichiers Excel existants : invités, budget, prestataires et planning."],
+              ]).map(([heading, copy]) => (
+                <article key={heading} className="border-t border-editorial-noir/15 pt-4">
+                  <h3 className="font-serif text-xl">{heading}</h3>
+                  <p className="mt-2 text-editorial-noir/75">{copy}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>

@@ -20,7 +20,7 @@ interface Vendor {
   nombre_avis?: number;
 }
 
-const VendorPreviewWidget = () => {
+const VendorPreviewWidget = ({ category }: { category?: 'Coordination' } = {}) => {
   const [vendors, setVendors] = useState<Vendor[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -28,7 +28,7 @@ const VendorPreviewWidget = () => {
     const fetchVendors = async () => {
       try {
         // Récupérer prestataires partenaires visibles
-        const { data: prestataireData, error } = await supabase
+        let vendorQuery = supabase
           .from('prestataires_rows')
           .select(`
             id,
@@ -48,17 +48,17 @@ const VendorPreviewWidget = () => {
               ordre
             )
           `)
-          .eq('visible', true)
-          .eq('partner', true)
+          .eq('visible', true);
+        // Aperçu filtré (ex. Guide des wedding planners) : toutes les fiches visibles de la catégorie
+        vendorQuery = category ? vendorQuery.eq('categorie', category) : vendorQuery.eq('partner', true);
+        const { data: prestataireData, error } = await vendorQuery
           .order('featured', { ascending: false })
-          .limit(4);
+          .limit(category ? 24 : 4);
 
         if (error) {
           console.error('Erreur lors de la récupération des prestataires:', error);
           return;
         }
-
-        console.log('📊 Données brutes récupérées:', prestataireData);
 
         if (prestataireData) {
           const formattedVendors: Vendor[] = prestataireData.map((prestataire: any) => {
@@ -83,7 +83,8 @@ const VendorPreviewWidget = () => {
             };
           });
           
-          setVendors(formattedVendors);
+          // Aperçu filtré : fiches avec photo en premier, 4 maximum
+          setVendors(category ? [...formattedVendors].sort((a, b) => Number(!!b.photo_url) - Number(!!a.photo_url)).slice(0, 4) : formattedVendors);
         }
       } catch (error) {
         console.error('Erreur lors de la récupération des prestataires:', error);
@@ -93,7 +94,7 @@ const VendorPreviewWidget = () => {
     };
 
     fetchVendors();
-  }, []);
+  }, [category]);
 
   if (loading) {
     return (

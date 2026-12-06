@@ -1,0 +1,112 @@
+import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import SEO from '@/components/SEO';
+import EditorialHeader from '@/components/home/editorial/EditorialHeader';
+import Footer from '@/components/Footer';
+import coupleJardinAsset from '@/assets/home/couple-jardin.png.asset.json';
+
+// Page dédiée aux couples : même ton éditorial que /pro-solutions, sans jargon.
+const COPY = {
+  fr: {
+    seoTitle: 'Organiser son mariage simplement — Espace couples Mariable',
+    seoDescription: 'Budget, invités, plan de table et déroulé du jour J partagé avec vos proches : tout votre mariage au même endroit, gratuitement.',
+    eyebrow: 'Pour les couples',
+    title: 'Tout votre mariage au même endroit.',
+    subtitle: 'Du premier tableau de budget au jour J, organisez-vous comme des pros, à deux.',
+    cta: 'Créer mon espace gratuit',
+    imageAlt: 'Couple préparant son mariage dans un jardin',
+    stepsTitle: 'Ce que vous allez vivre',
+    steps: [
+      ['Le budget sans mauvaise surprise', 'Estimez, répartissez et suivez les acomptes de chaque prestataire.'],
+      ['Les invités sans casse-tête', 'Réponses en ligne, régimes alimentaires et adresses réunis au même endroit.'],
+      ['Le plan de table visuel', 'Placez vos invités en glissant leur nom, puis envoyez le plan au traiteur.'],
+      ['Le déroulé du jour J dans la poche', 'Votre planning sur le téléphone de vos témoins et proches, sans compte à créer.'],
+    ],
+    plannerTitle: 'Et si vous avez une wedding planner ?',
+    plannerText: "Invitez-la dans votre espace : elle reprend vos informations sans rien perdre, pour toute l'organisation ou seulement pour coordonner le jour J.",
+    offerTitle: 'Gratuit pour démarrer',
+    offerText: "L'espace couples est gratuit. Premium, un paiement unique de 29 € à vie, débloque les fonctions sans limite, l'IA illimitée et 8 guides PDF pour vous et vos proches.",
+  },
+  en: {
+    seoTitle: 'Plan your wedding simply — Mariable couples space',
+    seoDescription: 'Budget, guests, seating plan and a day-of run of show shared with your loved ones: your whole wedding in one place, for free.',
+    eyebrow: 'For couples',
+    title: 'Your whole wedding in one place.',
+    subtitle: 'From the first budget sheet to the big day, plan like pros, together.',
+    cta: 'Create my free space',
+    imageAlt: 'Couple planning their wedding in a garden',
+    stepsTitle: 'What you will experience',
+    steps: [
+      ['A budget with no bad surprises', 'Estimate, split and track every vendor deposit.'],
+      ['Guests without the headache', 'Online RSVP, dietary needs and addresses gathered in one place.'],
+      ['A visual seating plan', 'Drag guests to their tables, then send the plan to your caterer.'],
+      ['The day-of run of show in your pocket', 'Your schedule on your witnesses’ and family’s phones, no account needed.'],
+    ],
+    plannerTitle: 'Working with a wedding planner?',
+    plannerText: 'Invite her into your space: she picks up your information without losing anything, for the full planning or just to coordinate the day.',
+    offerTitle: 'Free to start',
+    offerText: 'The couples space is free. Premium, a one-time €29 for life, unlocks unlimited features, unlimited AI and 8 PDF guides for you and your loved ones.',
+  },
+};
+
+const OrganiserMonMariage: React.FC = () => {
+  const { i18n } = useTranslation();
+  const copy = i18n.language?.startsWith('en') ? COPY.en : COPY.fr;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const ctaLink = (
+    <Link to="/register-gratuit" className="inline-flex min-h-12 items-center justify-center bg-editorial-olive px-7 text-sm uppercase tracking-[0.15em] text-primary-foreground hover:opacity-90">{copy.cta}</Link>
+  );
+
+  return (
+    <div className="min-h-screen bg-editorial-beige text-editorial-noir">
+      <SEO title={copy.seoTitle} description={copy.seoDescription} canonical="/organiser-mon-mariage" />
+      <EditorialHeader />
+      <main>
+        <section className="container mx-auto grid items-center gap-10 px-4 pb-16 pt-10 md:grid-cols-2 md:px-8 md:pt-16">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-editorial-olive">{copy.eyebrow}</p>
+            <h1 className="mt-4 font-serif text-4xl leading-tight md:text-6xl">{copy.title}</h1>
+            <p className="mt-6 text-base text-editorial-noir/75 md:text-lg">{copy.subtitle}</p>
+            <div className="mt-8">{ctaLink}</div>
+          </div>
+          <img src={coupleJardinAsset.url} alt={copy.imageAlt} className="aspect-[4/5] w-full object-cover" />
+        </section>
+
+        <section className="bg-background py-16 md:py-24">
+          <div className="container mx-auto px-4 md:px-8">
+            <h2 className="font-serif text-3xl md:text-5xl">{copy.stepsTitle}</h2>
+            <ol className="mt-10 grid gap-8 md:grid-cols-2">
+              {copy.steps.map(([title, text], index) => (
+                <li key={title} className="border-l border-editorial-olive pl-5">
+                  <p className="text-xs tracking-widest text-editorial-olive">0{index + 1}</p>
+                  <h3 className="mt-1 font-serif text-xl">{title}</h3>
+                  <p className="mt-2 text-editorial-noir/75">{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="container mx-auto grid gap-10 px-4 py-16 md:grid-cols-2 md:px-8 md:py-24">
+          <article>
+            <h2 className="font-serif text-2xl md:text-3xl">{copy.plannerTitle}</h2>
+            <p className="mt-4 text-editorial-noir/75">{copy.plannerText}</p>
+          </article>
+          <article>
+            <h2 className="font-serif text-2xl md:text-3xl">{copy.offerTitle}</h2>
+            <p className="mt-4 text-editorial-noir/75">{copy.offerText}</p>
+            <div className="mt-6">{ctaLink}</div>
+          </article>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default OrganiserMonMariage;
