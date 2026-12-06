@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Instagram, LayoutDashboard, LogOut, User, X } from 'lucide-react';
+import { ArrowRight, Instagram, LogOut, UserRound, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LanguageToggle from '@/components/LanguageToggle';
 import { Logo } from '@/components/Logo';
@@ -116,12 +116,12 @@ const EditorialHeader: React.FC<Props> = ({ transparent = false }) => {
             <LanguageToggle variant={isOverlay ? 'light' : 'dark'} />
             {isAuthenticated ? (
               <Link to="/dashboard" className="inline-flex min-h-11 items-center gap-2 px-2 text-xs uppercase tracking-[0.15em] transition-opacity hover:opacity-70" aria-label={t('header.account')}>
-                <LayoutDashboard className="h-4 w-4" strokeWidth={1.25} />
+                <UserRound className="h-4 w-4" strokeWidth={1.25} />
                 <span className="hidden xl:inline">{t('header.account')}</span>
               </Link>
             ) : (
               <Link to="/login" className="inline-flex min-h-11 items-center gap-2 px-2 text-xs uppercase tracking-[0.15em] transition-opacity hover:opacity-70" aria-label={t('header.login')}>
-                <User className="h-4 w-4" strokeWidth={1.25} />
+                <UserRound className="h-4 w-4" strokeWidth={1.25} />
                 <span className="hidden xl:inline">{t('header.login')}</span>
               </Link>
             )}
@@ -192,7 +192,7 @@ const EditorialHeader: React.FC<Props> = ({ transparent = false }) => {
                   {isAuthenticated ? (
                     <>
                       <Link to="/dashboard" onClick={closeMenu} className="inline-flex min-h-11 items-center gap-2 hover:text-editorial-olive">
-                        <LayoutDashboard className="h-4 w-4" strokeWidth={1.25} />{t('header.account')}
+                        <UserRound className="h-4 w-4" strokeWidth={1.25} />{t('header.account')}
                       </Link>
                       <button type="button" onClick={handleSignOut} className="inline-flex min-h-11 items-center gap-2 uppercase tracking-[0.16em] hover:text-editorial-olive">
                         <LogOut className="h-4 w-4" strokeWidth={1.25} />{t('header.logout')}
@@ -200,7 +200,7 @@ const EditorialHeader: React.FC<Props> = ({ transparent = false }) => {
                     </>
                   ) : (
                     <Link to="/login" onClick={closeMenu} className="inline-flex min-h-11 items-center gap-2 hover:text-editorial-olive">
-                      <User className="h-4 w-4" strokeWidth={1.25} />{t('header.login')}
+                      <UserRound className="h-4 w-4" strokeWidth={1.25} />{t('header.login')}
                     </Link>
                   )}
                 </div>

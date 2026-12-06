@@ -73,8 +73,9 @@ const PRICES: Record<Exclude<PlanId, "agence">, { annual: number; monthly: numbe
 
 const formatEuro = (value: number) => (Math.round(value * 100) / 100).toFixed(2).replace(".", ",").replace(",00", "");
 
-// Column order: Mariable Pro, Wedding Plan, Mariages.net, Planning.wedding, Notion / Google
-const COMPARE_HEAD = ["Mariable Pro", "Wedding Plan", "Mariages.net", "Planning.wedding", "Notion / Google"];
+// Column order: Mariable Pro, Wedding Plan, Mariages.net, Excel / Notion / Sheets
+const COMPARE_HEAD = ["Mariable Pro", "Wedding Plan", "Mariages.net", "Excel / Notion / Sheets"];
+const REMOVED_COLUMN_INDEX = 3; // ancienne colonne Planning.wedding retirée du comparatif
 
 const getCompareRows = (isEnglish: boolean): { group?: string; label: string; cells: CompareCell[] }[] => {
   const fr = !isEnglish;
@@ -171,7 +172,7 @@ const ProPricingPlans = ({ isEnglish, organisationAnnualDiscount = 0 }: { isEngl
   }, []);
 
   const text = isEnglish ? TEXT.en : TEXT.fr;
-  const compareRows = getCompareRows(isEnglish);
+  const compareRows = getCompareRows(isEnglish).map((row) => ({ ...row, cells: row.cells.filter((_, cellIndex) => cellIndex !== REMOVED_COLUMN_INDEX) }));
   const planIds: PlanId[] = ["jour-j", "organisation", "agence"];
 
   return (
