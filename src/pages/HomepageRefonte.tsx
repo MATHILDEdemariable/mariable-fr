@@ -6,12 +6,12 @@ import SEO from '@/components/SEO';
 import EditorialHeader from '@/components/home/editorial/EditorialHeader';
 import Footer from '@/components/Footer';
 import { SelectionLockProvider } from '@/components/home/editorial/SelectionLockModal';
-import { JourJProductFocus } from '@/components/home/editorial/JourJHomeSections';
 import EditorialCarousels from '@/components/home/editorial/EditorialCarousels';
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '@/components/ui/accordion';
 import coupleParcAsset from '@/assets/home/couple-parc.jpg.asset.json';
+import dashboardMockupAsset from '@/assets/dashboard-mockup.jpg.asset.json';
 
 // Nouvelle page d'accueil (brief "qui dit quoi") : hub de marque, une langue par version, pas de prix chiffré.
 const HERO_VIDEO_URL = 'https://bgidfcqktsttzlwlumtz.supabase.co/storage/v1/object/public/background-videos/freepik__wideangle-shot-a-joyful-couple-dances-at-their-wed__74093%20(1).mp4';
@@ -38,6 +38,18 @@ const COPY = {
       ['Gérer les invités', 'Liste d\'invités, réponses en ligne, régimes alimentaires et plan de table.'],
       ['Collaborer', 'Un même mariage partagé en direct entre le couple et son équipe de pros.'],
     ],
+    solutionHeading: 'La solution pensée pour les exigences des professionnels, ouverte aux couples bien organisés.',
+    dashboardAlt: "Aperçu du tableau de bord Mariable",
+    highlights: [
+      ['Coédition avec les mariés', 'Le couple et son wedding planner travaillent sur le même mariage, en direct.'],
+      ['Acomptes gérés automatiquement', 'Échéancier du budget et rappels d’acomptes envoyés tout seuls.'],
+      ['Collaboration facile le jour J', 'Chaque pro reçoit son déroulé par lien, sans compte à créer.'],
+    ],
+    highlightsCta: 'Voir toutes les fonctionnalités',
+    dayEyebrow: 'Le jour J',
+    dayTitle: 'Un déroulé, partagé en un lien.',
+    dayText: 'Le planning minute par minute sur le téléphone de chaque prestataire et de vos proches, toujours à jour.',
+    dayCta: 'Découvrir le cockpit jour J',
     whyTitle: 'Pourquoi Mariable ?',
     why: [
       ['Intuitif', 'Une prise en main immédiate, sur téléphone, tablette et ordinateur. Rien à installer pour vos prestataires.'],
@@ -85,6 +97,18 @@ const COPY = {
       ['Manage guests', 'Guest list, online RSVP, dietary needs and seating plan.'],
       ['Collaborate', 'One wedding shared live between the couple and their team of pros.'],
     ],
+    solutionHeading: 'Built for professional standards, open to well-organised couples.',
+    dashboardAlt: 'Preview of the Mariable dashboard',
+    highlights: [
+      ['Co-editing with the couple', 'The couple and their wedding planner work on the same wedding, live.'],
+      ['Deposits handled automatically', 'Budget installment schedule and deposit reminders sent on their own.'],
+      ['Easy teamwork on the day', 'Every vendor gets the run of show by link, no account needed.'],
+    ],
+    highlightsCta: 'See all features',
+    dayEyebrow: 'The wedding day',
+    dayTitle: 'One run of show, shared in one link.',
+    dayText: 'The minute-by-minute schedule on every vendor’s and loved one’s phone, always up to date.',
+    dayCta: 'Discover the day-of cockpit',
     whyTitle: 'Why Mariable?',
     why: [
       ['Intuitive', 'Ready to use straight away, on phone, tablet and computer. Nothing for your vendors to install.'],
@@ -137,7 +161,6 @@ const HomepageRefonte: React.FC = () => {
             <div className="relative z-10 mx-auto max-w-3xl px-6 text-center text-primary-foreground">
               <h1 className="font-serif text-4xl leading-tight md:text-6xl">{copy.heroTitle}</h1>
               <p className="mt-5 font-serif text-xl italic md:text-2xl">{copy.heroTagline}</p>
-              <p className="mx-auto mt-3 max-w-xl text-base md:text-lg">{copy.heroSubtitle}</p>
               <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
                 <Link to="/pro-solutions" className="inline-flex min-h-12 items-center justify-center bg-editorial-olive px-7 text-sm uppercase tracking-[0.15em] text-primary-foreground hover:opacity-90">{copy.proDoor}</Link>
                 <Link to="/organiser-mon-mariage" className="inline-flex min-h-12 items-center justify-center border border-primary-foreground px-7 text-sm uppercase tracking-[0.15em] hover:bg-primary-foreground/10">{copy.coupleDoor}</Link>
@@ -146,34 +169,46 @@ const HomepageRefonte: React.FC = () => {
             </div>
           </section>
 
-          {/* 2. La solution : grande image + fonctionnalités (comme la page d'accueil) */}
-          <section className="container mx-auto grid items-center gap-10 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-            <div className="relative">
-              <img src={coupleParcAsset.url} alt={copy.solutionAlt} loading="lazy" className="aspect-[4/5] w-full object-cover lg:aspect-[5/6]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-editorial-noir/70 via-editorial-noir/10 to-transparent" aria-hidden="true" />
-              <p className="absolute inset-x-0 bottom-0 p-6 font-serif text-3xl leading-tight text-primary-foreground md:p-10 md:text-5xl">{copy.solutionTitle}</p>
+          {/* 2. La solution : aperçu du dashboard + points forts */}
+          <section className="container mx-auto grid items-center gap-10 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+            <div className="border border-editorial-noir/15 bg-background p-2 shadow-xl">
+              <img src={dashboardMockupAsset.url} alt={copy.dashboardAlt} loading="lazy" className="w-full object-cover" />
             </div>
             <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-editorial-olive">{t('preparation.eyebrow')}</p>
-              <h2 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">{t('preparation.title')}</h2>
-              <p className="mt-5 text-base leading-relaxed text-editorial-noir/75">{t('preparation.intro')}</p>
-              <div className="mt-8 grid gap-x-6 gap-y-6 sm:grid-cols-2">
-                {PREP_TOOLS.map(([tool, Icon]) => (
-                  <article key={tool} className="border-t border-editorial-noir/20 pt-4">
-                    <Icon className="h-5 w-5 text-editorial-olive" strokeWidth={1.4} aria-hidden="true" />
-                    <h3 className="mt-3 font-serif text-lg">{t(`preparation.tools.${tool}.title`)}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-editorial-noir/65">{t(`preparation.tools.${tool}.body`)}</p>
+              <h2 className="font-serif text-3xl leading-tight md:text-4xl">{copy.solutionHeading}</h2>
+              <div className="mt-8 space-y-6">
+                {copy.highlights.map(([title, text]) => (
+                  <article key={title} className="border-t border-editorial-noir/20 pt-4">
+                    <h3 className="font-serif text-xl">{title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-editorial-noir/70">{text}</p>
                   </article>
                 ))}
               </div>
-              <Link to="/register-gratuit" className="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-editorial-noir py-2 text-sm uppercase tracking-[0.15em] hover:text-editorial-olive">
-                {t('preparation.cta')}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-editorial-olive">
+                {PREP_TOOLS.map(([tool, Icon]) => (
+                  <span key={tool} className="inline-flex items-center gap-2 text-sm"><Icon className="h-4 w-4" strokeWidth={1.4} aria-hidden="true" />{t(`preparation.tools.${tool}.title`)}</span>
+                ))}
+              </div>
+              <Link to="/pro-solutions#fonctionnalites" className="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-editorial-noir py-2 text-sm uppercase tracking-[0.15em] hover:text-editorial-olive">
+                {copy.highlightsCta}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
               </Link>
             </div>
           </section>
 
-          {/* 3. Coordination jour J */}
-          <JourJProductFocus />
+          {/* 3. Jour J, version courte (détails sur /pro-solutions) */}
+          <section className="relative overflow-hidden">
+            <img src={coupleParcAsset.url} alt={copy.solutionAlt} loading="lazy" className="h-[70svh] min-h-[420px] w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-editorial-noir/80 via-editorial-noir/20 to-transparent" aria-hidden="true" />
+            <div className="absolute inset-x-0 bottom-0 mx-auto max-w-3xl p-6 text-primary-foreground md:p-12">
+              <p className="text-xs uppercase tracking-[0.3em] opacity-80">{copy.dayEyebrow}</p>
+              <p className="mt-3 font-serif text-3xl leading-tight md:text-5xl">{copy.solutionTitle}</p>
+              <h2 className="mt-4 font-serif text-xl italic md:text-2xl">{copy.dayTitle}</h2>
+              <p className="mt-2 max-w-xl opacity-90">{copy.dayText}</p>
+              <Link to="/pro-solutions#demo" className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-primary-foreground py-2 text-sm uppercase tracking-[0.15em]">
+                {copy.dayCta}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
 
           {/* 4. Pourquoi Mariable */}
           <section className="bg-background py-20 md:py-28">

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Play, X } from 'lucide-react';
+import { Check, Play, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import EditorialCarousels from '@/components/home/editorial/EditorialCarousels';
 import BlogCarouselEditorial from '@/components/home/editorial/BlogCarouselEditorial';
@@ -33,6 +33,11 @@ const COPY = {
     ],
     plannerTitle: 'Et si vous avez une wedding planner ?',
     plannerText: "Invitez-la dans votre espace : elle reprend vos informations sans rien perdre, pour toute l'organisation ou seulement pour coordonner le jour J.",
+    pricingTitle: 'Gratuit ou Premium : à vous de choisir',
+    plans: [
+      { name: 'Gratuit', price: '0 €', note: 'pour toujours', items: ['Budget, invités et plan de table', 'Rétroplanning et checklist', 'Déroulé du jour J partageable', 'Invitation de votre wedding planner', 'Quelques demandes IA par jour'], cta: 'Créer mon espace gratuit' },
+      { name: 'Premium', price: '29 € TTC', note: 'paiement unique, à vie', items: ['Toutes les fonctions sans limite', 'IA illimitée', 'Exports PDF (budget, plan de table)', 'Cockpit jour J complet', '8 guides PDF pour vous et vos proches'], cta: 'Commencer gratuitement' },
+    ],
     offerTitle: 'Gratuit pour démarrer',
     offerText: "L'espace couples est gratuit. Premium, un paiement unique de 29 € à vie, débloque les fonctions sans limite, l'IA illimitée et 8 guides PDF pour vous et vos proches.",
   },
@@ -55,6 +60,11 @@ const COPY = {
     ],
     plannerTitle: 'Working with a wedding planner?',
     plannerText: 'Invite her into your space: she picks up your information without losing anything, for the full planning or just to coordinate the day.',
+    pricingTitle: 'Free or Premium: your choice',
+    plans: [
+      { name: 'Free', price: '€0', note: 'forever', items: ['Budget, guests and seating plan', 'Timeline and checklist', 'Shareable run of show for the day', 'Invite your wedding planner', 'A few AI requests per day'], cta: 'Create my free space' },
+      { name: 'Premium', price: '€29 incl. VAT', note: 'one-time payment, for life', items: ['All features, no limits', 'Unlimited AI', 'PDF exports (budget, seating plan)', 'Full day-of cockpit', '8 PDF guides for you and your loved ones'], cta: 'Start for free' },
+    ],
     offerTitle: 'Free to start',
     offerText: 'The couples space is free. Premium, a one-time €29 for life, unlocks unlimited features, unlimited AI and 8 PDF guides for you and your loved ones.',
   },
@@ -120,6 +130,27 @@ const OrganiserMonMariage: React.FC = () => {
             <p className="mt-4 text-editorial-noir/75">{copy.offerText}</p>
             <div className="mt-6">{ctaLink}</div>
           </article>
+        </section>
+
+        <section aria-labelledby="pricing-title" className="bg-background py-16 md:py-24">
+          <div className="container mx-auto max-w-5xl px-4 md:px-8">
+            <h2 id="pricing-title" className="text-center font-serif text-3xl md:text-5xl">{copy.pricingTitle}</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              {copy.plans.map((plan, index) => (
+                <article key={plan.name} className={index === 1 ? 'border-2 border-editorial-olive bg-editorial-beige p-8' : 'border border-editorial-noir/15 p-8'}>
+                  <h3 className="font-serif text-2xl">{plan.name}</h3>
+                  <p className="mt-4 font-serif text-4xl">{plan.price}</p>
+                  <p className="mt-1 text-sm text-editorial-noir/60">{plan.note}</p>
+                  <ul className="mt-6 space-y-3">
+                    {plan.items.map((item) => (
+                      <li key={item} className="flex gap-3 text-sm"><Check className="mt-0.5 h-4 w-4 flex-none text-editorial-olive" aria-hidden="true" />{item}</li>
+                    ))}
+                  </ul>
+                  <Link to="/register-gratuit" className="mt-8 inline-flex min-h-12 w-full items-center justify-center bg-editorial-olive px-6 text-sm uppercase tracking-[0.15em] text-primary-foreground hover:opacity-90">{plan.cta}</Link>
+                </article>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* Sélection Mariable + Conseils & contenus (mêmes blocs que la page d'accueil) */}
