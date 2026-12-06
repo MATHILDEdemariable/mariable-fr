@@ -119,3 +119,10 @@
 - [x] Traiteur par jour d'événement (prestataires, menus, matériel, logistique, items) + fiche Jour J
 
 - [x] Campagne Meta Guide WP (créée en pause) : cible FR + cible EN (US/UK/Europe), 10 €/jour
+
+
+## Homepage et visuels — 6 décembre 2026
+- [x] Anglais par défaut, choix français conservé et bouton unique Discover vers les deux parcours
+- [x] Captures fournies, vidéo verticale dans les fonctionnalités et image multi-mariages réservée aux pros
+- [x] Menu cinq rubriques, présentation éditoriale du guide et alternance des fonds
+- [x] Vérifier langues, parcours, médias et affichages mobile/ordinateur

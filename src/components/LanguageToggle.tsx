@@ -6,10 +6,11 @@ import { cn } from '@/lib/utils';
 interface LanguageToggleProps {
   variant?: 'light' | 'dark';
   className?: string;
+  preferenceKey?: string;
 }
 
 /** Sélecteur de langue visible et utilisable au clavier, sur fond clair ou en surimpression. */
-const LanguageToggle: React.FC<LanguageToggleProps> = ({ variant = 'dark', className }) => {
+const LanguageToggle: React.FC<LanguageToggleProps> = ({ variant = 'dark', className, preferenceKey }) => {
   const { i18n, t } = useTranslation('common');
   const current = i18n.language?.startsWith('en') ? 'en' : 'fr';
 
@@ -17,6 +18,7 @@ const LanguageToggle: React.FC<LanguageToggleProps> = ({ variant = 'dark', class
     if (language === current) return;
     try {
       window.localStorage.setItem('mariable_lang', language);
+      if (preferenceKey) window.localStorage.setItem(preferenceKey, language);
     } catch (error) {
       console.error('❌ LanguageToggle: langue non mémorisée', error);
     }

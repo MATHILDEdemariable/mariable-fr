@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, CalendarDays, Users, Wallet, Handshake, LayoutGrid, Wrench, MessageCircle, Smartphone } from 'lucide-react';
+import { ArrowRight, CalendarDays, Users, Wallet, Handshake, LayoutGrid, Wrench, MessageCircle } from 'lucide-react';
 import SEO from '@/components/SEO';
 import EditorialHeader from '@/components/home/editorial/EditorialHeader';
 import Footer from '@/components/Footer';
@@ -10,10 +10,13 @@ import EditorialCarousels from '@/components/home/editorial/EditorialCarousels';
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '@/components/ui/accordion';
-import coupleParcAsset from '@/assets/home/couple-parc.jpg.asset.json';
-import dashboardBudgetAsset from '@/assets/dashboard-budget.jpg.asset.json';
-import dashboardSeatingAsset from '@/assets/dashboard-plan-de-table.jpg.asset.json';
-import dashboardPlanningAsset from '@/assets/dashboard-planning.jpg.asset.json';
+import { Button } from '@/components/ui/button';
+import { getHomepageLanguage } from '@/lib/homepageLanguage';
+import demoVideoAsset from '@/assets/home/mariable-EN-demo-9x16.mp4.asset.json';
+import phoneShareAsset from '@/assets/home/mariable-pro-phone-share.png.asset.json';
+import dashboardBudgetAsset from '@/assets/home/mariable-pro-budget.png.asset.json';
+import dashboardSeatingAsset from '@/assets/home/mariable-pro-seating.png.asset.json';
+import dashboardPlanningAsset from '@/assets/home/mariable-pro-checklist.png.asset.json';
 
 // Nouvelle page d'accueil (brief "qui dit quoi") : hub de marque, une langue par version, pas de prix chiffré.
 const HERO_VIDEO_URL = 'https://bgidfcqktsttzlwlumtz.supabase.co/storage/v1/object/public/background-videos/freepik__wideangle-shot-a-joyful-couple-dances-at-their-wed__74093%20(1).mp4';
@@ -27,8 +30,9 @@ const COPY = {
     heroTitle: "L'art d'organiser un mariage, en toute simplicité.",
     heroTagline: '\n',
     heroSubtitle: 'La solution pensée pour les exigences des professionnels, ouvert aux couples bien organisés.',
-    proDoor: 'Je suis professionnel',
-    coupleDoor: "J'organise mon mariage",
+    discover: 'Découvrir',
+    proDoor: 'Je suis un wedding planner',
+    coupleDoor: 'Je suis un couple',
     venueLink: 'Vous coordonnez des mariages dans un lieu ou une agence ?',
     solutionEyebrow: "Bien plus qu'une plateforme",
     solutionTitle: 'Un beau mariage commence par une belle organisation.',
@@ -44,7 +48,7 @@ const COPY = {
     solutionHeading: 'Une seule plateforme, des préparatifs au jour J',
     solutionIntro: "Conçue avec des wedding planners, pour les wedding planners et les couples bien organisés. Tout le mariage se gère de A à Z au même endroit : rétroplanning, budget, invités, plan de table, prestataires.",
     dashboardAlt: "Aperçu de l'espace Mariable",
-    screens: ['Budget & acomptes', 'Plan de table', 'Déroulé du jour J'],
+    screens: ['Budget & acomptes', 'Plan de table', 'Checklist & rétroplanning'],
     phoneTitle: 'Jour J · en direct',
     phoneItems: [['14:30', 'Cérémonie'], ['16:00', "Vin d'honneur"], ['19:30', 'Dîner']],
     highlights: [
@@ -92,8 +96,9 @@ const COPY = {
     heroTitle: 'The art of wedding planning, made simple.',
     heroTagline: 'Elevate your planning.',
     heroSubtitle: 'The collaborative workspace built for professional standards, open to well-organised couples.',
-    proDoor: "I'm a wedding professional",
-    coupleDoor: "I'm planning my wedding",
+    discover: 'Discover',
+    proDoor: "I'm a wedding planner",
+    coupleDoor: "I'm a couple",
     venueLink: 'Do you coordinate weddings at a venue or agency?',
     solutionEyebrow: 'Much more than a platform',
     solutionTitle: 'Beautiful weddings start with great planning.',
@@ -105,11 +110,11 @@ const COPY = {
       ['Manage guests', 'Guest list, online RSVP, dietary needs and seating plan.'],
       ['Collaborate', 'One wedding shared live between the couple and their team of pros.'],
     ],
-    solutionEyebrowShort: 'One platform, from planning to the big day',
-    solutionHeading: 'Much more than a Google Drive: the professional wedding app.',
+    solutionEyebrowShort: 'THE PROFESSIONAL WEDDING APP.',
+    solutionHeading: 'One platform, from planning to the big day',
     solutionIntro: 'Built with wedding planners, for wedding planners and well-organised couples. Manage the whole wedding from A to Z in one place: timeline, budget, guests, seating plan, vendors.',
     dashboardAlt: 'Preview of the Mariable workspace',
-    screens: ['Budget & deposits', 'Seating plan', 'Day-of run of show'],
+    screens: ['Budget & deposits', 'Seating plan', 'Checklist & planning'],
     phoneTitle: 'Wedding day · live',
     phoneItems: [['14:30', 'Ceremony'], ['16:00', 'Cocktail hour'], ['19:30', 'Dinner']],
     highlights: [
@@ -119,19 +124,19 @@ const COPY = {
     highlightsCta: 'See all features',
     dayEyebrow: 'The wedding day',
     dayTitle: 'One run of show, shared in one link.',
-    dayText: 'The minute-by-minute schedule on every vendor’s and loved one’s phone, always up to date.',
+    dayText: 'The minute-by-minute schedule on your phone and your vendors’ phones, with important documents and everyone’s contact details in one place.',
     dayCta: 'Discover the day-of cockpit',
     whyTitle: 'Why Mariable?',
     why: [
-      ['Intuitive', 'Ready to use straight away, on phone, tablet and computer. Nothing for your vendors to install.'],
-      ['Efficient with AI', 'Enter information once, up to date everywhere. AI drafts, you stay in control.'],
-      ['Affordable', 'Pricing that beats the market: free for couples, a pro plan that pays for itself from the first wedding.'],
+      ['Intuitive', 'Ready to use straight away, on phone, tablet and computer, with no download.'],
+      ['Efficient with AI', 'Enter information once, up to date everywhere.'],
+      ['Affordable', 'Pricing that beats the market.'],
     ],
     whyProCta: 'See pro plans',
     whyCoupleCta: 'See the couples space',
-    guideEyebrow: 'The Mariable Guide',
-    guideTitle: "Meet Mariable's finest wedding planners.",
-    guideText: 'Mariable is not just tools: it is also a selection of agencies to orchestrate your wedding, in full, in part or just on the day.',
+    guideEyebrow: 'MEET THE FINEST WEDDING PLANNERS SELECTED BY MARIABLE',
+    guideTitle: 'The wedding planner guide',
+    guideText: '',
     guideCta: 'See the full Guide',
     guideJoin: 'List my agency',
     testimonialsEyebrow: 'What they say',
@@ -155,7 +160,7 @@ const COPY = {
 
 type HomeCopy = typeof COPY.fr;
 
-// Aperçu produit animé : 3 écrans en fondu + téléphone « jour J » flottant (inspiré de la vidéo démo)
+// Aperçu produit animé avec les trois captures fournies.
 const ProductShowcase: React.FC<{ copy: HomeCopy }> = ({ copy }) => {
   const screens = [dashboardBudgetAsset.url, dashboardSeatingAsset.url, dashboardPlanningAsset.url];
   const [activeScreen, setActiveScreen] = useState(0);
@@ -166,33 +171,17 @@ const ProductShowcase: React.FC<{ copy: HomeCopy }> = ({ copy }) => {
   }, [screens.length]);
 
   return (
-    <div className="relative pb-10 pr-6 md:pr-12">
-      <div className="overflow-hidden border border-editorial-noir/10 bg-background shadow-2xl">
-        <div className="flex items-center gap-1.5 border-b border-editorial-noir/10 px-4 py-2.5">
-          {[0, 1, 2].map((dot) => <span key={dot} className="h-2 w-2 rounded-full bg-editorial-noir/15" />)}
-          <span className="ml-3 text-[11px] uppercase tracking-[0.2em] text-editorial-noir/50">{copy.screens[activeScreen]}</span>
-        </div>
-        <div className="relative aspect-[4/3]">
-          {screens.map((src, index) => (
-            <img key={src} src={src} alt={`${copy.dashboardAlt} : ${copy.screens[index]}`} loading="lazy" className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-1000 ${index === activeScreen ? 'opacity-100' : 'opacity-0'}`} />
-          ))}
-        </div>
-      </div>
-      <div className="absolute bottom-0 right-0 w-36 border-[6px] border-editorial-noir bg-background p-3 shadow-2xl md:w-44" aria-hidden="true">
-        <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-editorial-olive"><Smartphone className="h-3 w-3" />{copy.phoneTitle}</p>
-        <ul className="mt-2 space-y-2">
-          {copy.phoneItems.map(([time, label], index) => (
-            <li key={time} className="flex items-center gap-2 border-b border-editorial-noir/10 pb-1.5 text-[11px]">
-              <span className={`h-2 w-2 rounded-full ${index === 0 ? 'bg-editorial-olive' : 'border border-editorial-olive'}`} />
-              <span className="font-medium text-editorial-olive">{time}</span>
-              <span className="truncate">{label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="mt-4 flex justify-center gap-2">
+    <div className="min-w-0">
+      <div className="relative aspect-[4/3]">
         {screens.map((src, index) => (
-          <button key={src} type="button" onClick={() => setActiveScreen(index)} aria-label={copy.screens[index]} className={`h-1.5 transition-all ${index === activeScreen ? 'w-8 bg-editorial-olive' : 'w-4 bg-editorial-noir/20'}`} />
+          <img key={src} src={src} alt={`${copy.dashboardAlt} : ${copy.screens[index]}`} loading="lazy" className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 motion-reduce:transition-none ${index === activeScreen ? 'opacity-100' : 'opacity-0'}`} />
+        ))}
+      </div>
+      <div className="mt-5 flex flex-wrap justify-center gap-2" role="group" aria-label={copy.dashboardAlt}>
+        {screens.map((src, index) => (
+          <Button key={src} variant="ghost" type="button" onClick={() => setActiveScreen(index)} aria-pressed={index === activeScreen} className={`min-h-11 h-auto whitespace-normal border-b px-3 py-2 text-xs ${index === activeScreen ? 'border-editorial-olive text-editorial-olive' : 'border-transparent text-editorial-noir/60'}`}>
+            {copy.screens[index]}
+          </Button>
         ))}
       </div>
     </div>
@@ -205,27 +194,39 @@ const HomepageRefonte: React.FC = () => {
   const copy = i18n.language?.startsWith('en') ? COPY.en : COPY.fr;
 
   useEffect(() => {
+    let savedLanguage: string | null = null;
+    try { savedLanguage = window.localStorage.getItem('mariable_homepage_lang'); } catch { /* private mode */ }
+    const language = getHomepageLanguage(savedLanguage, new URLSearchParams(window.location.search).get('lang'));
+    void i18n.changeLanguage(language);
     window.scrollTo(0, 0);
-  }, []);
+  }, [i18n]);
 
   return (
     <SelectionLockProvider>
       <SEO title={copy.seoTitle} description={copy.seoDescription} canonical="/homepage" />
       <div className="min-h-screen bg-editorial-beige text-editorial-noir">
-        <EditorialHeader transparent />
+        <EditorialHeader transparent languagePreferenceKey="mariable_homepage_lang" />
         <main>
           {/* 1. Entrée */}
-          <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden">
+          <section className="relative flex min-h-[92svh] items-center justify-center overflow-hidden">
             <video src={HERO_VIDEO_URL} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" aria-hidden="true" />
             <div className="absolute inset-0 bg-editorial-noir/45" aria-hidden="true" />
             <div className="relative z-10 mx-auto max-w-3xl px-6 text-center text-primary-foreground">
               <h1 className="font-serif text-4xl leading-tight md:text-6xl">{copy.heroTitle}</h1>
               <p className="mt-5 font-serif text-xl italic md:text-2xl">{copy.heroTagline}</p>
-              <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-                <Link to="/pro-solutions" className="inline-flex min-h-12 items-center justify-center bg-editorial-olive px-7 text-sm uppercase tracking-[0.15em] text-primary-foreground hover:opacity-90">{copy.proDoor}</Link>
-                <Link to="/organiser-mon-mariage" className="inline-flex min-h-12 items-center justify-center border border-primary-foreground px-7 text-sm uppercase tracking-[0.15em] hover:bg-primary-foreground/10">{copy.coupleDoor}</Link>
-              </div>
-              <Link to="/pro-solutions" className="mt-6 inline-block text-sm underline underline-offset-4 opacity-90 hover:opacity-100">{copy.venueLink}</Link>
+              <Button type="button" className="mt-9 min-h-12 bg-editorial-olive px-8 text-sm uppercase tracking-widest text-primary-foreground hover:bg-editorial-olive/90" onClick={() => document.getElementById('discover')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>
+                {copy.discover}<ArrowRight aria-hidden="true" />
+              </Button>
+            </div>
+          </section>
+
+          <section id="discover" aria-label={copy.discover} className="scroll-mt-20 bg-background">
+            <div className="container mx-auto grid px-4 py-10 md:grid-cols-2 md:px-8 md:py-14">
+              {[[copy.proDoor, '/pro-solutions'], [copy.coupleDoor, '/organiser-mon-mariage']].map(([label, destination], index) => (
+                <Button key={destination} asChild variant="ghost" className="group h-auto min-h-24 justify-between gap-6 whitespace-normal border-b border-editorial-noir/15 px-4 py-6 text-left hover:bg-editorial-beige md:border-b-0 md:px-8 md:first:border-r">
+                  <Link to={destination}><span className="text-xs text-editorial-olive">0{index + 1}</span><h2 className="flex-1 font-serif text-2xl md:text-3xl">{label}</h2><ArrowRight aria-hidden="true" /></Link>
+                </Button>
+              ))}
             </div>
           </section>
 
@@ -241,37 +242,33 @@ const HomepageRefonte: React.FC = () => {
                   <span key={tool} className="inline-flex items-center gap-2 text-sm"><Icon className="h-4 w-4" strokeWidth={1.4} aria-hidden="true" />{t(`preparation.tools.${tool}.title`)}</span>
                 ))}
               </div>
-              <div className="mt-8 space-y-6">
-                {copy.highlights.map(([title, text]) => (
-                  <article key={title} className="border-t border-editorial-noir/20 pt-4">
-                    <h3 className="font-serif text-xl">{title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-editorial-noir/70">{text}</p>
-                  </article>
-                ))}
-              </div>
               <Link to="/pro-solutions#fonctionnalites" className="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-editorial-noir py-2 text-sm uppercase tracking-[0.15em] hover:text-editorial-olive">
                 {copy.highlightsCta}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
               </Link>
             </div>
           </section>
 
-          {/* 3. Jour J, version courte (détails sur /pro-solutions) */}
-          <section className="relative overflow-hidden">
-            <img src={coupleParcAsset.url} alt={copy.solutionAlt} loading="lazy" className="h-[70svh] min-h-[420px] w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-editorial-noir/80 via-editorial-noir/20 to-transparent" aria-hidden="true" />
-            <div className="absolute inset-x-0 bottom-0 mx-auto max-w-3xl p-6 text-primary-foreground md:p-12">
-              <p className="text-xs uppercase tracking-[0.3em] opacity-80">{copy.dayEyebrow}</p>
-              <p className="mt-3 font-serif text-3xl leading-tight md:text-5xl">{copy.solutionTitle}</p>
-              <h2 className="mt-4 font-serif text-xl italic md:text-2xl">{copy.dayTitle}</h2>
-              <p className="mt-2 max-w-xl opacity-90">{copy.dayText}</p>
-              <Link to="/pro-solutions#demo" className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-primary-foreground py-2 text-sm uppercase tracking-[0.15em]">
-                {copy.dayCta}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
-              </Link>
+          {/* Feature : démonstration fournie, format vertical complet */}
+          <section className="bg-background py-16 md:py-24">
+            <div className="container mx-auto grid items-center gap-12 px-4 md:px-8 lg:grid-cols-[1fr_0.9fr]">
+              <div className="max-w-xl">
+                <p className="text-xs uppercase tracking-widest text-editorial-olive">{copy.solutionEyebrowShort}</p>
+                <h2 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">{copy.solutionTitle}</h2>
+                <p className="mt-5 leading-relaxed text-editorial-noir/75">{copy.solutionText}</p>
+                <div className="mt-10 grid grid-cols-[100px_1fr] items-center gap-5 sm:grid-cols-[140px_1fr]">
+                  <img src={phoneShareAsset.url} alt={copy.phoneTitle} loading="lazy" className="h-auto w-full object-contain" />
+                  <div><h3 className="font-serif text-xl">{copy.dayTitle}</h3><p className="mt-3 text-sm leading-relaxed text-editorial-noir/75">{copy.dayText}</p></div>
+                </div>
+                <Button asChild variant="link" className="mt-6 h-auto min-h-11 whitespace-normal px-0 text-editorial-olive">
+                  <Link to="/pro-solutions#demo">{copy.dayCta}<ArrowRight aria-hidden="true" /></Link>
+                </Button>
+              </div>
+              <video src={demoVideoAsset.url} aria-label={i18n.language?.startsWith('en') ? 'Mariable feature demonstration' : 'Démonstration des fonctionnalités Mariable'} autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} muted loop controls playsInline preload="metadata" className="mx-auto aspect-[9/16] w-full max-w-[360px] border border-editorial-noir/15 bg-editorial-beige object-contain" />
             </div>
           </section>
 
           {/* 4. Pourquoi Mariable */}
-          <section className="bg-background py-20 md:py-28">
+          <section className="bg-editorial-beige py-20 md:py-28">
             <div className="container mx-auto px-4 md:px-8">
               <h2 className="text-center font-serif text-3xl md:text-5xl">{copy.whyTitle}</h2>
               <div className="mt-12 grid gap-8 md:grid-cols-3">

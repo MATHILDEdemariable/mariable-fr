@@ -9,9 +9,10 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import ProPricingPlans from "@/components/pro/ProPricingPlans";
-import dashboardBudgetShot from "@/assets/dashboard-budget.jpg.asset.json";
-import dashboardSeatingShot from "@/assets/dashboard-plan-de-table.jpg.asset.json";
-import dashboardPlanningShot from "@/assets/dashboard-planning.jpg.asset.json";
+import dashboardBudgetShot from "@/assets/home/mariable-pro-budget.png.asset.json";
+import dashboardSeatingShot from "@/assets/home/mariable-pro-seating.png.asset.json";
+import dashboardPlanningShot from "@/assets/home/mariable-pro-checklist.png.asset.json";
+import proDashboardShot from "@/assets/home/mariable-pro-hero-dashboard-phone.png.asset.json";
 import heroPlannerPhoto from "@/assets/editorial/wedding-planner-chateau.png.asset.json";
 
 
@@ -353,14 +354,17 @@ const LogicielWeddingPlanner = () => {
           <div className="mx-auto max-w-5xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-editorial-olive">{isEnglish ? "In detail" : "En détail"}</p>
             <h2 id="fonctionnalites-title" className="mt-3 text-3xl md:text-4xl">{isEnglish ? "Everything you need, from the first meeting to the last dance" : "Tout ce qu'il vous faut, du premier rendez-vous au dernier slow"}</h2>
+            <figure className="mx-auto mt-10 max-w-3xl">
+              <img src={proDashboardShot.url} alt={isEnglish ? "Mariable Pro: multiple weddings and a shared mobile run of show" : "Mariable Pro : plusieurs mariages et déroulé partagé sur mobile"} loading="lazy" className="h-auto w-full object-contain" />
+            </figure>
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
                 [dashboardBudgetShot.url, isEnglish ? "Budget & deposits" : "Budget & acomptes"],
                 [dashboardSeatingShot.url, isEnglish ? "Seating plan" : "Plan de table"],
-                [dashboardPlanningShot.url, isEnglish ? "Day-of run of show" : "Déroulé du jour J"],
+                [dashboardPlanningShot.url, isEnglish ? "Checklist & planning" : "Checklist & rétroplanning"],
               ].map(([src, label]) => (
                 <figure key={label} className="border border-editorial-noir/10 bg-background p-2 shadow-sm">
-                  <img src={src} alt={isEnglish ? `Mariable preview: ${label}` : `Aperçu Mariable : ${label}`} loading="lazy" className="aspect-[4/3] w-full object-cover object-top" />
+                  <img src={src} alt={isEnglish ? `Mariable preview: ${label}` : `Aperçu Mariable : ${label}`} loading="lazy" className="aspect-[4/3] w-full object-contain" />
                   <figcaption className="px-1 pt-2 text-xs uppercase tracking-widest text-editorial-noir/60">{label}</figcaption>
                 </figure>
               ))}
