@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, CalendarDays, Users, Wallet, Handshake, LayoutGrid, Wrench, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import SEO from '@/components/SEO';
 import EditorialHeader from '@/components/home/editorial/EditorialHeader';
 import Footer from '@/components/Footer';
@@ -14,14 +14,10 @@ import { Button } from '@/components/ui/button';
 import { getHomepageLanguage } from '@/lib/homepageLanguage';
 import demoVideoAsset from '@/assets/home/mariable-EN-demo-9x16.mp4.asset.json';
 import phoneShareAsset from '@/assets/home/mariable-pro-phone-share.png.asset.json';
-import dashboardBudgetAsset from '@/assets/home/mariable-pro-budget.png.asset.json';
-import dashboardSeatingAsset from '@/assets/home/mariable-pro-seating.png.asset.json';
-import dashboardPlanningAsset from '@/assets/home/mariable-pro-checklist.png.asset.json';
 
 // Nouvelle page d'accueil (brief "qui dit quoi") : hub de marque, une langue par version, pas de prix chiffré.
 const HERO_VIDEO_URL = 'https://bgidfcqktsttzlwlumtz.supabase.co/storage/v1/object/public/background-videos/freepik__wideangle-shot-a-joyful-couple-dances-at-their-wed__74093%20(1).mp4';
 
-const PREP_TOOLS = [['planning', CalendarDays], ['budget', Wallet], ['guests', Users], ['seating', LayoutGrid], ['vendors', Handshake], ['practical', Wrench]] as const;
 
 const COPY = {
   fr: {
@@ -75,6 +71,7 @@ const COPY = {
     guideJoin: 'Référencer mon agence',
     testimonialsEyebrow: 'Ils en parlent',
     testimonialsTitle: 'Plus de 2 000 utilisateurs',
+    testimonialsNote: 'Exemples de témoignages fictifs — à remplacer par des avis vérifiés.',
     testimonials: [
       ['« Je collabore avec mes mariés en français comme en anglais, sur le même espace. Fini les fichiers en double, c’est génial. »', 'Wedding planner, mariages internationaux'],
       ['« Nos 140 invités ont répondu en ligne et on a fait le plan de table en une soirée. Hyper simple, vraiment cool. »', 'Un couple marié en 2026'],
@@ -141,6 +138,7 @@ const COPY = {
     guideJoin: 'List my agency',
     testimonialsEyebrow: 'What they say',
     testimonialsTitle: 'Over 2,000 users',
+    testimonialsNote: 'Fictional testimonial examples — to be replaced with verified reviews.',
     testimonials: [
       ['“I work with my couples in French and in English, in the same space. No more duplicate files, it’s brilliant.”', 'Wedding planner, international weddings'],
       ['“Our 140 guests replied online and we did the seating plan in one evening. Super simple, really cool.”', 'A couple married in 2026'],
@@ -158,39 +156,8 @@ const COPY = {
   },
 };
 
-type HomeCopy = typeof COPY.fr;
-
-// Aperçu produit animé avec les trois captures fournies.
-const ProductShowcase: React.FC<{ copy: HomeCopy }> = ({ copy }) => {
-  const screens = [dashboardBudgetAsset.url, dashboardSeatingAsset.url, dashboardPlanningAsset.url];
-  const [activeScreen, setActiveScreen] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => setActiveScreen((index) => (index + 1) % screens.length), 3500);
-    return () => window.clearInterval(timer);
-  }, [screens.length]);
-
-  return (
-    <div className="min-w-0">
-      <div className="relative aspect-[4/3]">
-        {screens.map((src, index) => (
-          <img key={src} src={src} alt={`${copy.dashboardAlt} : ${copy.screens[index]}`} loading="lazy" className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 motion-reduce:transition-none ${index === activeScreen ? 'opacity-100' : 'opacity-0'}`} />
-        ))}
-      </div>
-      <div className="mt-5 flex flex-wrap justify-center gap-2" role="group" aria-label={copy.dashboardAlt}>
-        {screens.map((src, index) => (
-          <Button key={src} variant="ghost" type="button" onClick={() => setActiveScreen(index)} aria-pressed={index === activeScreen} className={`min-h-11 h-auto whitespace-normal border-b px-3 py-2 text-xs ${index === activeScreen ? 'border-editorial-olive text-editorial-olive' : 'border-transparent text-editorial-noir/60'}`}>
-            {copy.screens[index]}
-          </Button>
-        ))}
-      </div>
-    </div>
-  );
-};
-
 const HomepageRefonte: React.FC = () => {
   const { i18n } = useTranslation();
-  const { t } = useTranslation('refonteJuillet');
   const copy = i18n.language?.startsWith('en') ? COPY.en : COPY.fr;
 
   useEffect(() => {
@@ -220,36 +187,8 @@ const HomepageRefonte: React.FC = () => {
             </div>
           </section>
 
-          <section id="discover" aria-label={copy.discover} className="scroll-mt-20 bg-background">
-            <div className="container mx-auto grid px-4 py-10 md:grid-cols-2 md:px-8 md:py-14">
-              {[[copy.proDoor, '/pro-solutions'], [copy.coupleDoor, '/organiser-mon-mariage']].map(([label, destination], index) => (
-                <Button key={destination} asChild variant="ghost" className="group h-auto min-h-24 justify-between gap-6 whitespace-normal border-b border-editorial-noir/15 px-4 py-6 text-left hover:bg-editorial-beige md:border-b-0 md:px-8 md:first:border-r">
-                  <Link to={destination}><span className="text-xs text-editorial-olive">0{index + 1}</span><h2 className="flex-1 font-serif text-2xl md:text-3xl">{label}</h2><ArrowRight aria-hidden="true" /></Link>
-                </Button>
-              ))}
-            </div>
-          </section>
-
-          {/* 2. Vue d'ensemble produit : écrans animés + appli jour J */}
-          <section className="container mx-auto grid items-center gap-12 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-            <ProductShowcase copy={copy} />
-            <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-editorial-noir/60">{copy.solutionEyebrowShort}</p>
-              <h2 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">{copy.solutionHeading}</h2>
-              <p className="mt-4 leading-relaxed text-editorial-noir/75">{copy.solutionIntro}</p>
-              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-editorial-olive">
-                {PREP_TOOLS.map(([tool, Icon]) => (
-                  <span key={tool} className="inline-flex items-center gap-2 text-sm"><Icon className="h-4 w-4" strokeWidth={1.4} aria-hidden="true" />{t(`preparation.tools.${tool}.title`)}</span>
-                ))}
-              </div>
-              <Link to="/pro-solutions#fonctionnalites" className="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-editorial-noir py-2 text-sm uppercase tracking-[0.15em] hover:text-editorial-olive">
-                {copy.highlightsCta}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-
           {/* Feature : démonstration fournie, format vertical complet */}
-          <section className="bg-background py-16 md:py-24">
+          <section id="discover" className="scroll-mt-20 bg-background py-16 md:py-24">
             <div className="container mx-auto grid items-center gap-12 px-4 md:px-8 lg:grid-cols-[1fr_0.9fr]">
               <div className="max-w-xl">
                 <p className="text-xs uppercase tracking-widest text-editorial-olive">{copy.solutionEyebrowShort}</p>
@@ -264,6 +203,16 @@ const HomepageRefonte: React.FC = () => {
                 </Button>
               </div>
               <video src={demoVideoAsset.url} aria-label={i18n.language?.startsWith('en') ? 'Mariable feature demonstration' : 'Démonstration des fonctionnalités Mariable'} autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} muted loop controls playsInline preload="metadata" className="mx-auto aspect-[9/16] w-full max-w-[360px] border border-editorial-noir/15 bg-editorial-beige object-contain" />
+            </div>
+          </section>
+
+          <section aria-label={copy.discover} className="scroll-mt-20 bg-background">
+            <div className="container mx-auto grid px-4 py-10 md:grid-cols-2 md:px-8 md:py-14">
+              {[[copy.proDoor, '/pro-solutions'], [copy.coupleDoor, '/organiser-mon-mariage']].map(([label, destination], index) => (
+                <Button key={destination} asChild variant="ghost" className="group h-auto min-h-24 justify-between gap-6 whitespace-normal border-b border-editorial-noir/15 px-4 py-6 text-left hover:bg-editorial-beige md:border-b-0 md:px-8 md:first:border-r">
+                  <Link to={destination}><span className="text-xs text-editorial-olive">0{index + 1}</span><h2 className="flex-1 font-serif text-2xl md:text-3xl">{label}</h2><ArrowRight aria-hidden="true" /></Link>
+                </Button>
+              ))}
             </div>
           </section>
 
@@ -295,26 +244,36 @@ const HomepageRefonte: React.FC = () => {
             <Link to="/register-gratuit?type=pro" className="text-sm underline underline-offset-4">{copy.guideJoin}</Link>
           </div>
 
-          {/* 6. Témoignages + support humain */}
-          <section className="bg-background py-20 md:py-28">
+          {/* 6. Témoignages : mise en page magazine, sans cartes */}
+          <section className="bg-editorial-noir py-20 text-editorial-beige md:py-28">
             <div className="container mx-auto px-4 md:px-8">
-              <p className="text-center text-xs uppercase tracking-[0.3em] text-editorial-noir/60">{copy.testimonialsEyebrow}</p>
-              <h2 className="mt-3 text-center font-serif text-3xl md:text-5xl">{copy.testimonialsTitle}</h2>
-              <div className="mt-12 grid gap-6 md:grid-cols-3">
-                {copy.testimonials.map(([quote, author]) => (
-                  <figure key={author} className="border border-editorial-noir/10 bg-editorial-beige p-6">
-                    <blockquote className="font-serif text-lg leading-relaxed">{quote}</blockquote>
-                    <figcaption className="mt-4 text-xs uppercase tracking-[0.15em] text-editorial-olive">{author}</figcaption>
+              <header className="border-b border-editorial-beige/25 pb-8 md:flex md:items-end md:justify-between md:gap-8">
+                <div>
+                  <p className="text-xs uppercase text-editorial-beige/70">{copy.testimonialsEyebrow}</p>
+                  <h2 className="mt-4 font-serif text-3xl md:text-5xl">{copy.testimonialsTitle}</h2>
+                </div>
+                <p className="mt-5 max-w-xs text-xs leading-relaxed text-editorial-beige/70">{copy.testimonialsNote}</p>
+              </header>
+              <div className="grid gap-12 py-12 md:grid-cols-2 md:gap-16 md:py-16">
+                {copy.testimonials.map(([quote, author], index) => (
+                  <figure key={author} className={index === 0 ? 'md:col-span-2 md:max-w-4xl' : 'border-t border-editorial-beige/25 pt-8'}>
+                    <blockquote className={`font-serif italic leading-relaxed ${index === 0 ? 'text-2xl md:text-4xl' : 'text-xl md:text-2xl'}`}>{quote}</blockquote>
+                    <figcaption className="mt-6 flex items-center gap-3 text-xs uppercase leading-relaxed text-editorial-beige/70">
+                      <span aria-hidden="true" className="h-px w-8 flex-none bg-editorial-beige/50" />{author}
+                    </figcaption>
                   </figure>
                 ))}
               </div>
-              <a href="https://wa.me/33760108189" target="_blank" rel="noopener noreferrer" className="mx-auto mt-10 flex max-w-2xl items-center gap-4 border border-editorial-olive/40 bg-editorial-beige p-5 hover:border-editorial-olive">
-                <span className="flex h-12 w-12 flex-none items-center justify-center bg-editorial-olive text-primary-foreground"><MessageCircle className="h-5 w-5" aria-hidden="true" /></span>
-                <span>
-                  <span className="block font-serif text-lg">{copy.supportTitle}</span>
-                  <span className="block text-sm text-editorial-noir/70">{copy.supportText}</span>
-                </span>
-              </a>
+              <Button asChild variant="ghost" className="h-auto w-full justify-start gap-5 whitespace-normal border-t border-editorial-beige/25 px-0 pt-8 text-left text-editorial-beige hover:bg-transparent hover:text-editorial-beige/80">
+                <a href="https://wa.me/33760108189" target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="h-6 w-6 flex-none" aria-hidden="true" />
+                  <span className="flex-1">
+                    <span className="block font-serif text-xl">{copy.supportTitle}</span>
+                    <span className="mt-2 block text-sm font-normal leading-relaxed text-editorial-beige/70">{copy.supportText}</span>
+                  </span>
+                  <ArrowRight className="h-5 w-5 flex-none" aria-hidden="true" />
+                </a>
+              </Button>
             </div>
           </section>
 

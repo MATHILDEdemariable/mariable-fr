@@ -132,3 +132,8 @@
 - [x] Captures fournies, vidéo verticale dans les fonctionnalités et image multi-mariages réservée aux pros
 - [x] Menu cinq rubriques, présentation éditoriale du guide et alternance des fonds
 - [x] Vérifier langues, parcours, médias et affichages mobile/ordinateur
+
+## Allègement Homepage — 6 décembre 2026
+- [x] Supprimer la section produit redondante et placer les deux parcours sous la vidéo démo
+- [x] Présenter les témoignages en style magazine sur fond noir, sans cartes
+- [x] Vérifier les deux parcours, FR/EN, vidéo et affichages 390/694/1280 px : aucun débordement ni erreur ; 2 tests de langue passent
