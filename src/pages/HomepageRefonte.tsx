@@ -1,13 +1,13 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, CalendarDays, Users, Wallet, Handshake } from 'lucide-react';
+import { ArrowRight, CalendarDays, Users, Wallet, Handshake, LayoutGrid, Wrench } from 'lucide-react';
 import SEO from '@/components/SEO';
 import EditorialHeader from '@/components/home/editorial/EditorialHeader';
 import Footer from '@/components/Footer';
 import { SelectionLockProvider } from '@/components/home/editorial/SelectionLockModal';
 import { JourJProductFocus } from '@/components/home/editorial/JourJHomeSections';
-import VendorPreviewWidget from '@/components/home/VendorPreviewWidget';
+import EditorialCarousels from '@/components/home/editorial/EditorialCarousels';
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '@/components/ui/accordion';
@@ -16,7 +16,7 @@ import coupleParcAsset from '@/assets/home/couple-parc.jpg.asset.json';
 // Nouvelle page d'accueil (brief "qui dit quoi") : hub de marque, une langue par version, pas de prix chiffré.
 const HERO_VIDEO_URL = 'https://bgidfcqktsttzlwlumtz.supabase.co/storage/v1/object/public/background-videos/freepik__wideangle-shot-a-joyful-couple-dances-at-their-wed__74093%20(1).mp4';
 
-const FEATURE_ICONS = [Wallet, CalendarDays, Users, Handshake];
+const PREP_TOOLS = [['planning', CalendarDays], ['budget', Wallet], ['guests', Users], ['seating', LayoutGrid], ['vendors', Handshake], ['practical', Wrench]] as const;
 
 const COPY = {
   fr: {
@@ -117,6 +117,7 @@ const COPY = {
 
 const HomepageRefonte: React.FC = () => {
   const { i18n } = useTranslation();
+  const { t } = useTranslation('refonteJuillet');
   const copy = i18n.language?.startsWith('en') ? COPY.en : COPY.fr;
 
   useEffect(() => {
@@ -145,27 +146,29 @@ const HomepageRefonte: React.FC = () => {
             </div>
           </section>
 
-          {/* 2. La solution */}
-          <section className="container mx-auto grid items-center gap-10 px-4 py-20 md:grid-cols-2 md:px-8 md:py-28">
-            <img src={coupleParcAsset.url} alt={copy.solutionAlt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+          {/* 2. La solution : grande image + fonctionnalités (comme la page d'accueil) */}
+          <section className="container mx-auto grid items-center gap-10 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+            <div className="relative">
+              <img src={coupleParcAsset.url} alt={copy.solutionAlt} loading="lazy" className="aspect-[4/5] w-full object-cover lg:aspect-[5/6]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-editorial-noir/70 via-editorial-noir/10 to-transparent" aria-hidden="true" />
+              <p className="absolute inset-x-0 bottom-0 p-6 font-serif text-3xl leading-tight text-primary-foreground md:p-10 md:text-5xl">{copy.solutionTitle}</p>
+            </div>
             <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-editorial-olive">{copy.solutionEyebrow}</p>
-              <h2 className="mt-4 font-serif text-3xl leading-tight md:text-5xl">{copy.solutionTitle}</h2>
-              <p className="mt-6 text-base leading-relaxed text-editorial-noir/75 md:text-lg">{copy.solutionText}</p>
-              <ul className="mt-8 space-y-5">
-                {copy.features.map(([title, text], index) => {
-                  const Icon = FEATURE_ICONS[index];
-                  return (
-                    <li key={title} className="flex gap-4 border-t border-editorial-noir/10 pt-5">
-                      <Icon className="mt-1 h-5 w-5 flex-none text-editorial-olive" strokeWidth={1.5} aria-hidden="true" />
-                      <div>
-                        <h3 className="font-serif text-xl">{title}</h3>
-                        <p className="mt-1 text-sm text-editorial-noir/70 md:text-base">{text}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+              <p className="text-xs uppercase tracking-[0.3em] text-editorial-olive">{t('preparation.eyebrow')}</p>
+              <h2 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">{t('preparation.title')}</h2>
+              <p className="mt-5 text-base leading-relaxed text-editorial-noir/75">{t('preparation.intro')}</p>
+              <div className="mt-8 grid gap-x-6 gap-y-6 sm:grid-cols-2">
+                {PREP_TOOLS.map(([tool, Icon]) => (
+                  <article key={tool} className="border-t border-editorial-noir/20 pt-4">
+                    <Icon className="h-5 w-5 text-editorial-olive" strokeWidth={1.4} aria-hidden="true" />
+                    <h3 className="mt-3 font-serif text-lg">{t(`preparation.tools.${tool}.title`)}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-editorial-noir/65">{t(`preparation.tools.${tool}.body`)}</p>
+                  </article>
+                ))}
+              </div>
+              <Link to="/register-gratuit" className="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-editorial-noir py-2 text-sm uppercase tracking-[0.15em] hover:text-editorial-olive">
+                {t('preparation.cta')}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
+              </Link>
             </div>
           </section>
 
@@ -191,23 +194,14 @@ const HomepageRefonte: React.FC = () => {
             </div>
           </section>
 
-          {/* 5. Le Guide des wedding planners */}
-          <section className="py-20 md:py-28">
-            <div className="container mx-auto px-4 md:px-8">
-              <div className="mx-auto max-w-3xl text-center">
-                <p className="text-xs uppercase tracking-[0.3em] text-editorial-olive">{copy.guideEyebrow}</p>
-                <h2 className="mt-4 font-serif text-3xl md:text-5xl">{copy.guideTitle}</h2>
-                <p className="mt-6 text-base leading-relaxed text-editorial-noir/75 md:text-lg">{copy.guideText}</p>
-              </div>
-              <div className="mt-12"><VendorPreviewWidget category="Coordination" /></div>
-              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8">
-                <Link to="/professionnelsmariable" className="inline-flex min-h-11 items-center gap-2 border-b border-editorial-noir py-2 text-sm uppercase tracking-[0.15em] hover:text-editorial-olive">
-                  {copy.guideCta}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
-                </Link>
-                <Link to="/register-gratuit?type=pro" className="text-sm underline underline-offset-4 hover:text-editorial-olive">{copy.guideJoin}</Link>
-              </div>
-            </div>
-          </section>
+          {/* 5. Sélection Mariable : même design que la page d'accueil, pré-filtrée wedding planners */}
+          <EditorialCarousels plannersOnly eyebrow={copy.guideEyebrow} title={copy.guideTitle} intro={copy.guideText} label="Wedding planners" />
+          <div className="flex flex-col items-center justify-center gap-4 bg-wedding-olive pb-12 text-primary-foreground sm:flex-row sm:gap-8">
+            <Link to="/professionnelsmariable" className="inline-flex min-h-11 items-center gap-2 border-b border-primary-foreground py-2 text-sm uppercase tracking-[0.15em]">
+              {copy.guideCta}<ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
+            </Link>
+            <Link to="/register-gratuit?type=pro" className="text-sm underline underline-offset-4">{copy.guideJoin}</Link>
+          </div>
 
           {/* 6. Témoignages mixtes */}
           <section className="bg-editorial-noir py-20 text-primary-foreground md:py-28">

@@ -1,4 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Play, X } from 'lucide-react';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import EditorialCarousels from '@/components/home/editorial/EditorialCarousels';
+import BlogCarouselEditorial from '@/components/home/editorial/BlogCarouselEditorial';
+import { SelectionLockProvider } from '@/components/home/editorial/SelectionLockModal';
+import coupleVideo from '@/assets/mariable-couple-9x16-voix.mp4.asset.json';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from '@/components/SEO';
@@ -15,6 +21,8 @@ const COPY = {
     title: 'Tout votre mariage au même endroit.',
     subtitle: 'Du premier tableau de budget au jour J, organisez-vous comme des pros, à deux.',
     cta: 'Créer mon espace gratuit',
+    demoCta: 'Voir la vidéo démo (FR)',
+    closeVideo: 'Fermer la vidéo',
     imageAlt: 'Couple préparant son mariage dans un jardin',
     stepsTitle: 'Ce que vous allez vivre',
     steps: [
@@ -35,6 +43,8 @@ const COPY = {
     title: 'Your whole wedding in one place.',
     subtitle: 'From the first budget sheet to the big day, plan like pros, together.',
     cta: 'Create my free space',
+    demoCta: 'Watch the demo video (FR)',
+    closeVideo: 'Close video',
     imageAlt: 'Couple planning their wedding in a garden',
     stepsTitle: 'What you will experience',
     steps: [
@@ -54,6 +64,8 @@ const OrganiserMonMariage: React.FC = () => {
   const { i18n } = useTranslation();
   const copy = i18n.language?.startsWith('en') ? COPY.en : COPY.fr;
 
+  const [isDemoOpen, setIsDemoOpen] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -63,6 +75,7 @@ const OrganiserMonMariage: React.FC = () => {
   );
 
   return (
+    <SelectionLockProvider>
     <div className="min-h-screen bg-editorial-beige text-editorial-noir">
       <SEO title={copy.seoTitle} description={copy.seoDescription} canonical="/organiser-mon-mariage" />
       <EditorialHeader />
@@ -72,7 +85,12 @@ const OrganiserMonMariage: React.FC = () => {
             <p className="text-xs uppercase tracking-[0.3em] text-editorial-olive">{copy.eyebrow}</p>
             <h1 className="mt-4 font-serif text-4xl leading-tight md:text-6xl">{copy.title}</h1>
             <p className="mt-6 text-base text-editorial-noir/75 md:text-lg">{copy.subtitle}</p>
-            <div className="mt-8">{ctaLink}</div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              {ctaLink}
+              <button type="button" onClick={() => setIsDemoOpen(true)} className="inline-flex min-h-12 items-center justify-center gap-2 border border-editorial-noir px-7 text-sm uppercase tracking-[0.15em] hover:bg-editorial-noir/5">
+                <Play className="h-4 w-4" aria-hidden="true" />{copy.demoCta}
+              </button>
+            </div>
           </div>
           <img src={coupleJardinAsset.url} alt={copy.imageAlt} className="aspect-[4/5] w-full object-cover" />
         </section>
@@ -103,9 +121,24 @@ const OrganiserMonMariage: React.FC = () => {
             <div className="mt-6">{ctaLink}</div>
           </article>
         </section>
+
+        {/* Sélection Mariable + Conseils & contenus (mêmes blocs que la page d'accueil) */}
+        <EditorialCarousels />
+        <BlogCarouselEditorial />
       </main>
       <Footer />
+
+      <Dialog open={isDemoOpen} onOpenChange={setIsDemoOpen}>
+        <DialogContent className="max-w-[min(90vw,420px)] border-0 bg-transparent p-0 shadow-none [&>button]:hidden">
+          <DialogTitle className="sr-only">{copy.demoCta}</DialogTitle>
+          <button type="button" aria-label={copy.closeVideo} onClick={() => setIsDemoOpen(false)} className="absolute -top-10 right-0 text-primary-foreground">
+            <X className="h-7 w-7" />
+          </button>
+          {isDemoOpen && <video src={coupleVideo.url} controls autoPlay playsInline className="aspect-[9/16] max-h-[85vh] w-full bg-foreground object-contain" />}
+        </DialogContent>
+      </Dialog>
     </div>
+    </SelectionLockProvider>
   );
 };
 

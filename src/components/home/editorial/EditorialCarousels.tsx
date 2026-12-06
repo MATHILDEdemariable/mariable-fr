@@ -22,12 +22,12 @@ const CAROUSEL_CATEGORIES: { key: string; label: string; category?: string; regi
   { key: 'categorie', label: 'Par catégorie' },
 ];
 
-async function fetchVendorsByCategory(category: 'Lieu de réception' | 'Traiteur' | 'Photographe', limit: number): Promise<VendorCard[]> {
+async function fetchVendorsByCategory(category: 'Lieu de réception' | 'Traiteur' | 'Photographe' | 'Coordination', limit: number): Promise<VendorCard[]> {
   const { data, error } = await supabase
     .from('prestataires_rows')
     .select('id, nom, ville, regions, categorie, slug, description, partner, featured, prestataires_photos_preprod(url, principale, is_cover, ordre)')
     .eq('visible', true)
-    .eq('categorie', category)
+    .eq('categorie', category as any)
     .limit(24);
 
   if (error) {
@@ -169,18 +169,23 @@ const Carousel: React.FC<{ label: string; items: VendorCard[]; loading: boolean 
   );
 };
 
-const EditorialCarousels: React.FC = () => {
+// plannersOnly : même design, pré-filtré sur les wedding planners (catégorie Coordination) pour /homepage
+const EditorialCarousels: React.FC<{ plannersOnly?: boolean; eyebrow?: string; title?: string; intro?: string; label?: string }> = ({ plannersOnly, eyebrow, title, intro, label }) => {
   const { t } = useTranslation('refonteJuillet');
-  const region = useQuery({ queryKey: ['editorial-vendors', 'mixed'], queryFn: fetchMixedSelection, staleTime: 5 * 60 * 1000 });
+  const region = useQuery({
+    queryKey: ['editorial-vendors', plannersOnly ? 'planners' : 'mixed'],
+    queryFn: plannersOnly ? () => fetchVendorsByCategory('Coordination', 12) : fetchMixedSelection,
+    staleTime: 5 * 60 * 1000,
+  });
 
   return (
     <section className="bg-wedding-olive pt-16 pb-8">
       <header className="container mx-auto mb-12 max-w-4xl px-4 text-center text-primary-foreground md:px-8">
-        <p className="mb-3 text-xs uppercase tracking-[0.3em] text-primary-foreground/70">{t('carousels.eyebrow')}</p>
-        <h2 className="font-serif text-3xl leading-tight md:text-5xl">{t('carousels.title')}</h2>
-        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-primary-foreground/75 md:text-base">{t('carousels.intro')}</p>
+        <p className="mb-3 text-xs uppercase tracking-[0.3em] text-primary-foreground/70">{eyebrow ?? t('carousels.eyebrow')}</p>
+        <h2 className="font-serif text-3xl leading-tight md:text-5xl">{title ?? t('carousels.title')}</h2>
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-primary-foreground/75 md:text-base">{intro ?? t('carousels.intro')}</p>
       </header>
-      <Carousel label={t('carousels.label')} items={region.data ?? []} loading={region.isLoading} />
+      <Carousel label={label ?? t('carousels.label')} items={region.data ?? []} loading={region.isLoading} />
     </section>
   );
 };
