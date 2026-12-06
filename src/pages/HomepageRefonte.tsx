@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { getHomepageLanguage } from '@/lib/homepageLanguage';
 import demoVideoAsset from '@/assets/home/mariable-EN-demo-9x16.mp4.asset.json';
 import phoneShareAsset from '@/assets/home/mariable-pro-phone-share.png.asset.json';
+import whyPhotoAsset from '@/assets/home/couple-jardin.png.asset.json';
 
 // Nouvelle page d'accueil (brief "qui dit quoi") : hub de marque, une langue par version, pas de prix chiffré.
 const HERO_VIDEO_URL = 'https://bgidfcqktsttzlwlumtz.supabase.co/storage/v1/object/public/background-videos/freepik__wideangle-shot-a-joyful-couple-dances-at-their-wed__74093%20(1).mp4';
@@ -211,7 +212,7 @@ const HomepageRefonte: React.FC = () => {
                   <div><h3 className="font-serif text-xl">{copy.dayTitle}</h3><p className="mt-3 text-sm leading-relaxed text-editorial-noir/75">{copy.dayText}</p></div>
                 </div>
                 <Button asChild variant="link" className="mt-6 h-auto min-h-11 whitespace-normal px-0 text-editorial-olive">
-                  <Link to="/pro-solutions#demo">{copy.dayCta}<ArrowRight aria-hidden="true" /></Link>
+                  <Link to="/register-gratuit">{copy.dayCta}<ArrowRight aria-hidden="true" /></Link>
                 </Button>
               </div>
               <video src={demoVideoAsset.url} aria-label={i18n.language?.startsWith('en') ? 'Mariable feature demonstration' : 'Démonstration des fonctionnalités Mariable'} autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} muted loop controls playsInline preload="metadata" className="mx-auto aspect-[9/16] w-full max-w-[360px] border border-editorial-noir/15 bg-editorial-beige object-contain" />
@@ -230,19 +231,22 @@ const HomepageRefonte: React.FC = () => {
 
           {/* 4. Pourquoi Mariable */}
           <section className="bg-editorial-beige py-20 md:py-28">
-            <div className="container mx-auto px-4 md:px-8">
-              <h2 className="text-center font-serif text-3xl md:text-5xl">{copy.whyTitle}</h2>
-              <div className="mt-12 grid gap-8 md:grid-cols-3">
-                {copy.why.map(([title, text]) => (
-                  <article key={title} className="border-t border-editorial-olive pt-6">
-                    <h3 className="font-serif text-2xl">{title}</h3>
-                    <p className="mt-3 text-editorial-noir/75">{text}</p>
-                  </article>
-                ))}
-              </div>
-              <div className="mt-12 flex flex-col items-stretch justify-center gap-3 sm:flex-row">
-                <Link to="/pro-solutions" className="inline-flex min-h-12 items-center justify-center bg-editorial-olive px-7 text-sm uppercase tracking-[0.15em] text-primary-foreground hover:opacity-90">{copy.whyProCta}</Link>
-                <Link to="/organiser-mon-mariage" className="inline-flex min-h-12 items-center justify-center border border-editorial-noir px-7 text-sm uppercase tracking-[0.15em] hover:bg-editorial-noir/5">{copy.whyCoupleCta}</Link>
+            <div className="container mx-auto grid items-center gap-10 px-4 md:grid-cols-2 md:gap-16 md:px-8">
+              <img src={whyPhotoAsset.url} alt={i18n.language?.startsWith('en') ? 'Newlywed couple in a garden' : 'Jeunes mariés dans un jardin'} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+              <div>
+                <h2 className="font-serif text-3xl md:text-5xl">{copy.whyTitle}</h2>
+                <div className="mt-10 space-y-6">
+                  {copy.why.map(([title, text]) => (
+                    <article key={title} className="border-t border-editorial-olive pt-5">
+                      <h3 className="font-serif text-2xl">{title}</h3>
+                      <p className="mt-2 text-editorial-noir/75">{text}</p>
+                    </article>
+                  ))}
+                </div>
+                <div className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row">
+                  <Link to="/pro-solutions" className="inline-flex min-h-12 items-center justify-center bg-editorial-olive px-7 text-sm uppercase tracking-[0.15em] text-primary-foreground hover:opacity-90">{copy.whyProCta}</Link>
+                  <Link to="/organiser-mon-mariage" className="inline-flex min-h-12 items-center justify-center border border-editorial-noir px-7 text-sm uppercase tracking-[0.15em] hover:bg-editorial-noir/5">{copy.whyCoupleCta}</Link>
+                </div>
               </div>
             </div>
           </section>

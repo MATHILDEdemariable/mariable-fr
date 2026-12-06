@@ -126,7 +126,7 @@ const Carousel: React.FC<{ label: string; items: VendorCard[]; loading: boolean;
             <Button
               key={item.id}
               variant="ghost"
-              onClick={() => requestAccess()}
+              onClick={() => requestAccess(`/prestataire/${item.slug || item.id}`)}
               className={`group h-auto flex-none snap-start whitespace-normal text-left ${editorial && (!item.photo || failedPhotoIds.includes(item.id)) ? 'flex min-h-[300px] w-[62vw] max-w-[240px] flex-col items-start justify-between border border-primary-foreground/30 p-6 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground md:max-w-none md:w-[300px]' : 'block w-[62vw] max-w-[240px] p-0 md:max-w-none md:w-[300px] text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground'}`}
             >
               {editorial && (!item.photo || failedPhotoIds.includes(item.id)) ? (

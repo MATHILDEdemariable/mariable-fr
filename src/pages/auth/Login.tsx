@@ -13,12 +13,13 @@ import { supabase } from '@/integrations/supabase/client';
 import SEO from '@/components/SEO';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useAuth } from '@/contexts/AuthContext';
+import loginPhotoAsset from '@/assets/home/diner-chateau.png.asset.json';
 
 // Survit au démontage de la page : bloque une boucle /login ↔ page protégée
 const lastLoginRedirect = { userId: null as string | null, at: 0 };
 
 const Login = () => {
-  const { t } = useTranslation('auth');
+  const { t, i18n } = useTranslation('auth');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -144,8 +145,9 @@ const Login = () => {
       <SEO title={t('login.seoTitle')} description={t('login.seoDescription')} />
       <PremiumHeader />
 
-      <main className="container max-w-md mx-auto px-4 py-12 page-content">
-        <Card className="w-full">
+      <main className="container max-w-6xl mx-auto px-4 py-12 page-content">
+        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2">
+        <Card className="w-full self-center">
           <CardHeader className="space-y-1">
             <CardTitle className="text-2xl font-serif text-center">
               {showResetForm ? t('login.resetTitle') : t('login.title')}
@@ -263,6 +265,14 @@ const Login = () => {
             </div>
           </CardFooter>
         </Card>
+        <figure className="relative hidden min-h-[640px] overflow-hidden lg:block">
+          <img src={loginPhotoAsset.url} alt={t('login.title')} className="absolute inset-0 h-full w-full object-cover" loading="eager" />
+          <div className="absolute inset-0 bg-gradient-to-t from-editorial-noir/80 via-editorial-noir/20 to-transparent" aria-hidden="true" />
+          <figcaption className="absolute bottom-0 left-0 right-0 p-10 font-serif text-4xl leading-tight text-editorial-beige">
+            {i18n.language?.startsWith('en') ? 'Welcome back to Mariable.' : 'Retrouvez votre espace Mariable.'}
+          </figcaption>
+        </figure>
+        </div>
       </main>
     </div>
   );
