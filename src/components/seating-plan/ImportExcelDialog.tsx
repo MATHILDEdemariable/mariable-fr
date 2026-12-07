@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
-import Papa from 'papaparse';
+import { readImportFile, normalizeHeader } from '@/lib/excelImport';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
@@ -21,71 +21,97 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
   const [preview, setPreview] = useState<any[]>([]);
   const [fullData, setFullData] = useState<any[]>([]);
 
-  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  // Lit une valeur de ligne en tolérant casse/accents des en-têtes (Nom, Prénom, Tables...)
+  const readCell = (row: any, names: string[]) => {
+    const accepted = names.map(normalizeHeader);
+    const header = Object.keys(row).find((h) => accepted.includes(normalizeHeader(h.replace(/\s*\*\s*$/, ''))));
+    return header ? String(row[header] ?? '').trim() : '';
+  };
+  const getGuestName = (row: any) =>
+    [readCell(row, ['Prénom', 'prenom', 'firstname', 'first_name']), readCell(row, ['Nom', 'name', 'lastname', 'last_name', 'nomdefamille'])]
+      .filter(Boolean).join(' ').trim();
+  const getTableName = (row: any) => readCell(row, ['Tables', 'Table', 'nomdetable', 'tablename']);
 
-    Papa.parse(file, {
-      header: true,
-      skipEmptyLines: true,
-      complete: (results) => {
-        console.log('✅ Fichier parsé:', results.data);
-        setFullData(results.data);
-        setPreview(results.data.slice(0, 5)); // Prévisualiser 5 lignes
-        toast({ 
-          title: 'Fichier chargé', 
-          description: `${results.data.length} ligne(s) détectée(s)` 
-        });
-      },
-      error: (error) => {
-        toast({ title: 'Erreur parsing', description: error.message, variant: 'destructive' });
-      }
-    });
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const rows = await readImportFile(file);
+      console.log('✅ Fichier lu:', rows.length);
+      setFullData(rows);
+      setPreview(rows.slice(0, 5));
+    } catch (error: any) {
+      console.error('❌ Lecture fichier impossible:', error);
+      toast({ title: tr('Fichier illisible', 'Unreadable file'), description: '.xlsx, .xls, .csv', variant: 'destructive' });
+    }
   };
 
   const handleImport = async () => {
-    if (fullData.length === 0) return;
-
+    if (fullData.length === 0 || !planId) return;
     setLoading(true);
     try {
-      const guestsToImport = fullData.map((row: any) => {
-        const guestName = row['Nom'] || row['nom'] || row['name'] || row['Name'] || row['Prénom'] || row['prenom'];
-        
-        if (!guestName || guestName.trim() === '') {
-          return null;
-        }
-
-        const guestType = (row['Type'] || row['type'] || 'adult').toLowerCase();
-        const validGuestType = ['adult', 'child', 'vip'].includes(guestType) ? guestType : 'adult';
-
-        return {
-          seating_plan_id: planId,
-          table_id: null,
-          guest_name: guestName.trim(),
-          guest_type: validGuestType,
-          dietary_restrictions: row['Restrictions'] || row['restrictions'] || row['Régime'] || row['regime'] || null,
-          notes: row['Notes'] || row['notes'] || null
-        };
-      }).filter(Boolean);
-
-      if (guestsToImport.length === 0) {
-        toast({ 
-          title: 'Aucun invité valide', 
-          description: 'Vérifiez que votre fichier contient une colonne "Nom"',
-          variant: 'destructive'
-        });
+      const validRows = fullData.filter((row) => getGuestName(row));
+      if (validRows.length === 0) {
+        toast({ title: tr('Aucun invité valide', 'No valid guest'), description: tr('Votre fichier doit contenir une colonne "Nom" ou "Prénom"', 'Your file needs a "Name" or "First name" column'), variant: 'destructive' });
         return;
       }
 
-      const { error } = await supabase
-        .from('seating_assignments')
-        .insert(guestsToImport);
+      // Tables : réutilise celles du plan, crée les manquantes
+      const { data: existingTables, error: tablesError } = await supabase
+        .from('seating_tables').select('id, table_name, table_number').eq('seating_plan_id', planId);
+      if (tablesError) throw tablesError;
+      const tableIdByName = new Map<string, string>();
+      (existingTables || []).forEach((t) => tableIdByName.set(normalizeHeader(t.table_name), t.id));
+      const countByTable = new Map<string, { label: string; count: number }>();
+      validRows.forEach((row) => {
+        const label = getTableName(row);
+        if (!label) return;
+        const key = normalizeHeader(label);
+        const entry = countByTable.get(key) || { label, count: 0 };
+        entry.count++;
+        countByTable.set(key, entry);
+      });
+      let nextNumber = Math.max(0, ...(existingTables || []).map((t) => t.table_number || 0)) + 1;
+      const tablesToCreate = [...countByTable.entries()].filter(([key]) => !tableIdByName.has(key)).map(([, { label, count }], index) => ({
+        seating_plan_id: planId,
+        table_name: label,
+        table_number: nextNumber++,
+        capacity: Math.min(30, Math.max(8, count)),
+        shape: 'round',
+        color: '#8B7355',
+        position_x: 120 + (index % 4) * 220,
+        position_y: 100 + Math.floor(index / 4) * 220,
+      }));
+      if (tablesToCreate.length > 0) {
+        const { data: createdTables, error: createError } = await supabase.from('seating_tables').insert(tablesToCreate).select('id, table_name');
+        if (createError) throw createError;
+        (createdTables || []).forEach((t) => tableIdByName.set(normalizeHeader(t.table_name), t.id));
+      }
 
+      const guestsToImport = validRows.map((row) => {
+        const guestType = readCell(row, ['Type']).toLowerCase();
+        const tableLabel = getTableName(row);
+        return {
+          seating_plan_id: planId,
+          table_id: tableLabel ? tableIdByName.get(normalizeHeader(tableLabel)) ?? null : null,
+          guest_name: getGuestName(row).slice(0, 200),
+          guest_type: ['adult', 'child', 'vip'].includes(guestType) ? guestType : 'adult',
+          dietary_restrictions: readCell(row, ['Restrictions', 'Régime', 'Régime alimentaire', 'allergies', 'diet']) || null,
+          notes: readCell(row, ['Notes', 'note']) || null,
+        };
+      });
+
+      const { error } = await supabase.from('seating_assignments').insert(guestsToImport);
       if (error) throw error;
 
-      toast({ 
-        title: 'Import réussi', 
-        description: `${guestsToImport.length} invité(s) importé(s) en "Non placés"` 
+      const placedCount = guestsToImport.filter((g) => g.table_id).length;
+      toast({
+        title: tr('Import réussi', 'Import successful'),
+        description: tr(
+          `${guestsToImport.length} invité(s) dont ${placedCount} placé(s) · ${tablesToCreate.length} table(s) créée(s)`,
+          `${guestsToImport.length} guest(s), ${placedCount} seated · ${tablesToCreate.length} table(s) created`
+        ),
       });
       onImported();
       onOpenChange(false);
@@ -93,7 +119,7 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
       setFullData([]);
     } catch (error: any) {
       console.error('❌ Erreur import Excel:', error);
-      toast({ title: 'Erreur', description: error.message, variant: 'destructive' });
+      toast({ title: tr('Erreur', 'Error'), description: error.message, variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -125,10 +151,10 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
               </Button>
             </label>
             <p className="text-sm text-muted-foreground mt-2">
-              {tr('Format CSV avec colonnes :', 'CSV format with columns:')} <strong>Nom</strong>, Type, Restrictions, Notes
+              {tr('Excel ou CSV avec colonnes :', 'Excel or CSV with columns:')} <strong>Prénom</strong>, <strong>Nom</strong>, Tables, Régime alimentaire, Notes
             </p>
             <p className="text-xs text-muted-foreground mt-1">
-              (Seule la colonne "Nom" est obligatoire)
+              {tr('Les tables indiquées sont créées automatiquement', 'Listed tables are created automatically')}
             </p>
           </div>
 
@@ -141,10 +167,9 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
                 {preview.map((row, i) => (
                   <div key={i} className="text-sm py-1 border-b last:border-0">
                     <span className="font-medium">
-                      {row['Nom'] || row['nom'] || row['name'] || row['Name'] || row['Prénom'] || row['prenom']}
+                      {getGuestName(row)}
                     </span>
-                    {row['Type'] && ` - ${row['Type']}`}
-                    {row['Restrictions'] && ` - ${row['Restrictions']}`}
+                    {getTableName(row) && ` - ${getTableName(row)}`}
                   </div>
                 ))}
                 {fullData.length > 5 && (
