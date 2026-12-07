@@ -161,7 +161,7 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
               </Button>
             </label>
             <p className="text-sm text-muted-foreground mt-2">
-              {tr('Excel ou CSV avec colonnes :', 'Excel or CSV with columns:')} {tr(<><strong>Prénom</strong>, <strong>Nom</strong>, Table, Régime alimentaire, Commentaire</>, <><strong>First name</strong>, <strong>Last name</strong>, Table, Dietary requirements, Notes</>)}
+              {tr('Excel ou CSV avec colonnes :', 'Excel or CSV with columns:')} {i18n.language?.startsWith('en') ? <><strong>First name</strong>, <strong>Last name</strong>, Table, Dietary requirements, Notes</> : <><strong>Prénom</strong>, <strong>Nom</strong>, Table, Régime alimentaire, Commentaire</>}
             </p>
             <p className="text-xs text-muted-foreground mt-1">
               {tr('Les tables indiquées sont créées automatiquement', 'Listed tables are created automatically')}
