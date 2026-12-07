@@ -10,6 +10,7 @@ import { Upload, Plus, Search, Download, Loader2, Pencil, Trash2, Users, Sparkle
 import { GUEST_TAG_LABELS, detectGuestTags, normalizeGuestName } from '@/lib/guestTags';
 import ExcelImportDialog from '@/components/import/ExcelImportDialog';
 import { guestImport } from '@/lib/importModules';
+import { extractDietaryFromGuestNotes } from '@/lib/dietaryFamilies';
 import GuestManualAdd from './GuestManualAdd';
 import GuestBulkNotesDialog from './GuestBulkNotesDialog';
 import GuestEditDialog from './GuestEditDialog';
@@ -64,7 +65,7 @@ const GuestListManager: React.FC = () => {
       guest_phone: r.phone || null,
       guest_address: r.address || null,
       guest_type: /enfant|child|kid/i.test(r.type) ? 'child' : 'adult',
-      notes: [r.diet, r.group && `Groupe : ${r.group}`, r.notes].filter(Boolean).join(' · ') || null,
+      notes: [r.diet, r.group && `Groupe : ${r.group}`, r.notes && `Commentaire : ${r.notes}`].filter(Boolean).join(' · ') || null,
       source: 'excel',
     }));
     if (records.length) {
@@ -240,15 +241,16 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
   };
 
   const exportToCSV = () => {
-    const headers = ['Prénom', 'Nom', 'Email', 'Téléphone', 'Adresse', 'Type', 'Statut', 'Commentaires', 'Source', 'Date ajout'];
+    const headers = isEn ? ['First name', 'Last name', 'Email', 'Phone', 'Address', 'Type', 'Status', 'Dietary requirements', 'Notes', 'Source', 'Date added'] : ['Prénom', 'Nom', 'Email', 'Téléphone', 'Adresse', 'Type', 'Statut', 'Régime alimentaire', 'Commentaires', 'Source', 'Date ajout'];
     const rows = guests.map(g => [
       g.guest_first_name,
       g.guest_last_name,
       g.guest_email || '',
       g.guest_phone || '',
       g.guest_address || '',
-      g.guest_type === 'adult' ? 'Adulte' : 'Enfant',
+      g.guest_type === 'adult' ? tr('Adulte', 'Adult') : tr('Enfant', 'Child'),
       getStatusBadge(g.rsvp_status).label,
+      extractDietaryFromGuestNotes(g.notes) || '',
       g.notes || '',
       g.source,
       new Date(g.created_at).toLocaleDateString('fr-FR'),
@@ -266,8 +268,8 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
     link.click();
 
     toast({
-      title: 'Export réussi',
-      description: 'Le fichier tableur a été téléchargé',
+      title: tr('Export réussi', 'Export complete'),
+      description: tr('Le fichier tableur a été téléchargé', 'The spreadsheet has been downloaded'),
     });
   };
 

@@ -19,3 +19,11 @@ export const classifyDietaryRestriction = (restriction: string | null | undefine
   if (/vegan|vegetal|vegeta|veggie|sans viande|no meat|pesco/.test(text)) return 'vegetarian';
   return 'specific';
 };
+
+/** Extrait uniquement le régime alimentaire des notes d'un invité (ignore groupe et commentaires). */
+export const extractDietaryFromGuestNotes = (notes: string | null | undefined): string | null => {
+  const diet = (notes ?? '').split(' · ').map((part) => part.trim())
+    .filter((part) => part && !/^(groupe|group|commentaire|comment|note)s?\s*:/i.test(part))
+    .join(' · ');
+  return diet || null;
+};

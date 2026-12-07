@@ -145,7 +145,7 @@ const ExportPDFButton = ({ plan, tables, guests }: ExportPDFButtonProps) => {
         const doc = new jsPDF();
         const tableNameById = new Map(tables.map((table) => [table.id, table.table_name]));
         const formatMenu = (guest: SeatingAssignment) =>
-          [guest.dietary_restrictions, guest.notes].filter(Boolean).join(' · ') || 'Menu standard';
+          guest.dietary_restrictions?.trim() || (isEnglish ? 'Standard menu' : 'Menu standard');
 
         const drawPageHeader = (title: string) => {
           doc.setFillColor(127, 148, 116);

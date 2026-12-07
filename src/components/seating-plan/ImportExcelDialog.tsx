@@ -30,7 +30,13 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
   const getGuestName = (row: any) =>
     [readCell(row, ['Prénom', 'prenom', 'firstname', 'first_name']), readCell(row, ['Nom', 'name', 'lastname', 'last_name', 'nomdefamille'])]
       .filter(Boolean).join(' ').trim();
-  const getTableName = (row: any) => readCell(row, ['Tables', 'Table', 'nomdetable', 'tablename']);
+  // Colonne table : tout en-tête contenant table / placement (Table n°, N° Table, Nom de la table…)
+  const getTableName = (row: any) => {
+    const header = Object.keys(row).find((h) => /table|placement/.test(normalizeHeader(h)));
+    return header ? String(row[header] ?? '').trim() : '';
+  };
+  const getDiet = (row: any) => readCell(row, ['Régime alimentaire', 'Régime', 'Restrictions', 'Restrictions alimentaires', 'allergies', 'allergie', 'diet', 'dietary requirements']);
+  const getComment = (row: any) => readCell(row, ['Commentaire', 'Commentaires', 'Notes', 'note', 'comment', 'comments']);
 
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -87,6 +93,10 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
         const { data: createdTables, error: createError } = await supabase.from('seating_tables').insert(tablesToCreate).select('id, table_name');
         if (createError) throw createError;
         (createdTables || []).forEach((t) => tableIdByName.set(normalizeHeader(t.table_name), t.id));
+        // Relecture : garantit le vrai id même si l'insert ne renvoie rien
+        const { data: allTables, error: reloadError } = await supabase.from('seating_tables').select('id, table_name').eq('seating_plan_id', planId);
+        if (reloadError) throw reloadError;
+        (allTables || []).forEach((t) => tableIdByName.set(normalizeHeader(t.table_name), t.id));
       }
 
       const guestsToImport = validRows.map((row) => {
@@ -97,8 +107,8 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
           table_id: tableLabel ? tableIdByName.get(normalizeHeader(tableLabel)) ?? null : null,
           guest_name: getGuestName(row).slice(0, 200),
           guest_type: ['adult', 'child', 'vip'].includes(guestType) ? guestType : 'adult',
-          dietary_restrictions: readCell(row, ['Restrictions', 'Régime', 'Régime alimentaire', 'allergies', 'diet']) || null,
-          notes: readCell(row, ['Notes', 'note']) || null,
+          dietary_restrictions: getDiet(row) || null,
+          notes: getComment(row) || null,
         };
       });
 
@@ -151,7 +161,7 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
               </Button>
             </label>
             <p className="text-sm text-muted-foreground mt-2">
-              {tr('Excel ou CSV avec colonnes :', 'Excel or CSV with columns:')} <strong>Prénom</strong>, <strong>Nom</strong>, Tables, Régime alimentaire, Notes
+              {tr('Excel ou CSV avec colonnes :', 'Excel or CSV with columns:')} {tr(<><strong>Prénom</strong>, <strong>Nom</strong>, Table, Régime alimentaire, Commentaire</>, <><strong>First name</strong>, <strong>Last name</strong>, Table, Dietary requirements, Notes</>)}
             </p>
             <p className="text-xs text-muted-foreground mt-1">
               {tr('Les tables indiquées sont créées automatiquement', 'Listed tables are created automatically')}
@@ -161,7 +171,7 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
           {preview.length > 0 && (
             <div>
               <p className="font-medium mb-2">
-                Prévisualisation ({fullData.length} ligne(s) au total) :
+                {tr(`Prévisualisation (${fullData.length} ligne(s) au total) :`, `Preview (${fullData.length} row(s) in total):`)}
               </p>
               <div className="border rounded p-3 max-h-48 overflow-y-auto bg-muted/30">
                 {preview.map((row, i) => (
@@ -169,12 +179,13 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
                     <span className="font-medium">
                       {getGuestName(row)}
                     </span>
-                    {getTableName(row) && ` - ${getTableName(row)}`}
+                    {getTableName(row) && ` · ${tr('Table', 'Table')} : ${getTableName(row)}`}
+                    {getDiet(row) && ` · ${tr('Régime', 'Diet')} : ${getDiet(row)}`}
                   </div>
                 ))}
                 {fullData.length > 5 && (
                   <p className="text-xs text-muted-foreground mt-2 italic">
-                    ... et {fullData.length - 5} autre(s) ligne(s)
+                    {tr(`... et ${fullData.length - 5} autre(s) ligne(s)`, `... and ${fullData.length - 5} more row(s)`)}
                   </p>
                 )}
               </div>

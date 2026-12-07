@@ -10,6 +10,7 @@ import { Loader2, Users } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useWeddingScope } from '@/hooks/useWeddingScope';
 import { normalizeGuestName } from '@/lib/seatingGuestNames';
+import { extractDietaryFromGuestNotes } from '@/lib/dietaryFamilies';
 
 interface Guest {
   id: string;
@@ -107,7 +108,7 @@ else importQuery = importQuery.eq('user_id', user.id);
           seating_plan_id: planId,
           guest_name: fullName(guest),
           guest_type: 'adult',
-          dietary_restrictions: guest.notes?.trim() || null,
+          dietary_restrictions: extractDietaryFromGuestNotes(guest.notes),
           table_id: null
         }))
       );

@@ -62,8 +62,8 @@ export const guestImport: ImportModuleConfig = {
     { key: 'phone', label: 'Téléphone', aliases: ['tel', 'phone', 'portable'], example: '06 98 76 54 32' },
     { key: 'address', label: 'Adresse', aliases: ['address', 'adressepostale'], example: '12 rue des Lilas, 75011 Paris' },
     { key: 'group', label: 'Groupe / Famille', aliases: ['groupe', 'famille', 'cote', 'group'], example: 'Famille mariée' },
-    { key: 'diet', label: 'Régime alimentaire', aliases: ['regime', 'allergie', 'allergies', 'diet'], example: 'Végétarien' },
-    { key: 'notes', label: 'Notes', aliases: ['note', 'commentaire'], example: '' },
+    { key: 'diet', label: 'Régime alimentaire', aliases: ['regime', 'regimealimentaire', 'restrictions', 'allergie', 'allergies', 'diet', 'dietaryrequirements'], example: 'Végétarien' },
+    { key: 'notes', label: 'Commentaire', aliases: ['commentaires', 'comment', 'comments', 'note', 'notes'], example: 'Arrive après la cérémonie' },
   ],
   duplicateKey: (r) => normalizeKey(r.email) || normalizeKey(`${r.first_name}${r.last_name}`),
 };
