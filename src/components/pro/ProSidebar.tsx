@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Building2, CalendarHeart, Sun, BarChart3, Settings, LogOut, BookUser, GraduationCap, LifeBuoy, Smartphone, ExternalLink, Library, ClipboardList, BadgeCheck, Crown, Sparkles } from 'lucide-react';
+import { Building2, CalendarHeart, Sun, BarChart3, Settings, LogOut, BookUser, GraduationCap, LifeBuoy, Smartphone, ExternalLink, Library, ClipboardList, BadgeCheck, Crown, Sparkles, MessageCircle } from 'lucide-react';
+import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';
 import { openProTutorial, openProHelp } from './ProSupportHost';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
@@ -95,6 +96,14 @@ const ProSidebar: React.FC = () => {
         <a href="/pro#installer-app" className={linkClass(false)}>
           <Smartphone className="h-4 w-4" />
           <span className="ml-3 leading-tight">{t('nav.installApp')}</span>
+        </a>
+        <a
+          href={buildProSupportWhatsAppUrl(isEnglish ? 'Hello Mathilde, I have a question about my Mariable pro space.' : 'Bonjour Mathilde, j’ai une question sur mon espace pro Mariable.')}
+          target="_blank" rel="noopener noreferrer"
+          className="flex items-center px-3 py-2.5 text-sm font-medium transition-colors bg-wedding-olive text-primary-foreground hover:bg-wedding-olive/90"
+        >
+          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <span className="ml-3 leading-tight">{isEnglish ? 'WhatsApp support' : 'Support WhatsApp'}</span>
         </a>
         <button onClick={openProHelp} className={cn(linkClass(false), 'w-full text-left')}>
           <LifeBuoy className="h-4 w-4" />

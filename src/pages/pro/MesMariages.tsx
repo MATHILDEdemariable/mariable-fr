@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-import { Plus, CalendarDays, MapPin, Users, ArrowRight, Building2, Crown, Save, Pencil, Archive, RotateCcw, GraduationCap, BookUser, Settings, Sparkles, Smartphone, Eye, EyeOff } from 'lucide-react';
+import { Plus, CalendarDays, MapPin, Users, ArrowRight, Building2, Crown, Save, Pencil, Archive, RotateCcw, GraduationCap, BookUser, Settings, Sparkles, Smartphone, Eye, EyeOff, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
@@ -16,6 +16,7 @@ import { useWedding, type Wedding } from '@/contexts/WeddingContext';
 import NouveauMariageDialog from '@/components/pro/NouveauMariageDialog';
 import ModifierMariageDialog from '@/components/pro/ModifierMariageDialog';
 import { openProTutorial } from '@/components/pro/ProSupportHost';
+import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import ProSeasonOverview from '@/components/pro/ProSeasonOverview';
 import ProFeuilleDeRoute from '@/components/pro/ProFeuilleDeRoute';
@@ -254,6 +255,12 @@ const MesMariages: React.FC = () => {
 
 
   const toolboxItems = [
+    {
+      icon: MessageCircle,
+      title: isEnglish ? 'WhatsApp support' : 'Support WhatsApp',
+      text: isEnglish ? 'Write to Mathilde directly' : 'Écrire directement à Mathilde',
+      onClick: () => window.open(buildProSupportWhatsAppUrl(isEnglish ? 'Hello Mathilde, I have a question about my Mariable pro space.' : 'Bonjour Mathilde, j’ai une question sur mon espace pro Mariable.'), '_blank', 'noopener,noreferrer'),
+    },
     {
       icon: Crown,
       title: isEnglish ? 'My subscription' : 'Mon abonnement',

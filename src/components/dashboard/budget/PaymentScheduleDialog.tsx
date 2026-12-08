@@ -10,7 +10,7 @@ import { Plus, Trash2, Mail } from 'lucide-react';
 export interface Installment { amount: number; due_date: string; paid: boolean; reminder: boolean; reminder_sent?: boolean; notify_couple?: boolean }
 export interface PaymentSchedule { installments?: Installment[]; cash_day?: number; security_deposit?: number }
 
-export const MAX_INSTALLMENTS = 3;
+export const MAX_INSTALLMENTS = 4;
 
 /** Total payé = somme des acomptes cochés « payé ». */
 export const paidFromSchedule = (schedule: PaymentSchedule | undefined) =>
@@ -108,7 +108,7 @@ const PaymentScheduleDialog: React.FC<Props> = ({ open, onOpenChange, itemName, 
               <Plus className="h-4 w-4 mr-2" /> {tr('Ajouter un acompte', 'Add a deposit')}
             </Button>
           )}
-          <p className="text-xs text-muted-foreground">{tr('Le rappel est envoyé le jour de l’échéance à 9 h, à vous et, si coché, aux personnes invitées sur le mariage.', 'The reminder is emailed on the due date at 9 am, to you and, if ticked, to people invited on the wedding.')}</p>
+          <p className="text-xs text-muted-foreground">{tr('Le rappel est envoyé le jour de l’échéance à 9 h, à vous et, si coché, aux personnes invitées sur le mariage. Cliquez sur « Enregistrer » pour l’activer.', 'The reminder is emailed on the due date at 9 am, to you and, if ticked, to people invited on the wedding. Click “Save” to activate it.')}</p>
         </div>
 
         <div className="border-t border-border pt-3 space-y-2 text-sm">

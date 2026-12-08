@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import {
   LayoutDashboard, Calendar, CheckSquare, Calculator, Store, Heart, Settings, LogOut,
   Wine, MessageCircleQuestion, MessageSquare, Users, Lightbulb, ChevronDown, Coins,
-  ListChecks, UserCheck, Home, QrCode, FileText, Table, AlertCircle, Gift,
+  ListChecks, UserCheck, Home, QrCode, FileText, Table, Gift,
   ShoppingCart, Building2, Smartphone, Globe, BarChart3, Images, Sparkles, Contact, Camera, Music, UtensilsCrossed
 } from 'lucide-react';
 import { CallScheduleModal } from './CallScheduleModal';
@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
 import { ProblemModal } from '@/components/support/ProblemModal';
+import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';
 import SiteInternetModal from './SiteInternetModal';
 import { useWedding } from '@/contexts/WeddingContext';
 
@@ -316,8 +317,18 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isReaderMode = fals
       </nav>
 
       <div className="mt-auto px-2 sm:px-3 py-2">
-        <button onClick={() => setShowProblemModal(true)} className="flex items-center w-full px-2 sm:px-3 py-2 sm:py-2.5 text-xs sm:text-sm font-medium rounded-md transition-colors text-gray-600 hover:bg-red-50 hover:text-red-600 border border-transparent hover:border-red-200 mt-2">
-          <AlertCircle className="h-4 w-4 text-red-500" />
+        {accountType === 'b2b' && (
+          <a
+            href={buildProSupportWhatsAppUrl(isEnglish ? 'Hello Mathilde, I have a question about my Mariable pro space.' : 'Bonjour Mathilde, j’ai une question sur mon espace pro Mariable.')}
+            target="_blank" rel="noopener noreferrer"
+            className="flex items-center w-full px-2 sm:px-3 py-2 sm:py-2.5 text-xs sm:text-sm font-medium transition-colors bg-wedding-olive text-primary-foreground hover:bg-wedding-olive/90"
+          >
+            <MessageSquare className="h-4 w-4" aria-hidden="true" />
+            <span className="ml-2 sm:ml-3 leading-tight">{isEnglish ? 'WhatsApp support' : 'Support WhatsApp'}</span>
+          </a>
+        )}
+        <button onClick={() => setShowProblemModal(true)} className="flex items-center w-full px-2 sm:px-3 py-2 sm:py-2.5 text-xs sm:text-sm font-medium rounded-md transition-colors text-gray-600 hover:bg-gray-100 mt-2">
+          <MessageCircleQuestion className="h-4 w-4" />
           <span className="ml-2 sm:ml-3 leading-tight">{t('header.reportIssue')}</span>
         </button>
       </div>
@@ -337,7 +348,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isReaderMode = fals
         </div>
       )}
 
-      <ProblemModal isOpen={showProblemModal} onClose={() => setShowProblemModal(false)} />
+      <ProblemModal isOpen={showProblemModal} onClose={() => setShowProblemModal(false)} showWhatsApp={accountType === 'b2b'} />
       <CallScheduleModal isOpen={showCallModal} onClose={() => setShowCallModal(false)} />
       <SiteInternetModal open={showSiteInternetModal} onOpenChange={setShowSiteInternetModal} />
     </div>

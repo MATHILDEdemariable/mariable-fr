@@ -1,10 +1,12 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { buildDepositReminderRecipients } from '../_shared/depositReminderRecipients.ts';
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
-// Relance manuelle « 1 clic » d'un acompte : envoie le message (pré-rédigé, modifiable) aux personnes invitées sur le mariage.
+// Relance manuelle « 1 clic » d'un acompte : envoie le message (pré-rédigé, modifiable) aux personnes invitées sur le mariage
+// et à la personne qui relance (copie de son envoi) ; Mariable est en copie cachée.
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   try {
@@ -33,13 +35,14 @@ Deno.serve(async (req) => {
     }
     if (recipients.size === 0) return json({ error: 'no_recipients' }, 400);
 
+    const { to, bcc } = buildDepositReminderRecipients([...recipients, user.email]);
     const resendKey = Deno.env.get('RESEND');
     if (!resendKey) return json({ error: 'email_not_configured' }, 500);
     const html = `<div style="font-family:Georgia,serif;background:#F8F5EF;padding:24px;color:#1a1a1a;white-space:pre-line">${escapeHtml(message)}<p style="color:#666;font-size:13px;margin-top:24px">Envoyé via Mariable</p></div>`;
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: 'Mariable <noreply@mariable.fr>', to: [...recipients], reply_to: user.email, subject: safeSubject, html }),
+      body: JSON.stringify({ from: 'Mariable <noreply@mariable.fr>', to, bcc, reply_to: user.email, subject: safeSubject, html }),
     });
     if (!response.ok) {
       console.error('❌ resend failed', await response.text());

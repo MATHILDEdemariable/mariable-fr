@@ -63,6 +63,7 @@ const DepositReminderDialog: React.FC<Props> = ({ open, onOpenChange, isEnglish,
             <Input id="reminder-subject" value={subject} maxLength={200} onChange={(e) => setSubject(e.target.value)} className="text-base" /></div>
           <div><Label htmlFor="reminder-message">{tr('Message', 'Message')}</Label>
             <Textarea id="reminder-message" value={message} maxLength={5000} rows={6} onChange={(e) => setMessage(e.target.value)} className="text-base" /></div>
+          <p className="text-xs text-muted-foreground">{tr('« Envoyer via Mariable » : les mariés invités reçoivent le message et vous en recevez une copie.', '“Send via Mariable”: the invited couple receives the message and you get a copy.')}</p>
         </div>
         <DialogFooter className="flex-col sm:flex-row gap-2">
           <Button variant="outline" className="rounded-none" asChild><a href={mailtoHref}><Mail className="h-4 w-4 mr-2" />{tr('Ouvrir dans ma messagerie', 'Open in my email app')}</a></Button>
