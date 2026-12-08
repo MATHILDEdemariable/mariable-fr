@@ -176,4 +176,64 @@ export const BLOG_PUBLICATION_NOV_2026 = [
     "ctaDescription": "",
     "inlineCta": true
 },
+  {
+    "slug": "cadeau-noel-futurs-maries",
+    "title": "Cadeau de Noël pour futurs mariés : 25 idées par budget",
+    "description": "25 idées de cadeaux de Noël pour un couple qui se marie bientôt, de moins de 20 € à sans limite : des cadeaux utiles pour leur mariage, qui deviennent des souvenirs.",
+    "h1": "Cadeau de Noël pour futurs mariés : 25 idées utiles, de moins de 20 € à sans limite",
+    "imageAlt": "Un futur marié offre un cadeau de Noël à sa future mariée devant un sapin décoré de nœuds rouges",
+    "ctaTitle": "",
+    "ctaDescription": "",
+    "inlineCta": true
+},
+  {
+    "slug": "cadeau-noel-future-mariee",
+    "title": "Cadeau de Noël pour la future mariée : 22 idées par budget",
+    "description": "22 idées de cadeaux de Noël pour une future mariée, de moins de 20 € à sans limite : des cadeaux qui servent ses préparatifs et son jour J, puis restent.",
+    "h1": "Cadeau de Noël pour la future mariée : 22 idées, de moins de 20 € à sans limite",
+    "imageAlt": "Une future mariée en peignoir blanc se prépare près d'un sapin de Noël, sa robe suspendue à la fenêtre",
+    "ctaTitle": "",
+    "ctaDescription": "",
+    "inlineCta": true
+},
+  {
+    "slug": "cadeau-noel-futur-marie",
+    "title": "Cadeau de Noël pour le futur marié : 21 idées par budget",
+    "description": "21 idées de cadeaux de Noël pour un futur marié, de moins de 20 € à sans limite : boutons de manchette, barbier du matin, costume, des cadeaux qui servent le jour J.",
+    "h1": "Cadeau de Noël pour le futur marié : 21 idées, de moins de 20 € à sans limite",
+    "imageAlt": "Des mariés trinquent pendant un dîner de mariage d'hiver, le marié en veste de velours bordeaux",
+    "ctaTitle": "",
+    "ctaDescription": "",
+    "inlineCta": true
+},
+  {
+    "slug": "christmas-gifts-for-engaged-couples",
+    "title": "Christmas Gifts for Engaged Couples: 25 Ideas by Budget",
+    "description": "25 Christmas gift ideas for a couple getting married soon, from under €20 to no limit: useful gifts for their wedding that turn into keepsakes.",
+    "h1": "Christmas gifts for engaged couples: 25 useful ideas, from under €20 to no limit",
+    "imageAlt": "A groom-to-be gives his bride-to-be a Christmas gift in front of a tree decorated with red bows",
+    "ctaTitle": "",
+    "ctaDescription": "",
+    "inlineCta": true
+},
+  {
+    "slug": "christmas-gifts-for-the-bride-to-be",
+    "title": "Christmas Gifts for the Bride-to-Be: 22 Ideas by Budget",
+    "description": "22 Christmas gift ideas for a bride-to-be, from under €20 to no limit: gifts she will use while getting ready and on her wedding day, then keep.",
+    "h1": "Christmas gifts for the bride-to-be: 22 ideas, from under €20 to no limit",
+    "imageAlt": "A bride-to-be in a white robe gets ready near a Christmas tree, her dress hanging by the window",
+    "ctaTitle": "",
+    "ctaDescription": "",
+    "inlineCta": true
+},
+  {
+    "slug": "christmas-gifts-for-the-groom-to-be",
+    "title": "Christmas Gifts for the Groom-to-Be: 21 Ideas by Budget",
+    "description": "21 Christmas gift ideas for a groom-to-be, from under €20 to no limit: cufflinks, a wedding-morning barber, the suit, gifts he will use on the day.",
+    "h1": "Christmas gifts for the groom-to-be: 21 ideas, from under €20 to no limit",
+    "imageAlt": "A bride and groom raise a toast during a winter wedding dinner, the groom in a burgundy velvet jacket",
+    "ctaTitle": "",
+    "ctaDescription": "",
+    "inlineCta": true
+},
 ] as const;

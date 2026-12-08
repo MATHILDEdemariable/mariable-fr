@@ -129,7 +129,7 @@ function buildXml(prestataires: Row[], blogPosts: Row[]): string {
     ),
     ...blogPosts.map(
       (p) =>
-        `  <url>\n    <loc>${BASE_URL}${['wedding-photographer-videographer-duo', 'wedding-entertainment-ideas-2027', 'should-you-go-to-a-wedding-fair', 'wedding-fairs-france-2027'].includes(p.slug ?? '') && p.translation_of ? '/en' : ''}${p.audience === "pro" ? "/conseils-professionnels" : "/conseilsmariage"}/${p.slug}</loc>${lastmodTag(formatDate(p.updated_at))}\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`,
+        `  <url>\n    <loc>${BASE_URL}${['wedding-photographer-videographer-duo', 'wedding-entertainment-ideas-2027', 'should-you-go-to-a-wedding-fair', 'wedding-fairs-france-2027', 'christmas-gifts-for-engaged-couples', 'christmas-gifts-for-the-bride-to-be', 'christmas-gifts-for-the-groom-to-be'].includes(p.slug ?? '') && p.translation_of ? '/en' : ''}${p.audience === "pro" ? "/conseils-professionnels" : "/conseilsmariage"}/${p.slug}</loc>${lastmodTag(formatDate(p.updated_at))}\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`,
     ),
   ];
 

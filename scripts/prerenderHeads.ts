@@ -175,7 +175,7 @@ export const prerenderHeadsPlugin = (): Plugin => {
     });
     posts.filter((post) => post.slug).forEach((post) => {
       const page = buildArticlePage(post, BLOG_PUBLICATION_NOV_2026.find((a) => a.slug === post.slug));
-      const lotThree = ['duo-photographe-videaste-mariage', 'animations-mariage-tendances-2027', 'faut-il-aller-salon-du-mariage', 'salons-du-mariage-2027', 'wedding-photographer-videographer-duo', 'wedding-entertainment-ideas-2027', 'should-you-go-to-a-wedding-fair', 'wedding-fairs-france-2027'].includes(post.slug);
+      const lotThree = ['duo-photographe-videaste-mariage', 'animations-mariage-tendances-2027', 'faut-il-aller-salon-du-mariage', 'salons-du-mariage-2027', 'wedding-photographer-videographer-duo', 'wedding-entertainment-ideas-2027', 'should-you-go-to-a-wedding-fair', 'wedding-fairs-france-2027', 'cadeau-noel-futurs-maries', 'cadeau-noel-future-mariee', 'cadeau-noel-futur-marie', 'christmas-gifts-for-engaged-couples', 'christmas-gifts-for-the-bride-to-be', 'christmas-gifts-for-the-groom-to-be'].includes(post.slug);
       const counterpart = lotThree ? posts.find((other) => post.translation_of ? other.id === post.translation_of : other.translation_of === post.id) : undefined;
       if (counterpart) page.articleAlternates = { language: post.language, counterpart: `${counterpart.translation_of ? '/en' : ''}/conseilsmariage/${counterpart.slug}`, image: post.background_image_url };
       allPages.push(page);

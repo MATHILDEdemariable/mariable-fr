@@ -40,3 +40,4 @@
 - Guest list ↔ seating plan sync goes through `src/lib/guestSeatingSync.ts` (name-key dedup, non-blocking, takes the Supabase client as argument); every guest insert on either side calls it — one dedup rule keeps both modules coherent and testable.
 
 - Deposit-reminder recipients (manual and scheduled) are built by `supabase/functions/_shared/depositReminderRecipients.ts`, tested from `src/lib/depositReminderRecipients.test.ts` — one rule for main recipients and the hidden Mariable copy across both edge functions.
+- The Christmas 2026 gift articles (FR + EN) reuse the supplied-article slug lists (overrides, language sync, alternates, /en sitemap paths); their mobile stacked-table layout lives in each row's `blog_posts.custom_styles`, so other articles keep the scrolling tables.

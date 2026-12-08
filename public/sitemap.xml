@@ -447,6 +447,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mariable.fr/prestataire/le-donne-del-lago-d977c4</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mariable.fr/prestataire/le-pre-catelan</loc>
     <lastmod>2025-09-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -461,6 +467,12 @@
   <url>
     <loc>https://mariable.fr/prestataire/mariable</loc>
     <lastmod>2026-11-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mariable.fr/prestataire/manelya-studio-6c51b9</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2734,6 +2746,42 @@
   <url>
     <loc>https://mariable.fr/en/conseilsmariage/should-you-go-to-a-wedding-fair</loc>
     <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mariable.fr/conseilsmariage/cadeau-noel-futurs-maries</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mariable.fr/conseilsmariage/cadeau-noel-future-mariee</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mariable.fr/conseilsmariage/cadeau-noel-futur-marie</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mariable.fr/en/conseilsmariage/christmas-gifts-for-engaged-couples</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mariable.fr/en/conseilsmariage/christmas-gifts-for-the-bride-to-be</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mariable.fr/en/conseilsmariage/christmas-gifts-for-the-groom-to-be</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
