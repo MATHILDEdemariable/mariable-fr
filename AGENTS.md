@@ -35,3 +35,5 @@
 - Homepage language uses a page-specific explicit preference through the existing language toggle, independent of automatic browser detection — keeps its default isolated from other pages.
 - The root and /homepage render HomepageRefonte with the root canonical; keep FAQ structured data derived from its visible questions to prevent duplicate indexing and divergent answers.
 - Editorial vendor cards and lazy cards resolve gallery images with portrait fallback via vendorImages; editorial selections sort photographed profiles before partner/featured priority so image-less cards remain secondary.
+
+- AI connector (MCP): tools live in `src/lib/mcp/tools/` grouped by domain, all going through `withUser` + `supabaseForUser` in `src/lib/mcp/helpers.ts` so the caller's RLS is the only permission layer (never a service-role key); per-wedding tools resolve the wedding with `resolveWedding` and write the same sources/formats as the app's own inserts. `supabase/functions/mcp/index.ts` is generated — edit the sources, not the function.

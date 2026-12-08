@@ -155,6 +155,7 @@ const ProFeedback = lazy(() => import("./pages/pro/ProFeedback"));
 const ProFormulairesClients = lazy(() => import("./pages/pro/FormulairesClients"));
 const ProFicheGuide = lazy(() => import("./pages/pro/FicheGuide"));
 const ProAbonnement = lazy(() => import("./pages/pro/Abonnement"));
+const ProConnecteurIA = lazy(() => import("./pages/pro/ConnecteurIA"));
 const FormulaireClientPublic = lazy(() => import("./pages/FormulaireClientPublic"));
 const ApercuEspacePro = lazy(() => import("./pages/pro/ApercuEspacePro"));
 const ApercuMariage = lazy(() => import("./pages/pro/ApercuMariage"));
@@ -364,6 +365,7 @@ function App() {
                   <Route path="/pro/formulaires" element={<ProtectedRoute><ProFormulairesClients /></ProtectedRoute>} />
                   <Route path="/pro/fiche-guide" element={<ProtectedRoute><ProFicheGuide /></ProtectedRoute>} />
                   <Route path="/pro/abonnement" element={<ProtectedRoute><ProAbonnement /></ProtectedRoute>} />
+                 <Route path="/pro/connecteur-ia" element={<ProtectedRoute><ProConnecteurIA /></ProtectedRoute>} />
                   <Route path="/formulaire/:token" element={<FormulaireClientPublic />} />
 
                   {/* Dashboard Professionnel Mockup */}

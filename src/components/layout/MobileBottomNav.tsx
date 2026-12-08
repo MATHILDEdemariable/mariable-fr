@@ -134,6 +134,7 @@ const MobileBottomNav: React.FC = () => {
     { icon: BookOpen, label: isEnglish ? 'Address book' : 'Carnet d’adresses', path: '/pro/carnet-adresses' },
     { icon: Library, label: isEnglish ? 'Templates' : 'Modèles', path: '/pro/referentiels' },
     { icon: ClipboardList, label: isEnglish ? 'Client forms' : 'Formulaires clients', path: '/pro/formulaires' },
+    { icon: Sparkles, label: isEnglish ? 'AI connector (beta)' : 'Connecteur IA (bêta)', path: '/pro/connecteur-ia' },
   ];
   const drawerItems = isProSpace ? proTools : drawerNavItems;
   const proLabels: Record<string, string> = { Mariages: 'Weddings', Carnet: 'Contacts', Abonnement: 'Subscription' };

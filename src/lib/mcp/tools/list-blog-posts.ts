@@ -1,14 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
-import { createClient } from "@supabase/supabase-js";
+import { supabaseAnon } from "../supabase";
 import { z } from "zod";
-
-function anonSupabase() {
-  return createClient(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_PUBLISHABLE_KEY!,
-    { auth: { persistSession: false, autoRefreshToken: false } },
-  );
-}
 
 export default defineTool({
   name: "list_blog_posts",
@@ -21,7 +13,7 @@ export default defineTool({
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ category, limit }) => {
-    const supabase = anonSupabase();
+    const supabase = supabaseAnon();
     let q = supabase
       .from("blog_posts")
       .select("id,slug,title,subtitle,category,meta_description,published_at")

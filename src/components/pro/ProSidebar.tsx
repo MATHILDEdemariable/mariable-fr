@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Building2, CalendarHeart, Sun, BarChart3, Settings, LogOut, BookUser, GraduationCap, LifeBuoy, Smartphone, ExternalLink, Library, ClipboardList, BadgeCheck, Crown } from 'lucide-react';
+import { Building2, CalendarHeart, Sun, BarChart3, Settings, LogOut, BookUser, GraduationCap, LifeBuoy, Smartphone, ExternalLink, Library, ClipboardList, BadgeCheck, Crown, Sparkles } from 'lucide-react';
 import { openProTutorial, openProHelp } from './ProSupportHost';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
@@ -78,6 +78,11 @@ const ProSidebar: React.FC = () => {
         <Link to="/pro/formulaires" className={linkClass(location.pathname.startsWith('/pro/formulaires'))}>
           <ClipboardList className="h-4 w-4" />
           <span className="ml-3 leading-tight">{isEnglish ? 'Client forms' : 'Formulaires clients'}</span>
+        </Link>
+        <Link to="/pro/connecteur-ia" className={linkClass(location.pathname.startsWith('/pro/connecteur-ia'))}>
+          <Sparkles className="h-4 w-4" />
+          <span className="ml-3 leading-tight">{isEnglish ? 'AI connector' : 'Connecteur IA'}</span>
+          <span className="ml-2 text-[10px] font-semibold uppercase tracking-wider opacity-70">{isEnglish ? 'Beta' : 'Bêta'}</span>
         </Link>
         <button onClick={openProTutorial} className={cn(linkClass(false), 'w-full text-left')}>
           <GraduationCap className="h-4 w-4" />

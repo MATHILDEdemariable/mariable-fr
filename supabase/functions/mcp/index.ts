@@ -7,15 +7,60 @@ import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.20.0";
 
 // src/lib/mcp/tools/search-prestataires.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.0";
+
+// src/lib/mcp/supabase.ts
 import { createClient } from "npm:@supabase/supabase-js@^2.49.4";
-import { z } from "npm:zod@^3.23.8";
-function anonSupabase() {
-  return createClient(
-    process.env.SUPABASE_URL,
-    process.env.SUPABASE_PUBLISHABLE_KEY,
-    { auth: { persistSession: false, autoRefreshToken: false } }
-  );
+function runtimeEnv(name) {
+  const runtime = globalThis;
+  return runtime.Deno?.env?.get?.(name) ?? runtime.process?.env?.[name];
 }
+function configuredEnv(names) {
+  for (const name of names) {
+    const value = runtimeEnv(name)?.trim();
+    if (value) return value;
+  }
+  return void 0;
+}
+function supabaseProjectUrl() {
+  const url = configuredEnv(["SUPABASE_URL", "VITE_SUPABASE_URL"]);
+  if (!url) throw new Error("SUPABASE_URL (or VITE_SUPABASE_URL) is required");
+  return url;
+}
+function supabasePublishableKey() {
+  const direct = configuredEnv(["SUPABASE_PUBLISHABLE_KEY", "VITE_SUPABASE_PUBLISHABLE_KEY"]);
+  if (direct) return direct;
+  const keyset = runtimeEnv("SUPABASE_PUBLISHABLE_KEYS");
+  if (keyset) {
+    try {
+      const parsed = JSON.parse(keyset);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        const keys = parsed;
+        const key = [keys.default, ...Object.values(keys)].find((v) => typeof v === "string" && v.trim().startsWith("sb_publishable_"))?.trim();
+        if (key) return key;
+      }
+    } catch {
+    }
+  }
+  const legacy = configuredEnv(["SUPABASE_ANON_KEY", "VITE_SUPABASE_ANON_KEY"]);
+  if (legacy) return legacy;
+  throw new Error("SUPABASE_PUBLISHABLE_KEY, SUPABASE_PUBLISHABLE_KEYS, or SUPABASE_ANON_KEY is required");
+}
+function supabaseAnon() {
+  return createClient(supabaseProjectUrl(), supabasePublishableKey(), {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+}
+function supabaseForUser(ctx) {
+  const token = ctx.getToken();
+  if (!token) throw new Error("supabaseForUser requires a verified OAuth token");
+  return createClient(supabaseProjectUrl(), supabasePublishableKey(), {
+    global: { headers: { Authorization: `Bearer ${token}` } },
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+}
+
+// src/lib/mcp/tools/search-prestataires.ts
+import { z } from "npm:zod@^3.23.8";
 var search_prestataires_default = defineTool({
   name: "search_prestataires",
   title: "Rechercher des prestataires",
@@ -28,7 +73,7 @@ var search_prestataires_default = defineTool({
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ query, categorie, ville, limit }) => {
-    const supabase = anonSupabase();
+    const supabase = supabaseAnon();
     let q = supabase.from("prestataires_rows").select(
       "id,nom,slug,categorie,ville,description,prix_a_partir_de,prix_par_personne,site_web,google_rating"
     ).eq("visible", true).limit(limit);
@@ -48,15 +93,7 @@ var search_prestataires_default = defineTool({
 
 // src/lib/mcp/tools/list-blog-posts.ts
 import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { createClient as createClient2 } from "npm:@supabase/supabase-js@^2.49.4";
 import { z as z2 } from "npm:zod@^3.23.8";
-function anonSupabase2() {
-  return createClient2(
-    process.env.SUPABASE_URL,
-    process.env.SUPABASE_PUBLISHABLE_KEY,
-    { auth: { persistSession: false, autoRefreshToken: false } }
-  );
-}
 var list_blog_posts_default = defineTool2({
   name: "list_blog_posts",
   title: "Lister les articles de blog",
@@ -67,7 +104,7 @@ var list_blog_posts_default = defineTool2({
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ category, limit }) => {
-    const supabase = anonSupabase2();
+    const supabase = supabaseAnon();
     let q = supabase.from("blog_posts").select("id,slug,title,subtitle,category,meta_description,published_at").eq("status", "published").eq("audience", "couple").order("published_at", { ascending: false }).limit(limit);
     if (category) q = q.eq("category", category);
     const { data, error } = await q;
@@ -83,17 +120,6 @@ var list_blog_posts_default = defineTool2({
 
 // src/lib/mcp/tools/get-my-profile.ts
 import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { createClient as createClient3 } from "npm:@supabase/supabase-js@^2.49.4";
-function userSupabase(ctx) {
-  return createClient3(
-    process.env.SUPABASE_URL,
-    process.env.SUPABASE_PUBLISHABLE_KEY,
-    {
-      global: { headers: { Authorization: `Bearer ${ctx.getToken()}` } },
-      auth: { persistSession: false, autoRefreshToken: false }
-    }
-  );
-}
 var get_my_profile_default = defineTool3({
   name: "get_my_profile",
   title: "Mon profil Mariable",
@@ -104,8 +130,8 @@ var get_my_profile_default = defineTool3({
     if (!ctx.isAuthenticated()) {
       return { content: [{ type: "text", text: "Non authentifi\xE9" }], isError: true };
     }
-    const supabase = userSupabase(ctx);
-    const { data, error } = await supabase.from("profiles").select("*").eq("id", ctx.getUserId()).maybeSingle();
+    const supabase = supabaseForUser(ctx);
+    const { data, error } = await supabase.from("profiles").select("id, first_name, last_name, company_name, city, phone, account_type, subscription_type, subscription_expires_at, wedding_date, guest_count, preferred_language").eq("id", ctx.getUserId()).maybeSingle();
     if (error) {
       return { content: [{ type: "text", text: error.message }], isError: true };
     }
@@ -118,18 +144,7 @@ var get_my_profile_default = defineTool3({
 
 // src/lib/mcp/tools/list-my-wedding-projects.ts
 import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.0";
-import { createClient as createClient4 } from "npm:@supabase/supabase-js@^2.49.4";
 import { z as z3 } from "npm:zod@^3.23.8";
-function userSupabase2(ctx) {
-  return createClient4(
-    process.env.SUPABASE_URL,
-    process.env.SUPABASE_PUBLISHABLE_KEY,
-    {
-      global: { headers: { Authorization: `Bearer ${ctx.getToken()}` } },
-      auth: { persistSession: false, autoRefreshToken: false }
-    }
-  );
-}
 var list_my_wedding_projects_default = defineTool4({
   name: "list_my_wedding_projects",
   title: "Mes projets de mariage",
@@ -142,7 +157,7 @@ var list_my_wedding_projects_default = defineTool4({
     if (!ctx.isAuthenticated()) {
       return { content: [{ type: "text", text: "Non authentifi\xE9" }], isError: true };
     }
-    const supabase = userSupabase2(ctx);
+    const supabase = supabaseForUser(ctx);
     const { data, error } = await supabase.from("wedding_projects").select("id,title,summary,budget_breakdown,timeline,vendors,wedding_data,updated_at").eq("user_id", ctx.getUserId()).order("updated_at", { ascending: false }).limit(limit);
     if (error) {
       return { content: [{ type: "text", text: error.message }], isError: true };
@@ -154,18 +169,1040 @@ var list_my_wedding_projects_default = defineTool4({
   }
 });
 
+// src/lib/mcp/tools/weddings.ts
+import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z5 } from "npm:zod@^3.23.8";
+
+// src/lib/mcp/helpers.ts
+import { z as z4 } from "npm:zod@^3.23.8";
+var READ = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
+var WRITE = { readOnlyHint: false, destructiveHint: false, openWorldHint: false };
+var DESTRUCTIVE = { readOnlyHint: false, destructiveHint: true, openWorldHint: false };
+var weddingIdInput = z4.string().uuid().optional().describe("Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage.");
+var ok = (data) => ({
+  content: [{ type: "text", text: JSON.stringify(data) }],
+  structuredContent: { result: data }
+});
+var fail = (message) => ({
+  content: [{ type: "text", text: message }],
+  isError: true
+});
+var must = (response) => {
+  if (response.error) throw new Error(response.error.message);
+  return response.data;
+};
+async function withUser(ctx, toolName, run) {
+  if (!ctx.isAuthenticated()) return fail("Non authentifi\xE9 : connectez votre compte Mariable.");
+  const userId = ctx.getUserId();
+  if (!userId) return fail("Compte Mariable introuvable.");
+  try {
+    return await run(supabaseForUser(ctx), userId);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Erreur inattendue";
+    console.error(`\u274C MCP ${toolName} failed:`, message);
+    return fail(`Action impossible : ${message}`);
+  }
+}
+var normalizeInstagram = (value) => {
+  const cleaned = (value ?? "").trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?].*$/, "");
+  return cleaned || null;
+};
+var definedOnly = (values) => Object.fromEntries(Object.entries(values).filter(([, value]) => value !== void 0));
+function pickWedding(weddings, userId, isProAccount, requestedWeddingId) {
+  if (requestedWeddingId) {
+    const requested = weddings.find((wedding) => wedding.id === requestedWeddingId);
+    if (!requested) throw new Error("Mariage introuvable ou non accessible. Appelez list_weddings.");
+    return requested;
+  }
+  if (weddings.length === 0) throw new Error("Aucun mariage sur ce compte. Ouvrez d'abord votre espace Mariable.");
+  if (weddings.length === 1) return weddings[0];
+  if (!isProAccount) {
+    return weddings.find((wedding) => wedding.owner_id !== userId) ?? weddings.find((wedding) => wedding.is_default) ?? weddings[0];
+  }
+  const titles = weddings.map((wedding) => `${wedding.title ?? "Sans titre"} (${wedding.id})`).join(" ; ");
+  throw new Error(`Plusieurs mariages : pr\xE9cisez wedding_id. ${titles}`);
+}
+async function resolveWedding(db, userId, requestedWeddingId) {
+  const weddings = must(
+    await db.from("weddings").select("id, title, owner_id, is_default").is("archived_at", null).order("created_at", { ascending: true })
+  ) ?? [];
+  let isProAccount = false;
+  if (!requestedWeddingId && weddings.length > 1) {
+    const profile = must(await db.from("profiles").select("account_type").eq("id", userId).maybeSingle());
+    isProAccount = profile?.account_type === "b2b";
+  }
+  return pickWedding(weddings, userId, isProAccount, requestedWeddingId);
+}
+async function getCoordinationId(db, userId, weddingId, createIfMissing) {
+  const existing = must(
+    await db.from("wedding_coordination").select("id").eq("wedding_id", weddingId).order("created_at", { ascending: false }).limit(1)
+  );
+  if (existing?.length) return existing[0].id;
+  if (!createIfMissing) return null;
+  const created = must(
+    await db.from("wedding_coordination").insert({ user_id: userId, wedding_id: weddingId, title: "Mon Mariage", description: "Organisation de mon mariage" }).select("id").single()
+  );
+  return created.id;
+}
+async function getSeatingPlanId(db, userId, weddingId, createIfMissing) {
+  const existing = must(
+    await db.from("seating_plans").select("id").eq("wedding_id", weddingId).order("created_at", { ascending: false }).limit(1)
+  );
+  if (existing?.length) return existing[0].id;
+  if (!createIfMissing) return null;
+  const created = must(
+    await db.from("seating_plans").insert({ user_id: userId, wedding_id: weddingId, name: "Plan de table" }).select("id").single()
+  );
+  return created.id;
+}
+var buildGuestNotes = (diet, group, comment) => [diet?.trim(), group?.trim() && `Groupe : ${group.trim()}`, comment?.trim() && `Commentaire : ${comment.trim()}`].filter(Boolean).join(" \xB7 ") || null;
+var computeRemaining = (estimated, actual, deposit) => Math.max((actual || estimated) - deposit, 0);
+
+// src/lib/mcp/tools/weddings.ts
+var dateInput = z5.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format attendu : AAAA-MM-JJ");
+var PAID_PLANS = ["premium", "pro_premium", "pro_jour_j"];
+var listWeddings = defineTool5({
+  name: "list_weddings",
+  title: "Mes mariages",
+  description: "Lister les mariages accessibles au compte connect\xE9 (les siens et ceux partag\xE9s avec lui) : titre, date, lieu, nombre d'invit\xE9s, formule. \xC0 appeler en premier pour obtenir un wedding_id.",
+  inputSchema: { include_archived: z5.boolean().default(false).describe("Inclure les mariages archiv\xE9s") },
+  annotations: READ,
+  handler: ({ include_archived }, ctx) => withUser(ctx, "list_weddings", async (db, userId) => {
+    let query = db.from("weddings").select("id, title, wedding_date, wedding_location, guest_count, prestation_type, owner_id, archived_at").order("wedding_date", { ascending: true, nullsFirst: false });
+    if (!include_archived) query = query.is("archived_at", null);
+    const weddings = must(await query) ?? [];
+    return ok(
+      weddings.map((wedding) => ({
+        id: wedding.id,
+        title: wedding.title,
+        wedding_date: wedding.wedding_date,
+        wedding_location: wedding.wedding_location,
+        guest_count: wedding.guest_count,
+        prestation_type: wedding.prestation_type,
+        archived: Boolean(wedding.archived_at),
+        access: wedding.owner_id === userId ? "owner" : "shared"
+      }))
+    );
+  })
+});
+var createWedding = defineTool5({
+  name: "create_wedding",
+  title: "Cr\xE9er un mariage client",
+  description: "Cr\xE9er un nouveau mariage client dans l'espace professionnel (r\xE9serv\xE9 aux comptes professionnels). prestation_type : 'organisation' (organisation compl\xE8te) ou 'jourJ' (coordination du jour J).",
+  inputSchema: {
+    title: z5.string().min(1).max(200).describe("Nom du mariage, ex. \xAB L\xE9a & Hugo \xBB"),
+    wedding_date: dateInput.optional(),
+    wedding_location: z5.string().max(200).optional(),
+    guest_count: z5.number().int().min(0).max(5e3).optional(),
+    prestation_type: z5.enum(["organisation", "jourJ"]).optional()
+  },
+  annotations: WRITE,
+  handler: (input, ctx) => withUser(ctx, "create_wedding", async (db, userId) => {
+    const profile = must(
+      await db.from("profiles").select("account_type, subscription_type, subscription_expires_at").eq("id", userId).maybeSingle()
+    );
+    if (profile?.account_type !== "b2b") return fail("La cr\xE9ation de mariages est r\xE9serv\xE9e aux comptes professionnels.");
+    const hasPaidPlan = PAID_PLANS.includes(profile.subscription_type) && (!profile.subscription_expires_at || new Date(profile.subscription_expires_at) > /* @__PURE__ */ new Date());
+    if (!hasPaidPlan) {
+      const owned = must(await db.from("weddings").select("id").eq("owner_id", userId).is("archived_at", null)) ?? [];
+      if (owned.length >= 1) return fail("Votre formule actuelle ne permet pas d'ajouter un mariage depuis l'assistant : cr\xE9ez-le depuis votre espace pro ou consultez Mon abonnement.");
+    }
+    const isJourJPlan = profile.subscription_type === "pro_jour_j";
+    if (isJourJPlan && input.prestation_type === "organisation") {
+      return fail("Votre formule Coordination Jour J permet uniquement des mariages de type 'jourJ'.");
+    }
+    const created = must(
+      await db.from("weddings").insert({
+        owner_id: userId,
+        title: input.title.trim(),
+        wedding_date: input.wedding_date ?? null,
+        wedding_location: input.wedding_location ?? null,
+        guest_count: input.guest_count ?? null,
+        prestation_type: input.prestation_type ?? (isJourJPlan ? "jourJ" : "organisation")
+      }).select("id, title, wedding_date, wedding_location, guest_count, prestation_type").single()
+    );
+    return ok(created);
+  })
+});
+var updateWedding = defineTool5({
+  name: "update_wedding",
+  title: "Modifier un mariage",
+  description: "Modifier le titre, la date, le lieu ou le nombre d'invit\xE9s d'un mariage.",
+  inputSchema: {
+    wedding_id: weddingIdInput,
+    title: z5.string().min(1).max(200).optional(),
+    wedding_date: dateInput.nullable().optional(),
+    wedding_location: z5.string().max(200).nullable().optional(),
+    guest_count: z5.number().int().min(0).max(5e3).nullable().optional()
+  },
+  annotations: WRITE,
+  handler: ({ wedding_id, ...changes }, ctx) => withUser(ctx, "update_wedding", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const values = definedOnly(changes);
+    if (Object.keys(values).length === 0) return fail("Aucune modification fournie.");
+    const updated = must(
+      await db.from("weddings").update(values).eq("id", wedding.id).select("id, title, wedding_date, wedding_location, guest_count")
+    );
+    if (!updated?.length) return fail("Seul le propri\xE9taire du mariage peut le modifier.");
+    return ok(updated[0]);
+  })
+});
+var getWeddingSummary = defineTool5({
+  name: "get_wedding_summary",
+  title: "Synth\xE8se d'un mariage",
+  description: "Vue d'ensemble d'un mariage : invit\xE9s par statut RSVP, budget (pr\xE9vu, r\xE9el, pay\xE9, reste), avancement de la checklist, prestataires par statut, d\xE9roul\xE9 et \xE9quipe du jour J.",
+  inputSchema: { wedding_id: weddingIdInput },
+  annotations: READ,
+  handler: ({ wedding_id }, ctx) => withUser(ctx, "get_wedding_summary", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const coordinationId = await getCoordinationId(db, userId, wedding.id, false);
+    const [details, guests, budget, tasks, vendors, steps, team] = await Promise.all([
+      db.from("weddings").select("title, wedding_date, wedding_location, guest_count, prestation_type").eq("id", wedding.id).maybeSingle(),
+      db.from("wedding_guest_list").select("rsvp_status").eq("wedding_id", wedding.id),
+      db.from("budgets_detail").select("estimated, actual, deposit").eq("wedding_id", wedding.id),
+      db.from("checklist_mariage_manuel").select("completed").eq("wedding_id", wedding.id),
+      db.from("vendors_tracking_preprod").select("status").eq("wedding_id", wedding.id),
+      coordinationId ? db.from("coordination_planning").select("status").eq("coordination_id", coordinationId).eq("category", "jour-m") : Promise.resolve({ data: [], error: null }),
+      coordinationId ? db.from("coordination_team").select("id").eq("coordination_id", coordinationId) : Promise.resolve({ data: [], error: null })
+    ]);
+    const countBy = (rows, key) => rows.reduce((counts, row) => {
+      const value = row[key] ?? "non renseign\xE9";
+      counts[value] = (counts[value] ?? 0) + 1;
+      return counts;
+    }, {});
+    const budgetRows = must(budget) ?? [];
+    const sum = (key) => budgetRows.reduce((total, row) => total + (Number(row[key]) || 0), 0);
+    const committed = budgetRows.reduce((total, row) => total + (Number(row.actual) || Number(row.estimated) || 0), 0);
+    const taskRows = must(tasks) ?? [];
+    const stepRows = must(steps) ?? [];
+    const guestRows = must(guests) ?? [];
+    return ok({
+      wedding: { id: wedding.id, ...must(details) ?? {} },
+      guests: { total: guestRows.length, by_rsvp_status: countBy(guestRows, "rsvp_status") },
+      budget: { estimated: sum("estimated"), actual: sum("actual"), paid: sum("deposit"), remaining: Math.max(committed - sum("deposit"), 0) },
+      checklist: { total: taskRows.length, completed: taskRows.filter((task) => task.completed).length },
+      vendors: { total: (must(vendors) ?? []).length, by_status: countBy(must(vendors) ?? [], "status") },
+      jour_j: {
+        steps: stepRows.length,
+        steps_completed: stepRows.filter((step) => step.status === "completed").length,
+        team_members: (must(team) ?? []).length
+      }
+    });
+  })
+});
+var weddings_default = [listWeddings, createWedding, updateWedding, getWeddingSummary];
+
+// src/lib/mcp/tools/address-book.ts
+import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z6 } from "npm:zod@^3.23.8";
+var CONTACT_COLUMNS = "id, company_name, contact_name, category, email, phone, city, website, instagram, notes, source";
+var contactFields = {
+  contact_name: z6.string().max(200).optional().describe("Nom de la personne"),
+  category: z6.string().max(100).optional().describe("M\xE9tier, ex. Photographe, Fleuriste, Traiteur, DJ"),
+  email: z6.string().email().max(255).optional(),
+  phone: z6.string().max(40).optional(),
+  city: z6.string().max(120).optional(),
+  website: z6.string().max(300).optional(),
+  instagram: z6.string().max(120).optional().describe("Compte Instagram (@compte ou lien)"),
+  notes: z6.string().max(2e3).optional()
+};
+var listContacts = defineTool6({
+  name: "list_address_book_contacts",
+  title: "Carnet d'adresses pro",
+  description: "Rechercher dans le carnet d'adresses du professionnel connect\xE9 : soci\xE9t\xE9, contact, m\xE9tier, coordonn\xE9es, Instagram.",
+  inputSchema: {
+    query: z6.string().max(100).regex(/^[\p{L}\p{N}\s'’@._-]*$/u, "Texte simple uniquement").optional().describe("Nom de soci\xE9t\xE9 ou de contact"),
+    category: z6.string().max(100).optional(),
+    limit: z6.number().int().min(1).max(200).default(50)
+  },
+  annotations: READ,
+  handler: ({ query, category, limit }, ctx) => withUser(ctx, "list_address_book_contacts", async (db, userId) => {
+    let request = db.from("pro_address_book").select(CONTACT_COLUMNS).eq("owner_id", userId).order("company_name").limit(limit);
+    if (category) request = request.ilike("category", `%${category}%`);
+    if (query?.trim()) request = request.or(`company_name.ilike.%${query.trim()}%,contact_name.ilike.%${query.trim()}%`);
+    return ok(must(await request) ?? []);
+  })
+});
+var addContact = defineTool6({
+  name: "add_address_book_contact",
+  title: "Ajouter au carnet d'adresses",
+  description: "Ajouter un prestataire ou partenaire au carnet d'adresses du professionnel (par exemple depuis une signature d'e-mail) : soci\xE9t\xE9, contact, m\xE9tier, e-mail, t\xE9l\xE9phone, ville, site et Instagram.",
+  inputSchema: { company_name: z6.string().min(1).max(200).describe("Nom de la soci\xE9t\xE9 ou du prestataire"), ...contactFields },
+  annotations: WRITE,
+  handler: (input, ctx) => withUser(ctx, "add_address_book_contact", async (db, userId) => {
+    const created = must(
+      await db.from("pro_address_book").insert({
+        owner_id: userId,
+        company_name: input.company_name.trim(),
+        contact_name: input.contact_name?.trim() || null,
+        category: input.category?.trim() || "Autre",
+        email: input.email ?? null,
+        phone: input.phone ?? null,
+        city: input.city ?? null,
+        website: input.website ?? null,
+        instagram: normalizeInstagram(input.instagram),
+        notes: input.notes ?? null
+      }).select(CONTACT_COLUMNS).single()
+    );
+    return ok(created);
+  })
+});
+var updateContact = defineTool6({
+  name: "update_address_book_contact",
+  title: "Modifier un contact du carnet",
+  description: "Mettre \xE0 jour un contact du carnet d'adresses (coordonn\xE9es, m\xE9tier, Instagram, notes).",
+  inputSchema: { contact_id: z6.string().uuid(), company_name: z6.string().min(1).max(200).optional(), ...contactFields },
+  annotations: WRITE,
+  handler: ({ contact_id, instagram, ...changes }, ctx) => withUser(ctx, "update_address_book_contact", async (db) => {
+    const values = definedOnly({ ...changes, instagram: instagram === void 0 ? void 0 : normalizeInstagram(instagram) });
+    if (Object.keys(values).length === 0) return fail("Aucune modification fournie.");
+    const updated = must(await db.from("pro_address_book").update(values).eq("id", contact_id).select(CONTACT_COLUMNS));
+    if (!updated?.length) return fail("Contact introuvable dans votre carnet d'adresses.");
+    return ok(updated[0]);
+  })
+});
+var addContactToJourJ = defineTool6({
+  name: "add_contact_to_jour_j_team",
+  title: "Ajouter un contact du carnet \xE0 l'\xE9quipe Jour J",
+  description: "Ajouter un contact du carnet d'adresses \xE0 l'\xE9quipe du jour J d'un mariage, avec ses coordonn\xE9es et son Instagram d\xE9j\xE0 renseign\xE9s.",
+  inputSchema: {
+    contact_id: z6.string().uuid().describe("Identifiant du contact (list_address_book_contacts)"),
+    wedding_id: weddingIdInput,
+    role: z6.string().max(120).optional().describe("R\xF4le le jour J ; par d\xE9faut le m\xE9tier du contact")
+  },
+  annotations: WRITE,
+  handler: ({ contact_id, wedding_id, role }, ctx) => withUser(ctx, "add_contact_to_jour_j_team", async (db, userId) => {
+    const contact = must(await db.from("pro_address_book").select(CONTACT_COLUMNS).eq("id", contact_id).maybeSingle());
+    if (!contact) return fail("Contact introuvable dans votre carnet d'adresses.");
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const coordinationId = await getCoordinationId(db, userId, wedding.id, true);
+    const name = contact.contact_name ? `${contact.company_name} \u2014 ${contact.contact_name}` : contact.company_name;
+    const existing = must(await db.from("coordination_team").select("id").eq("coordination_id", coordinationId).ilike("name", name));
+    if (existing?.length) return fail(`\xAB ${name} \xBB est d\xE9j\xE0 dans l'\xE9quipe du jour J.`);
+    const created = must(
+      await db.from("coordination_team").insert({
+        coordination_id: coordinationId,
+        name,
+        role: role?.trim() || contact.category || "Autre prestataire",
+        type: "vendor",
+        email: contact.email,
+        phone: contact.phone,
+        instagram: normalizeInstagram(contact.instagram)
+      }).select("id, name, role, type, email, phone, instagram").single()
+    );
+    return ok(created);
+  })
+});
+var address_book_default = [listContacts, addContact, updateContact, addContactToJourJ];
+
+// src/lib/mcp/tools/guests.ts
+import { defineTool as defineTool7 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z7 } from "npm:zod@^3.23.8";
+var GUEST_COLUMNS = "id, guest_first_name, guest_last_name, guest_email, guest_phone, guest_type, rsvp_status, notes, source";
+var rsvpStatus = z7.enum(["pending", "confirmed", "declined"]);
+var guestType = z7.enum(["adult", "child"]);
+var listGuests = defineTool7({
+  name: "list_guests",
+  title: "Liste des invit\xE9s",
+  description: "Lister les invit\xE9s d'un mariage : nom, coordonn\xE9es, adulte/enfant, statut RSVP et notes (r\xE9gime alimentaire, groupe, commentaire).",
+  inputSchema: {
+    wedding_id: weddingIdInput,
+    rsvp_status: rsvpStatus.optional(),
+    query: z7.string().max(100).regex(/^[\p{L}\p{N}\s'’-]*$/u, "Texte simple uniquement").optional().describe("Pr\xE9nom ou nom"),
+    limit: z7.number().int().min(1).max(1e3).default(500)
+  },
+  annotations: READ,
+  handler: ({ wedding_id, rsvp_status, query, limit }, ctx) => withUser(ctx, "list_guests", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    let request = db.from("wedding_guest_list").select(GUEST_COLUMNS).eq("wedding_id", wedding.id).order("guest_last_name").limit(limit);
+    if (rsvp_status) request = request.eq("rsvp_status", rsvp_status);
+    if (query?.trim()) request = request.or(`guest_first_name.ilike.%${query.trim()}%,guest_last_name.ilike.%${query.trim()}%`);
+    return ok(must(await request) ?? []);
+  })
+});
+var addGuests = defineTool7({
+  name: "add_guests",
+  title: "Ajouter des invit\xE9s",
+  description: "Ajouter un ou plusieurs invit\xE9s \xE0 la liste d'un mariage (jusqu'\xE0 200 \xE0 la fois). Le r\xE9gime alimentaire, le groupe et le commentaire restent s\xE9par\xE9s. Les doublons (m\xEAme pr\xE9nom et nom) sont ignor\xE9s.",
+  inputSchema: {
+    wedding_id: weddingIdInput,
+    guests: z7.array(
+      z7.object({
+        first_name: z7.string().min(1).max(100),
+        last_name: z7.string().max(100).default(""),
+        email: z7.string().email().max(255).optional(),
+        phone: z7.string().max(40).optional(),
+        guest_type: guestType.default("adult"),
+        rsvp_status: rsvpStatus.default("pending"),
+        dietary: z7.string().max(200).optional().describe("R\xE9gime alimentaire ou allergie"),
+        group: z7.string().max(100).optional().describe("Groupe, ex. Famille de la mari\xE9e"),
+        comment: z7.string().max(500).optional()
+      })
+    ).min(1).max(200)
+  },
+  annotations: WRITE,
+  handler: ({ wedding_id, guests }, ctx) => withUser(ctx, "add_guests", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const existing = must(await db.from("wedding_guest_list").select("guest_first_name, guest_last_name").eq("wedding_id", wedding.id)) ?? [];
+    const keyOf = (first, last) => `${first} ${last}`.trim().toLowerCase();
+    const known = new Set(existing.map((guest) => keyOf(guest.guest_first_name, guest.guest_last_name)));
+    const records = guests.filter((guest) => {
+      const key = keyOf(guest.first_name, guest.last_name);
+      if (known.has(key)) return false;
+      known.add(key);
+      return true;
+    }).map((guest) => ({
+      user_id: userId,
+      wedding_id: wedding.id,
+      guest_first_name: guest.first_name.trim(),
+      guest_last_name: guest.last_name.trim(),
+      guest_email: guest.email ?? null,
+      guest_phone: guest.phone ?? null,
+      guest_type: guest.guest_type,
+      rsvp_status: guest.rsvp_status,
+      notes: buildGuestNotes(guest.dietary, guest.group, guest.comment),
+      source: "manual"
+    }));
+    if (records.length) must(await db.from("wedding_guest_list").insert(records).select("id"));
+    return ok({ added: records.length, skipped_duplicates: guests.length - records.length });
+  })
+});
+var updateGuest = defineTool7({
+  name: "update_guest",
+  title: "Modifier un invit\xE9",
+  description: "Mettre \xE0 jour un invit\xE9 : statut RSVP, coordonn\xE9es, adulte/enfant ou notes (texte complet : r\xE9gime \xB7 Groupe : \u2026 \xB7 Commentaire : \u2026).",
+  inputSchema: {
+    guest_id: z7.string().uuid().describe("Identifiant de l'invit\xE9 (list_guests)"),
+    guest_first_name: z7.string().min(1).max(100).optional(),
+    guest_last_name: z7.string().max(100).optional(),
+    guest_email: z7.string().email().max(255).nullable().optional(),
+    guest_phone: z7.string().max(40).nullable().optional(),
+    guest_type: guestType.optional(),
+    rsvp_status: rsvpStatus.optional(),
+    notes: z7.string().max(800).nullable().optional()
+  },
+  annotations: WRITE,
+  handler: ({ guest_id, ...changes }, ctx) => withUser(ctx, "update_guest", async (db) => {
+    const values = definedOnly(changes);
+    if (Object.keys(values).length === 0) return fail("Aucune modification fournie.");
+    const updated = must(await db.from("wedding_guest_list").update(values).eq("id", guest_id).select(GUEST_COLUMNS));
+    if (!updated?.length) return fail("Invit\xE9 introuvable ou non modifiable.");
+    return ok(updated[0]);
+  })
+});
+var guests_default = [listGuests, addGuests, updateGuest];
+
+// src/lib/mcp/tools/seating.ts
+import { defineTool as defineTool8 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z8 } from "npm:zod@^3.23.8";
+var getSeatingPlan = defineTool8({
+  name: "get_seating_plan",
+  title: "Plan de table",
+  description: "Consulter le plan de table d'un mariage : tables (nom, capacit\xE9, forme) avec leurs invit\xE9s et r\xE9gimes alimentaires, et invit\xE9s non plac\xE9s.",
+  inputSchema: { wedding_id: weddingIdInput },
+  annotations: READ,
+  handler: ({ wedding_id }, ctx) => withUser(ctx, "get_seating_plan", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const planId = await getSeatingPlanId(db, userId, wedding.id, false);
+    if (!planId) return ok({ tables: [], unassigned: [] });
+    const [tablesResponse, assignmentsResponse] = await Promise.all([
+      db.from("seating_tables").select("id, table_name, table_number, capacity, shape").eq("seating_plan_id", planId).order("table_number"),
+      db.from("seating_assignments").select("id, table_id, guest_name, guest_type, dietary_restrictions, notes").eq("seating_plan_id", planId).order("guest_name")
+    ]);
+    const tables = must(tablesResponse) ?? [];
+    const assignments = must(assignmentsResponse) ?? [];
+    const toGuest = (row) => ({
+      assignment_id: row.id,
+      guest_name: row.guest_name,
+      guest_type: row.guest_type,
+      dietary_restrictions: row.dietary_restrictions,
+      notes: row.notes
+    });
+    return ok({
+      tables: tables.map((table) => ({ ...table, guests: assignments.filter((row) => row.table_id === table.id).map(toGuest) })),
+      unassigned: assignments.filter((row) => !row.table_id).map(toGuest)
+    });
+  })
+});
+var createSeatingTable = defineTool8({
+  name: "create_seating_table",
+  title: "Cr\xE9er une table",
+  description: "Cr\xE9er une table dans le plan de table d'un mariage (nom, capacit\xE9 de 2 \xE0 30, forme).",
+  inputSchema: {
+    wedding_id: weddingIdInput,
+    table_name: z8.string().min(1).max(100),
+    capacity: z8.number().int().min(2).max(30).default(8),
+    shape: z8.enum(["round", "rectangle", "oval", "standing", "serpentine"]).default("round")
+  },
+  annotations: WRITE,
+  handler: ({ wedding_id, table_name, capacity, shape }, ctx) => withUser(ctx, "create_seating_table", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const planId = await getSeatingPlanId(db, userId, wedding.id, true);
+    const existing = must(await db.from("seating_tables").select("table_name, table_number").eq("seating_plan_id", planId)) ?? [];
+    if (existing.some((table) => table.table_name.trim().toLowerCase() === table_name.trim().toLowerCase())) {
+      return fail(`La table \xAB ${table_name} \xBB existe d\xE9j\xE0.`);
+    }
+    const nextNumber = existing.reduce((max, table) => Math.max(max, table.table_number), 0) + 1;
+    const created = must(
+      await db.from("seating_tables").insert({
+        seating_plan_id: planId,
+        table_name: table_name.trim(),
+        table_number: nextNumber,
+        capacity,
+        shape,
+        position_x: 120 + (nextNumber - 1) % 4 * 220,
+        position_y: 100 + Math.floor((nextNumber - 1) / 4) * 220
+      }).select("id, table_name, table_number, capacity, shape").single()
+    );
+    return ok(created);
+  })
+});
+var assignGuestToTable = defineTool8({
+  name: "assign_guest_to_table",
+  title: "Placer un invit\xE9 \xE0 une table",
+  description: "Placer ou d\xE9placer un invit\xE9 dans le plan de table. L'invit\xE9 est retrouv\xE9 par son nom complet (cr\xE9\xE9 dans le plan s'il n'y est pas). Sans table_name, l'invit\xE9 repasse en \xAB non plac\xE9 \xBB.",
+  inputSchema: {
+    wedding_id: weddingIdInput,
+    guest_name: z8.string().min(1).max(200).describe("Pr\xE9nom et nom de l'invit\xE9"),
+    table_name: z8.string().max(100).optional().describe("Nom exact de la table (get_seating_plan)"),
+    dietary_restrictions: z8.string().max(200).optional().describe("R\xE9gime alimentaire"),
+    guest_type: z8.enum(["adult", "child", "vip"]).optional()
+  },
+  annotations: WRITE,
+  handler: ({ wedding_id, guest_name, table_name, dietary_restrictions, guest_type }, ctx) => withUser(ctx, "assign_guest_to_table", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const planId = await getSeatingPlanId(db, userId, wedding.id, true);
+    let tableId = null;
+    if (table_name?.trim()) {
+      const tables = must(await db.from("seating_tables").select("id, table_name, capacity").eq("seating_plan_id", planId)) ?? [];
+      const table = tables.find((row) => row.table_name.trim().toLowerCase() === table_name.trim().toLowerCase());
+      if (!table) return fail(`Table \xAB ${table_name} \xBB introuvable. Cr\xE9ez-la avec create_seating_table.`);
+      const seated = must(await db.from("seating_assignments").select("id").eq("table_id", table.id)) ?? [];
+      if (seated.length >= table.capacity) return fail(`La table \xAB ${table.table_name} \xBB est compl\xE8te (${table.capacity} places).`);
+      tableId = table.id;
+    }
+    const assignments = must(await db.from("seating_assignments").select("id, guest_name").eq("seating_plan_id", planId)) ?? [];
+    const current = assignments.find((row) => row.guest_name.trim().toLowerCase() === guest_name.trim().toLowerCase());
+    const optional = {
+      ...dietary_restrictions !== void 0 ? { dietary_restrictions } : {},
+      ...guest_type ? { guest_type } : {}
+    };
+    const saved = current ? must(await db.from("seating_assignments").update({ table_id: tableId, ...optional }).eq("id", current.id).select("id, guest_name, table_id, dietary_restrictions")) : must(
+      await db.from("seating_assignments").insert({ seating_plan_id: planId, guest_name: guest_name.trim(), table_id: tableId, guest_type: guest_type ?? "adult", ...optional }).select("id, guest_name, table_id, dietary_restrictions")
+    );
+    if (!saved?.length) return fail("Placement impossible : droits insuffisants sur ce plan de table.");
+    return ok({ ...saved[0], table_name: tableId ? table_name : null });
+  })
+});
+var seating_default = [getSeatingPlan, createSeatingTable, assignGuestToTable];
+
+// src/lib/mcp/tools/budget.ts
+import { defineTool as defineTool9 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z9 } from "npm:zod@^3.23.8";
+var BUDGET_CATEGORY_NAMES = [
+  "Lieu de r\xE9ception",
+  "Traiteur & Boissons",
+  "Tenues & Accessoires",
+  "D\xE9coration & Fleurs",
+  "Photo & Vid\xE9o",
+  "Musique & Animation",
+  "Transport",
+  "Papeterie",
+  "Cadeaux",
+  "Divers"
+];
+var BUDGET_COLUMNS = "id, category_name, item_name, quantity, unit_price, estimated, actual, deposit, remaining, payment_note, payment_schedule";
+var amount = z9.number().min(0).max(1e7);
+var getBudget = defineTool9({
+  name: "get_budget",
+  title: "Budget du mariage",
+  description: "Consulter le budget d\xE9taill\xE9 d'un mariage : lignes par cat\xE9gorie (pr\xE9vu, r\xE9el, acompte pay\xE9, reste \xE0 payer) et totaux.",
+  inputSchema: { wedding_id: weddingIdInput },
+  annotations: READ,
+  handler: ({ wedding_id }, ctx) => withUser(ctx, "get_budget", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const lines = must(await db.from("budgets_detail").select(BUDGET_COLUMNS).eq("wedding_id", wedding.id).order("category_name")) ?? [];
+    const sum = (key) => lines.reduce((total, line) => total + (Number(line[key]) || 0), 0);
+    const committed = lines.reduce((total, line) => total + (Number(line.actual) || Number(line.estimated) || 0), 0);
+    return ok({
+      totals: { estimated: sum("estimated"), actual: sum("actual"), paid: sum("deposit"), remaining: Math.max(committed - sum("deposit"), 0) },
+      lines
+    });
+  })
+});
+var addBudgetExpense = defineTool9({
+  name: "add_budget_expense",
+  title: "Ajouter une d\xE9pense au budget",
+  description: `Ajouter une ligne au budget d'un mariage (par exemple depuis un devis). Cat\xE9gories : ${BUDGET_CATEGORY_NAMES.join(", ")}. Montants en euros.`,
+  inputSchema: {
+    wedding_id: weddingIdInput,
+    category_name: z9.enum(BUDGET_CATEGORY_NAMES),
+    item_name: z9.string().min(1).max(200).describe("Libell\xE9, ex. \xAB Traiteur \u2014 Maison Durand \xBB"),
+    estimated: amount.describe("Montant pr\xE9vu (devis)"),
+    actual: amount.default(0).describe("Montant r\xE9el factur\xE9, 0 si inconnu"),
+    deposit: amount.default(0).describe("Acompte d\xE9j\xE0 pay\xE9"),
+    payment_note: z9.string().max(500).optional()
+  },
+  annotations: WRITE,
+  handler: ({ wedding_id, category_name, item_name, estimated, actual, deposit, payment_note }, ctx) => withUser(ctx, "add_budget_expense", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const created = must(
+      await db.from("budgets_detail").insert({
+        user_id: userId,
+        wedding_id: wedding.id,
+        category_name,
+        item_id: crypto.randomUUID(),
+        item_name: item_name.trim(),
+        estimated,
+        actual,
+        deposit,
+        unit_price: estimated,
+        quantity: 1,
+        remaining: computeRemaining(estimated, actual, deposit),
+        payment_note: payment_note ?? null
+      }).select(BUDGET_COLUMNS).single()
+    );
+    return ok(created);
+  })
+});
+var updateBudgetExpense = defineTool9({
+  name: "update_budget_expense",
+  title: "Modifier une d\xE9pense du budget",
+  description: "Mettre \xE0 jour une ligne du budget : libell\xE9, montant pr\xE9vu, montant r\xE9el, acompte pay\xE9 (total cumul\xE9) ou note de paiement. Le reste \xE0 payer est recalcul\xE9.",
+  inputSchema: {
+    expense_id: z9.string().uuid().describe("Identifiant de la ligne (get_budget)"),
+    item_name: z9.string().min(1).max(200).optional(),
+    estimated: amount.optional(),
+    actual: amount.optional(),
+    deposit: amount.optional().describe("Total des acomptes pay\xE9s"),
+    payment_note: z9.string().max(500).nullable().optional()
+  },
+  annotations: WRITE,
+  handler: ({ expense_id, item_name, estimated, actual, deposit, payment_note }, ctx) => withUser(ctx, "update_budget_expense", async (db) => {
+    const line = must(await db.from("budgets_detail").select(BUDGET_COLUMNS).eq("id", expense_id).maybeSingle());
+    if (!line) return fail("Ligne de budget introuvable.");
+    if (deposit !== void 0 && line.payment_schedule?.installments?.length) {
+      return fail("Cette ligne a un \xE9ch\xE9ancier : cochez l'acompte pay\xE9 dans l'\xE9ch\xE9ancier du Budget dans Mariable.");
+    }
+    const next = {
+      estimated: estimated ?? (Number(line.estimated) || 0),
+      actual: actual ?? (Number(line.actual) || 0),
+      deposit: deposit ?? (Number(line.deposit) || 0)
+    };
+    const updated = must(
+      await db.from("budgets_detail").update({
+        ...next,
+        ...estimated !== void 0 && Number(line.quantity ?? 1) === 1 ? { unit_price: estimated } : {},
+        ...item_name !== void 0 ? { item_name: item_name.trim() } : {},
+        ...payment_note !== void 0 ? { payment_note } : {},
+        remaining: computeRemaining(next.estimated, next.actual, next.deposit)
+      }).eq("id", expense_id).select(BUDGET_COLUMNS)
+    );
+    if (!updated?.length) return fail("Ligne de budget non modifiable.");
+    return ok(updated[0]);
+  })
+});
+var budget_default = [getBudget, addBudgetExpense, updateBudgetExpense];
+
+// src/lib/mcp/tools/vendors.ts
+import { defineTool as defineTool10 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z10 } from "npm:zod@^3.23.8";
+var VENDOR_STATUSES = ["\xE0 contacter", "contact\xE9s", "en attente", "r\xE9ponse re\xE7ue", "\xE0 valider", "annuler", "valid\xE9"];
+var VENDOR_COLUMNS = "id, vendor_name, category, status, email, phone, website, instagram, location, budget, notes, user_notes, source";
+var vendorFields = {
+  category: z10.string().min(1).max(100).optional().describe("M\xE9tier, ex. Photographe, Traiteur, Fleuriste"),
+  status: z10.enum(VENDOR_STATUSES).optional(),
+  email: z10.string().email().max(255).optional(),
+  phone: z10.string().max(40).optional(),
+  website: z10.string().max(300).optional(),
+  instagram: z10.string().max(120).optional(),
+  location: z10.string().max(200).optional(),
+  budget: z10.string().max(100).optional().describe("Budget ou montant du devis, texte libre"),
+  notes: z10.string().max(2e3).optional()
+};
+var listVendors = defineTool10({
+  name: "list_vendors",
+  title: "Suivi des prestataires",
+  description: `Lister les prestataires suivis pour un mariage, avec leur statut (${VENDOR_STATUSES.join(", ")}) et leurs coordonn\xE9es.`,
+  inputSchema: { wedding_id: weddingIdInput, status: z10.enum(VENDOR_STATUSES).optional() },
+  annotations: READ,
+  handler: ({ wedding_id, status }, ctx) => withUser(ctx, "list_vendors", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    let request = db.from("vendors_tracking_preprod").select(VENDOR_COLUMNS).eq("wedding_id", wedding.id).order("category");
+    if (status) request = request.eq("status", status);
+    return ok(must(await request) ?? []);
+  })
+});
+var addVendor = defineTool10({
+  name: "add_vendor",
+  title: "Ajouter un prestataire au suivi",
+  description: "Ajouter un prestataire au suivi d'un mariage avec son m\xE9tier, son statut et ses coordonn\xE9es.",
+  inputSchema: { wedding_id: weddingIdInput, vendor_name: z10.string().min(1).max(200), ...vendorFields },
+  annotations: WRITE,
+  handler: ({ wedding_id, vendor_name, instagram, category, status, ...fields }, ctx) => withUser(ctx, "add_vendor", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const created = must(
+      await db.from("vendors_tracking_preprod").insert({
+        user_id: userId,
+        wedding_id: wedding.id,
+        vendor_name: vendor_name.trim(),
+        category: category?.trim() || "Autre",
+        status: status ?? "\xE0 contacter",
+        instagram: normalizeInstagram(instagram),
+        source: "personal",
+        ...definedOnly(fields)
+      }).select(VENDOR_COLUMNS).single()
+    );
+    return ok(created);
+  })
+});
+var updateVendor = defineTool10({
+  name: "update_vendor",
+  title: "Modifier un prestataire suivi",
+  description: "Mettre \xE0 jour un prestataire du suivi : statut (ex. \xAB valid\xE9 \xBB une fois sign\xE9), coordonn\xE9es, budget ou notes.",
+  inputSchema: { vendor_id: z10.string().uuid().describe("Identifiant du prestataire (list_vendors)"), vendor_name: z10.string().min(1).max(200).optional(), ...vendorFields },
+  annotations: WRITE,
+  handler: ({ vendor_id, instagram, ...changes }, ctx) => withUser(ctx, "update_vendor", async (db) => {
+    const values = definedOnly({ ...changes, instagram: instagram === void 0 ? void 0 : normalizeInstagram(instagram) });
+    if (Object.keys(values).length === 0) return fail("Aucune modification fournie.");
+    const updated = must(await db.from("vendors_tracking_preprod").update(values).eq("id", vendor_id).select(VENDOR_COLUMNS));
+    if (!updated?.length) return fail("Prestataire introuvable ou non modifiable.");
+    return ok(updated[0]);
+  })
+});
+var vendors_default = [listVendors, addVendor, updateVendor];
+
+// src/lib/mcp/tools/tasks.ts
+import { defineTool as defineTool11 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z11 } from "npm:zod@^3.23.8";
+var TASK_CATEGORIES = ["invites", "budget", "lieu", "traiteur", "image", "decorations", "jour-j", "tenues", "beaute", "autres"];
+var TASK_COLUMNS = "id, title, description, category, completed, status, due_date, responsible";
+var dateInput2 = z11.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format attendu : AAAA-MM-JJ");
+var listTasks = defineTool11({
+  name: "list_tasks",
+  title: "Checklist du mariage",
+  description: "Lister les t\xE2ches de la checklist d'un mariage : titre, cat\xE9gorie, \xE9ch\xE9ance, responsable, termin\xE9e ou non.",
+  inputSchema: { wedding_id: weddingIdInput, completed: z11.boolean().optional().describe("Filtrer sur les t\xE2ches termin\xE9es (true) ou \xE0 faire (false)") },
+  annotations: READ,
+  handler: ({ wedding_id, completed }, ctx) => withUser(ctx, "list_tasks", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    let request = db.from("checklist_mariage_manuel").select(TASK_COLUMNS).eq("wedding_id", wedding.id).order("due_date", { ascending: true, nullsFirst: false });
+    if (completed !== void 0) request = request.eq("completed", completed);
+    return ok(must(await request) ?? []);
+  })
+});
+var addTask = defineTool11({
+  name: "add_task",
+  title: "Ajouter une t\xE2che",
+  description: `Ajouter une t\xE2che \xE0 la checklist d'un mariage. Cat\xE9gories : ${TASK_CATEGORIES.join(", ")}.`,
+  inputSchema: {
+    wedding_id: weddingIdInput,
+    title: z11.string().min(1).max(200),
+    category: z11.enum(TASK_CATEGORIES).default("autres"),
+    description: z11.string().max(1e3).optional(),
+    due_date: dateInput2.optional(),
+    responsible: z11.string().max(120).optional().describe("Personne en charge")
+  },
+  annotations: WRITE,
+  handler: ({ wedding_id, title, category, description, due_date, responsible }, ctx) => withUser(ctx, "add_task", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const siblings = must(await db.from("checklist_mariage_manuel").select("position").eq("wedding_id", wedding.id).eq("category", category)) ?? [];
+    const created = must(
+      await db.from("checklist_mariage_manuel").insert({
+        user_id: userId,
+        wedding_id: wedding.id,
+        title: title.trim(),
+        category,
+        description: description ?? null,
+        due_date: due_date ?? null,
+        responsible: responsible ?? null,
+        status: "pending",
+        position: siblings.reduce((max, task) => Math.max(max, task.position ?? -1), -1) + 1
+      }).select(TASK_COLUMNS).single()
+    );
+    return ok(created);
+  })
+});
+var updateTask = defineTool11({
+  name: "update_task",
+  title: "Modifier ou cocher une t\xE2che",
+  description: "Mettre \xE0 jour une t\xE2che de la checklist : la cocher comme termin\xE9e (completed), changer son titre, son \xE9ch\xE9ance ou son responsable.",
+  inputSchema: {
+    task_id: z11.string().uuid().describe("Identifiant de la t\xE2che (list_tasks)"),
+    completed: z11.boolean().optional(),
+    title: z11.string().min(1).max(200).optional(),
+    description: z11.string().max(1e3).nullable().optional(),
+    due_date: dateInput2.nullable().optional(),
+    responsible: z11.string().max(120).nullable().optional()
+  },
+  annotations: WRITE,
+  handler: ({ task_id, completed, title, description, due_date, responsible }, ctx) => withUser(ctx, "update_task", async (db) => {
+    const values = {
+      ...completed !== void 0 ? { completed, status: completed ? "completed" : "pending" } : {},
+      ...title !== void 0 ? { title: title.trim() } : {},
+      ...description !== void 0 ? { description } : {},
+      ...due_date !== void 0 ? { due_date } : {},
+      ...responsible !== void 0 ? { responsible } : {}
+    };
+    if (Object.keys(values).length === 0) return fail("Aucune modification fournie.");
+    const updated = must(await db.from("checklist_mariage_manuel").update(values).eq("id", task_id).select(TASK_COLUMNS));
+    if (!updated?.length) return fail("T\xE2che introuvable ou non modifiable.");
+    return ok(updated[0]);
+  })
+});
+var listTaskTemplates = defineTool11({
+  name: "list_task_templates",
+  title: "Mes t\xE2ches habituelles (pro)",
+  description: "Lister les t\xE2ches types du professionnel (mod\xE8les r\xE9utilisables) : titre, cat\xE9gorie, partie prenante, nombre de mois avant le mariage.",
+  inputSchema: {},
+  annotations: READ,
+  handler: (_input, ctx) => withUser(
+    ctx,
+    "list_task_templates",
+    async (db, userId) => ok(
+      must(
+        await db.from("pro_task_templates").select("id, title, category, stakeholder, months_before").eq("owner_id", userId).order("months_before", { ascending: false })
+      ) ?? []
+    )
+  )
+});
+var addTaskTemplate = defineTool11({
+  name: "add_task_template",
+  title: "Ajouter une t\xE2che habituelle (pro)",
+  description: "Ajouter une t\xE2che type aux mod\xE8les du professionnel, r\xE9utilisable dans chaque mariage.",
+  inputSchema: {
+    title: z11.string().min(1).max(200),
+    category: z11.string().max(100).default("Organisation"),
+    stakeholder: z11.enum(["planner", "couple", "bride", "groom", "parents", "witnesses"]).default("planner").describe("Qui r\xE9alise la t\xE2che"),
+    months_before: z11.number().min(0).max(36).default(1).describe("Nombre de mois avant le mariage")
+  },
+  annotations: WRITE,
+  handler: (input, ctx) => withUser(
+    ctx,
+    "add_task_template",
+    async (db, userId) => ok(
+      must(
+        await db.from("pro_task_templates").insert({ owner_id: userId, ...input, title: input.title.trim() }).select("id, title, category, stakeholder, months_before").single()
+      )
+    )
+  )
+});
+var tasks_default = [listTasks, addTask, updateTask, listTaskTemplates, addTaskTemplate];
+
+// src/lib/mcp/tools/jour-j.ts
+import { defineTool as defineTool12 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z12 } from "npm:zod@^3.23.8";
+var STEP_COLUMNS = "id, title, description, start_time, duration, event_day, assigned_to, status, position";
+var TEAM_COLUMNS = "id, name, role, type, email, phone, instagram, notes";
+var timeInput = z12.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Format attendu : HH:MM (24 h)");
+var buildInstagramTags = (handles) => Array.from(new Set(handles.map((handle) => normalizeInstagram(handle)?.toLowerCase()).filter(Boolean))).map((handle) => `@${handle}`);
+var getJourJ = defineTool12({
+  name: "get_jour_j",
+  title: "D\xE9roul\xE9 et \xE9quipe du jour J",
+  description: "Consulter le d\xE9roul\xE9 du jour J d'un mariage (\xE9tapes heure par heure, statut termin\xE9 ou non) et l'\xE9quipe (personnes et prestataires avec coordonn\xE9es et Instagram).",
+  inputSchema: { wedding_id: weddingIdInput },
+  annotations: READ,
+  handler: ({ wedding_id }, ctx) => withUser(ctx, "get_jour_j", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const coordinationId = await getCoordinationId(db, userId, wedding.id, false);
+    if (!coordinationId) return ok({ steps: [], team: [] });
+    const [steps, team] = await Promise.all([
+      db.from("coordination_planning").select(STEP_COLUMNS).eq("coordination_id", coordinationId).eq("category", "jour-m").order("event_day").order("start_time"),
+      db.from("coordination_team").select(TEAM_COLUMNS).eq("coordination_id", coordinationId).order("name")
+    ]);
+    return ok({ steps: must(steps) ?? [], team: must(team) ?? [] });
+  })
+});
+var addJourJStep = defineTool12({
+  name: "add_jour_j_step",
+  title: "Ajouter une \xE9tape au d\xE9roul\xE9",
+  description: "Ajouter un moment au d\xE9roul\xE9 du jour J : heure de d\xE9but, dur\xE9e, titre, notes et personnes assign\xE9es (identifiants de l'\xE9quipe).",
+  inputSchema: {
+    wedding_id: weddingIdInput,
+    title: z12.string().min(1).max(200),
+    start_time: timeInput.describe("Heure de d\xE9but, ex. 15:30"),
+    duration: z12.number().int().min(5).max(720).default(30).describe("Dur\xE9e en minutes"),
+    description: z12.string().max(1e3).optional(),
+    event_day: z12.string().max(60).default("Jour J").describe("Journ\xE9e concern\xE9e, ex. \xAB Jour J \xBB, \xAB Veille \xBB, \xAB Brunch \xBB"),
+    assigned_team_member_ids: z12.array(z12.string().uuid()).max(20).default([]).describe("Identifiants des membres de l'\xE9quipe (get_jour_j)")
+  },
+  annotations: WRITE,
+  handler: ({ wedding_id, title, start_time, duration, description, event_day, assigned_team_member_ids }, ctx) => withUser(ctx, "add_jour_j_step", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const coordinationId = await getCoordinationId(db, userId, wedding.id, true);
+    const existing = must(await db.from("coordination_planning").select("id").eq("coordination_id", coordinationId).eq("category", "jour-m")) ?? [];
+    const created = must(
+      await db.from("coordination_planning").insert({
+        coordination_id: coordinationId,
+        title: title.trim(),
+        description: description ?? null,
+        start_time,
+        duration,
+        category: "jour-m",
+        priority: "medium",
+        position: existing.length,
+        event_day,
+        assigned_to: assigned_team_member_ids
+      }).select(STEP_COLUMNS).single()
+    );
+    return ok(created);
+  })
+});
+var updateJourJStep = defineTool12({
+  name: "update_jour_j_step",
+  title: "Modifier une \xE9tape du d\xE9roul\xE9",
+  description: "Mettre \xE0 jour une \xE9tape du d\xE9roul\xE9 du jour J : horaire, dur\xE9e, titre, notes, personnes assign\xE9es, ou la marquer termin\xE9e en direct.",
+  inputSchema: {
+    step_id: z12.string().uuid().describe("Identifiant de l'\xE9tape (get_jour_j)"),
+    title: z12.string().min(1).max(200).optional(),
+    start_time: timeInput.optional(),
+    duration: z12.number().int().min(5).max(720).optional(),
+    description: z12.string().max(1e3).nullable().optional(),
+    event_day: z12.string().max(60).optional(),
+    assigned_team_member_ids: z12.array(z12.string().uuid()).max(20).optional(),
+    completed: z12.boolean().optional().describe("true = \xE9tape termin\xE9e, false = \xE0 venir")
+  },
+  annotations: WRITE,
+  handler: ({ step_id, assigned_team_member_ids, completed, ...changes }, ctx) => withUser(ctx, "update_jour_j_step", async (db) => {
+    const values = definedOnly({
+      ...changes,
+      assigned_to: assigned_team_member_ids,
+      ...completed !== void 0 ? { status: completed ? "completed" : "pending", completed_at: completed ? (/* @__PURE__ */ new Date()).toISOString() : null } : {}
+    });
+    if (Object.keys(values).length === 0) return fail("Aucune modification fournie.");
+    const updated = must(await db.from("coordination_planning").update(values).eq("id", step_id).eq("category", "jour-m").select(STEP_COLUMNS));
+    if (!updated?.length) return fail("\xC9tape introuvable ou non modifiable.");
+    return ok(updated[0]);
+  })
+});
+var teamFields = {
+  role: z12.string().min(1).max(120).optional().describe("R\xF4le, ex. T\xE9moin, Photographe, Ma\xEEtre de c\xE9r\xE9monie"),
+  type: z12.enum(["person", "vendor"]).optional().describe("person = proche ; vendor = prestataire"),
+  email: z12.string().email().max(255).optional(),
+  phone: z12.string().max(40).optional(),
+  instagram: z12.string().max(120).optional().describe("Compte Instagram (@compte ou lien)"),
+  notes: z12.string().max(1e3).optional()
+};
+var addTeamMember = defineTool12({
+  name: "add_jour_j_team_member",
+  title: "Ajouter un membre \xE0 l'\xE9quipe Jour J",
+  description: "Ajouter une personne ou un prestataire \xE0 l'\xE9quipe du jour J : r\xF4le, t\xE9l\xE9phone, e-mail et Instagram.",
+  inputSchema: { wedding_id: weddingIdInput, name: z12.string().min(1).max(200), ...teamFields },
+  annotations: WRITE,
+  handler: ({ wedding_id, name, role, type, email, phone, instagram, notes }, ctx) => withUser(ctx, "add_jour_j_team_member", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const coordinationId = await getCoordinationId(db, userId, wedding.id, true);
+    const created = must(
+      await db.from("coordination_team").insert({
+        coordination_id: coordinationId,
+        name: name.trim(),
+        role: role?.trim() || "Membre",
+        type: type ?? "person",
+        email: email ?? null,
+        phone: phone ?? null,
+        instagram: normalizeInstagram(instagram),
+        notes: notes ?? null
+      }).select(TEAM_COLUMNS).single()
+    );
+    return ok(created);
+  })
+});
+var updateTeamMember = defineTool12({
+  name: "update_jour_j_team_member",
+  title: "Modifier un membre de l'\xE9quipe Jour J",
+  description: "Mettre \xE0 jour un membre de l'\xE9quipe du jour J : r\xF4le, coordonn\xE9es, Instagram ou notes.",
+  inputSchema: { member_id: z12.string().uuid().describe("Identifiant du membre (get_jour_j)"), name: z12.string().min(1).max(200).optional(), ...teamFields },
+  annotations: WRITE,
+  handler: ({ member_id, instagram, ...changes }, ctx) => withUser(ctx, "update_jour_j_team_member", async (db) => {
+    const values = definedOnly({ ...changes, instagram: instagram === void 0 ? void 0 : normalizeInstagram(instagram) });
+    if (Object.keys(values).length === 0) return fail("Aucune modification fournie.");
+    const updated = must(await db.from("coordination_team").update(values).eq("id", member_id).select(TEAM_COLUMNS));
+    if (!updated?.length) return fail("Membre introuvable ou non modifiable.");
+    return ok(updated[0]);
+  })
+});
+var getInstagramTags = defineTool12({
+  name: "get_instagram_tags",
+  title: "Comptes Instagram du mariage",
+  description: "R\xE9cup\xE9rer en une fois tous les comptes Instagram li\xE9s \xE0 un mariage (\xE9quipe du jour J et prestataires suivis), d\xE9doublonn\xE9s et pr\xEAts \xE0 coller dans une publication.",
+  inputSchema: { wedding_id: weddingIdInput },
+  annotations: READ,
+  handler: ({ wedding_id }, ctx) => withUser(ctx, "get_instagram_tags", async (db, userId) => {
+    const wedding = await resolveWedding(db, userId, wedding_id);
+    const coordinationId = await getCoordinationId(db, userId, wedding.id, false);
+    const [team, vendors] = await Promise.all([
+      coordinationId ? db.from("coordination_team").select("name, role, instagram").eq("coordination_id", coordinationId).not("instagram", "is", null) : Promise.resolve({ data: [], error: null }),
+      db.from("vendors_tracking_preprod").select("vendor_name, category, instagram").eq("wedding_id", wedding.id).not("instagram", "is", null)
+    ]);
+    const teamRows = must(team) ?? [];
+    const vendorRows = must(vendors) ?? [];
+    const accounts = [
+      ...teamRows.map((row) => ({ name: row.name, role: row.role, instagram: row.instagram })),
+      ...vendorRows.map((row) => ({ name: row.vendor_name, role: row.category, instagram: row.instagram }))
+    ].filter((row) => normalizeInstagram(row.instagram));
+    const tags = buildInstagramTags(accounts.map((row) => row.instagram));
+    return ok({ tags, text: tags.join(" "), accounts });
+  })
+});
+var jour_j_default = [getJourJ, addJourJStep, updateJourJStep, addTeamMember, updateTeamMember, getInstagramTags];
+
+// src/lib/mcp/tools/delete-item.ts
+import { defineTool as defineTool13 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z as z13 } from "npm:zod@^3.23.8";
+var DELETABLE_TABLES = {
+  address_book_contact: "pro_address_book",
+  guest: "wedding_guest_list",
+  budget_expense: "budgets_detail",
+  vendor: "vendors_tracking_preprod",
+  task: "checklist_mariage_manuel",
+  task_template: "pro_task_templates",
+  jour_j_step: "coordination_planning",
+  jour_j_team_member: "coordination_team",
+  seating_assignment: "seating_assignments"
+};
+var ITEM_TYPES = Object.keys(DELETABLE_TABLES);
+var delete_item_default = defineTool13({
+  name: "delete_item",
+  title: "Supprimer un \xE9l\xE9ment",
+  description: "Supprimer d\xE9finitivement un \xE9l\xE9ment par son identifiant : contact du carnet, invit\xE9, ligne de budget, prestataire suivi, t\xE2che, t\xE2che type, \xE9tape ou membre du jour J, placement \xE0 table. \xC0 n'utiliser qu'\xE0 la demande explicite de l'utilisateur.",
+  inputSchema: {
+    item_type: z13.enum(ITEM_TYPES),
+    item_id: z13.string().uuid()
+  },
+  annotations: DESTRUCTIVE,
+  handler: ({ item_type, item_id }, ctx) => withUser(ctx, "delete_item", async (db) => {
+    const deleted = must(await db.from(DELETABLE_TABLES[item_type]).delete().eq("id", item_id).select("id"));
+    if (!deleted?.length) return fail("\xC9l\xE9ment introuvable ou suppression non autoris\xE9e.");
+    return ok({ deleted: true, item_type, item_id });
+  })
+});
+
 // src/lib/mcp/index.ts
 var projectRef = "bgidfcqktsttzlwlumtz";
 var mcp_default = defineMcp({
   name: "mariable-mcp",
   title: "Mariable",
-  version: "0.1.0",
-  instructions: "Outils pour Mariable, plateforme d'organisation de mariage. Utilisez `search_prestataires` et `list_blog_posts` pour la recherche publique. `get_my_profile` et `list_my_wedding_projects` retournent les donn\xE9es du compte connect\xE9.",
+  version: "0.2.0",
+  instructions: "Mariable est la plateforme d'organisation de mariage pour les couples et les wedding planners. Recherche publique : annuaire de prestataires et articles de conseils. Avec le compte connect\xE9 : mariages, invit\xE9s, plan de table, budget, suivi des prestataires, checklist, d\xE9roul\xE9 et \xE9quipe du jour J, carnet d'adresses professionnel. Commencez par lister les mariages pour obtenir un wedding_id, lisez avant de modifier, et ne supprimez qu'\xE0 la demande explicite de l'utilisateur. Les droits sont ceux du compte : un \xE9l\xE9ment refus\xE9 n'est pas modifiable par cet utilisateur.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated"
   }),
-  tools: [search_prestataires_default, list_blog_posts_default, get_my_profile_default, list_my_wedding_projects_default]
+  tools: [
+    search_prestataires_default,
+    list_blog_posts_default,
+    get_my_profile_default,
+    list_my_wedding_projects_default,
+    ...weddings_default,
+    ...address_book_default,
+    ...guests_default,
+    ...seating_default,
+    ...budget_default,
+    ...vendors_default,
+    ...tasks_default,
+    ...jour_j_default,
+    delete_item_default
+  ]
 });
 
 // lovable-mcp-supabase-entry.ts

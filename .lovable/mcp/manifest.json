@@ -12,7 +12,7 @@
   "mcp": {
     "server": {
       "name": "mariable-mcp",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": "Mariable"
     },
     "tools": [
@@ -117,6 +117,1603 @@
               "default": 10
             }
           },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_weddings",
+        "title": "Mes mariages",
+        "description": "Lister les mariages accessibles au compte connecté (les siens et ceux partagés avec lui) : titre, date, lieu, nombre d'invités, formule. À appeler en premier pour obtenir un wedding_id.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "include_archived": {
+              "type": "boolean",
+              "default": false,
+              "description": "Inclure les mariages archivés"
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "create_wedding",
+        "title": "Créer un mariage client",
+        "description": "Créer un nouveau mariage client dans l'espace professionnel (réservé aux comptes professionnels). prestation_type : 'organisation' (organisation complète) ou 'jourJ' (coordination du jour J).",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Nom du mariage, ex. « Léa & Hugo »"
+            },
+            "wedding_date": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "wedding_location": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "guest_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000
+            },
+            "prestation_type": {
+              "type": "string",
+              "enum": [
+                "organisation",
+                "jourJ"
+              ]
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_wedding",
+        "title": "Modifier un mariage",
+        "description": "Modifier le titre, la date, le lieu ou le nombre d'invités d'un mariage.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "wedding_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wedding_location": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "guest_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_wedding_summary",
+        "title": "Synthèse d'un mariage",
+        "description": "Vue d'ensemble d'un mariage : invités par statut RSVP, budget (prévu, réel, payé, reste), avancement de la checklist, prestataires par statut, déroulé et équipe du jour J.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_address_book_contacts",
+        "title": "Carnet d'adresses pro",
+        "description": "Rechercher dans le carnet d'adresses du professionnel connecté : société, contact, métier, coordonnées, Instagram.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^[\\p{L}\\p{N}\\s'’@._-]*$",
+              "description": "Nom de société ou de contact"
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "add_address_book_contact",
+        "title": "Ajouter au carnet d'adresses",
+        "description": "Ajouter un prestataire ou partenaire au carnet d'adresses du professionnel (par exemple depuis une signature d'e-mail) : société, contact, métier, e-mail, téléphone, ville, site et Instagram.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "company_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Nom de la société ou du prestataire"
+            },
+            "contact_name": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Nom de la personne"
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Métier, ex. Photographe, Fleuriste, Traiteur, DJ"
+            },
+            "email": {
+              "type": "string",
+              "format": "email",
+              "maxLength": 255
+            },
+            "phone": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "website": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "instagram": {
+              "type": "string",
+              "maxLength": 120,
+              "description": "Compte Instagram (@compte ou lien)"
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "company_name"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_address_book_contact",
+        "title": "Modifier un contact du carnet",
+        "description": "Mettre à jour un contact du carnet d'adresses (coordonnées, métier, Instagram, notes).",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "contact_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "company_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "contact_name": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Nom de la personne"
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Métier, ex. Photographe, Fleuriste, Traiteur, DJ"
+            },
+            "email": {
+              "type": "string",
+              "format": "email",
+              "maxLength": 255
+            },
+            "phone": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "website": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "instagram": {
+              "type": "string",
+              "maxLength": 120,
+              "description": "Compte Instagram (@compte ou lien)"
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "contact_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "add_contact_to_jour_j_team",
+        "title": "Ajouter un contact du carnet à l'équipe Jour J",
+        "description": "Ajouter un contact du carnet d'adresses à l'équipe du jour J d'un mariage, avec ses coordonnées et son Instagram déjà renseignés.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "contact_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du contact (list_address_book_contacts)"
+            },
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "role": {
+              "type": "string",
+              "maxLength": 120,
+              "description": "Rôle le jour J ; par défaut le métier du contact"
+            }
+          },
+          "required": [
+            "contact_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_guests",
+        "title": "Liste des invités",
+        "description": "Lister les invités d'un mariage : nom, coordonnées, adulte/enfant, statut RSVP et notes (régime alimentaire, groupe, commentaire).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "rsvp_status": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "confirmed",
+                "declined"
+              ]
+            },
+            "query": {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^[\\p{L}\\p{N}\\s'’-]*$",
+              "description": "Prénom ou nom"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 500
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "add_guests",
+        "title": "Ajouter des invités",
+        "description": "Ajouter un ou plusieurs invités à la liste d'un mariage (jusqu'à 200 à la fois). Le régime alimentaire, le groupe et le commentaire restent séparés. Les doublons (même prénom et nom) sont ignorés.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "guests": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "first_name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "default": ""
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 255
+                  },
+                  "phone": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "guest_type": {
+                    "type": "string",
+                    "enum": [
+                      "adult",
+                      "child"
+                    ],
+                    "default": "adult"
+                  },
+                  "rsvp_status": {
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "confirmed",
+                      "declined"
+                    ],
+                    "default": "pending"
+                  },
+                  "dietary": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Régime alimentaire ou allergie"
+                  },
+                  "group": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "description": "Groupe, ex. Famille de la mariée"
+                  },
+                  "comment": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "first_name"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 200
+            }
+          },
+          "required": [
+            "guests"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_guest",
+        "title": "Modifier un invité",
+        "description": "Mettre à jour un invité : statut RSVP, coordonnées, adulte/enfant ou notes (texte complet : régime · Groupe : … · Commentaire : …).",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "guest_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant de l'invité (list_guests)"
+            },
+            "guest_first_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "guest_last_name": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "guest_email": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "email",
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "guest_phone": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "guest_type": {
+              "type": "string",
+              "enum": [
+                "adult",
+                "child"
+              ]
+            },
+            "rsvp_status": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "confirmed",
+                "declined"
+              ]
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 800
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "guest_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_seating_plan",
+        "title": "Plan de table",
+        "description": "Consulter le plan de table d'un mariage : tables (nom, capacité, forme) avec leurs invités et régimes alimentaires, et invités non placés.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "create_seating_table",
+        "title": "Créer une table",
+        "description": "Créer une table dans le plan de table d'un mariage (nom, capacité de 2 à 30, forme).",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "table_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "capacity": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 30,
+              "default": 8
+            },
+            "shape": {
+              "type": "string",
+              "enum": [
+                "round",
+                "rectangle",
+                "oval",
+                "standing",
+                "serpentine"
+              ],
+              "default": "round"
+            }
+          },
+          "required": [
+            "table_name"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "assign_guest_to_table",
+        "title": "Placer un invité à une table",
+        "description": "Placer ou déplacer un invité dans le plan de table. L'invité est retrouvé par son nom complet (créé dans le plan s'il n'y est pas). Sans table_name, l'invité repasse en « non placé ».",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "guest_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Prénom et nom de l'invité"
+            },
+            "table_name": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Nom exact de la table (get_seating_plan)"
+            },
+            "dietary_restrictions": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Régime alimentaire"
+            },
+            "guest_type": {
+              "type": "string",
+              "enum": [
+                "adult",
+                "child",
+                "vip"
+              ]
+            }
+          },
+          "required": [
+            "guest_name"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_budget",
+        "title": "Budget du mariage",
+        "description": "Consulter le budget détaillé d'un mariage : lignes par catégorie (prévu, réel, acompte payé, reste à payer) et totaux.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "add_budget_expense",
+        "title": "Ajouter une dépense au budget",
+        "description": "Ajouter une ligne au budget d'un mariage (par exemple depuis un devis). Catégories : Lieu de réception, Traiteur & Boissons, Tenues & Accessoires, Décoration & Fleurs, Photo & Vidéo, Musique & Animation, Transport, Papeterie, Cadeaux, Divers. Montants en euros.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "category_name": {
+              "type": "string",
+              "enum": [
+                "Lieu de réception",
+                "Traiteur & Boissons",
+                "Tenues & Accessoires",
+                "Décoration & Fleurs",
+                "Photo & Vidéo",
+                "Musique & Animation",
+                "Transport",
+                "Papeterie",
+                "Cadeaux",
+                "Divers"
+              ]
+            },
+            "item_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Libellé, ex. « Traiteur — Maison Durand »"
+            },
+            "estimated": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000000,
+              "description": "Montant prévu (devis)"
+            },
+            "actual": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000000,
+              "default": 0,
+              "description": "Montant réel facturé, 0 si inconnu"
+            },
+            "deposit": {
+              "$ref": "#/properties/actual",
+              "default": 0,
+              "description": "Acompte déjà payé"
+            },
+            "payment_note": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "category_name",
+            "item_name",
+            "estimated"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_budget_expense",
+        "title": "Modifier une dépense du budget",
+        "description": "Mettre à jour une ligne du budget : libellé, montant prévu, montant réel, acompte payé (total cumulé) ou note de paiement. Le reste à payer est recalculé.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "expense_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant de la ligne (get_budget)"
+            },
+            "item_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "estimated": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000000
+            },
+            "actual": {
+              "$ref": "#/properties/estimated"
+            },
+            "deposit": {
+              "$ref": "#/properties/estimated",
+              "description": "Total des acomptes payés"
+            },
+            "payment_note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "expense_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_vendors",
+        "title": "Suivi des prestataires",
+        "description": "Lister les prestataires suivis pour un mariage, avec leur statut (à contacter, contactés, en attente, réponse reçue, à valider, annuler, validé) et leurs coordonnées.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "à contacter",
+                "contactés",
+                "en attente",
+                "réponse reçue",
+                "à valider",
+                "annuler",
+                "validé"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "add_vendor",
+        "title": "Ajouter un prestataire au suivi",
+        "description": "Ajouter un prestataire au suivi d'un mariage avec son métier, son statut et ses coordonnées.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "vendor_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "category": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Métier, ex. Photographe, Traiteur, Fleuriste"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "à contacter",
+                "contactés",
+                "en attente",
+                "réponse reçue",
+                "à valider",
+                "annuler",
+                "validé"
+              ]
+            },
+            "email": {
+              "type": "string",
+              "format": "email",
+              "maxLength": 255
+            },
+            "phone": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "website": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "instagram": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "budget": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Budget ou montant du devis, texte libre"
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "vendor_name"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_vendor",
+        "title": "Modifier un prestataire suivi",
+        "description": "Mettre à jour un prestataire du suivi : statut (ex. « validé » une fois signé), coordonnées, budget ou notes.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "vendor_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du prestataire (list_vendors)"
+            },
+            "vendor_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "category": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Métier, ex. Photographe, Traiteur, Fleuriste"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "à contacter",
+                "contactés",
+                "en attente",
+                "réponse reçue",
+                "à valider",
+                "annuler",
+                "validé"
+              ]
+            },
+            "email": {
+              "type": "string",
+              "format": "email",
+              "maxLength": 255
+            },
+            "phone": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "website": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "instagram": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "budget": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Budget ou montant du devis, texte libre"
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "vendor_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_tasks",
+        "title": "Checklist du mariage",
+        "description": "Lister les tâches de la checklist d'un mariage : titre, catégorie, échéance, responsable, terminée ou non.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "completed": {
+              "type": "boolean",
+              "description": "Filtrer sur les tâches terminées (true) ou à faire (false)"
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "add_task",
+        "title": "Ajouter une tâche",
+        "description": "Ajouter une tâche à la checklist d'un mariage. Catégories : invites, budget, lieu, traiteur, image, decorations, jour-j, tenues, beaute, autres.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "invites",
+                "budget",
+                "lieu",
+                "traiteur",
+                "image",
+                "decorations",
+                "jour-j",
+                "tenues",
+                "beaute",
+                "autres"
+              ],
+              "default": "autres"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1000
+            },
+            "due_date": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "responsible": {
+              "type": "string",
+              "maxLength": 120,
+              "description": "Personne en charge"
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_task",
+        "title": "Modifier ou cocher une tâche",
+        "description": "Mettre à jour une tâche de la checklist : la cocher comme terminée (completed), changer son titre, son échéance ou son responsable.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant de la tâche (list_tasks)"
+            },
+            "completed": {
+              "type": "boolean"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "due_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "responsible": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_task_templates",
+        "title": "Mes tâches habituelles (pro)",
+        "description": "Lister les tâches types du professionnel (modèles réutilisables) : titre, catégorie, partie prenante, nombre de mois avant le mariage.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "add_task_template",
+        "title": "Ajouter une tâche habituelle (pro)",
+        "description": "Ajouter une tâche type aux modèles du professionnel, réutilisable dans chaque mariage.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "Organisation"
+            },
+            "stakeholder": {
+              "type": "string",
+              "enum": [
+                "planner",
+                "couple",
+                "bride",
+                "groom",
+                "parents",
+                "witnesses"
+              ],
+              "default": "planner",
+              "description": "Qui réalise la tâche"
+            },
+            "months_before": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 36,
+              "default": 1,
+              "description": "Nombre de mois avant le mariage"
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_jour_j",
+        "title": "Déroulé et équipe du jour J",
+        "description": "Consulter le déroulé du jour J d'un mariage (étapes heure par heure, statut terminé ou non) et l'équipe (personnes et prestataires avec coordonnées et Instagram).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "add_jour_j_step",
+        "title": "Ajouter une étape au déroulé",
+        "description": "Ajouter un moment au déroulé du jour J : heure de début, durée, titre, notes et personnes assignées (identifiants de l'équipe).",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "start_time": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+              "description": "Heure de début, ex. 15:30"
+            },
+            "duration": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 720,
+              "default": 30,
+              "description": "Durée en minutes"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1000
+            },
+            "event_day": {
+              "type": "string",
+              "maxLength": 60,
+              "default": "Jour J",
+              "description": "Journée concernée, ex. « Jour J », « Veille », « Brunch »"
+            },
+            "assigned_team_member_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "maxItems": 20,
+              "default": [],
+              "description": "Identifiants des membres de l'équipe (get_jour_j)"
+            }
+          },
+          "required": [
+            "title",
+            "start_time"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_jour_j_step",
+        "title": "Modifier une étape du déroulé",
+        "description": "Mettre à jour une étape du déroulé du jour J : horaire, durée, titre, notes, personnes assignées, ou la marquer terminée en direct.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "step_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant de l'étape (get_jour_j)"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "start_time": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+            },
+            "duration": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 720
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "event_day": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "assigned_team_member_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "maxItems": 20
+            },
+            "completed": {
+              "type": "boolean",
+              "description": "true = étape terminée, false = à venir"
+            }
+          },
+          "required": [
+            "step_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "add_jour_j_team_member",
+        "title": "Ajouter un membre à l'équipe Jour J",
+        "description": "Ajouter une personne ou un prestataire à l'équipe du jour J : rôle, téléphone, e-mail et Instagram.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Rôle, ex. Témoin, Photographe, Maître de cérémonie"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "person",
+                "vendor"
+              ],
+              "description": "person = proche ; vendor = prestataire"
+            },
+            "email": {
+              "type": "string",
+              "format": "email",
+              "maxLength": 255
+            },
+            "phone": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "instagram": {
+              "type": "string",
+              "maxLength": 120,
+              "description": "Compte Instagram (@compte ou lien)"
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_jour_j_team_member",
+        "title": "Modifier un membre de l'équipe Jour J",
+        "description": "Mettre à jour un membre de l'équipe du jour J : rôle, coordonnées, Instagram ou notes.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "member_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du membre (get_jour_j)"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Rôle, ex. Témoin, Photographe, Maître de cérémonie"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "person",
+                "vendor"
+              ],
+              "description": "person = proche ; vendor = prestataire"
+            },
+            "email": {
+              "type": "string",
+              "format": "email",
+              "maxLength": 255
+            },
+            "phone": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "instagram": {
+              "type": "string",
+              "maxLength": 120,
+              "description": "Compte Instagram (@compte ou lien)"
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "member_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_instagram_tags",
+        "title": "Comptes Instagram du mariage",
+        "description": "Récupérer en une fois tous les comptes Instagram liés à un mariage (équipe du jour J et prestataires suivis), dédoublonnés et prêts à coller dans une publication.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wedding_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Identifiant du mariage (voir list_weddings). Optionnel quand le compte n'a qu'un seul mariage."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "delete_item",
+        "title": "Supprimer un élément",
+        "description": "Supprimer définitivement un élément par son identifiant : contact du carnet, invité, ligne de budget, prestataire suivi, tâche, tâche type, étape ou membre du jour J, placement à table. À n'utiliser qu'à la demande explicite de l'utilisateur.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "item_type": {
+              "type": "string",
+              "enum": [
+                "address_book_contact",
+                "guest",
+                "budget_expense",
+                "vendor",
+                "task",
+                "task_template",
+                "jour_j_step",
+                "jour_j_team_member",
+                "seating_assignment"
+              ]
+            },
+            "item_id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "item_type",
+            "item_id"
+          ],
           "additionalProperties": false,
           "$schema": "http://json-schema.org/draft-07/schema#"
         },

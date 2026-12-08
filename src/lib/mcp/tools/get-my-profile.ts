@@ -1,16 +1,5 @@
-import { defineTool, type ToolContext } from "@lovable.dev/mcp-js";
-import { createClient } from "@supabase/supabase-js";
-
-function userSupabase(ctx: ToolContext) {
-  return createClient(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_PUBLISHABLE_KEY!,
-    {
-      global: { headers: { Authorization: `Bearer ${ctx.getToken()}` } },
-      auth: { persistSession: false, autoRefreshToken: false },
-    },
-  );
-}
+import { defineTool } from "@lovable.dev/mcp-js";
+import { supabaseForUser } from "../supabase";
 
 export default defineTool({
   name: "get_my_profile",
@@ -23,10 +12,10 @@ export default defineTool({
     if (!ctx.isAuthenticated()) {
       return { content: [{ type: "text", text: "Non authentifié" }], isError: true };
     }
-    const supabase = userSupabase(ctx);
+    const supabase = supabaseForUser(ctx);
     const { data, error } = await supabase
       .from("profiles")
-      .select("*")
+      .select("id, first_name, last_name, company_name, city, phone, account_type, subscription_type, subscription_expires_at, wedding_date, guest_count, preferred_language")
       .eq("id", ctx.getUserId())
       .maybeSingle();
     if (error) {
