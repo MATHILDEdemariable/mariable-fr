@@ -7,6 +7,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { useWeddingScope } from '@/hooks/useWeddingScope';
+import { syncGuestsToSeatingPlan } from '@/lib/guestSeatingSync';
+import { extractDietaryFromGuestNotes } from '@/lib/dietaryFamilies';
 
 interface ParsedGuest {
   first_name: string;
@@ -73,6 +75,12 @@ const GuestBulkNotesDialog: React.FC<{ isOpen: boolean; onClose: () => void; onA
         })) as any
       );
       if (error) throw error;
+      // Ajoutés aussi en « non placés » au plan de table (sans doublon)
+      await syncGuestsToSeatingPlan(
+        supabase,
+        selectedGuests.map((g) => ({ name: `${g.first_name} ${g.last_name}`, guestType: g.guest_type, dietary: extractDietaryFromGuestNotes(g.notes) })),
+        weddingId
+      );
       toast({ title: `${selectedGuests.length} invité(s) ajouté(s)` });
       onAdded();
       handleClose();

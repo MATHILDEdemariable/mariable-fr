@@ -15,6 +15,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Users, CheckCircle } from 'lucide-react';
 import { useWeddingScope } from '@/hooks/useWeddingScope';
 import { normalizeGuestName } from '@/lib/seatingGuestNames';
+import { syncGuestsToGuestList } from '@/lib/guestSeatingSync';
 
 interface RSVPEvent {
   id: string;
@@ -200,6 +201,16 @@ else eventsQuery = eventsQuery.eq('user_id', user.id);
         .insert(guestsToImport);
 
       if (error) throw error;
+
+      // Les invités principaux (nom complet) rejoignent aussi la liste d'invités, sans doublon
+      await syncGuestsToGuestList(
+        supabase,
+        guestsToImport
+          .filter((g) => !/^\+1 |\(Accompagnant \d+\)$| - Enfant \d+$/.test(g.guest_name))
+          .map((g) => ({ name: g.guest_name, guestType: g.guest_type, dietary: g.dietary_restrictions })),
+        weddingId,
+        'rsvp'
+      );
 
       toast({
         title: 'Import réussi',

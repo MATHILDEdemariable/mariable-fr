@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 import { matchVendorStatus } from './importModules';
+import { extractDietaryFromGuestNotes } from './dietaryFamilies';
 
 // Execute the actual inline handlers without refactoring production components.
 function getHandler(filePath: string, handlerName: string, bindings: Record<string, unknown>) {
@@ -43,14 +44,18 @@ describe('Sources sent by guest and vendor insertion handlers', () => {
   it('imports Excel guests with the allowed excel source and preserves wedding scope', async () => {
     const { supabase, recordsByTable } = createDatabaseMock({ wedding_guest_list: ['manual', 'excel', 'txt', 'rsvp'] });
     const loadGuests = vi.fn();
+    const syncGuestsToSeatingPlan = vi.fn(async (..._syncArguments: unknown[]) => 77);
     const handler = getHandler('../components/rsvp/GuestListManager.tsx', 'handleExcelGuestImport', {
-      supabase, weddingId: 'test-wedding', loadGuests,
+      supabase, weddingId: 'test-wedding', loadGuests, syncGuestsToSeatingPlan, extractDietaryFromGuestNotes,
     });
     const rows = Array.from({ length: 77 }, (_, index) => ({ first_name: `Guest ${index}`, last_name: 'Example', type: 'Adulte' }));
     expect(await handler(rows)).toBe(77);
     expect(recordsByTable.wedding_guest_list).toHaveLength(77);
     expect(recordsByTable.wedding_guest_list.every((row) => row.source === 'excel' && row.wedding_id === 'test-wedding')).toBe(true);
     expect(loadGuests).toHaveBeenCalledOnce();
+    // Les invités importés sont transmis au plan de table du même mariage
+    expect(syncGuestsToSeatingPlan.mock.calls[0][1]).toHaveLength(77);
+    expect(syncGuestsToSeatingPlan.mock.calls[0][2]).toBe('test-wedding');
   });
 
   it('imports external vendors with the allowed personal source', async () => {

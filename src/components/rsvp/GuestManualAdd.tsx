@@ -12,6 +12,8 @@ import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
 import { GUEST_COLOR_PALETTE } from '@/lib/guestTags';
 import { useWeddingScope } from '@/hooks/useWeddingScope';
+import { syncGuestsToSeatingPlan } from '@/lib/guestSeatingSync';
+import { extractDietaryFromGuestNotes } from '@/lib/dietaryFamilies';
 
 interface GuestManualAddProps {
   isOpen: boolean;
@@ -92,6 +94,13 @@ const GuestManualAdd: React.FC<GuestManualAddProps> = ({ isOpen, onClose, onAdde
         });
 
       if (error) throw error;
+
+      // Ajouté aussi en « non placé » au plan de table (sans doublon)
+      await syncGuestsToSeatingPlan(
+        supabase,
+        [{ name: `${firstName.trim()} ${lastName.trim()}`, guestType, dietary: extractDietaryFromGuestNotes(notes.trim()) }],
+        weddingId
+      );
 
       toast({
         title: tr('Invité ajouté', 'Guest added'),

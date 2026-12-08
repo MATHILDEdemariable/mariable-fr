@@ -6,6 +6,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { FileSpreadsheet, Upload } from 'lucide-react';
+import { useWeddingScope } from '@/hooks/useWeddingScope';
+import { guestSyncKey, syncGuestsToGuestList } from '@/lib/guestSeatingSync';
 
 interface ImportExcelDialogProps {
   open: boolean;
@@ -16,6 +18,7 @@ interface ImportExcelDialogProps {
 
 export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: ImportExcelDialogProps) => {
   const [loading, setLoading] = useState(false);
+  const { weddingId } = useWeddingScope();
   const { i18n } = useTranslation();
   const tr = (fr: string, en: string) => (i18n.language?.startsWith('en') ? en : fr);
   const [preview, setPreview] = useState<any[]>([]);
@@ -112,15 +115,47 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
         };
       });
 
-      const { error } = await supabase.from('seating_assignments').insert(guestsToImport);
-      if (error) throw error;
+      // Anti-doublon : un invité déjà présent dans le plan est seulement placé à sa table, jamais recréé
+      const { data: seatedGuests, error: seatedError } = await supabase
+        .from('seating_assignments').select('id, guest_name, table_id').eq('seating_plan_id', planId);
+      if (seatedError) throw seatedError;
+      const seatedByKey = new Map((seatedGuests || []).map((g) => [guestSyncKey(g.guest_name), g]));
+      const newGuests: typeof guestsToImport = [];
+      const idsToMoveByTable = new Map<string, string[]>();
+      guestsToImport.forEach((guest) => {
+        const key = guestSyncKey(guest.guest_name);
+        const seated = seatedByKey.get(key);
+        if (!seated) {
+          seatedByKey.set(key, { id: '', guest_name: guest.guest_name, table_id: guest.table_id });
+          newGuests.push(guest);
+        } else if (seated.id && guest.table_id && seated.table_id !== guest.table_id) {
+          idsToMoveByTable.set(guest.table_id, [...(idsToMoveByTable.get(guest.table_id) || []), seated.id]);
+        }
+      });
+      if (newGuests.length > 0) {
+        const { error } = await supabase.from('seating_assignments').insert(newGuests);
+        if (error) throw error;
+      }
+      for (const [tableId, guestIds] of idsToMoveByTable) {
+        const { error: moveError } = await supabase.from('seating_assignments').update({ table_id: tableId, seat_number: null }).in('id', guestIds);
+        if (moveError) throw moveError;
+      }
+      const movedCount = [...idsToMoveByTable.values()].reduce((sum, ids) => sum + ids.length, 0);
 
-      const placedCount = guestsToImport.filter((g) => g.table_id).length;
+      // Les invités importés ici rejoignent aussi la liste d'invités (sans doublon)
+      const addedToGuestList = await syncGuestsToGuestList(
+        supabase,
+        guestsToImport.map((g) => ({ name: g.guest_name, guestType: g.guest_type, dietary: g.dietary_restrictions })),
+        weddingId,
+        'excel'
+      );
+
+      const placedCount = newGuests.filter((g) => g.table_id).length + movedCount;
       toast({
         title: tr('Import réussi', 'Import successful'),
         description: tr(
-          `${guestsToImport.length} invité(s) dont ${placedCount} placé(s) · ${tablesToCreate.length} table(s) créée(s)`,
-          `${guestsToImport.length} guest(s), ${placedCount} seated · ${tablesToCreate.length} table(s) created`
+          `${newGuests.length} nouvel(s) invité(s), ${placedCount} placé(s) · ${tablesToCreate.length} table(s) créée(s) · ${addedToGuestList} ajouté(s) à la liste d'invités`,
+          `${newGuests.length} new guest(s), ${placedCount} seated · ${tablesToCreate.length} table(s) created · ${addedToGuestList} added to the guest list`
         ),
       });
       onImported();

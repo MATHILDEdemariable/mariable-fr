@@ -37,3 +37,4 @@
 - Editorial vendor cards and lazy cards resolve gallery images with portrait fallback via vendorImages; editorial selections sort photographed profiles before partner/featured priority so image-less cards remain secondary.
 
 - AI connector (MCP): tools live in `src/lib/mcp/tools/` grouped by domain, all going through `withUser` + `supabaseForUser` in `src/lib/mcp/helpers.ts` so the caller's RLS is the only permission layer (never a service-role key); per-wedding tools resolve the wedding with `resolveWedding` and write the same sources/formats as the app's own inserts. `supabase/functions/mcp/index.ts` is generated — edit the sources, not the function.
+- Guest list ↔ seating plan sync goes through `src/lib/guestSeatingSync.ts` (name-key dedup, non-blocking, takes the Supabase client as argument); every guest insert on either side calls it — one dedup rule keeps both modules coherent and testable.

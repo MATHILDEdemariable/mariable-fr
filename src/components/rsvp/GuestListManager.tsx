@@ -11,6 +11,7 @@ import { GUEST_TAG_LABELS, detectGuestTags, normalizeGuestName } from '@/lib/gue
 import ExcelImportDialog from '@/components/import/ExcelImportDialog';
 import { guestImport } from '@/lib/importModules';
 import { extractDietaryFromGuestNotes } from '@/lib/dietaryFamilies';
+import { syncGuestsToSeatingPlan } from '@/lib/guestSeatingSync';
 import GuestManualAdd from './GuestManualAdd';
 import GuestBulkNotesDialog from './GuestBulkNotesDialog';
 import GuestEditDialog from './GuestEditDialog';
@@ -71,6 +72,12 @@ const GuestListManager: React.FC = () => {
     if (records.length) {
       const { error } = await supabase.from('wedding_guest_list').insert(records);
       if (error) throw error;
+      // Les invités importés arrivent aussi en « non placés » dans le plan de table (sans doublon)
+      await syncGuestsToSeatingPlan(
+        supabase,
+        records.map((record) => ({ name: `${record.guest_first_name} ${record.guest_last_name}`, guestType: record.guest_type, dietary: extractDietaryFromGuestNotes(record.notes) })),
+        weddingId
+      );
     }
     await loadGuests();
     return records.length;
@@ -180,6 +187,12 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
       }
       const { error } = await supabase.from('wedding_guest_list').insert(rows);
       if (error) throw error;
+      // Invités présents ou en attente : ajoutés aussi en « non placés » au plan de table
+      await syncGuestsToSeatingPlan(
+        supabase,
+        rows.filter((row) => row.rsvp_status !== 'declined').map((row) => ({ name: `${row.guest_first_name} ${row.guest_last_name}`, guestType: row.guest_type, dietary: extractDietaryFromGuestNotes(row.notes) })),
+        weddingId
+      );
       toast({ title: tr('Import réussi', 'Import complete'), description: tr(`${rows.length} invité(s) ajouté(s) depuis le RSVP`, `${rows.length} guest(s) added from RSVP`) });
       await loadGuests();
     } catch (error) {
