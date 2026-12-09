@@ -74,8 +74,8 @@ const COPY = {
     testimonialsEyebrow: 'Ils en parlent',
     testimonialsTitle: 'Plus de 2 000 utilisateurs',
     testimonials: [
-      ['« J’ai longtemps cherché un outil intuitif et au bon prix, sans le trouver. Quel plaisir de découvrir Mariable, qui me permet de piloter tous mes mariages facilement. »', 'Wedding planner'],
-      ['« C’est génial de pouvoir être assistée par l’IA sur un outil métier dédié : un gain de temps incroyable pour se concentrer sur ce qui compte vraiment ! »', 'Wedding planner & coordinatrice jour J'],
+      ['« J’ai longtemps cherché un outil intuitif et au bon prix, sans le trouver. Quel plaisir de découvrir Mariable, qui me permet de gérer tous mes mariages facilement. »', 'MARIE - WEDDING PLANNER'],
+      ['« C’est génial de pouvoir être assistée par l’IA sur un outil métier dédié : un gain de temps incroyable pour centraliser les infos et se concentrer sur ce qui compte vraiment ! »', 'IMEN, WEDDING PLANNER '],
     ],
     supportTitle: 'Un support humain et réactif',
     supportText: 'Une question ? Mathilde vous répond directement sur WhatsApp, rapidement et avec le sourire.',
