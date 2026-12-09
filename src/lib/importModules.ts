@@ -64,7 +64,8 @@ export const guestImport: ImportModuleConfig = {
     { key: 'group', label: 'Groupe / Famille', aliases: ['groupe', 'famille', 'cote', 'group'], example: 'Famille mariée' },
     { key: 'diet', label: 'Régime alimentaire', aliases: ['regime', 'regimealimentaire', 'restrictions', 'allergie', 'allergies', 'commentaireregime', 'commentaireregimealimentaire', 'diet', 'dietaryrequirements'], example: 'Végétarien' },
     { key: 'notes', label: 'Notes / Commentaire', aliases: ['commentaire', 'commentaires', 'comment', 'comments', 'note', 'notes', 'autresnotes', 'remarque', 'remarques'], example: 'Arrive après la cérémonie' },
-    { key: 'accommodation', label: 'Hébergement', aliases: ['hebergement', 'logement', 'besoinhebergement', 'commentairehebergement', 'accommodation', 'lodging'], example: 'Souhaite une chambre sur place (2 nuits)' },
+    { key: 'accommodation', label: 'Hébergement', aliases: ['hebergement', 'logement', 'besoinhebergement', 'commentairehebergement', 'accommodation', 'lodging'], example: 'Gîte du Domaine' },
+    { key: 'table', label: 'Table', aliases: ['tables', 'nomtable', 'nomdelatable', 'numerotable', 'numerodetable', 'ntable', 'tablen', 'tableno', 'placement', 'plandetable', 'tablename', 'tablenumber', 'seating'], example: 'Table 1' },
   ],
   duplicateKey: (r) => normalizeKey(r.email) || normalizeKey(`${r.first_name}${r.last_name}`),
 };

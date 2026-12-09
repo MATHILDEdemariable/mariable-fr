@@ -44,3 +44,12 @@ export const extractAccommodationFromGuestNotes = (notes: string | null | undefi
 export const buildGuestNotes = (parts: { diet?: string; group?: string; comment?: string; accommodation?: string }): string | null =>
   [parts.diet?.trim(), parts.group?.trim() && `Groupe : ${parts.group.trim()}`, parts.comment?.trim() && `Commentaire : ${parts.comment.trim()}`, parts.accommodation?.trim() && `Hébergement : ${parts.accommodation.trim()}`]
     .filter(Boolean).join(' · ') || null;
+
+/** Extrait les notes libres d'un invité (groupe et commentaire), sans le régime ni l'hébergement. */
+export const extractOtherGuestNotes = (notes: string | null | undefined): string | null => {
+  const others = (notes ?? '').split(' · ').map((part) => part.trim())
+    .filter((part) => /^(groupe|group|commentaire|comment|note)s?\s*:/i.test(part))
+    .map((part) => part.replace(/^(commentaire|comment|note)s?\s*:\s*/i, ''))
+    .join(' · ');
+  return others || null;
+};

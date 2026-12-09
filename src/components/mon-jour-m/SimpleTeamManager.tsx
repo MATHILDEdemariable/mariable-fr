@@ -16,6 +16,7 @@ import { TeamMember, WeddingCoordination } from '@/types/monjourm-mvp';
 import { usePremiumAction } from '@/hooks/usePremiumAction';
 import PremiumModal from '@/components/premium/PremiumModal';
 import BulkAddTeamModal from './BulkAddTeamModal';
+import { describeTeamError } from '@/lib/teamErrors';
 
 // Rôles spécifiques au mariage
 const TEAM_ROLES = [
@@ -170,7 +171,7 @@ const SimpleTeamManager: React.FC<SimpleTeamManagerProps> = ({ coordination }) =
         console.error('Erreur ajout membre:', error);
         toast({
           title: t('team.toasts.error'),
-          description: t('team.toasts.addError'),
+          description: describeTeamError(error, t('team.toasts.addError'), !!isEnglish),
           variant: "destructive"
         });
       }
@@ -215,7 +216,7 @@ const SimpleTeamManager: React.FC<SimpleTeamManagerProps> = ({ coordination }) =
         console.error('Erreur modification membre:', error);
         toast({
           title: t('team.toasts.error'),
-          description: t('team.toasts.updateError'),
+          description: describeTeamError(error, t('team.toasts.updateError'), !!isEnglish),
           variant: "destructive"
         });
       }
@@ -244,7 +245,7 @@ const SimpleTeamManager: React.FC<SimpleTeamManagerProps> = ({ coordination }) =
       console.error('Erreur suppression membre:', error);
       toast({
         title: t('team.toasts.error'),
-        description: t('team.toasts.deleteError'),
+        description: describeTeamError(error, t('team.toasts.deleteError'), !!isEnglish),
         variant: "destructive"
       });
     }

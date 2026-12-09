@@ -10,9 +10,11 @@ import { Upload, Plus, Search, Download, Loader2, Pencil, Trash2, Users, Sparkle
 import { GUEST_TAG_LABELS, detectGuestTags, normalizeGuestName } from '@/lib/guestTags';
 import ExcelImportDialog from '@/components/import/ExcelImportDialog';
 import { guestImport } from '@/lib/importModules';
-import { buildGuestNotes, extractAccommodationFromGuestNotes, extractDietaryFromGuestNotes } from '@/lib/dietaryFamilies';
+import { buildGuestNotes, extractAccommodationFromGuestNotes, extractDietaryFromGuestNotes, extractOtherGuestNotes } from '@/lib/dietaryFamilies';
 import GuestWorkflowTip from './GuestWorkflowTip';
-import { syncGuestsToSeatingPlan } from '@/lib/guestSeatingSync';
+import { guestSyncKey, placeGuestsAtTables, syncGuestsToSeatingPlan } from '@/lib/guestSeatingSync';
+import { assignGuestsToAccommodations, isAccommodationName } from '@/lib/guestAccommodationSync';
+import { useQueryClient } from '@tanstack/react-query';
 import GuestManualAdd from './GuestManualAdd';
 import GuestBulkNotesDialog from './GuestBulkNotesDialog';
 import GuestEditDialog from './GuestEditDialog';
@@ -39,7 +41,11 @@ const GuestListManager: React.FC = () => {
   const { i18n } = useTranslation();
   const isEn = i18n.language?.startsWith('en');
   const tr = (fr: string, en: string) => (isEn ? en : fr);
+  const queryClient = useQueryClient();
   const [guests, setGuests] = useState<Guest[]>([]);
+  // Table et logement de chaque invité (clé = nom normalisé), lus dans le plan de table et l'hébergement
+  const [tableByGuest, setTableByGuest] = useState<Record<string, string>>({});
+  const [accommodationByGuest, setAccommodationByGuest] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [isImportOpen, setIsImportOpen] = useState(false);
@@ -54,8 +60,9 @@ const GuestListManager: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [weddingId]);
 
-  // Import Excel : 3 colonnes distinctes (régime, notes, hébergement) regroupées dans les notes avec leur libellé
-  const handleExcelGuestImport = async (rows: Record<string, string>[]) => {
+  // Import Excel : régime, notes et hébergement regroupés dans les notes avec leur libellé ;
+  // les colonnes Table et Hébergement placent aussi l'invité dans le plan de table et dans le logement.
+  const handleExcelGuestImport = async (rows: Record<string, string>[], allRows: Record<string, string>[] = rows) => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error('Utilisateur non connecté');
     const records = rows.map((r) => ({
@@ -73,15 +80,60 @@ const GuestListManager: React.FC = () => {
     if (records.length) {
       const { error } = await supabase.from('wedding_guest_list').insert(records);
       if (error) throw error;
-      // Les invités importés arrivent aussi en « non placés » dans le plan de table (sans doublon)
-      await syncGuestsToSeatingPlan(
-        supabase,
-        records.map((record) => ({ name: `${record.guest_first_name} ${record.guest_last_name}`, guestType: record.guest_type, dietary: extractDietaryFromGuestNotes(record.notes) })),
-        weddingId
-      );
+    }
+    // Toutes les lignes du fichier (doublons compris) sauf les invités ayant décliné : un invité déjà dans la liste est seulement placé
+    const declinedKeys = new Set(guests.filter((g) => g.rsvp_status === 'declined').map((g) => guestSyncKey(`${g.guest_first_name} ${g.guest_last_name}`)));
+    const fileGuests = allRows
+      .map((r) => ({ name: `${r.first_name} ${r.last_name || ''}`.trim(), guestType: /enfant|child|kid/i.test(r.type) ? 'child' : 'adult', dietary: r.diet?.trim() || null, tableLabel: r.table, accommodationLabel: r.accommodation }))
+      .filter((guest) => guest.name && !declinedKeys.has(guestSyncKey(guest.name)));
+    // Les invités arrivent dans le plan de table (sans doublon), puis à leur table si la colonne Table est renseignée
+    await syncGuestsToSeatingPlan(supabase, fileGuests, weddingId);
+    const { placed, tablesCreated } = await placeGuestsAtTables(supabase, fileGuests, weddingId);
+    const { assigned, accommodationsCreated } = await assignGuestsToAccommodations(supabase, fileGuests, weddingId);
+    if (assigned > 0 || accommodationsCreated > 0) queryClient.invalidateQueries({ queryKey: ['accommodations'] });
+    if (placed > 0 || assigned > 0) {
+      toast({
+        title: tr('Invités placés automatiquement', 'Guests placed automatically'),
+        description: tr(
+          `${placed} placé(s) à table (${tablesCreated} table(s) créée(s)) · ${assigned} logé(s) (${accommodationsCreated} logement(s) créé(s))`,
+          `${placed} seated (${tablesCreated} table(s) created) · ${assigned} housed (${accommodationsCreated} accommodation(s) created)`
+        ),
+      });
     }
     await loadGuests();
     return records.length;
+  };
+
+  // Table et logement de chaque invité, pour le tableau récapitulatif (lecture seule, non bloquant)
+  const loadGuestPlacements = async (userId: string) => {
+    try {
+      let plansQuery: any = supabase.from('seating_plans').select('id');
+      plansQuery = weddingId ? plansQuery.eq('wedding_id', weddingId) : plansQuery.eq('user_id', userId);
+      const { data: plans } = await plansQuery.order('created_at', { ascending: false }).limit(1);
+      const tables: Record<string, string> = {};
+      if (plans?.[0]?.id) {
+        const [{ data: planTables }, { data: seated }] = await Promise.all([
+          supabase.from('seating_tables').select('id, table_name').eq('seating_plan_id', plans[0].id),
+          supabase.from('seating_assignments').select('guest_name, table_id').eq('seating_plan_id', plans[0].id).not('table_id', 'is', null),
+        ]);
+        const tableNameById = new Map((planTables || []).map((table) => [table.id, table.table_name]));
+        (seated || []).forEach((row) => { const name = tableNameById.get(row.table_id as string); if (name) tables[guestSyncKey(row.guest_name)] = name; });
+      }
+      setTableByGuest(tables);
+
+      let accommodationsQuery: any = supabase.from('wedding_accommodations').select('id, nom_logement');
+      accommodationsQuery = weddingId ? accommodationsQuery.eq('wedding_id', weddingId) : accommodationsQuery.eq('user_id', userId);
+      const { data: accommodations } = await accommodationsQuery;
+      const housed: Record<string, string> = {};
+      if (accommodations?.length) {
+        const { data: assignments } = await supabase.from('accommodation_assignments').select('guest_name, accommodation_id').in('accommodation_id', accommodations.map((a: any) => a.id));
+        const accommodationNameById = new Map<string, string>(accommodations.map((a: any) => [a.id, a.nom_logement]));
+        (assignments || []).forEach((row) => { const name = accommodationNameById.get(row.accommodation_id); if (name) housed[guestSyncKey(row.guest_name)] = name; });
+      }
+      setAccommodationByGuest(housed);
+    } catch (error) {
+      console.error('❌ loadGuestPlacements failed:', error);
+    }
   };
 
   const loadGuests = async () => {
@@ -102,6 +154,7 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
 
       if (error) throw error;
       setGuests((data || []) as Guest[]);
+      await loadGuestPlacements(user.id);
     } catch (error) {
       console.error('Erreur lors du chargement des invités:', error);
       toast({
@@ -204,6 +257,11 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
     }
   };
 
+  const guestKey = (guest: Guest) => guestSyncKey(`${guest.guest_first_name} ${guest.guest_last_name}`);
+  const getGuestTable = (guest: Guest) => tableByGuest[guestKey(guest)] || '';
+  // Logement attribué dans le module Hébergement, sinon la demande saisie à l'import
+  const getGuestAccommodation = (guest: Guest) => accommodationByGuest[guestKey(guest)] || extractAccommodationFromGuestNotes(guest.notes) || '';
+
   const renderGuestTags = (notes: string | null) => {
     const tags = detectGuestTags(notes);
     if (tags.length === 0) return null;
@@ -255,7 +313,7 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
   };
 
   const exportToCSV = () => {
-    const headers = isEn ? ['First name', 'Last name', 'Email', 'Phone', 'Address', 'Type', 'Status', 'Dietary requirements', 'Accommodation', 'Notes', 'Source', 'Date added'] : ['Prénom', 'Nom', 'Email', 'Téléphone', 'Adresse', 'Type', 'Statut', 'Régime alimentaire', 'Hébergement', 'Commentaires', 'Source', 'Date ajout'];
+    const headers = isEn ? ['First name', 'Last name', 'Email', 'Phone', 'Address', 'Type', 'Status', 'Dietary requirements', 'Table', 'Accommodation', 'Notes', 'Source', 'Date added'] : ['Prénom', 'Nom', 'Email', 'Téléphone', 'Adresse', 'Type', 'Statut', 'Régime alimentaire', 'Table', 'Hébergement', 'Commentaires', 'Source', 'Date ajout'];
     const rows = guests.map(g => [
       g.guest_first_name,
       g.guest_last_name,
@@ -265,8 +323,9 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
       g.guest_type === 'adult' ? tr('Adulte', 'Adult') : tr('Enfant', 'Child'),
       getStatusBadge(g.rsvp_status).label,
       extractDietaryFromGuestNotes(g.notes) || '',
-      extractAccommodationFromGuestNotes(g.notes) || '',
-      g.notes || '',
+      getGuestTable(g),
+      getGuestAccommodation(g),
+      extractOtherGuestNotes(g.notes) || '',
       g.source,
       new Date(g.created_at).toLocaleDateString('fr-FR'),
     ]);
@@ -420,7 +479,10 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
                   <option value="declined">{tr('Absent', 'Declined')}</option>
                 </select>
               </div>
-              {guest.notes && <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{guest.notes}</p>}
+              {(getGuestTable(guest) || getGuestAccommodation(guest)) && (
+                <p className="text-xs mt-2">{[getGuestTable(guest) && `🪑 ${getGuestTable(guest)}`, getGuestAccommodation(guest) && `🛏 ${getGuestAccommodation(guest)}`].filter(Boolean).join(' · ')}</p>
+              )}
+              {guest.notes && <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{[extractDietaryFromGuestNotes(guest.notes), extractOtherGuestNotes(guest.notes)].filter(Boolean).join(' · ')}</p>}
               {renderGuestTags(guest.notes)}
             </li>
           ))}
@@ -436,7 +498,10 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
                     <th className="text-left p-4 font-medium">{tr('Téléphone', 'Phone')}</th>
                     <th className="text-left p-4 font-medium">Type</th>
                     <th className="text-left p-4 font-medium">{tr('Statut', 'Status')}</th>
-                    <th className="text-left p-4 font-medium">{tr('Menu & commentaires', 'Menu & comments')}</th>
+                    <th className="text-left p-4 font-medium">{tr('Régime', 'Diet')}</th>
+                    <th className="text-left p-4 font-medium">Table</th>
+                    <th className="text-left p-4 font-medium">{tr('Hébergement', 'Accommodation')}</th>
+                    <th className="text-left p-4 font-medium">Notes</th>
                     <th className="text-left p-4 font-medium">Source</th>
                     <th className="text-right p-4 font-medium">Actions</th>
                   </tr>
@@ -473,14 +538,13 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
                           <option value="declined">{tr('Absent', 'Declined')}</option>
                         </select>
                       </td>
-                      <td className="p-4 text-sm text-muted-foreground max-w-[180px]">
-                        {guest.notes ? (
-                          <span className="truncate block" title={guest.notes}>
-                            {guest.notes}
-                          </span>
-                        ) : '-'}
+                      <td className="p-4 text-sm max-w-[160px]">
+                        <span className="truncate block" title={extractDietaryFromGuestNotes(guest.notes) || undefined}>{extractDietaryFromGuestNotes(guest.notes) || '-'}</span>
                         {renderGuestTags(guest.notes)}
                       </td>
+                      <td className="p-4 text-sm whitespace-nowrap">{getGuestTable(guest) || '-'}</td>
+                      <td className="p-4 text-sm max-w-[160px]"><span className="truncate block" title={getGuestAccommodation(guest) || undefined}>{getGuestAccommodation(guest) || '-'}</span></td>
+                      <td className="p-4 text-sm text-muted-foreground max-w-[180px]"><span className="truncate block" title={extractOtherGuestNotes(guest.notes) || undefined}>{extractOtherGuestNotes(guest.notes) || '-'}</span></td>
                       <td className="p-4">
                         <Badge variant="outline">
                           {guest.source === 'manual' && tr('Manuel', 'Manual')}
@@ -523,6 +587,7 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
         config={guestImport}
         existingKeys={new Set(guests.map((g: any) => guestImport.duplicateKey({ email: g.guest_email ?? '', first_name: g.guest_first_name, last_name: g.guest_last_name === '-' ? '' : g.guest_last_name })))}
         onImport={handleExcelGuestImport}
+        hasWorkWithoutNewRows={(allRows) => allRows.some((row) => row.table?.trim() || isAccommodationName(row.accommodation))}
       />
 
       <GuestBulkNotesDialog

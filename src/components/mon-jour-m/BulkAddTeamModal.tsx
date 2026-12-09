@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/components/ui/use-toast';
+import { describeTeamError } from '@/lib/teamErrors';
 
 const VALID_ROLES = [
   'Mariés', 'Témoins', 'Amis', 'Famille', 'Co-organisateur',
@@ -55,7 +56,7 @@ const parseLines = (text: string): ParsedRow[] =>
   });
 
 const BulkAddTeamModal: React.FC<BulkAddTeamModalProps> = ({ open, onOpenChange, coordinationId, onAdded }) => {
-  const { t } = useTranslation('monJourM');
+  const { t, i18n } = useTranslation('monJourM');
   const { toast } = useToast();
   const [text, setText] = useState('');
   const [isSaving, setIsSaving] = useState(false);
@@ -85,7 +86,7 @@ const BulkAddTeamModal: React.FC<BulkAddTeamModalProps> = ({ open, onOpenChange,
       onOpenChange(false);
     } catch (e) {
       console.error('❌ Bulk import team error:', e);
-      toast({ title: t('bulk.error'), description: t('bulk.importError'), variant: 'destructive' });
+      toast({ title: t('bulk.error'), description: describeTeamError(e, t('bulk.importError'), !!i18n.language?.startsWith('en')), variant: 'destructive' });
     } finally {
       setIsSaving(false);
     }

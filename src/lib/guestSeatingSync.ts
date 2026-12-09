@@ -113,3 +113,93 @@ export const syncGuestsToSeatingPlan = async (
     return 0;
   }
 };
+
+/** Clé de table : « Table 1 », « table n°1 » et « 1 » désignent la même table. */
+export const tableSyncKey = (label: string) => {
+  const normalized = (label ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const withoutPrefix = normalized.replace(/^tables?/, '').replace(/^(numero|num|no|n)(?=\d)/, '');
+  return withoutPrefix || normalized;
+};
+
+/** Nom donné à une table créée par l'import : « 3 » devient « Table 3 ». */
+export const tableDisplayName = (label: string) => (/^\d+$/.test(label.trim()) ? `Table ${label.trim()}` : label.trim().slice(0, 100));
+
+/**
+ * Place à leur table les invités dont la colonne « Table » est renseignée (table retrouvée ou créée).
+ * À appeler après syncGuestsToSeatingPlan : les invités existent déjà dans le plan. Non bloquant.
+ */
+export const placeGuestsAtTables = async (
+  db: any,
+  guests: { name: string; tableLabel?: string | null }[],
+  weddingId: string | null | undefined
+): Promise<{ placed: number; tablesCreated: number }> => {
+  const nothingDone = { placed: 0, tablesCreated: 0 };
+  try {
+    const guestsWithTable = guests.filter((guest) => guest.tableLabel?.trim() && tableSyncKey(guest.tableLabel));
+    if (guestsWithTable.length === 0) return nothingDone;
+    const { data: { user } } = await db.auth.getUser();
+    if (!user) return nothingDone;
+    let plansQuery = db.from('seating_plans').select('id');
+    plansQuery = weddingId ? plansQuery.eq('wedding_id', weddingId) : plansQuery.eq('user_id', user.id);
+    const { data: plans, error: plansError } = await plansQuery.order('created_at', { ascending: false }).limit(1);
+    if (plansError) throw plansError;
+    const planId: string | undefined = plans?.[0]?.id;
+    if (!planId) return nothingDone;
+
+    const { data: existingTables, error: tablesError } = await db.from('seating_tables').select('id, table_name, table_number').eq('seating_plan_id', planId);
+    if (tablesError) throw tablesError;
+    const tableIdByKey = new Map<string, string>();
+    (existingTables || []).forEach((table: any) => tableIdByKey.set(tableSyncKey(table.table_name), table.id));
+
+    const missingTables = new Map<string, { label: string; count: number }>();
+    guestsWithTable.forEach((guest) => {
+      const key = tableSyncKey(guest.tableLabel!);
+      if (tableIdByKey.has(key)) return;
+      const entry = missingTables.get(key) || { label: guest.tableLabel!, count: 0 };
+      entry.count++;
+      missingTables.set(key, entry);
+    });
+    if (missingTables.size > 0) {
+      let nextNumber = Math.max(0, ...(existingTables || []).map((table: any) => table.table_number || 0)) + 1;
+      const tableOffset = (existingTables || []).length;
+      const { error: createError } = await db.from('seating_tables').insert(
+        [...missingTables.values()].map(({ label, count }, index) => ({
+          seating_plan_id: planId,
+          table_name: tableDisplayName(label),
+          table_number: nextNumber++,
+          capacity: Math.min(30, Math.max(8, count)),
+          shape: 'round',
+          color: '#8B7355',
+          position_x: 120 + ((tableOffset + index) % 4) * 220,
+          position_y: 100 + Math.floor((tableOffset + index) / 4) * 220,
+        }))
+      );
+      if (createError) throw createError;
+      // Relecture : garantit le vrai identifiant de chaque table créée
+      const { data: allTables, error: reloadError } = await db.from('seating_tables').select('id, table_name').eq('seating_plan_id', planId);
+      if (reloadError) throw reloadError;
+      (allTables || []).forEach((table: any) => tableIdByKey.set(tableSyncKey(table.table_name), table.id));
+    }
+
+    const { data: seatedGuests, error: seatedError } = await db.from('seating_assignments').select('id, guest_name, table_id').eq('seating_plan_id', planId);
+    if (seatedError) throw seatedError;
+    const seatedByKey = new Map<string, any>((seatedGuests || []).map((row: any) => [guestSyncKey(row.guest_name ?? ''), row]));
+    const idsToMoveByTable = new Map<string, string[]>();
+    guestsWithTable.forEach((guest) => {
+      const tableId = tableIdByKey.get(tableSyncKey(guest.tableLabel!));
+      const seated = seatedByKey.get(guestSyncKey(guest.name));
+      if (!tableId || !seated || seated.table_id === tableId) return;
+      idsToMoveByTable.set(tableId, [...(idsToMoveByTable.get(tableId) || []), seated.id]);
+    });
+    let placed = 0;
+    for (const [tableId, guestIds] of idsToMoveByTable) {
+      const { error: moveError } = await db.from('seating_assignments').update({ table_id: tableId, seat_number: null }).in('id', guestIds);
+      if (moveError) throw moveError;
+      placed += guestIds.length;
+    }
+    return { placed, tablesCreated: missingTables.size };
+  } catch (error) {
+    console.error('❌ placeGuestsAtTables failed:', error);
+    return nothingDone;
+  }
+};

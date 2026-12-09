@@ -13,10 +13,13 @@ interface ExcelImportDialogProps {
   /** Clés de doublon déjà présentes (calculées avec config.duplicateKey) */
   existingKeys: Set<string>;
   /** Enregistre les lignes retenues ; renvoie le nombre importé */
-  onImport: (rows: Record<string, string>[]) => Promise<number>;
+  /** allRows = toutes les lignes lues, doublons compris (utile pour compléter des éléments déjà présents) */
+  onImport: (rows: Record<string, string>[], allRows: Record<string, string>[]) => Promise<number>;
+  /** Vrai si l'import reste utile sans nouvelle ligne (ex. placer à table des invités déjà dans la liste) */
+  hasWorkWithoutNewRows?: (allRows: Record<string, string>[]) => boolean;
 }
 
-const ExcelImportDialog: React.FC<ExcelImportDialogProps> = ({ open, onOpenChange, config, existingKeys, onImport }) => {
+const ExcelImportDialog: React.FC<ExcelImportDialogProps> = ({ open, onOpenChange, config, existingKeys, onImport, hasWorkWithoutNewRows }) => {
   const { toast } = useToast();
   const [preview, setPreview] = useState<{ row: Record<string, string>; isDuplicate: boolean }[]>([]);
   const [skippedCount, setSkippedCount] = useState(0);
@@ -46,11 +49,13 @@ const ExcelImportDialog: React.FC<ExcelImportDialogProps> = ({ open, onOpenChang
 
   const rowsToImport = preview.filter((p) => !(skipDuplicates && p.isDuplicate)).map((p) => p.row);
   const duplicateCount = preview.filter((p) => p.isDuplicate).length;
+  const allRows = preview.map((p) => p.row);
+  const canConfirm = rowsToImport.length > 0 || (hasWorkWithoutNewRows?.(allRows) ?? false);
 
   const handleConfirm = async () => {
     setIsWorking(true);
     try {
-      const importedCount = await onImport(rowsToImport);
+      const importedCount = await onImport(rowsToImport, allRows);
       toast({ title: `${importedCount} ligne(s) importée(s)` });
       resetDialog();
       onOpenChange(false);
@@ -62,7 +67,9 @@ const ExcelImportDialog: React.FC<ExcelImportDialogProps> = ({ open, onOpenChang
     }
   };
 
-  const shownColumns = config.columns.slice(0, 5);
+  // Aperçu : toutes les colonnes reconnues dans le fichier (celles qui contiennent au moins une valeur)
+  const detectedColumns = config.columns.filter((c) => preview.some((p) => p.row[c.key]));
+  const shownColumns = detectedColumns.length > 0 ? detectedColumns : config.columns.slice(0, 5);
 
   return (
     <Dialog open={open} onOpenChange={(next) => { if (!next) resetDialog(); onOpenChange(next); }}>
@@ -92,6 +99,7 @@ const ExcelImportDialog: React.FC<ExcelImportDialogProps> = ({ open, onOpenChang
               {duplicateCount > 0 && <> · <span className="text-destructive">{duplicateCount} doublon(s)</span></>}
               {skippedCount > 0 && <> · {skippedCount} ignorée(s) (champ obligatoire vide)</>}
             </p>
+            <p className="text-sm text-muted-foreground">Colonnes détectées : {detectedColumns.map((c) => c.label).join(' · ')}</p>
             {duplicateCount > 0 && (
               <label className="flex items-center gap-2 text-sm">
                 <Checkbox checked={skipDuplicates} onCheckedChange={(v) => setSkipDuplicates(v === true)} />
@@ -101,7 +109,7 @@ const ExcelImportDialog: React.FC<ExcelImportDialogProps> = ({ open, onOpenChang
             <div className="border overflow-x-auto max-h-72">
               <table className="w-full text-xs">
                 <thead className="bg-muted sticky top-0">
-                  <tr>{shownColumns.map((c) => <th key={c.key} className="text-left p-2 font-medium">{c.label}</th>)}<th className="p-2" /></tr>
+                  <tr>{shownColumns.map((c) => <th key={c.key} className="text-left p-2 font-medium whitespace-nowrap">{c.label}</th>)}<th className="p-2" /></tr>
                 </thead>
                 <tbody>
                   {preview.slice(0, 100).map((p, index) => (
@@ -113,7 +121,7 @@ const ExcelImportDialog: React.FC<ExcelImportDialogProps> = ({ open, onOpenChang
                 </tbody>
               </table>
             </div>
-            <Button className="w-full rounded-none min-h-[44px]" onClick={handleConfirm} disabled={isWorking || rowsToImport.length === 0}>
+            <Button className="w-full rounded-none min-h-[44px]" onClick={handleConfirm} disabled={isWorking || !canConfirm}>
               {isWorking && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}Importer {rowsToImport.length} ligne(s)
             </Button>
           </div>
