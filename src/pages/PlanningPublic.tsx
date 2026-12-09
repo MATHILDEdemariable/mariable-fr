@@ -6,12 +6,13 @@ import { Helmet } from 'react-helmet-async';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Calendar, Users, FileText, Clock, CheckCircle2, Circle, User, Building, Mail, Phone, AlertCircle, Filter, Eye, ExternalLink, Download } from 'lucide-react';
+import { Calendar, Users, FileText, Clock, CheckCircle2, Circle, User, Building, Mail, Phone, AlertCircle, Filter, Eye, ExternalLink, Download, Instagram, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { exportPublicPlanningBrandedToPDF } from '@/services/publicPlanningBrandedExportService';
 import { useToast } from '@/components/ui/use-toast';
+import { buildInstagramCredits } from '@/lib/instagramCredits';
 
 interface CoordinationData {
   coordination: any;
@@ -372,6 +373,27 @@ const PlanningPublic: React.FC = () => {
   const dedicatedMember = dedicatedMemberId ? teamMembers.find((m: any) => m.id === dedicatedMemberId) : null;
   const people = teamMembers.filter(m => m.type === 'person' && m.role !== 'Autre prestataire');
   const vendors = teamMembers.filter(m => m.type === 'vendor' || m.role === 'Autre prestataire');
+  const isEnglish = i18n.language?.startsWith('en');
+  // Tous les @Instagram de l'équipe à la suite, prêts à coller dans une publication
+  const instagramCredits = buildInstagramCredits(teamMembers.map((member: any) => member.instagram));
+  const handleCopyInstagramCredits = async () => {
+    try {
+      await navigator.clipboard.writeText(instagramCredits.text);
+      toast({
+        title: isEnglish ? 'Instagram accounts copied' : 'Comptes Instagram copiés',
+        description: isEnglish
+          ? `${instagramCredits.count} account(s) ready to paste into your post.`
+          : `${instagramCredits.count} compte(s) prêt(s) à coller dans votre publication.`,
+      });
+    } catch (error) {
+      console.error('❌ handleCopyInstagramCredits failed:', error);
+      toast({
+        title: isEnglish ? 'Copy failed' : 'Copie impossible',
+        description: isEnglish ? 'Select the list and copy it manually.' : 'Sélectionnez la liste et copiez-la manuellement.',
+        variant: 'destructive',
+      });
+    }
+  };
 
   return (
     <>
@@ -771,6 +793,32 @@ const PlanningPublic: React.FC = () => {
                     )}
                   </CardContent>
                 </Card>
+
+                {/* Comptes Instagram de l'équipe, prêts à copier-coller */}
+                {instagramCredits.count > 0 && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Instagram className="h-5 w-5" aria-hidden="true" />
+                        {isEnglish ? 'Instagram accounts' : 'Comptes Instagram'} ({instagramCredits.count})
+                      </CardTitle>
+                      <p className="text-sm text-muted-foreground">
+                        {isEnglish
+                          ? 'The whole team in one line, ready to paste into your post or story.'
+                          : 'Toute l’équipe sur une ligne, prête à coller dans votre publication ou votre story.'}
+                      </p>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <p data-testid="instagram-credits" className="select-all break-words border bg-muted/30 p-3 text-sm">
+                        {instagramCredits.text}
+                      </p>
+                      <Button type="button" onClick={handleCopyInstagramCredits} className="min-h-[44px] w-full sm:w-auto">
+                        <Copy className="h-4 w-4 mr-2" aria-hidden="true" />
+                        {isEnglish ? 'Copy the list' : 'Copier la liste'}
+                      </Button>
+                    </CardContent>
+                  </Card>
+                )}
               </div>
             </TabsContent>
 

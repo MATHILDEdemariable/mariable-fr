@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import GuestWorkflowTip from '@/components/rsvp/GuestWorkflowTip';
+import GuestWorkflowTip, { GuestImportHint } from '@/components/rsvp/GuestWorkflowTip';
 import { useTranslation } from 'react-i18next';
 import { DragDropContext, DropResult } from 'react-beautiful-dnd';
 import { supabase } from '@/integrations/supabase/client';
@@ -369,9 +369,11 @@ else plansQuery = plansQuery.eq('user_id', user.id);
                     <Button onClick={() => executeAction(() => setShowImportGuestList(true))} variant="outline" className="w-full">
                       <Users className="h-4 w-4 mr-2" />{t('actions.importManual')}
                     </Button>
-                    <Button onClick={() => executeAction(() => setShowImportExcel(true))} variant="outline" className="w-full">
-                      <FileSpreadsheet className="h-4 w-4 mr-2" />{t('actions.importCsv')}
-                    </Button>
+                    <GuestImportHint currentModule="seating">
+                      <Button onClick={() => executeAction(() => setShowImportExcel(true))} variant="outline" className="w-full">
+                        <FileSpreadsheet className="h-4 w-4 mr-2" />{t('actions.importCsv')}
+                      </Button>
+                    </GuestImportHint>
                     <div className="md:hidden space-y-2">
                       <Button onClick={() => setShowTutorial(true)} variant="outline" className="w-full">
                         <Play className="h-4 w-4 mr-2" />{t('actions.tutorial')}

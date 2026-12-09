@@ -6,12 +6,14 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
-import { Upload, Plus, Search, Download, Loader2, Pencil, Trash2, Users, Sparkles, Inbox } from 'lucide-react';
+import { Upload, Plus, Search, Download, Loader2, Pencil, Trash2, Users, Sparkles, Inbox, X } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { GUEST_TAG_LABELS, detectGuestTags, normalizeGuestName } from '@/lib/guestTags';
 import ExcelImportDialog from '@/components/import/ExcelImportDialog';
 import { guestImport } from '@/lib/importModules';
 import { buildGuestNotes, extractAccommodationFromGuestNotes, extractDietaryFromGuestNotes, extractOtherGuestNotes } from '@/lib/dietaryFamilies';
-import GuestWorkflowTip from './GuestWorkflowTip';
+import GuestWorkflowTip, { GuestImportHint } from './GuestWorkflowTip';
 import { guestSyncKey, placeGuestsAtTables, syncGuestsToSeatingPlan } from '@/lib/guestSeatingSync';
 import { assignGuestsToAccommodations, isAccommodationName } from '@/lib/guestAccommodationSync';
 import { useQueryClient } from '@tanstack/react-query';
@@ -53,6 +55,10 @@ const GuestListManager: React.FC = () => {
   const [isBulkNotesOpen, setIsBulkNotesOpen] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [editingGuest, setEditingGuest] = useState<Guest | null>(null);
+  // Multi-sélection : actions groupées (statut, export, suppression)
+  const [selectedGuestIds, setSelectedGuestIds] = useState<string[]>([]);
+  const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
+  const [isBulkSaving, setIsBulkSaving] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -312,9 +318,9 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
     return config[status];
   };
 
-  const exportToCSV = () => {
+  const exportToCSV = (guestsToExport: Guest[] = guests) => {
     const headers = isEn ? ['First name', 'Last name', 'Email', 'Phone', 'Address', 'Type', 'Status', 'Dietary requirements', 'Table', 'Accommodation', 'Notes', 'Source', 'Date added'] : ['Prénom', 'Nom', 'Email', 'Téléphone', 'Adresse', 'Type', 'Statut', 'Régime alimentaire', 'Table', 'Hébergement', 'Commentaires', 'Source', 'Date ajout'];
-    const rows = guests.map(g => [
+    const rows = guestsToExport.map(g => [
       g.guest_first_name,
       g.guest_last_name,
       g.guest_email || '',
@@ -353,6 +359,71 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
     g.guest_email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     g.guest_phone?.includes(searchTerm)
   );
+
+  const selectedGuests = guests.filter((guest) => selectedGuestIds.includes(guest.id));
+  const areAllFilteredSelected = filteredGuests.length > 0 && filteredGuests.every((guest) => selectedGuestIds.includes(guest.id));
+
+  const toggleGuestSelection = (guestId: string) => {
+    setSelectedGuestIds((previous) => previous.includes(guestId) ? previous.filter((id) => id !== guestId) : [...previous, guestId]);
+  };
+
+  // « Tout sélectionner » ne concerne que les invités affichés (recherche en cours)
+  const toggleSelectAllFiltered = () => {
+    const filteredIds = filteredGuests.map((guest) => guest.id);
+    setSelectedGuestIds((previous) => areAllFilteredSelected
+      ? previous.filter((id) => !filteredIds.includes(id))
+      : Array.from(new Set([...previous, ...filteredIds])));
+  };
+
+  // Applique une action aux invités sélectionnés, par lots de 100, et renvoie ceux réellement modifiés
+  const runOnSelectedGuests = async (action: (ids: string[]) => PromiseLike<{ data: { id: string }[] | null; error: unknown }>) => {
+    const ids = selectedGuests.map((guest) => guest.id);
+    const changedIds: string[] = [];
+    for (let start = 0; start < ids.length; start += 100) {
+      const { data, error } = await action(ids.slice(start, start + 100));
+      if (error) throw error;
+      (data || []).forEach((row) => changedIds.push(row.id));
+    }
+    return changedIds;
+  };
+
+  const handleBulkStatusChange = async (newStatus: 'pending' | 'confirmed' | 'declined') => {
+    if (selectedGuests.length === 0) return;
+    setIsBulkSaving(true);
+    try {
+      const changedIds = await runOnSelectedGuests((ids) => supabase.from('wedding_guest_list').update({ rsvp_status: newStatus }).in('id', ids).select('id'));
+      setGuests((previous) => previous.map((guest) => changedIds.includes(guest.id) ? { ...guest, rsvp_status: newStatus } : guest));
+      toast({
+        title: tr('Statut mis à jour', 'Status updated'),
+        description: tr(`${changedIds.length} invité(s) passé(s) en « ${getStatusBadge(newStatus).label} »`, `${changedIds.length} guest(s) set to “${getStatusBadge(newStatus).label}”`),
+      });
+    } catch (error) {
+      console.error('❌ handleBulkStatusChange failed:', error);
+      toast({ title: tr('Erreur', 'Error'), description: tr('Impossible de mettre à jour le statut des invités sélectionnés', 'Unable to update the status of the selected guests'), variant: 'destructive' });
+    } finally {
+      setIsBulkSaving(false);
+    }
+  };
+
+  const handleBulkDelete = async () => {
+    if (selectedGuests.length === 0) return;
+    setIsBulkSaving(true);
+    try {
+      const deletedIds = await runOnSelectedGuests((ids) => supabase.from('wedding_guest_list').delete().in('id', ids).select('id'));
+      setGuests((previous) => previous.filter((guest) => !deletedIds.includes(guest.id)));
+      setSelectedGuestIds((previous) => previous.filter((id) => !deletedIds.includes(id)));
+      toast({
+        title: tr('Invités supprimés', 'Guests deleted'),
+        description: tr(`${deletedIds.length} invité(s) supprimé(s)`, `${deletedIds.length} guest(s) deleted`),
+      });
+    } catch (error) {
+      console.error('❌ handleBulkDelete failed:', error);
+      toast({ title: tr('Erreur', 'Error'), description: tr('Impossible de supprimer les invités sélectionnés', 'Unable to delete the selected guests'), variant: 'destructive' });
+    } finally {
+      setIsBulkSaving(false);
+      setIsBulkDeleteOpen(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -393,14 +464,16 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
         </div>
 
         <div className="grid grid-cols-2 gap-2 md:flex md:items-center md:gap-3">
-          <Button variant="outline" className="hidden md:inline-flex" onClick={exportToCSV}>
+          <Button variant="outline" className="hidden md:inline-flex" onClick={() => exportToCSV()}>
             <Download className="h-4 w-4 mr-2" />
             {tr('Export tableur', 'Export spreadsheet')}
           </Button>
-          <Button variant="outline" className="hidden md:inline-flex" onClick={() => setIsImportOpen(true)}>
-            <Upload className="h-4 w-4 mr-2" />
-            {tr('Importer un fichier', 'Import a file')}
-          </Button>
+          <GuestImportHint currentModule="guests">
+            <Button variant="outline" className="hidden md:inline-flex" onClick={() => setIsImportOpen(true)}>
+              <Upload className="h-4 w-4 mr-2" />
+              {tr('Importer un fichier', 'Import a file')}
+            </Button>
+          </GuestImportHint>
           <Button variant="outline" onClick={handleImportFromRsvp} disabled={importingRsvp}>
             {importingRsvp ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Inbox className="h-4 w-4 mr-2" />}
             {tr('Importer depuis le RSVP', 'Import from RSVP')}
@@ -439,10 +512,12 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
                 <Plus className="h-4 w-4 mr-2" />
                 {tr('Ajouter un invité', 'Add a guest')}
               </Button>
-              <Button variant="outline" onClick={() => setIsImportOpen(true)}>
-                <Upload className="h-4 w-4 mr-2" />
-                {tr('Importer un fichier', 'Import a file')}
-              </Button>
+              <GuestImportHint currentModule="guests">
+                <Button variant="outline" onClick={() => setIsImportOpen(true)}>
+                  <Upload className="h-4 w-4 mr-2" />
+                  {tr('Importer un fichier', 'Import a file')}
+                </Button>
+              </GuestImportHint>
               <Button variant="outline" onClick={() => setIsBulkNotesOpen(true)}>
                 <Sparkles className="h-4 w-4 mr-2" />
                 {tr('Notes en vrac (IA)', 'Quick notes (AI)')}
@@ -453,11 +528,21 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
       ) : (
         <>
         {/* Mobile : cartes tactiles, pas de défilement horizontal */}
+        <label className="md:hidden flex items-center gap-3 min-h-[44px] text-sm font-medium">
+          <Checkbox checked={areAllFilteredSelected} onCheckedChange={toggleSelectAllFiltered} />
+          {tr('Tout sélectionner', 'Select all')} ({filteredGuests.length})
+        </label>
         <ul className="md:hidden space-y-2">
           {filteredGuests.map((guest) => (
-            <li key={guest.id} className="border border-border bg-background p-3">
+            <li key={guest.id} className={`border bg-background p-3 ${selectedGuestIds.includes(guest.id) ? 'border-wedding-olive bg-wedding-olive/5' : 'border-border'}`}>
               <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
+                <Checkbox
+                  className="mt-1 h-5 w-5 shrink-0"
+                  checked={selectedGuestIds.includes(guest.id)}
+                  onCheckedChange={() => toggleGuestSelection(guest.id)}
+                  aria-label={tr(`Sélectionner ${guest.guest_first_name} ${guest.guest_last_name}`, `Select ${guest.guest_first_name} ${guest.guest_last_name}`)}
+                />
+                <div className="min-w-0 flex-1">
                   <p className="font-medium truncate flex items-center gap-2">{guest.guest_color && <span className="h-3 w-3 rounded-full shrink-0" style={{ backgroundColor: guest.guest_color }} aria-hidden="true" />}{guest.guest_first_name} {guest.guest_last_name}</p>
                   <p className="text-xs text-muted-foreground truncate">{[guest.guest_email, guest.guest_phone].filter(Boolean).join(' · ') || '-'}</p>
                 </div>
@@ -493,6 +578,9 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
               <table className="w-full">
                 <thead className="border-b bg-muted/30">
                   <tr>
+                    <th className="w-10 p-4">
+                      <Checkbox checked={areAllFilteredSelected} onCheckedChange={toggleSelectAllFiltered} aria-label={tr('Tout sélectionner', 'Select all')} />
+                    </th>
                     <th className="text-left p-4 font-medium">{tr('Nom', 'Name')}</th>
                     <th className="text-left p-4 font-medium">Email</th>
                     <th className="text-left p-4 font-medium">{tr('Téléphone', 'Phone')}</th>
@@ -508,7 +596,14 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
                 </thead>
                 <tbody>
                   {filteredGuests.map((guest) => (
-                    <tr key={guest.id} className="border-b hover:bg-muted/20">
+                    <tr key={guest.id} className={`border-b hover:bg-muted/20 ${selectedGuestIds.includes(guest.id) ? 'bg-wedding-olive/5' : ''}`}>
+                      <td className="w-10 p-4">
+                        <Checkbox
+                          checked={selectedGuestIds.includes(guest.id)}
+                          onCheckedChange={() => toggleGuestSelection(guest.id)}
+                          aria-label={tr(`Sélectionner ${guest.guest_first_name} ${guest.guest_last_name}`, `Select ${guest.guest_first_name} ${guest.guest_last_name}`)}
+                        />
+                      </td>
                       <td className="p-4">
                         <div className="font-medium flex items-center gap-2">
                           {guest.guest_color && <span className="h-3 w-3 rounded-full shrink-0" style={{ backgroundColor: guest.guest_color }} aria-hidden="true" />}
@@ -580,6 +675,61 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
         </Card>
         </>
       )}
+
+      {/* Barre d'actions groupées : reste visible en bas pendant le défilement */}
+      {selectedGuests.length > 0 && (
+        <div role="region" aria-label={tr('Actions sur la sélection', 'Actions on selection')} className="sticky bottom-20 md:bottom-4 z-20 flex flex-wrap items-center gap-2 border border-wedding-olive bg-background p-3 shadow-lg">
+          <span className="text-sm font-medium mr-auto" aria-live="polite">
+            {selectedGuests.length} {tr(selectedGuests.length > 1 ? 'invités sélectionnés' : 'invité sélectionné', selectedGuests.length > 1 ? 'guests selected' : 'guest selected')}
+          </span>
+          <select
+            value=""
+            disabled={isBulkSaving}
+            aria-label={tr('Changer le statut de la sélection', 'Change status of selection')}
+            onChange={(e) => e.target.value && handleBulkStatusChange(e.target.value as 'pending' | 'confirmed' | 'declined')}
+            className="min-h-[44px] border border-input bg-background px-3 text-sm"
+          >
+            <option value="">{tr('Changer le statut…', 'Change status…')}</option>
+            <option value="confirmed">{tr('Confirmé', 'Confirmed')}</option>
+            <option value="pending">{tr('En attente', 'Pending')}</option>
+            <option value="declined">{tr('Absent', 'Declined')}</option>
+          </select>
+          <Button variant="outline" className="min-h-[44px]" onClick={() => exportToCSV(selectedGuests)}>
+            <Download className="h-4 w-4 mr-2" />
+            {tr('Exporter', 'Export')}
+          </Button>
+          <Button variant="outline" className="min-h-[44px] text-destructive" disabled={isBulkSaving} onClick={() => setIsBulkDeleteOpen(true)}>
+            <Trash2 className="h-4 w-4 mr-2" />
+            {tr('Supprimer', 'Delete')}
+          </Button>
+          <Button variant="ghost" className="min-h-[44px]" onClick={() => setSelectedGuestIds([])}>
+            <X className="h-4 w-4 mr-2" />
+            {tr('Désélectionner', 'Clear')}
+          </Button>
+        </div>
+      )}
+
+      <AlertDialog open={isBulkDeleteOpen} onOpenChange={setIsBulkDeleteOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{tr(`Supprimer ${selectedGuests.length} invité(s) ?`, `Delete ${selectedGuests.length} guest(s)?`)}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {tr('Les invités sélectionnés seront retirés de la liste. Cette action est définitive.', 'The selected guests will be removed from the list. This cannot be undone.')}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isBulkSaving}>{tr('Annuler', 'Cancel')}</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={isBulkSaving}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={(event) => { event.preventDefault(); handleBulkDelete(); }}
+            >
+              {isBulkSaving && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
+              {tr('Supprimer', 'Delete')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <ExcelImportDialog
         open={isImportOpen}
