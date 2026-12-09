@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Calendar, Users, FileText, Lightbulb } from 'lucide-react';
+import { ArrowLeft, Calendar, Users, FileText, Lightbulb, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SharePublicButton from './SharePublicButton';
 import LanguageToggle from '@/components/LanguageToggle';
@@ -100,22 +100,17 @@ const MonJourMLayout: React.FC<MonJourMLayoutProps> = ({ children, coordinationI
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         {isWeddingCollaborator ? (
-          <>
-            <div role="status" className="mb-6 border border-border bg-[#F8F5EF] p-4 sm:p-5">
-              <p className="font-serif text-lg">
-                {isEnglish ? 'Managed by your wedding planner: ' : 'Géré par votre wedding planner : '}
-                <span className="break-all">https://mariable.fr/mon-jour-m/planning</span>
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {isEnglish
-                  ? 'The minute-by-minute schedule of the big day is coordinated by your wedding planner. You can view the planned steps in read-only mode.'
-                  : 'Le déroulé minute par minute du Jour J est directement coordonné par votre wedding planner. Vous pouvez consulter les étapes prévues en lecture seule.'}
-              </p>
-            </div>
-            <div aria-disabled="true" className="pointer-events-none select-none opacity-60 grayscale">
-              {children}
-            </div>
-          </>
+          <div role="status" className="border border-border bg-[#F8F5EF] p-5 sm:p-8 text-center">
+            <Lock className="h-6 w-6 mx-auto text-wedding-olive" aria-hidden="true" />
+            <p className="mt-3 font-serif text-xl">
+              {isEnglish ? 'The wedding day cockpit is managed by your wedding planner' : 'Le cockpit Jour J est piloté par votre wedding planner'}
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground max-w-xl mx-auto">
+              {isEnglish
+                ? 'Schedule, team and run sheet are prepared by your wedding planner, who will share them with you when they are ready. You keep editing your budget, guests, seating plan, ceremony and documents from your dashboard.'
+                : 'Déroulé, équipe et conducteur sont préparés par votre wedding planner, qui vous les partagera une fois prêts. Vous continuez à modifier budget, invités, plan de table, cérémonie et documents depuis votre tableau de bord.'}
+            </p>
+          </div>
         ) : (
           children
         )}

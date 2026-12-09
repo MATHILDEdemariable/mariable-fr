@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowDown, ArrowUp, CheckCircle2, Download, FileText, Loader2, Lock, Plus, Trash2, Upload } from 'lucide-react';
+import { ArrowDown, ArrowUp, CheckCircle2, Download, FileText, Loader2, PenLine, Plus, Trash2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -101,7 +101,8 @@ const CeremonyPlanner: React.FC<Props> = ({ type }) => {
   const { user } = useAuth();
   const { currentWeddingId, isWeddingCollaborator } = useWedding();
   const weddingId = currentWeddingId || user?.id || null;
-  const canEdit = !isWeddingCollaborator;
+  // Mariés invités : modification partagée (RLS) ; seule la validation Jour J reste au wedding planner
+  const canEdit = true;
   const [data, setData] = useState<CeremonyData>({});
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -273,8 +274,8 @@ const CeremonyPlanner: React.FC<Props> = ({ type }) => {
           </p>
           {isWeddingCollaborator && (
             <p className="mt-2 inline-flex items-center gap-2 border border-wedding-olive/40 bg-background px-3 py-1 text-xs text-wedding-olive">
-              <Lock className="h-3 w-3" />
-              {tr('Consultation partagée · Piloté en coordination avec votre wedding planner', 'Shared view · Managed with your wedding planner')}
+              <PenLine className="h-3 w-3" />
+              {tr('Modification partagée avec votre wedding planner', 'Shared editing with your wedding planner')}
             </p>
           )}
         </div>
@@ -283,7 +284,7 @@ const CeremonyPlanner: React.FC<Props> = ({ type }) => {
           <Button variant="outline" onClick={exportSummary} className="rounded-none min-h-[44px]">
             <Download className="h-4 w-4 mr-2" />{tr('Fiche synthétique PDF', 'Summary sheet PDF')}
           </Button>
-          {canEdit && (
+          {!isWeddingCollaborator && (
             <Button onClick={validateForJourJ} disabled={isValidating} className="rounded-none min-h-[44px] bg-wedding-olive hover:bg-wedding-olive/90 text-white">
               {isValidating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <CheckCircle2 className="h-4 w-4 mr-2" />}
               {validatedAt ? tr('Mettre à jour pour le Jour J', 'Update for the big day') : tr('Valider pour le Jour J', 'Approve for the big day')}

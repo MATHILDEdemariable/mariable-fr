@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useWedding } from '@/contexts/WeddingContext';
 
 /** Modules que les mariés invités peuvent modifier avec leur wedding planner */
-export const COLLABORATIVE_DASHBOARD_PATHS = ['/dashboard/budget', '/dashboard/rsvp', '/dashboard/seating-plan', '/dashboard/drinks', '/dashboard/decoration', '/dashboard/trombinoscope', '/dashboard/suivi'];
+export const COLLABORATIVE_DASHBOARD_PATHS = ['/dashboard/budget', '/dashboard/rsvp', '/dashboard/seating-plan', '/dashboard/drinks', '/dashboard/decoration', '/dashboard/trombinoscope', '/dashboard/suivi', '/dashboard/ceremonie', '/dashboard/mairie-civil', '/dashboard/documents'];
 
 /**
  * Bandeau affiché aux mariés invités sur le mariage d'un pro :

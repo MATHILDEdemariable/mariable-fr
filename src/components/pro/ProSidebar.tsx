@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Building2, CalendarHeart, Sun, BarChart3, Settings, LogOut, BookUser, GraduationCap, LifeBuoy, Smartphone, ExternalLink, Library, ClipboardList, BadgeCheck, Crown, Sparkles, MessageCircle } from 'lucide-react';
 import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';
-import { openProTutorial, openProHelp } from './ProSupportHost';
+import { openProHelp } from './ProSupportHost';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 
@@ -85,10 +85,10 @@ const ProSidebar: React.FC = () => {
           <span className="ml-3 leading-tight">{isEnglish ? 'AI connector' : 'Connecteur IA'}</span>
           <span className="ml-2 text-[10px] font-semibold uppercase tracking-wider opacity-70">{isEnglish ? 'Beta' : 'Bêta'}</span>
         </Link>
-        <button onClick={openProTutorial} className={cn(linkClass(false), 'w-full text-left')}>
+        <Link to="/pro/tutoriels" className={linkClass(location.pathname.startsWith('/pro/tutoriels'))}>
           <GraduationCap className="h-4 w-4" />
           <span className="ml-3 leading-tight">{t('nav.tutorial')}</span>
-        </button>
+        </Link>
         <a href="/pro#parametres" className={linkClass(false)}>
           <Settings className="h-4 w-4" />
           <span className="ml-3 leading-tight">{isEnglish ? 'Account settings' : 'Paramètres du compte'}</span>

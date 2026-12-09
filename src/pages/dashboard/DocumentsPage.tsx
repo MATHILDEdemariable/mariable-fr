@@ -12,11 +12,14 @@ import { FileText, Loader2 } from 'lucide-react';
 import { usePremiumAction } from '@/hooks/usePremiumAction';
 import PremiumModal from '@/components/premium/PremiumModal';
 import { useWeddingScope } from '@/hooks/useWeddingScope';
+import { useWedding } from '@/contexts/WeddingContext';
 
 const DocumentsPage = () => {
   const { toast } = useToast();
   const { t } = useTranslation('weddingDay');
   const { weddingId } = useWeddingScope();
+  // Mariés invités : accès offert par le wedding planner, sans limite Premium
+  const { isWeddingCollaborator } = useWedding();
   const [viewerOpen, setViewerOpen] = useState(false);
   const [viewedDocument, setViewedDocument] = useState<any>(null);
 
@@ -27,7 +30,8 @@ const DocumentsPage = () => {
     closePremiumModal
   } = usePremiumAction({
     feature: t('documents.premiumFeature'),
-    description: t('documents.premiumDescription')
+    description: t('documents.premiumDescription'),
+    alwaysAllow: isWeddingCollaborator
   });
 
   const { data: documents, isLoading, refetch } = useQuery({
@@ -39,10 +43,10 @@ const DocumentsPage = () => {
       let query: any = supabase
         .from('wedding_documents')
         .select('*')
-        .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 
-      if (weddingId) query = query.eq('wedding_id', weddingId);
+      // Mariage sélectionné : documents partagés entre le wedding planner et les mariés invités
+      query = weddingId ? query.eq('wedding_id', weddingId) : query.eq('user_id', user.id);
 
       const { data, error } = await query;
 

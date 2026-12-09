@@ -98,7 +98,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isReaderMode = fals
   );
 
   const preventReader = (e: React.MouseEvent) => { if (isReaderMode) e.preventDefault(); };
-  // Couple invité par son wedding planner : seuls budget, invités/RSVP, plan de table, boissons et hébergements sont ouverts
+  // Couple invité par son wedding planner : le cockpit Jour J est réservé au pro (lien grisé)
   const coupleLockedClass = isWeddingCollaborator ? 'pointer-events-none opacity-40' : '';
 
   const SectionLabel: React.FC<{ label: string }> = ({ label }) => (
@@ -230,7 +230,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isReaderMode = fals
         {/* Cockpit Jour J en 1re position de la section Jour J */}
         <HoverCard openDelay={150} closeDelay={100}>
           <HoverCardTrigger asChild>
-            <Link to={isReaderMode ? '#' : '/mon-jour-m'} onClick={preventReader} className={linkClass(isJourMActive())}>
+            <Link to={isReaderMode || isWeddingCollaborator ? '#' : '/mon-jour-m'} onClick={(e) => { if (isWeddingCollaborator) e.preventDefault(); else preventReader(e); }} aria-disabled={isWeddingCollaborator || undefined} tabIndex={isWeddingCollaborator ? -1 : undefined} className={cn(linkClass(isJourMActive()), coupleLockedClass)}>
               <Calendar className="h-4 w-4" />
               <span className="ml-2 sm:ml-3 leading-tight">{isEnglish ? 'Wedding day run' : 'Déroulé Jour J'}</span>
               <span className={cn('ml-auto px-1.5 py-0.5 text-[10px] font-semibold tracking-wider', isJourMActive() ? 'bg-background text-wedding-olive' : 'bg-wedding-olive text-white')}>LIVE</span>

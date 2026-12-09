@@ -10,6 +10,7 @@ import { useUserProfile } from '@/hooks/useUserProfile';
 import { useTranslation } from 'react-i18next';
 import PremiumModal from '@/components/premium/PremiumModal';
 import { useWeddingScope } from '@/hooks/useWeddingScope';
+import { useWedding } from '@/contexts/WeddingContext';
 
 interface DocumentUploaderProps {
   onUploadComplete: () => void;
@@ -32,9 +33,10 @@ const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onUploadComplete, d
   const { toast } = useToast();
   const { profile } = useUserProfile();
   const { weddingId } = useWeddingScope();
+  const { isWeddingCollaborator } = useWedding();
 
   const isPremium = profile?.subscription_type === 'premium';
-  const isLimitReached = !isPremium && documentCount >= MAX_FREE_DOCUMENTS;
+  const isLimitReached = !isPremium && !isWeddingCollaborator && documentCount >= MAX_FREE_DOCUMENTS;
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
