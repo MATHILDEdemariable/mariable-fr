@@ -20,10 +20,27 @@ export const classifyDietaryRestriction = (restriction: string | null | undefine
   return 'specific';
 };
 
-/** Extrait uniquement le régime alimentaire des notes d'un invité (ignore groupe et commentaires). */
+const ACCOMMODATION_NOTE_PREFIX = /^(h[ée]bergement|logement|accommodation|lodging)s?\s*:\s*/i;
+
+/** Extrait uniquement le régime alimentaire des notes d'un invité (ignore groupe, commentaires et hébergement). */
 export const extractDietaryFromGuestNotes = (notes: string | null | undefined): string | null => {
   const diet = (notes ?? '').split(' · ').map((part) => part.trim())
-    .filter((part) => part && !/^(groupe|group|commentaire|comment|note)s?\s*:/i.test(part))
+    .filter((part) => part && !/^(groupe|group|commentaire|comment|note)s?\s*:/i.test(part) && !ACCOMMODATION_NOTE_PREFIX.test(part))
     .join(' · ');
   return diet || null;
 };
+
+/** Extrait le besoin d'hébergement des notes d'un invité (colonne « Hébergement » de l'import), sans le libellé. */
+export const extractAccommodationFromGuestNotes = (notes: string | null | undefined): string | null => {
+  const wish = (notes ?? '').split(' · ').map((part) => part.trim())
+    .filter((part) => ACCOMMODATION_NOTE_PREFIX.test(part))
+    .map((part) => part.replace(ACCOMMODATION_NOTE_PREFIX, '').trim())
+    .filter(Boolean)
+    .join(' · ');
+  return wish || null;
+};
+
+/** Regroupe les colonnes de l'import invités dans les notes : régime en premier, puis groupe, commentaire et hébergement libellés. */
+export const buildGuestNotes = (parts: { diet?: string; group?: string; comment?: string; accommodation?: string }): string | null =>
+  [parts.diet?.trim(), parts.group?.trim() && `Groupe : ${parts.group.trim()}`, parts.comment?.trim() && `Commentaire : ${parts.comment.trim()}`, parts.accommodation?.trim() && `Hébergement : ${parts.accommodation.trim()}`]
+    .filter(Boolean).join(' · ') || null;

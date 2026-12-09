@@ -8,7 +8,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Users, Plus, Edit2, Trash2, Mail, Phone, Building2, User, Instagram } from 'lucide-react';
+import { Users, Plus, Edit2, Trash2, Mail, Phone, Building2, User, Instagram, Sparkles } from 'lucide-react';
+import { buildInstagramCredits } from '@/lib/instagramCredits';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/components/ui/use-toast';
 import { TeamMember, WeddingCoordination } from '@/types/monjourm-mvp';
@@ -42,7 +43,8 @@ const normalizeInstagram = (value: string): string | null => {
 };
 
 const SimpleTeamManager: React.FC<SimpleTeamManagerProps> = ({ coordination }) => {
-  const { t } = useTranslation('monJourM');
+  const { t, i18n } = useTranslation('monJourM');
+  const isEnglish = i18n.language?.startsWith('en');
   const { toast } = useToast();
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -248,6 +250,27 @@ const SimpleTeamManager: React.FC<SimpleTeamManagerProps> = ({ coordination }) =
     }
   };
 
+  // Copie tous les @Instagram de l'équipe à la suite, prêts à coller dans une publication
+  const instagramCredits = buildInstagramCredits(teamMembers.map((member) => member.instagram));
+  const handleCopyInstagramCredits = async () => {
+    try {
+      await navigator.clipboard.writeText(instagramCredits.text);
+      toast({
+        title: isEnglish ? 'Instagram accounts copied' : 'Comptes Instagram copiés',
+        description: isEnglish
+          ? `${instagramCredits.count} account(s) ready to paste into your post.`
+          : `${instagramCredits.count} compte(s) prêt(s) à coller dans votre publication.`,
+      });
+    } catch (error) {
+      console.error('❌ handleCopyInstagramCredits failed:', error);
+      toast({
+        title: isEnglish ? 'Copy failed' : 'Copie impossible',
+        description: instagramCredits.text,
+        variant: 'destructive',
+      });
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="flex justify-center items-center min-h-[200px]">
@@ -271,6 +294,12 @@ const SimpleTeamManager: React.FC<SimpleTeamManagerProps> = ({ coordination }) =
             </p>
           </div>
           <div className="flex gap-2 flex-wrap">
+            {instagramCredits.count > 0 && (
+              <Button variant="outline" onClick={handleCopyInstagramCredits}>
+                <Sparkles className="h-4 w-4 mr-2" aria-hidden="true" />
+                {isEnglish ? `Copy Instagram accounts (${instagramCredits.count})` : `Copier les @Instagram (${instagramCredits.count})`}
+              </Button>
+            )}
             <Button variant="outline" onClick={() => setShowBulkModal(true)}>
               <Plus className="h-4 w-4 mr-2" />
               {t('team.bulkAdd')}

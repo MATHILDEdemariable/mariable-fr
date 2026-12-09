@@ -10,7 +10,8 @@ import { Upload, Plus, Search, Download, Loader2, Pencil, Trash2, Users, Sparkle
 import { GUEST_TAG_LABELS, detectGuestTags, normalizeGuestName } from '@/lib/guestTags';
 import ExcelImportDialog from '@/components/import/ExcelImportDialog';
 import { guestImport } from '@/lib/importModules';
-import { extractDietaryFromGuestNotes } from '@/lib/dietaryFamilies';
+import { buildGuestNotes, extractAccommodationFromGuestNotes, extractDietaryFromGuestNotes } from '@/lib/dietaryFamilies';
+import GuestWorkflowTip from './GuestWorkflowTip';
 import { syncGuestsToSeatingPlan } from '@/lib/guestSeatingSync';
 import GuestManualAdd from './GuestManualAdd';
 import GuestBulkNotesDialog from './GuestBulkNotesDialog';
@@ -53,7 +54,7 @@ const GuestListManager: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [weddingId]);
 
-  // Import Excel : régime, groupe et notes regroupés dans les notes (pastilles régimes détectées automatiquement)
+  // Import Excel : 3 colonnes distinctes (régime, notes, hébergement) regroupées dans les notes avec leur libellé
   const handleExcelGuestImport = async (rows: Record<string, string>[]) => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error('Utilisateur non connecté');
@@ -66,7 +67,7 @@ const GuestListManager: React.FC = () => {
       guest_phone: r.phone || null,
       guest_address: r.address || null,
       guest_type: /enfant|child|kid/i.test(r.type) ? 'child' : 'adult',
-      notes: [r.diet, r.group && `Groupe : ${r.group}`, r.notes && `Commentaire : ${r.notes}`].filter(Boolean).join(' · ') || null,
+      notes: buildGuestNotes({ diet: r.diet, group: r.group, comment: r.notes, accommodation: r.accommodation }),
       source: 'excel',
     }));
     if (records.length) {
@@ -254,7 +255,7 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
   };
 
   const exportToCSV = () => {
-    const headers = isEn ? ['First name', 'Last name', 'Email', 'Phone', 'Address', 'Type', 'Status', 'Dietary requirements', 'Notes', 'Source', 'Date added'] : ['Prénom', 'Nom', 'Email', 'Téléphone', 'Adresse', 'Type', 'Statut', 'Régime alimentaire', 'Commentaires', 'Source', 'Date ajout'];
+    const headers = isEn ? ['First name', 'Last name', 'Email', 'Phone', 'Address', 'Type', 'Status', 'Dietary requirements', 'Accommodation', 'Notes', 'Source', 'Date added'] : ['Prénom', 'Nom', 'Email', 'Téléphone', 'Adresse', 'Type', 'Statut', 'Régime alimentaire', 'Hébergement', 'Commentaires', 'Source', 'Date ajout'];
     const rows = guests.map(g => [
       g.guest_first_name,
       g.guest_last_name,
@@ -264,6 +265,7 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
       g.guest_type === 'adult' ? tr('Adulte', 'Adult') : tr('Enfant', 'Child'),
       getStatusBadge(g.rsvp_status).label,
       extractDietaryFromGuestNotes(g.notes) || '',
+      extractAccommodationFromGuestNotes(g.notes) || '',
       g.notes || '',
       g.source,
       new Date(g.created_at).toLocaleDateString('fr-FR'),
@@ -303,6 +305,7 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
 
   return (
     <div className="space-y-6">
+      <GuestWorkflowTip currentModule="guests" />
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 className="text-2xl font-serif font-bold">{tr("Liste d'invités", 'Guest list')}</h2>

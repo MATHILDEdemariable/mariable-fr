@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-import { Check, Copy, ShieldCheck, Sparkles } from 'lucide-react';
+import { AlertTriangle, Check, Copy, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
+import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';
 import DashboardLayout from '@/components/dashboard/DashboardLayout';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -49,6 +50,11 @@ const CONTENT = {
     securityTitle: 'Vos données restent protégées',
     security:
       'L’assistant agit uniquement avec votre compte : il ne voit que vos mariages et ceux partagés avec vous. Il ne supprime rien sans demande explicite, et vous pouvez retirer le connecteur à tout moment depuis votre assistant.',
+    warningTitle: 'Bêta : ne vous lancez pas sans le guide',
+    warning:
+      'Bientôt, ChatGPT, Claude ou Gemini, votre IA préférée, pourra utiliser Mariable à votre place. La mise en place reste technique pour l’instant : si vous n’êtes pas à l’aise avec ces réglages, n’essayez pas seul(e). Demandez le guide pas à pas à Mathilde, elle vous accompagne.',
+    warningCta: 'Demander le guide à Mathilde',
+    warningMessage: 'Bonjour Mathilde, je souhaite recevoir le guide pour installer le Connecteur IA Mariable.',
     lockedTitle: 'Réservé aux formules Pro',
     locked: 'Le connecteur IA est proposé en bêta aux abonnés et aux essais Pro.',
     lockedCta: 'Voir Mon abonnement',
@@ -91,6 +97,11 @@ const CONTENT = {
     securityTitle: 'Your data stays protected',
     security:
       'The assistant only acts with your account: it sees your weddings and those shared with you, nothing else. It deletes nothing without an explicit request, and you can remove the connector at any time from your assistant.',
+    warningTitle: 'Beta: do not start without the guide',
+    warning:
+      'Soon ChatGPT, Claude or Gemini, your favourite AI, will be able to use Mariable for you. Setting it up is still technical for now: if you are not comfortable with these settings, do not try on your own. Ask Mathilde for the step-by-step guide, she will help you.',
+    warningCta: 'Ask Mathilde for the guide',
+    warningMessage: 'Hello Mathilde, I would like the guide to set up the Mariable AI connector.',
     lockedTitle: 'Reserved for Pro plans',
     locked: 'The AI connector is available in beta to Pro subscribers and trials.',
     lockedCta: 'See My subscription',
@@ -154,6 +165,20 @@ const ConnecteurIA: React.FC = () => {
           </div>
         ) : (
           <>
+            <div role="alert" className="border-2 border-red-600 bg-red-50 p-5 flex gap-3">
+              <AlertTriangle className="h-6 w-6 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="space-y-3">
+                <h2 className="font-serif text-xl font-bold text-red-800">{text.warningTitle}</h2>
+                <p className="text-sm text-red-900">{text.warning}</p>
+                <Button asChild className="rounded-none min-h-[44px] bg-red-700 text-white hover:bg-red-800">
+                  <a href={buildProSupportWhatsAppUrl(text.warningMessage)} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4 mr-2" aria-hidden="true" />
+                    {text.warningCta}
+                  </a>
+                </Button>
+              </div>
+            </div>
+
             <div className="border border-border p-5 space-y-3">
               <h2 className="font-serif text-xl">{text.urlLabel}</h2>
               <div className="flex flex-col sm:flex-row gap-3 sm:items-center">

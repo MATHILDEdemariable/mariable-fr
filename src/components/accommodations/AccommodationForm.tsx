@@ -1,14 +1,21 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { BedDouble, Plus } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { useWeddingScope } from '@/hooks/useWeddingScope';
+import { guestSyncKey } from '@/lib/guestSeatingSync';
+import { extractAccommodationFromGuestNotes } from '@/lib/dietaryFamilies';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Accommodation } from '@/hooks/useAccommodations';
+import { Accommodation, useAccommodations } from '@/hooks/useAccommodations';
 
 const formSchema = z.object({
   nom_logement: z.string().min(1, 'Le nom est requis'),
@@ -55,6 +62,53 @@ export const AccommodationForm = ({
       guests: '',
     },
   });
+
+  const { i18n } = useTranslation();
+  const isEnglish = i18n.language?.startsWith('en');
+  const { weddingId } = useWeddingScope();
+  const { data: accommodations = [] } = useAccommodations();
+  const [guestSearch, setGuestSearch] = useState('');
+
+  // Passerelle liste d'invités -> hébergement : invités du mariage (hors absents), avec leur demande d'hébergement
+  const { data: guestListGuests = [] } = useQuery({
+    queryKey: ['accommodation-guest-picker', weddingId],
+    enabled: open,
+    staleTime: 5 * 60 * 1000,
+    queryFn: async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return [];
+      let query: any = supabase.from('wedding_guest_list').select('id, guest_first_name, guest_last_name, notes, rsvp_status');
+      query = weddingId ? query.eq('wedding_id', weddingId) : query.eq('user_id', user.id);
+      const { data, error } = await query.order('guest_first_name');
+      if (error) {
+        console.error('❌ AccommodationForm: chargement des invités impossible', error);
+        return [];
+      }
+      return (data || [])
+        .filter((guest: any) => guest.rsvp_status !== 'declined')
+        .map((guest: any) => ({
+          id: guest.id as string,
+          name: `${guest.guest_first_name ?? ''} ${guest.guest_last_name === '-' ? '' : guest.guest_last_name ?? ''}`.replace(/\s+/g, ' ').trim(),
+          accommodationWish: extractAccommodationFromGuestNotes(guest.notes),
+        }))
+        .filter((guest: { name: string }) => guest.name);
+    },
+  });
+
+  const assignedGuestsValue = form.watch('guests') || '';
+  const unavailableGuestKeys = new Set([
+    ...assignedGuestsValue.split(',').map(guestSyncKey),
+    ...accommodations.filter((item) => item.id !== accommodation?.id).flatMap((item) => (item.guests || []).map(guestSyncKey)),
+  ]);
+  const availableGuests = guestListGuests
+    .filter((guest) => !unavailableGuestKeys.has(guestSyncKey(guest.name)))
+    .filter((guest) => guestSyncKey(guest.name).includes(guestSyncKey(guestSearch)) || !guestSearch.trim())
+    .sort((first, second) => Number(!!second.accommodationWish) - Number(!!first.accommodationWish));
+
+  const handleAddGuestFromList = (guestName: string) => {
+    const currentNames = assignedGuestsValue.split(',').map((name) => name.trim()).filter(Boolean);
+    form.setValue('guests', [...currentNames, guestName].join(', '), { shouldDirty: true });
+  };
 
   // Reset form when accommodation changes or modal opens
   useEffect(() => {
@@ -273,6 +327,47 @@ export const AccommodationForm = ({
                     <Input placeholder="Ex: Marie Dupont, Jean Martin" {...field} />
                   </FormControl>
                   <FormMessage />
+                  <div className="border border-border p-3 space-y-2">
+                    <p className="text-sm font-medium">{isEnglish ? 'Add from your guest list' : 'Ajouter depuis votre liste d’invités'}</p>
+                    {guestListGuests.length === 0 ? (
+                      <p className="text-xs text-muted-foreground">
+                        {isEnglish ? 'No guests yet: import your list in Guests first, then pick them here.' : 'Aucun invité pour l’instant : importez d’abord votre liste dans Invités, puis choisissez-les ici.'}
+                      </p>
+                    ) : (
+                      <>
+                        <Input
+                          value={guestSearch}
+                          onChange={(event) => setGuestSearch(event.target.value)}
+                          placeholder={isEnglish ? 'Search a guest…' : 'Rechercher un invité…'}
+                          aria-label={isEnglish ? 'Search a guest' : 'Rechercher un invité'}
+                        />
+                        {availableGuests.length === 0 ? (
+                          <p className="text-xs text-muted-foreground">{isEnglish ? 'All matching guests already have a lodging.' : 'Tous les invités correspondants ont déjà un logement.'}</p>
+                        ) : (
+                          <ul className="max-h-44 overflow-y-auto space-y-1" aria-label={isEnglish ? 'Guests without lodging' : 'Invités sans logement'}>
+                            {availableGuests.map((guest) => (
+                              <li key={guest.id}>
+                                <button
+                                  type="button"
+                                  onClick={() => handleAddGuestFromList(guest.name)}
+                                  className="w-full min-h-[44px] flex items-center gap-2 px-2 text-left text-sm border border-transparent hover:border-wedding-olive hover:bg-wedding-olive/5"
+                                >
+                                  <Plus className="h-4 w-4 shrink-0 text-wedding-olive" aria-hidden="true" />
+                                  <span className="font-medium">{guest.name}</span>
+                                  {guest.accommodationWish && (
+                                    <span className="flex items-center gap-1 text-xs text-wedding-olive min-w-0">
+                                      <BedDouble className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                      <span className="truncate">{guest.accommodationWish}</span>
+                                    </span>
+                                  )}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </>
+                    )}
+                  </div>
                 </FormItem>
               )}
             />

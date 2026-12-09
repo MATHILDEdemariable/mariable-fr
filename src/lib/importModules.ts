@@ -62,8 +62,9 @@ export const guestImport: ImportModuleConfig = {
     { key: 'phone', label: 'Téléphone', aliases: ['tel', 'phone', 'portable'], example: '06 98 76 54 32' },
     { key: 'address', label: 'Adresse', aliases: ['address', 'adressepostale'], example: '12 rue des Lilas, 75011 Paris' },
     { key: 'group', label: 'Groupe / Famille', aliases: ['groupe', 'famille', 'cote', 'group'], example: 'Famille mariée' },
-    { key: 'diet', label: 'Régime alimentaire', aliases: ['regime', 'regimealimentaire', 'restrictions', 'allergie', 'allergies', 'diet', 'dietaryrequirements'], example: 'Végétarien' },
-    { key: 'notes', label: 'Commentaire', aliases: ['commentaires', 'comment', 'comments', 'note', 'notes'], example: 'Arrive après la cérémonie' },
+    { key: 'diet', label: 'Régime alimentaire', aliases: ['regime', 'regimealimentaire', 'restrictions', 'allergie', 'allergies', 'commentaireregime', 'commentaireregimealimentaire', 'diet', 'dietaryrequirements'], example: 'Végétarien' },
+    { key: 'notes', label: 'Notes / Commentaire', aliases: ['commentaire', 'commentaires', 'comment', 'comments', 'note', 'notes', 'autresnotes', 'remarque', 'remarques'], example: 'Arrive après la cérémonie' },
+    { key: 'accommodation', label: 'Hébergement', aliases: ['hebergement', 'logement', 'besoinhebergement', 'commentairehebergement', 'accommodation', 'lodging'], example: 'Souhaite une chambre sur place (2 nuits)' },
   ],
   duplicateKey: (r) => normalizeKey(r.email) || normalizeKey(`${r.first_name}${r.last_name}`),
 };

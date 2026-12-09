@@ -41,3 +41,5 @@
 
 - Deposit-reminder recipients (manual and scheduled) are built by `supabase/functions/_shared/depositReminderRecipients.ts`, tested from `src/lib/depositReminderRecipients.test.ts` — one rule for main recipients and the hidden Mariable copy across both edge functions.
 - The Christmas 2026 gift articles (FR + EN) reuse the supplied-article slug lists (overrides, language sync, alternates, /en sitemap paths); their mobile stacked-table layout lives in each row's `blog_posts.custom_styles`, so other articles keep the scrolling tables.
+- Guest import extras (group, comment, accommodation wish) are stored as labelled segments in `wedding_guest_list.notes` via `buildGuestNotes`, read back with `extractDietaryFromGuestNotes` / `extractAccommodationFromGuestNotes` in `src/lib/dietaryFamilies.ts` — no schema change, and only the diet reaches the seating plan.
+- Tests run with `bunx vitest@2.1.9 run` because the installed vitest 5 does not start with the project's Vite 5.

@@ -36,6 +36,7 @@ import {
   Accommodation,
 } from '@/hooks/useAccommodations';
 import { useWedding } from '@/contexts/WeddingContext';
+import GuestWorkflowTip from '@/components/rsvp/GuestWorkflowTip';
 import { usePremiumAction } from '@/hooks/usePremiumAction';
 import PremiumModal from '@/components/premium/PremiumModal';
 
@@ -144,6 +145,8 @@ export default function AccommodationsPage() {
             </Button>
           </div>
         </div>
+
+        <GuestWorkflowTip currentModule="accommodations" />
 
         <AccommodationStats accommodations={accommodations} />
 

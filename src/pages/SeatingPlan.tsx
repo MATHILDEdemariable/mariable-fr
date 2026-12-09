@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import GuestWorkflowTip from '@/components/rsvp/GuestWorkflowTip';
 import { useTranslation } from 'react-i18next';
 import { DragDropContext, DropResult } from 'react-beautiful-dnd';
 import { supabase } from '@/integrations/supabase/client';
@@ -320,6 +321,8 @@ else plansQuery = plansQuery.eq('user_id', user.id);
             <ExportPDFButton plan={plan} tables={tables} guests={guests} />
           </div>
         </div>
+
+        <GuestWorkflowTip currentModule="seating" className="mb-6" />
 
         {duplicateGuestIds.length > 0 && (
           <div role="alert" className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-l-4 border-destructive bg-destructive/5 p-3 text-sm">

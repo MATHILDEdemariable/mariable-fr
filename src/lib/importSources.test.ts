@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 import { matchVendorStatus } from './importModules';
-import { extractDietaryFromGuestNotes } from './dietaryFamilies';
+import { buildGuestNotes, extractDietaryFromGuestNotes } from './dietaryFamilies';
 
 // Execute the actual inline handlers without refactoring production components.
 function getHandler(filePath: string, handlerName: string, bindings: Record<string, unknown>) {
@@ -46,7 +46,7 @@ describe('Sources sent by guest and vendor insertion handlers', () => {
     const loadGuests = vi.fn();
     const syncGuestsToSeatingPlan = vi.fn(async (..._syncArguments: unknown[]) => 77);
     const handler = getHandler('../components/rsvp/GuestListManager.tsx', 'handleExcelGuestImport', {
-      supabase, weddingId: 'test-wedding', loadGuests, syncGuestsToSeatingPlan, extractDietaryFromGuestNotes,
+      supabase, weddingId: 'test-wedding', loadGuests, syncGuestsToSeatingPlan, extractDietaryFromGuestNotes, buildGuestNotes,
     });
     const rows = Array.from({ length: 77 }, (_, index) => ({ first_name: `Guest ${index}`, last_name: 'Example', type: 'Adulte' }));
     expect(await handler(rows)).toBe(77);
