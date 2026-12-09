@@ -74,9 +74,8 @@ const COPY = {
     testimonialsEyebrow: 'Ils en parlent',
     testimonialsTitle: 'Plus de 2 000 utilisateurs',
     testimonials: [
-      ['« Je collabore avec mes mariés en français comme en anglais, sur le même espace. Fini les fichiers en double, c’est génial. »', 'Wedding planner, mariages internationaux'],
-      ['« Nos 140 invités ont répondu en ligne et on a fait le plan de table en une soirée. Hyper simple, vraiment cool. »', 'Un couple marié en 2026'],
-      ['« Le jour J, chaque prestataire a le déroulé sur son téléphone. Je gagne un temps fou sur le terrain, zéro appel de panique. »', 'Coordinatrice jour J'],
+      ['« J’ai longtemps cherché un outil intuitif et au bon prix, sans le trouver. Quel plaisir de découvrir Mariable, qui me permet de piloter tous mes mariages facilement. »', 'Wedding planner'],
+      ['« C’est génial de pouvoir être assistée par l’IA sur un outil métier dédié : un gain de temps incroyable pour se concentrer sur ce qui compte vraiment ! »', 'Wedding planner & coordinatrice jour J'],
     ],
     supportTitle: 'Un support humain et réactif',
     supportText: 'Une question ? Mathilde vous répond directement sur WhatsApp, rapidement et avec le sourire.',
@@ -121,11 +120,11 @@ const COPY = {
     phoneItems: [['14:30', 'Ceremony'], ['16:00', 'Cocktail hour'], ['19:30', 'Dinner']],
     highlights: [
       ['Co-editing with the couple', 'The couple and their wedding planner work on the same wedding, live. Deposits and reminders handled on their own.'],
-      ['A dedicated, AI-boosted wedding-day app', 'The run of show syncs to every vendor’s and loved one’s phone by simple link. Built for the field, not just the office.'],
+      ['A dedicated, AI-boosted wedding-day app', 'The D-Day timeline & production book sync to every vendor’s and loved one’s phone by simple link. Built for the field, not just the office.'],
     ],
     highlightsCta: 'See all features',
     dayEyebrow: 'The wedding day',
-    dayTitle: 'One run of show, shared in one link.',
+    dayTitle: 'One D-Day timeline & production book, shared in one link.',
     dayText: 'The minute-by-minute schedule on your phone and your vendors’ phones, with important documents and everyone’s contact details in one place.',
     dayCta: 'Discover the day-of cockpit',
     whyTitle: 'Why Mariable?',
@@ -144,9 +143,8 @@ const COPY = {
     testimonialsEyebrow: 'What they say',
     testimonialsTitle: 'Over 2,000 users',
     testimonials: [
-      ['“I work with my couples in French and in English, in the same space. No more duplicate files, it’s brilliant.”', 'Wedding planner, international weddings'],
-      ['“Our 140 guests replied online and we did the seating plan in one evening. Super simple, really cool.”', 'A couple married in 2026'],
-      ['“On the day, every vendor has the run of show on their phone. I save so much time on site, zero panic calls.”', 'Day-of coordinator'],
+      ['“I spent a long time looking for an intuitive, fairly priced tool and never found one. What a pleasure to discover Mariable: I can now run all my weddings with ease.”', 'Wedding planner'],
+      ['“It’s brilliant to be assisted by AI inside a tool built for our trade: an incredible time-saver, so I can focus on what really matters!”', 'Wedding planner & day-of coordinator'],
     ],
     supportTitle: 'Human, responsive support',
     supportText: 'A question? Mathilde answers you directly on WhatsApp, quickly and with a smile.',
@@ -158,7 +156,7 @@ const COPY = {
       ['Can I create my seating plan from my guest list?', 'Yes. Your Mariable guest list is available in the seating plan, so you do not need to enter names again. Create your tables, then drag and drop guests into place. RSVP responses and dietary needs help you organise seating and meals.'],
       ['Is Mariable for couples or wedding planners? How does collaboration work?', 'Mariable brings wedding planning tools together for both wedding planners and couples. Couples can start independently. To work together in a shared space, the wedding planner needs a paid professional subscription: collaboration is covered by that subscription, at no extra cost to the couple. Editing permissions depend on the shared modules.'],
       ["I'm a wedding planner: how do I transfer my existing data?", 'A step-by-step guide and file templates help you get started. Import guest lists, budgets, vendors or planning timelines from Excel or CSV in each module. Match columns, review rows and duplicates in the preview, then confirm. If your data is in another tool, first export it to a compatible spreadsheet format.'],
-      ['Do invited vendors need an account?', 'No. Each vendor simply receives a link to the always up-to-date run of show.'],
+      ['Do invited vendors need an account?', 'No. Each vendor simply receives a link to the always up-to-date D-Day timeline.'],
       ['What are Mariable’s pricing options?', 'Couples can start free with limits on entries, storage and AI usage, then choose lifetime Premium. Professionals can choose Wedding-day Coordination or Full Planning, with a 30-day trial and no credit card required. Professional prices exclude VAT. See the section for your profile or contact Mathilde for a specific request.'],
     ],
   },
@@ -269,10 +267,10 @@ const HomepageRefonte: React.FC = () => {
                   <h2 className="mt-4 font-serif text-3xl md:text-5xl">{copy.testimonialsTitle}</h2>
                 </div>
               </header>
-              <div className="grid gap-12 py-12 md:grid-cols-2 md:gap-16 md:py-16">
+              <div className="grid gap-12 py-12 md:gap-16 md:py-16">
                 {copy.testimonials.map(([quote, author], index) => (
-                  <figure key={author} className={index === 0 ? 'md:col-span-2 md:max-w-4xl' : 'border-t border-editorial-beige/25 pt-8'}>
-                    <blockquote className={`font-serif italic leading-relaxed ${index === 0 ? 'text-2xl md:text-4xl' : 'text-xl md:text-2xl'}`}>{quote}</blockquote>
+                  <figure key={author} className={`md:max-w-4xl ${index === 0 ? '' : 'border-t border-editorial-beige/25 pt-12 md:ml-auto md:pt-16'}`}>
+                    <blockquote className="font-serif text-2xl italic leading-snug md:text-4xl">{quote}</blockquote>
                     <figcaption className="mt-6 flex items-center gap-3 text-xs uppercase leading-relaxed text-editorial-beige/70">
                       <span aria-hidden="true" className="h-px w-8 flex-none bg-editorial-beige/50" />{author}
                     </figcaption>

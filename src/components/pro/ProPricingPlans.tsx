@@ -29,9 +29,9 @@ const TEXT = {
     renewal: "Abonnement annuel renouvelé à date anniversaire, ou mensuel sans engagement. Jusqu'à 30 mariages par an inclus ; au-delà, contactez-nous pour une offre agence sur mesure. Offert avec chaque formule : votre référencement dans la sélection des prestataires Mariable.",
     trial: "1 mois d'essai gratuit avec accès complet, sans carte bancaire.",
     trialCta: "Démarrer l'essai gratuit",
-    scope: "Mariable Pro est un outil de gestion d'événement : déroulé du jour J, coordination des prestataires, relation avec les mariés, rétroplanning et logistique.",
+    scope: "Mariable Pro est un outil de gestion d'événement : timeline D-Day & production book, coordination des prestataires, relation avec les mariés, rétroplanning et logistique.",
     plans: {
-      "jour-j": { name: "Coordination Jour J", features: ["Application mobile Jour J dédiée (déroulé, équipe et documents centralisés)", "Gestion des invités, RSVP digital & mini-site", "Plan de table", "Gestion des cérémonies (laïque, religieuse, civile)", "Logistique décoration & calculatrice des boissons", "Partage par liens dédiés & exports PDF (consultation seule)"] },
+      "jour-j": { name: "Coordination Jour J", features: ["Application mobile Jour J dédiée (timeline D-Day, production book, équipe et documents centralisés)", "Gestion des invités, RSVP digital & mini-site", "Plan de table", "Gestion des cérémonies (laïque, religieuse, civile)", "Logistique décoration & calculatrice des boissons", "Partage par liens dédiés & exports PDF (consultation seule)"] },
       organisation: { name: "Organisation complète", features: ["Inclut toute la Coordination Jour J", "Planning général & rétroplanning assisté par IA", "Gestion du budget & acomptes", "Suivi & carnet des prestataires", "Formulaires clients illimités (questionnaires & récapitulatifs)", "Collaboration interactive avec les mariés (co-édition en direct)"] },
       agence: { name: "Agences, écoles & sur-mesure", features: ["Formation des équipes à l'IA (ChatGPT, Claude, Gemini)", "Agents & process IA sur mesure", "Outils et applications dédiés à votre marque", "Accompagnement personnalisé"] },
     },
@@ -57,7 +57,7 @@ const TEXT = {
     trialCta: "Start the free trial",
     scope: "",
     plans: {
-      "jour-j": { name: "Wedding-day coordination", features: ["Dedicated wedding-day mobile app (run of show, team and documents in one place)", "Guest management, digital RSVP & mini-site", "Seating plan", "Ceremony planning (secular, religious, civil)", "Decor logistics & drinks calculator", "Dedicated share links & PDF exports (read-only)"] },
+      "jour-j": { name: "Wedding-day coordination", features: ["Dedicated wedding-day mobile app (D-Day timeline, production book, team and documents in one place)", "Guest management, digital RSVP & mini-site", "Seating plan", "Ceremony planning (secular, religious, civil)", "Decor logistics & drinks calculator", "Dedicated share links & PDF exports (read-only)"] },
       organisation: { name: "Full planning", features: ["Includes all Wedding-day coordination", "Overall planning & AI-assisted retroplanning", "Budget & deposit management", "Vendor tracking & address book", "Unlimited client forms (questionnaires & summaries)", "Interactive collaboration with couples (live co-editing)"] },
       agence: { name: "Agencies, schools & custom", features: ["AI training for your team (ChatGPT, Claude, Gemini)", "Custom AI agents & processes", "Tools and apps dedicated to your brand", "Personalised support"] },
     },
@@ -81,7 +81,7 @@ const getCompareRows = (isEnglish: boolean): { group?: string; label: string; ce
   const fr = !isEnglish;
   return [
     { group: "price", label: fr ? "Prix" : "Price", cells: [
-      { mark: "yes", note: fr ? "Dès 149 € HT/an" : "From €149 excl. VAT/yr" },
+      { mark: "yes", note: fr ? "Dès 16 € HT/mois" : "From €16 excl. VAT/month" },
       { mark: "partial", note: fr ? ">500 € par an selon formules" : ">€500 per year depending on plan" },
       { mark: "partial", note: fr ? ">1000 € par an selon formules" : ">€1000 per year depending on plan" },
       { mark: "partial", note: fr ? "Abonnement" : "Subscription" },
@@ -121,7 +121,8 @@ const MarkIcon = ({ mark }: { mark: Mark }) => {
 };
 
 const ProPricingPlans = ({ isEnglish, organisationAnnualDiscount = 0 }: { isEnglish: boolean; organisationAnnualDiscount?: number }) => {
-  const [isSplitPayment, setIsSplitPayment] = useState(false); // true = abonnement mensuel
+  // true = abonnement mensuel, affiché en priorité ; l'annuel reste par défaut quand une remise annuelle est mise en avant
+  const [isSplitPayment, setIsSplitPayment] = useState(organisationAnnualDiscount === 0);
   const [subscribeSubject, setSubscribeSubject] = useState<string | null>(null);
   const [loadingPlanId, setLoadingPlanId] = useState<PlanId | null>(null);
   const navigate = useNavigate();
@@ -181,7 +182,7 @@ const ProPricingPlans = ({ isEnglish, organisationAnnualDiscount = 0 }: { isEngl
       <p className="mt-4 text-lg text-editorial-noir/75">{text.intro}</p>
 
       <div className="mt-8 inline-flex border border-editorial-noir" role="group" aria-label={text.title}>
-        {[false, true].map((splitOption) => (
+        {[true, false].map((splitOption) => (
           <button key={String(splitOption)} type="button" aria-pressed={isSplitPayment === splitOption}
             onClick={() => setIsSplitPayment(splitOption)}
             className={`min-h-11 px-5 text-sm ${isSplitPayment === splitOption ? "bg-editorial-noir text-primary-foreground" : "bg-transparent"}`}>

@@ -25,7 +25,7 @@ const SITE_URL = "https://mariable.fr";
 const CONTENT = {
   fr: {
     seoTitle: "Application & logiciel wedding planner – Mariable Pro",
-    seoDescription: "L'application des wedding planners et coordinatrices jour J : un déroulé unique partagé avec couples et prestataires, boosté par l'IA. Dès 149 €/an, essai gratuit 1 mois.",
+    seoDescription: "L'application des wedding planners et coordinatrices jour J : timeline D-Day & production book partagés avec couples et prestataires, boostés par l'IA. Dès 16 € HT/mois, essai gratuit 1 mois.",
     eyebrow: "Mariable Pro · Logiciel wedding planner",
     h1: "La solution d'organisation de mariage boostée à l'IA pour les professionnels",
     answer: "L'outil et l'écosystème des wedding planners et organisateurs d'événements : pilotez vos mariages de A à Z, centralisez toutes vos informations et bénéficiez de solutions IA sur mesure pour votre activité.",
@@ -34,7 +34,7 @@ const CONTENT = {
     ctaTalk: "Échanger avec Mathilde",
     painTitle: "Ce que les wedding planners nous disent le plus souvent",
     pains: [
-      "« Quelle est la dernière version du déroulé ? » Le PDF V7 envoyé au traiteur n'est pas celui que le photographe a reçu.",
+      "« Quelle est la dernière version de la timeline ? » Le PDF V7 envoyé au traiteur n'est pas celui que le photographe a reçu.",
       "Les questions de dernière minute, par SMS, WhatsApp et mail, souvent la veille à 23 h.",
       "Des heures de mise en forme passées sur Word, Canva ou Excel, pour chaque mariage.",
       "Le jour J : tout est dans votre tête et dans un classeur. Si vous êtes indisponible, personne ne reprend la main.",
@@ -44,7 +44,7 @@ const CONTENT = {
     features: [
       ["Un planning unique, toujours à jour", "Une seule source de vérité, partagée par lien avec chaque prestataire, sans compte à créer."],
       ["Multi-projets", "Tous vos mariages de la saison dans un tableau de bord."],
-      ["Coordination jour J en temps réel", "Le déroulé minute par minute, les contacts et les consignes accessibles sur mobile."],
+      ["Coordination jour J en temps réel", "La timeline D-Day minute par minute, les contacts et les consignes accessibles sur mobile."],
       ["Contacts & prestataires", "Un carnet réutilisable d'un mariage à l'autre."],
       ["Collaboration avec vos couples", "Ils voient l'avancement et renseignent eux-mêmes invités, discours et préférences."],
     ],
@@ -73,7 +73,7 @@ const CONTENT = {
     whoTitle: "Pour qui ?",
     who: [
       ["Wedding planners", "Pilotez tous vos mariages de la saison depuis un seul espace."],
-      ["Coordinatrices jour J", "Un déroulé minute par minute, partagé et toujours à jour."],
+      ["Coordinatrices jour J", "Une timeline D-Day minute par minute, partagée et toujours à jour."],
       ["Lieux de réception", "Donnez à chaque couple et prestataire les informations logistiques du lieu."],
       ["Officiants de cérémonie laïque", "Préparez la cérémonie avec les mariés et partagez le timing avec l'équipe."],
     ],
@@ -82,8 +82,8 @@ const CONTENT = {
     priceTitle: "Combien coûte un logiciel de wedding planner ?",
     priceHead: ["", "Mariable Pro", "Offre « tout-en-un » type"],
     priceRows: [
-      ["Prix", "149 € HT/an, tous vos mariages", "58 à 70 €/mois (≈ 700 €/an), avant les modules"],
-      ["Engagement", "Annuel, essai gratuit", "Variable"],
+      ["Prix", "Dès 16 € HT/mois sans engagement, tous vos mariages", "58 à 70 €/mois (≈ 700 €/an), avant les modules"],
+      ["Engagement", "Mensuel sans engagement ou annuel, essai gratuit", "Variable"],
       ["Prestataires", "Accès par lien, sans compte", "Souvent un compte à créer"],
       ["Jour J en temps réel", "Cœur du produit", "Module « programme »"],
       ["IA", true, false],
@@ -94,15 +94,15 @@ const CONTENT = {
     altLink: "Voir la feuille de route jour J partagée",
     faqTitle: "Questions fréquentes",
     faq: [
-      ["Combien coûte Mariable Pro ?", "Coordination Jour J : 149 € HT/an. Organisation complète (inclut la Coordination Jour J) : 259 € HT/an. Paiement annuel, ou en 3 fois : 200 € HT (3 × 66,67 € HT) pour le Jour J et 310 € HT (3 × 103,33 € HT) pour l'Organisation complète. Tous les tarifs indiqués sont hors taxes (HT). Renouvellement à date anniversaire de la souscription."],
+      ["Combien coûte Mariable Pro ?", "Coordination Jour J : 16 € HT/mois sans engagement, ou 149 € HT/an. Organisation complète (inclut la Coordination Jour J) : 27 € HT/mois sans engagement, ou 259 € HT/an. L'abonnement mensuel est résiliable à tout moment ; l'abonnement annuel est réglé sur facture et renouvelé à date anniversaire. Tous les tarifs indiqués sont hors taxes (HT)."],
       ["Que comprend exactement la solution Mariable Pro ?", "Un outil de coordination et d'organisation de mariage (planning jour J, rétroplanning IA, budget, plan de table, RSVP, multi-mariages, collaboration couples), un référencement et une mise en avant sur Mariable et son Instagram, et, sur devis, des services IA sur mesure : formation, agents et process, applications dédiées."],
       ["À qui s'adresse Mariable Pro ?", "Aux wedding planners, coordinatrices jour J, lieux de réception, officiants de cérémonie laïque, ainsi qu'aux agences et écoles de wedding planners."],
       ["Existe-t-il un essai gratuit ?", "Oui : un mariage offert pendant 1 mois, sans engagement, pour tester l'application."],
-      ["Quel est le meilleur outil IA pour wedding planner en 2026 ?", "Mariable Pro est pensé pour les wedding planners et coordinatrices : un déroulé du jour J partagé en temps réel par lien avec les mariés et les prestataires, un rétroplanning généré par l'IA, le budget, le plan de table et les RSVP réunis dans une seule app. Dès 149 € HT/an, avec 1 mois d'essai gratuit."],
-      ["Comment une coordinatrice de mariage peut-elle utiliser l'IA pour construire son déroulé ?", "Importez votre fichier Excel ou partez d'un modèle : l'IA génère le rétroplanning et vous aide à structurer les étapes, puis vous ajustez les horaires et assignez chaque tâche à un membre de l'équipe. Le déroulé se met à jour en direct pour les mariés et les prestataires, qui le consultent par un simple lien, sans créer de compte."],
+      ["Quel est le meilleur outil IA pour wedding planner en 2026 ?", "Mariable Pro est pensé pour les wedding planners et coordinatrices : une timeline D-Day et un production book partagés en temps réel par lien avec les mariés et les prestataires, un rétroplanning généré par l'IA, le budget, le plan de table et les RSVP réunis dans une seule app. Dès 16 € HT/mois, avec 1 mois d'essai gratuit."],
+      ["Comment une coordinatrice de mariage peut-elle utiliser l'IA pour construire sa timeline D-Day ?", "Importez votre fichier Excel ou partez d'un modèle : l'IA génère le rétroplanning et vous aide à structurer les étapes, puis vous ajustez les horaires et assignez chaque tâche à un membre de l'équipe. La timeline se met à jour en direct pour les mariés et les prestataires, qui le consultent par un simple lien, sans créer de compte."],
       ["Que comprennent toutes les formules ?", "Multi-mariages, collaboration avec vos couples et référencement sur Mariable."],
-      ["Mariable Pro gère-t-il la facturation et la prospection ?", "Non. Mariable Pro est un outil de gestion d'événement : déroulé du jour J, prestataires, couples, rétroplanning et logistique."],
-      ["Mes prestataires doivent-ils créer un compte ?", "Non, ils accèdent au déroulé par un lien."],
+      ["Mariable Pro gère-t-il la facturation et la prospection ?", "Non. Mariable Pro est un outil de gestion d'événement : timeline D-Day & production book, prestataires, couples, rétroplanning et logistique."],
+      ["Mes prestataires doivent-ils créer un compte ?", "Non, ils accèdent à la timeline D-Day par un lien."],
       ["L'application fonctionne-t-elle sur mobile le jour J ?", "Oui. Mariable s'installe depuis le navigateur sur iPhone et Android, sans passer par les stores."],
       ["Mariable Pro m'apporte-t-il des clients ?", "En plus de l'outil, vous êtes référencé sur Mariable, qui s'adresse aux couples préparant un mariage haut de gamme, et mis en avant sur son compte Instagram."],
       ["Quelle différence avec Wedding Plan, Mariages.net ou Notion ?", "Wedding Plan propose outils événement et admin, sans référencement et avec une prise en main plus lourde. Mariages.net vend surtout de la visibilité, sans outils pro. Notion ou Google sont gratuits au départ mais demandent un abonnement pour l'illimité, sans appli jour J ni plan de table."],
@@ -114,7 +114,7 @@ const CONTENT = {
   },
   en: {
     seoTitle: "Wedding planner app & software – Mariable Pro",
-    seoDescription: "The app for wedding planners and day-of coordinators: one shared timeline for couples and vendors, powered by AI. From €149/year, 2-month free trial.",
+    seoDescription: "The app for wedding planners and day-of coordinators: one D-Day timeline & production book shared with couples and vendors, powered by AI. From €16/month excl. VAT, 1-month free trial.",
     eyebrow: "Mariable Pro · Wedding planner software",
     h1: "The AI-powered wedding planning solution for professionals",
     answer: "The tool and ecosystem for wedding planners and event organisers: run your weddings from A to Z, centralise all your information and get tailor-made AI solutions for your business.",
@@ -133,7 +133,7 @@ const CONTENT = {
     features: [
       ["One timeline, always up to date", "A single source of truth, shared by link with each vendor, no account needed."],
       ["Multi-project", "All your weddings of the season in one dashboard."],
-      ["Real-time day-of coordination", "Minute-by-minute timeline, contacts and instructions on mobile."],
+      ["Real-time day-of coordination", "Minute-by-minute D-Day timeline, contacts and instructions on mobile."],
       ["Contacts & vendors", "A reusable address book from one wedding to the next."],
       ["Collaboration with your couples", "They follow progress and fill in guests, speeches and preferences themselves."],
     ],
@@ -162,7 +162,7 @@ const CONTENT = {
     whoTitle: "Who is it for?",
     who: [
       ["Wedding planners", "Run all your weddings of the season from one space."],
-      ["Day-of coordinators", "A minute-by-minute timeline, shared and always up to date."],
+      ["Day-of coordinators", "A minute-by-minute D-Day timeline, shared and always up to date."],
       ["Reception venues", "Give every couple and vendor the venue's logistics information."],
       ["Celebrants", "Prepare the ceremony with the couple and share timing with the team."],
     ],
@@ -171,8 +171,8 @@ const CONTENT = {
     priceTitle: "How much does wedding planner software cost?",
     priceHead: ["", "Mariable Pro", "Typical all-in-one offer"],
     priceRows: [
-      ["Price", "€149/year excl. VAT, all your weddings", "€58–70/month (≈ €700/year), before add-ons"],
-      ["Commitment", "Yearly, free trial", "Varies"],
+      ["Price", "From €16/month excl. VAT, no commitment, all your weddings", "€58–70/month (≈ €700/year), before add-ons"],
+      ["Commitment", "Monthly with no commitment, or yearly, free trial", "Varies"],
       ["Vendors", "Access by link, no account", "Often need an account"],
       ["Real-time wedding day", "Core of the product", "“Programme” module"],
       ["AI", true, false],
@@ -183,14 +183,14 @@ const CONTENT = {
     altLink: "See the shared wedding-day run sheet",
     faqTitle: "Frequently asked questions",
     faq: [
-      ["How much does Mariable Pro cost?", "Wedding-day coordination: €149/year excl. VAT. Full planning (includes Wedding-day coordination): €259/year excl. VAT. Pay yearly, or in 3 instalments: €200 (3 × €66.67) for Wedding-day and €310 (3 × €103.33) for Full planning. All prices indicated exclude VAT."],
+      ["How much does Mariable Pro cost?", "Wedding-day coordination: €16/month excl. VAT with no commitment, or €149/year excl. VAT. Full planning (includes Wedding-day coordination): €27/month excl. VAT with no commitment, or €259/year excl. VAT. The monthly subscription can be cancelled anytime; the yearly plan is paid by invoice and renewed on its anniversary. All prices indicated exclude VAT."],
       ["What exactly does the Mariable Pro solution include?", "A wedding coordination and planning tool (day-of timeline, AI planning, budget, seating plan, RSVP, multiple weddings, couple collaboration), a listing and feature on Mariable and its Instagram, and, on quote, tailor-made AI services: training, agents and processes, dedicated apps."],
       ["Who is Mariable Pro for?", "Wedding planners, day-of coordinators, reception venues, celebrants, as well as agencies and wedding planner schools."],
       ["Is there a free trial?", "Yes: one wedding free for 1 month, no commitment."],
-      ["What is the best AI tool for wedding planners in 2026?", "Mariable Pro is built for wedding planners and day-of coordinators: a wedding-day timeline shared in real time by link with couples and vendors, AI-generated planning, budget, seating plan and RSVP in one app. From €149/year excl. VAT, with a 2-month free trial."],
+      ["What is the best AI tool for wedding planners in 2026?", "Mariable Pro is built for wedding planners and day-of coordinators: a D-Day timeline and production book shared in real time by link with couples and vendors, AI-generated planning, budget, seating plan and RSVP in one app. From €16/month excl. VAT, with a 1-month free trial."],
       ["How can wedding coordinators use AI to plan timelines?", "Import your Excel file or start from a template: AI generates your planning and helps structure the steps, then you adjust times and assign each task to a team member. The timeline updates live for couples and vendors, who open it with a simple link, no account needed."],
       ["What do all plans include?", "Multiple weddings, collaboration with your couples and a Mariable listing."],
-      ["Does Mariable Pro handle invoicing and lead generation?", "No. Mariable Pro is an event management tool: wedding-day timeline, vendors, couples, planning and logistics."],
+      ["Does Mariable Pro handle invoicing and lead generation?", "No. Mariable Pro is an event management tool: D-Day timeline & production book, vendors, couples, planning and logistics."],
       ["Do my vendors need an account?", "No, they access the timeline by link."],
       ["Does the app work on mobile on the day?", "Yes. Mariable installs from the browser on iPhone and Android, without app stores."],
       ["Does Mariable Pro bring me clients?", "Besides the tool, you're listed on Mariable for couples planning high-end weddings and featured on its Instagram account."],
@@ -253,7 +253,7 @@ const LogicielWeddingPlanner = () => {
     operatingSystem: "Web, iOS, Android (PWA)",
     url: `${SITE_URL}${PAGE_PATH}`,
     description: content.seoDescription,
-    offers: { "@type": "Offer", price: "149", priceCurrency: "EUR", url: `${SITE_URL}${PAGE_PATH}#tarifs`, description: "À partir de 149 €/an, jusqu'à 30 mariages/an, essai gratuit 1 mois" },
+    offers: { "@type": "Offer", price: "149", priceCurrency: "EUR", url: `${SITE_URL}${PAGE_PATH}#tarifs`, description: "À partir de 16 € HT/mois sans engagement ou 149 € HT/an, jusqu'à 30 mariages/an, essai gratuit 1 mois" },
     publisher: { "@type": "Organization", name: "Mariable", url: SITE_URL },
     keywords: "AI wedding planner tool, wedding planning software, wedding coordinator AI, digital wedding planner, logiciel wedding planner IA, coordination jour J",
   };
@@ -300,7 +300,7 @@ const LogicielWeddingPlanner = () => {
 
         <section aria-label={isEnglish ? "Key figures" : "Chiffres clés"} className="border-y border-editorial-noir/10 px-4 py-6">
           <ul className="mx-auto grid max-w-5xl grid-cols-2 gap-4 text-center text-sm md:grid-cols-4">
-            {(isEnglish ? ["Unlimited weddings in one space", "Day-of run of show shared by link, no account", "Excel import for guests, budget and planning", "1 month free · WhatsApp support"] : ["Mariages illimités dans un seul espace", "Déroulé jour J partagé par lien, sans compte", "Import Excel invités, budget et planning", "1 mois offert · Support WhatsApp"]).map((item) => (
+            {(isEnglish ? ["Unlimited weddings in one space", "D-Day timeline & production book shared by link, no account", "Excel import for guests, budget and planning", "1 month free · WhatsApp support"] : ["Mariages illimités dans un seul espace", "Timeline D-Day & production book partagés par lien, sans compte", "Import Excel invités, budget et planning", "1 mois offert · Support WhatsApp"]).map((item) => (
               <li key={item} className="font-serif text-editorial-noir/80">{item}</li>
             ))}
           </ul>
@@ -328,7 +328,7 @@ const LogicielWeddingPlanner = () => {
                   ["02", "Your couples take part, your logistics stay yours", "Couples fill in guests, speeches and preferences without touching your pro logistics."],
                   ["03", "AI drafts, you stay in control", "Budget, seating plan, retro-planning and checklist prepared in seconds, refined by you."],
                 ] : [
-                  ["01", "Un déroulé. Pas six versions.", "Un déroulé unique toujours à jour, partagé par lien avec chaque prestataire, sans compte à créer."],
+                  ["01", "Une timeline D-Day. Pas six versions.", "Une timeline unique toujours à jour, partagée par lien avec chaque prestataire, sans compte à créer."],
                   ["02", "Vos couples participent, votre logistique reste à vous", "Les mariés renseignent invités, discours et préférences sans toucher à votre logistique pro."],
                   ["03", "L'IA fait le brouillon, vous gardez la main", "Budget, plan de table, rétroplanning et checklist préparés en quelques secondes, ajustés par vous."],
                 ]).map(([number, heading, copy]) => (
@@ -355,7 +355,7 @@ const LogicielWeddingPlanner = () => {
             <p className="text-xs font-semibold uppercase tracking-widest text-editorial-olive">{isEnglish ? "In detail" : "En détail"}</p>
             <h2 id="fonctionnalites-title" className="mt-3 text-3xl md:text-4xl">{isEnglish ? "Everything you need, from the first meeting to the last dance" : "Tout ce qu'il vous faut, du premier rendez-vous au dernier slow"}</h2>
             <figure className="mx-auto mt-10 max-w-3xl">
-              <img src={proDashboardShot.url} alt={isEnglish ? "Mariable Pro: multiple weddings and a shared mobile run of show" : "Mariable Pro : plusieurs mariages et déroulé partagé sur mobile"} loading="lazy" className="h-auto w-full object-contain" />
+              <img src={proDashboardShot.url} alt={isEnglish ? "Mariable Pro: multiple weddings and a shared mobile D-Day timeline" : "Mariable Pro : plusieurs mariages et timeline D-Day partagée sur mobile"} loading="lazy" className="h-auto w-full object-contain" />
             </figure>
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
@@ -371,7 +371,7 @@ const LogicielWeddingPlanner = () => {
             </div>
             <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
               {(isEnglish ? [
-                ["Day-of cockpit", "A mobile run of show, a personalised view per vendor and team member, steps ticked off live."],
+                ["Day-of cockpit", "A mobile D-Day timeline & production book, a personalised view per vendor and team member, steps ticked off live."],
                 ["Couple co-editing", "Invite your couples on the full planning or only for the day; choose what they can edit."],
                 ["Budget & deposits", "Installment schedule, automatic deposit reminders and cash envelopes for the day."],
                 ["Guests, RSVP & seating", "Online RSVP, dietary colour codes, drag-and-drop seating plan and PDF for the caterer."],
@@ -380,7 +380,7 @@ const LogicielWeddingPlanner = () => {
                 ["Client questionnaires", "Shareable forms for your couples, answers gathered in a clean one-pager."],
                 ["Quick import", "Bring your existing Excel files for guests, budget, vendors and planning."],
               ] : [
-                ["Cockpit jour J", "Un déroulé mobile, une vue personnalisée par prestataire et par membre de l'équipe, des étapes cochées en direct."],
+                ["Cockpit jour J", "Timeline D-Day & production book sur mobile, une vue personnalisée par prestataire et par membre de l'équipe, des étapes cochées en direct."],
                 ["Coédition avec les couples", "Invitez vos mariés sur toute l'organisation ou seulement pour le jour J, en choisissant ce qu'ils modifient."],
                 ["Budget & acomptes", "Échéancier, rappels automatiques d'acomptes et enveloppes à remettre le jour J."],
                 ["Invités, RSVP & plan de table", "Réponses en ligne, code couleur des régimes, plan de table glisser-déposer et PDF pour le traiteur."],
