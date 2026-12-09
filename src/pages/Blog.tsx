@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -11,10 +11,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import { useNavigate } from 'react-router-dom';
 import { Calendar, ArrowRight, Clock, ChevronLeft } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import InstagramHighlightsGrid from '@/components/instagram/InstagramHighlightsGrid';
-
-type LangFilter = 'all' | 'fr' | 'en';
 
 type BlogAudience = 'couple' | 'pro';
 
@@ -42,11 +39,8 @@ interface BlogPageProps {
 const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple' }) => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation('blog');
-  const [langFilter, setLangFilter] = useState<LangFilter>(i18n.language?.startsWith('en') ? 'en' : 'fr');
-  // Le toggle FR/EN du site pilote la langue des articles affichés
-  React.useEffect(() => {
-    setLangFilter(i18n.language?.startsWith('en') ? 'en' : 'fr');
-  }, [i18n.language]);
+  // Le toggle FR/EN du site pilote seul la langue des articles affichés
+  const siteLanguage: 'fr' | 'en' = i18n.language?.startsWith('en') ? 'en' : 'fr';
   const getPostPath = (post: BlogPost) => `${(post as any).translation_of ? '/en' : ''}${basePath}/${post.slug}`;
 
   const isPro = audience === 'pro';
@@ -111,21 +105,7 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple' }) => {
   const getPostLang = (post: BlogPost): 'fr' | 'en' =>
     ((post as any).language === 'en' ? 'en' : 'fr');
 
-  const filteredPosts = (posts || [])
-    .filter(p => langFilter === 'all' || getPostLang(p) === langFilter)
-    .sort((a, b) => {
-      // Si on filtre par langue spécifique, on garde l'ordre original
-      if (langFilter !== 'all') return 0;
-      
-      const langA = getPostLang(a);
-      const langB = getPostLang(b);
-      
-      // Priorité FR sur EN
-      if (langA === 'fr' && langB === 'en') return -1;
-      if (langA === 'en' && langB === 'fr') return 1;
-      
-      return 0;
-    });
+  const filteredPosts = (posts || []).filter(p => getPostLang(p) === siteLanguage);
 
   if (isLoading) {
     return (
@@ -150,12 +130,6 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple' }) => {
       </>
     );
   }
-
-  const filters: { id: LangFilter; label: string }[] = [
-    { id: 'all', label: t('filter.all') },
-    { id: 'fr', label: t('filter.fr') },
-    { id: 'en', label: t('filter.en') },
-  ];
 
   return (
     <>
@@ -190,27 +164,6 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple' }) => {
               {isPro ? proCopy.heroSubtitle : t('hero.subtitle')}
             </p>
 
-            {/* Filtre FR / International */}
-            {!isPro && (
-              <div className="inline-flex flex-wrap gap-2 justify-center" role="tablist" aria-label="Langue des articles">
-                {filters.map(f => (
-                  <button
-                    key={f.id}
-                    role="tab"
-                    aria-selected={langFilter === f.id}
-                    onClick={() => setLangFilter(f.id)}
-                    className={cn(
-                      "px-5 py-2 text-sm font-medium border transition-colors",
-                      langFilter === f.id
-                        ? "bg-wedding-olive text-white border-wedding-olive"
-                        : "bg-white text-wedding-olive border-wedding-olive/30 hover:bg-wedding-olive/10"
-                    )}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
         </section>
 
