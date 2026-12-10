@@ -6,6 +6,7 @@ import { AlertTriangle, CalendarHeart, Eye, EyeOff, Gift, GraduationCap, Library
 import DashboardLayout from '@/components/dashboard/DashboardLayout';
 import { Button } from '@/components/ui/button';
 import { PRO_VIDEO_TUTORIALS } from '@/data/proVideoTutorials';
+import { useUserProfile } from '@/hooks/useUserProfile';
 import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';
 
 type CoupleAccessLevel = 'edit' | 'simplified' | 'locked' | 'hidden';
@@ -29,6 +30,7 @@ const COUPLE_ACCESS_ROWS: { fr: string; en: string; pro: 'edit' | 'private'; cou
 
 const Tutoriels: React.FC = () => {
   const { t, i18n } = useTranslation('pro');
+  const { isProPremium } = useUserProfile();
   const isEnglish = !!i18n.language?.startsWith('en');
   const tr = (frText: string, enText: string) => (isEnglish ? enText : frText);
 
@@ -108,7 +110,7 @@ const Tutoriels: React.FC = () => {
               <CalendarHeart className="h-6 w-6 text-wedding-olive" aria-hidden="true" />
               <h3 className="mt-3 font-serif text-xl">{t('tutorial.level1Title')}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{t('tutorial.level1')}</p>
-              <Button asChild variant="outline" className="mt-4 rounded-none min-h-[44px]"><a href="/pro#mes-mariages">{t('nav.weddings')}</a></Button>
+              <Button asChild variant="outline" className="mt-4 rounded-none min-h-[44px]"><Link to="/pro#mes-mariages">{t('nav.weddings')}</Link></Button>
             </div>
             <div className={cardClass}>
               <Library className="h-6 w-6 text-wedding-olive" aria-hidden="true" />
@@ -193,14 +195,14 @@ const Tutoriels: React.FC = () => {
           </ol>
         </section>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-[#F8F5EF] p-5">
+        {isProPremium && <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-[#F8F5EF] p-5">
           <p className="font-serif text-lg">{tr('Une question ? Mathilde vous répond.', 'A question? Mathilde will answer you.')}</p>
           <Button asChild className="rounded-none min-h-[44px] bg-wedding-olive hover:bg-wedding-olive/90 text-white">
             <a href={buildProSupportWhatsAppUrl(tr('Bonjour Mathilde, j’ai une question sur les tutoriels Mariable Pro.', 'Hello Mathilde, I have a question about the Mariable Pro tutorials.'))} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="h-4 w-4 mr-2" aria-hidden="true" />{tr('Support WhatsApp', 'WhatsApp support')}
             </a>
           </Button>
-        </div>
+        </div>}
       </div>
     </DashboardLayout>
   );

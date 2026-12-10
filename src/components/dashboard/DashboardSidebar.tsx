@@ -219,6 +219,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isReaderMode = fals
           <Building2 className="h-4 w-4" />
           <span className="ml-2 sm:ml-3 leading-tight">{t('sidebar.civil')}</span>
         </Link>
+        <Link to={isReaderMode ? '#' : '/dashboard/documents'} onClick={preventReader} className={linkClass(isActive('/dashboard/documents'))}>
+          <FileText className="h-4 w-4" />
+          <span className="ml-2 sm:ml-3 leading-tight">{isEnglish ? 'Wedding documents' : 'Documents du mariage'}</span>
+        </Link>
         <Link to={isReaderMode ? '#' : '/dashboard/accommodations'} onClick={preventReader} className={linkClass(isActive('/dashboard/accommodations'))}>
           <Home className="h-4 w-4" />
           <span className="ml-2 sm:ml-3 leading-tight">{t('sidebar.accommodations')}</span>

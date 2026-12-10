@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import ProTutorialModal, { PRO_TUTORIAL_EVENT, PRO_HELP_EVENT, PRO_TUTORIAL_SEEN_KEY } from './ProTutorialModal';
+import ProTutorialModal, { PRO_TUTORIAL_EVENT, PRO_HELP_EVENT } from './ProTutorialModal';
 import { ProblemModal } from '@/components/support/ProblemModal';
 
 export const openProTutorial = () => window.dispatchEvent(new Event(PRO_TUTORIAL_EVENT));
@@ -14,7 +14,7 @@ const ProSupportHost: React.FC = () => {
   const [helpOpen, setHelpOpen] = useState(false);
 
   useEffect(() => {
-    if (!localStorage.getItem(PRO_TUTORIAL_SEEN_KEY)) setTutorialOpen(true);
+    // Le tutoriel ne s'ouvre plus automatiquement en fenêtre.
     // Le guide complet est une page ; seul le tutoriel du carnet d'adresses reste en fenêtre
     const handleTutorial = () => {
       if (window.location.pathname === '/pro/carnet-adresses') setTutorialOpen(true);

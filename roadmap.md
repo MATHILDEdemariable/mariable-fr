@@ -149,3 +149,10 @@
 - [x] Supprimer la section produit redondante et placer les deux parcours sous la vidéo démo
 - [x] Présenter les témoignages en style magazine sur fond noir, sans cartes
 - [x] Vérifier les deux parcours, FR/EN, vidéo et affichages 390/694/1280 px : aucun débordement ni erreur ; 2 tests de langue passent
+
+## Tutoriels Pro et accès mariés — 9 décembre 2026
+- [x] Page /pro/tutoriels avec vidéos FR, niveaux, collaboration et grille pro/mariés
+- [x] Mon Jour J grisé et non consultable pour les mariés invités
+- [x] Cérémonie/Mairie et Documents en modification partagée (RLS), documents filtrés par mariage
+- [x] Vérifier les règles : 11 tests passent, simulation RLS de cérémonie et ajout document annulée, compilation OK
+- [ ] Vérifier le parcours connecté à l’écran : aucune session disponible sur ce Supabase externe

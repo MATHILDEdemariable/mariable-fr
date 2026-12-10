@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { BookUser, GraduationCap, LifeBuoy, MessageCircle } from 'lucide-react';
 import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';
 import { Button } from '@/components/ui/button';
-import { openProTutorial, openProHelp } from './ProSupportHost';
+import { openProHelp } from './ProSupportHost';
 
 /** Raccourcis visibles en haut des pages pro (utiles surtout sur mobile, sans barre latérale). */
 const ProQuickActions: React.FC<{ showAddressBook?: boolean }> = ({ showAddressBook = true }) => {
@@ -17,8 +17,8 @@ const ProQuickActions: React.FC<{ showAddressBook?: boolean }> = ({ showAddressB
           <Link to="/pro/carnet-adresses"><BookUser className="h-4 w-4 mr-1.5" />{t('nav.addressBook')}</Link>
         </Button>
       )}
-      <Button variant="outline" size="sm" className="rounded-none min-h-[40px]" onClick={openProTutorial}>
-        <GraduationCap className="h-4 w-4 mr-1.5" />{t('nav.tutorial')}
+      <Button asChild variant="outline" size="sm" className="rounded-none min-h-[40px]">
+        <Link to="/pro/tutoriels"><GraduationCap className="h-4 w-4 mr-1.5" />{t('nav.tutorial')}</Link>
       </Button>
       <Button variant="outline" size="sm" className="rounded-none min-h-[40px]" onClick={openProHelp}>
         <LifeBuoy className="h-4 w-4 mr-1.5" />{t('nav.help')}
