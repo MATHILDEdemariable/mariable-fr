@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import PremiumHeader from '@/components/home/PremiumHeader';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
+import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { Calendar, ArrowRight, Clock, ChevronLeft } from 'lucide-react';
 import InstagramHighlightsGrid from '@/components/instagram/InstagramHighlightsGrid';
@@ -34,9 +35,11 @@ const fetchPublishedBlogPosts = async (audience: BlogAudience): Promise<BlogPost
 
 interface BlogPageProps {
   audience?: BlogAudience;
+  /** Liste servie sous /en/conseilsmariage : interface et articles en anglais */
+  englishList?: boolean;
 }
 
-const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple' }) => {
+const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple', englishList = false }) => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation('blog');
   // Le toggle FR/EN du site pilote seul la langue des articles affichés
@@ -45,6 +48,18 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple' }) => {
 
   const isPro = audience === 'pro';
   const basePath = isPro ? '/conseils-professionnels' : '/conseilsmariage';
+  const listPath = englishList ? `/en${basePath}` : basePath;
+  // Libellés SEO de la liste : anglais uniquement sur l'adresse /en
+  const tSeo = i18n.getFixedT(englishList ? 'en' : 'fr', 'blog');
+
+  // /en/conseilsmariage : la page s'ouvre en anglais ; repasser en FR ramène à la liste française
+  const hasBeenEnglish = React.useRef(false);
+  React.useEffect(() => {
+    if (!englishList) return;
+    if (siteLanguage === 'en') { hasBeenEnglish.current = true; return; }
+    if (hasBeenEnglish.current) navigate(basePath);
+    else i18n.changeLanguage('en');
+  }, [englishList, siteLanguage, basePath, navigate, i18n]);
 
   const { data: posts, isLoading, error } = useQuery({
     queryKey: ['published_blog_posts', audience],
@@ -64,11 +79,11 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple' }) => {
   const blogSchema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": isPro ? proCopy.schemaName : "Conseils Mariage - Mariable",
+    "name": isPro ? proCopy.schemaName : tSeo('seo.schemaName'),
     "description": isPro
       ? proCopy.seoDescription
-      : "Découvrez nos conseils d'experts pour organiser votre mariage. Outils, planning, budget, prestataires - tout pour réussir votre jour J.",
-    "url": `https://www.mariable.fr${basePath}`,
+      : tSeo('seo.description'),
+    "url": `https://www.mariable.fr${listPath}`,
     "publisher": {
       "@type": "Organization",
       "name": "Mariable",
@@ -134,15 +149,25 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple' }) => {
   return (
     <>
       <SEO
-        title={isPro ? proCopy.seoTitle : "Conseils mariage - Mariable"}
-        description={isPro ? proCopy.seoDescription : "Découvrez nos conseils d'experts pour organiser votre mariage. Outils, planning, budget, prestataires - tout pour réussir votre jour J."}
-        keywords={isPro ? proCopy.seoKeywords : "conseils mariage, blog mariage, organisation mariage, planning mariage, budget mariage, prestataires mariage, coordination jour j"}
-        canonical={basePath}
+        title={isPro ? proCopy.seoTitle : tSeo('seo.title')}
+        description={isPro ? proCopy.seoDescription : tSeo('seo.description')}
+        keywords={isPro ? proCopy.seoKeywords : tSeo('seo.keywords')}
+        canonical={listPath}
       >
+        {!isPro && <link rel="alternate" hrefLang="fr" href="https://mariable.fr/conseilsmariage" />}
+        {!isPro && <link rel="alternate" hrefLang="en" href="https://mariable.fr/en/conseilsmariage" />}
+        {!isPro && <link rel="alternate" hrefLang="x-default" href="https://mariable.fr/conseilsmariage" />}
         <script type="application/ld+json">
           {JSON.stringify(blogSchema)}
         </script>
       </SEO>
+      {englishList && (
+        <Helmet>
+          <html lang="en" />
+          <meta name="language" content="en" />
+          <meta property="og:locale" content="en_US" />
+        </Helmet>
+      )}
 
       <PremiumHeader />
 
@@ -170,8 +195,8 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple' }) => {
         {!isPro && (
           <InstagramHighlightsGrid
             context="blog"
-            eyebrow="Conseils de prestataires"
-            title="Sélection Instagram Mariable"
+            eyebrow={t('instagram.eyebrow')}
+            title={t('instagram.title')}
           />
         )}
 

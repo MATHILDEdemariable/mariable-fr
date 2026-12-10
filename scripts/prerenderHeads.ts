@@ -41,6 +41,11 @@ const formatPrice = (value: unknown) => (value === null || value === undefined |
 const buildArticlePage = (post: any, nov: { slug: string; title: string; description: string; h1: string } | undefined): PageHead => {
   const base = `${post.translation_of ? "/en" : ""}${post.audience === "pro" ? "/conseils-professionnels" : "/conseilsmariage"}`;
   const pagePath = `${base}/${post.slug}`;
+  // Liste des articles : la liste anglaise n'existe que pour les conseils mariage
+  const isEnglishPost = post.language === "en";
+  const listPath = isEnglishPost && post.audience !== "pro" ? "/en/conseilsmariage" : post.audience === "pro" ? "/conseils-professionnels" : "/conseilsmariage";
+  const listLabel = post.audience === "pro" ? (isEnglishPost ? "Advice for wedding professionals" : "Conseils professionnels") : (isEnglishPost ? "Wedding advice" : "Conseils mariage");
+  const homeLabel = isEnglishPost ? "Home" : "Accueil";
   const h1 = nov?.h1 ?? post.h1_title ?? post.title;
   let content: string = (post.content ?? "").replace(/<script[\s\S]*?<\/script>/gi, "");
   content = content.replace(/<\/?article[^>]*>/gi, "").replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, ""); // un seul H1
@@ -49,10 +54,10 @@ const buildArticlePage = (post: any, nov: { slug: string; title: string; descrip
   const faq = extractFaq(content);
   const jsonLd: object[] = [
     { "@context": "https://schema.org", "@type": "Article", headline: h1, description, inLanguage: post.language ?? "fr", datePublished: post.published_at ?? post.created_at, dateModified: post.updated_at ?? post.published_at ?? post.created_at, author: { "@type": "Person", name: "Mathilde Lambert" }, publisher: ORGANIZATION, mainEntityOfPage: `${SITE_URL}${pagePath}`, ...(post.background_image_url ? { image: post.background_image_url } : {}) },
-    breadcrumb([["Accueil", "/"], [post.audience === "pro" ? "Conseils professionnels" : "Conseils mariage", base], [h1, pagePath]]),
+    breadcrumb([[homeLabel, "/"], [listLabel, listPath], [h1, pagePath]]),
   ];
   if (faq.length >= 2) jsonLd.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
-  const bodyHtml = `<nav><a href="/">Accueil</a> › <a href="${base}">${post.audience === "pro" ? "Conseils professionnels" : "Conseils mariage"}</a></nav><article><h1>${escapeHtml(h1)}</h1>${content}</article>`;
+  const bodyHtml = `<nav><a href="/">${homeLabel}</a> › <a href="${listPath}">${listLabel}</a></nav><article><h1>${escapeHtml(h1)}</h1>${content}</article>`;
   return { path: pagePath, title, description, h1, bodyHtml, jsonLd, ogType: "article" };
 };
 
@@ -99,6 +104,8 @@ const PAGES: PageHead[] = [
   { path: "/simulateur-temps-wedding-planner", title: "Simulateur wedding planner : combien de temps gagner ? | Mariable Pro", description: "Calculez les heures gagnées par mariage : outils classiques (Drive, Excel, WhatsApp), ChatGPT seul ou Mariable Pro. Temps, valeur et rentabilité.", h1: "Combien de temps gagnez-vous par mariage avec le bon outil ?", links: [["/pro-solutions", "Logiciel wedding planner"], ["/register-gratuit?type=pro", "Essayer gratuitement"]] },
   { path: "/pro/feuille-de-route-jour-j", title: "Feuille de route mariage prestataires à partager | Mariable Pro", description: "Partagez le conducteur du mariage à tous les prestataires avec un seul lien, sans compte. Planning filtrable et toujours à jour avec Mariable Pro.", h1: "Un seul lien pour partager votre feuille de route mariage", links: [["/pro-solutions", "Logiciel wedding planner"]] },
   { path: "/comparatif", title: "Organiser son mariage avec ou sans wedding planner | Mariable", description: "Avec ou sans wedding planner, les mêmes outils : déroulé jour J, budget, plan de table. Mariable Couple 29 € au lieu de 59 €, paiement unique par mariage.", h1: "Organiser son mariage : seul, wedding planner ou wedding planner digital ?", links: [["/register-gratuit", "Créer mon compte gratuit"], ["/pro-solutions", "Mariable Pro pour les wedding planners"]] },
+  { path: "/conseilsmariage", title: "Conseils mariage - Mariable", description: "Découvrez nos conseils d'experts pour organiser votre mariage. Outils, planning, budget, prestataires - tout pour réussir votre jour J.", h1: "Conseils pour votre mariage", links: [["/en/conseilsmariage", "English version"]], articleAlternates: { language: "fr", counterpart: "/en/conseilsmariage" } },
+  { path: "/en/conseilsmariage", title: "Wedding advice & guides for your wedding in France | Mariable", description: "Expert tips and guides to plan your wedding in France: budget, planning, vendors, guests and wedding-day coordination, from the Mariable team.", h1: "Wedding advice & guides", links: [["/conseilsmariage", "Version française"]], articleAlternates: { language: "en", counterpart: "/conseilsmariage" } },
   { path: "/conseils-professionnels", title: "Conseils pour professionnels du mariage – Mariable Pro", description: "Guides pour wedding planners, coordinateurs et lieux de réception : coordination jour J, outils, visibilité et organisation.", h1: "Conseils pour les professionnels du mariage", links: [["/pro-solutions", "Logiciel wedding planner"]] },
   { path: "/fonctionnalites", title: "Fonctionnalités de l'app Mariable – budget, plan de table, jour J", description: "Toutes les fonctionnalités de Mariable : budget détaillé, checklist, plan de table, RSVP en ligne, album photo invités et coordination du jour J.", h1: "Les fonctionnalités de Mariable" },
   { path: "/installer-app", title: "Installer l'application Mariable sur iPhone et Android", description: "Installez Mariable en quelques secondes depuis votre navigateur, sans App Store ni Google Play, sur iPhone, Android ou tablette.", h1: "Installer l'application Mariable" },

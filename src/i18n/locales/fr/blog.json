@@ -25,5 +25,58 @@
     "cta": "Rejoindre la communauté"
   },
   "loading": "Chargement du blog...",
-  "error": "Erreur de chargement du blog."
+  "error": "Erreur de chargement du blog.",
+  "seo": {
+    "title": "Conseils mariage - Mariable",
+    "description": "Découvrez nos conseils d'experts pour organiser votre mariage. Outils, planning, budget, prestataires - tout pour réussir votre jour J.",
+    "keywords": "conseils mariage, blog mariage, organisation mariage, planning mariage, budget mariage, prestataires mariage, coordination jour j",
+    "schemaName": "Conseils Mariage - Mariable"
+  },
+  "instagram": {
+    "eyebrow": "Conseils de prestataires",
+    "title": "Sélection Instagram Mariable"
+  },
+  "article": {
+    "loading": "Chargement de l'article...",
+    "notFoundTitle": "Article non trouvé",
+    "notFoundText": "Désolé, l'article que vous cherchez n'existe pas ou a été déplacé.",
+    "backToBlog": "Retour au blog",
+    "backToArticles": "Retour aux articles",
+    "publishedOn": "Publié le {{date}}",
+    "related": "Autres articles qui pourraient vous intéresser",
+    "ctaEyebrow": "Passez à l'action",
+    "createMyFreeAccount": "Créer mon compte gratuit",
+    "createFreeAccount": "Créer un compte gratuit",
+    "createProAccount": "Créer mon compte Pro",
+    "breadcrumbHome": "Accueil",
+    "breadcrumbCouple": "Conseils mariage",
+    "breadcrumbPro": "Conseils professionnels",
+    "cta": {
+      "pro": {
+        "title": "Développez votre activité mariage",
+        "description": "Référencement auprès de couples qualifiés, visibilité éditoriale et accès à la plateforme Mariable : découvrez Mariable Pro et Mariable Studio.",
+        "label": "Découvrir Mariable Pro"
+      },
+      "budget": {
+        "title": "Estimez le budget de votre mariage",
+        "description": "Utilisez le calculateur de budget Mariable pour répartir vos postes de dépenses et suivre vos devis.",
+        "label": "Ouvrir le calculateur"
+      },
+      "checklist": {
+        "title": "Votre checklist de mariage personnalisée",
+        "description": "Générez un rétroplanning adapté à votre date et cochez vos préparatifs étape par étape.",
+        "label": "Voir la checklist"
+      },
+      "dday": {
+        "title": "Préparez le déroulé de votre jour J",
+        "description": "Construisez votre planning heure par heure et partagez-le avec vos témoins et prestataires.",
+        "label": "Créer mon planning jour J"
+      },
+      "vendors": {
+        "title": "Trouvez vos prestataires de mariage",
+        "description": "Lieux de réception, traiteurs, photographes : découvrez la sélection éditoriale de Mariable.",
+        "label": "Explorer la sélection"
+      }
+    }
+  }
 }

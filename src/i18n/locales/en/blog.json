@@ -25,5 +25,58 @@
     "cta": "Join the community"
   },
   "loading": "Loading blog...",
-  "error": "Failed to load blog."
+  "error": "Failed to load blog.",
+  "seo": {
+    "title": "Wedding advice & guides for your wedding in France | Mariable",
+    "description": "Expert tips and guides to plan your wedding in France: budget, planning, vendors, guests and wedding-day coordination, from the Mariable team.",
+    "keywords": "wedding advice, wedding blog, wedding planning France, wedding budget, wedding vendors, wedding day coordination",
+    "schemaName": "Wedding advice - Mariable"
+  },
+  "instagram": {
+    "eyebrow": "Tips from wedding vendors",
+    "title": "Mariable Instagram picks"
+  },
+  "article": {
+    "loading": "Loading article...",
+    "notFoundTitle": "Article not found",
+    "notFoundText": "Sorry, the article you are looking for does not exist or has been moved.",
+    "backToBlog": "Back to the blog",
+    "backToArticles": "Back to articles",
+    "publishedOn": "Published on {{date}}",
+    "related": "Other articles you might like",
+    "ctaEyebrow": "Take action",
+    "createMyFreeAccount": "Create my free account",
+    "createFreeAccount": "Create a free account",
+    "createProAccount": "Create my Pro account",
+    "breadcrumbHome": "Home",
+    "breadcrumbCouple": "Wedding advice",
+    "breadcrumbPro": "Advice for wedding professionals",
+    "cta": {
+      "pro": {
+        "title": "Grow your wedding business",
+        "description": "Get listed in front of qualified couples, gain editorial visibility and access the Mariable platform: discover Mariable Pro and Mariable Studio.",
+        "label": "Discover Mariable Pro"
+      },
+      "budget": {
+        "title": "Estimate your wedding budget",
+        "description": "Use the Mariable budget calculator to split your spending by category and track your quotes.",
+        "label": "Open the calculator"
+      },
+      "checklist": {
+        "title": "Your personalised wedding checklist",
+        "description": "Generate a planning timeline tailored to your date and tick off your preparations step by step.",
+        "label": "See the checklist"
+      },
+      "dday": {
+        "title": "Plan your wedding day timeline",
+        "description": "Build your hour-by-hour schedule and share it with your wedding party and vendors.",
+        "label": "Create my wedding day schedule"
+      },
+      "vendors": {
+        "title": "Find your wedding vendors",
+        "description": "Venues, caterers, photographers: explore Mariable's editorial selection.",
+        "label": "Explore the selection"
+      }
+    }
+  }
 }

@@ -327,6 +327,7 @@ function App() {
                   <Route path="/conseilsmariage/:slug" element={<BlogPost />} />
                   <Route path="/conseils-professionnels" element={<Blog audience="pro" />} />
                   <Route path="/conseils-professionnels/:slug" element={<BlogPost />} />
+                  <Route path="/en/conseilsmariage" element={<Blog englishList />} />
                   <Route path="/en/conseilsmariage/:slug" element={<BlogPost />} />
                   <Route path="/en/conseils-professionnels/:slug" element={<BlogPost />} />
 

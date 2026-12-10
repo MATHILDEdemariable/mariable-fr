@@ -1,7 +1,7 @@
 
 import { sanitizeHtml, sanitizeCss } from '@/lib/sanitizeHtml';
 import React from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
@@ -113,6 +113,7 @@ const fetchCounterpart = async (post: any): Promise<{ slug: string; language: st
 const BlogArticlePage = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const { i18n } = useTranslation();
   const lotThreeSlugs = ['duo-photographe-videaste-mariage', 'animations-mariage-tendances-2027', 'faut-il-aller-salon-du-mariage', 'salons-du-mariage-2027', 'wedding-photographer-videographer-duo', 'wedding-entertainment-ideas-2027', 'should-you-go-to-a-wedding-fair', 'wedding-fairs-france-2027', 'cadeau-noel-futurs-maries', 'cadeau-noel-future-mariee', 'cadeau-noel-futur-marie', 'christmas-gifts-for-engaged-couples', 'christmas-gifts-for-the-bride-to-be', 'christmas-gifts-for-the-groom-to-be'];
   const isLotThree = lotThreeSlugs.includes(slug ?? '');
@@ -136,6 +137,11 @@ const BlogArticlePage = () => {
     queryFn: () => fetchCounterpart(post),
     enabled: !!post,
   });
+  // Libellés d'interface dans la langue de l'article (et non celle du toggle)
+  const labelLanguage = post ? (postIsEnglish ? 'en' : 'fr') : (location.pathname.startsWith('/en/') ? 'en' : 'fr');
+  const t = i18n.getFixedT(labelLanguage, 'blog');
+  // Liste des articles : la liste anglaise n'existe que pour les conseils mariage
+  const listPath = labelLanguage === 'en' && !isPro ? `/en${rootPath}` : rootPath;
   const counterpartPath = counterpart
     ? `${counterpart.language === 'en' ? '/en' : ''}${rootPath}/${counterpart.slug}`
     : null;
@@ -162,7 +168,7 @@ const BlogArticlePage = () => {
 
 
   if (isLoading) {
-    return <div className="h-screen w-screen flex items-center justify-center">Chargement de l'article...</div>;
+    return <div className="h-screen w-screen flex items-center justify-center">{t('article.loading')}</div>;
   }
 
   if (error || !post) {
@@ -170,12 +176,12 @@ const BlogArticlePage = () => {
         <>
             <PremiumHeader />
             <main className="flex-grow flex flex-col items-center justify-center text-center py-20 px-4">
-                <h1 className="text-4xl font-bold mb-4">Article non trouvé</h1>
-                <p className="text-xl mb-8">Désolé, l'article que vous cherchez n'existe pas ou a été déplacé.</p>
-                <Link to="/conseilsmariage">
+                <h1 className="text-4xl font-bold mb-4">{t('article.notFoundTitle')}</h1>
+                <p className="text-xl mb-8">{t('article.notFoundText')}</p>
+                <Link to={labelLanguage === 'en' ? '/en/conseilsmariage' : '/conseilsmariage'}>
                     <Button>
                         <ArrowLeft className="mr-2 h-4 w-4" />
-                        Retour au blog
+                        {t('article.backToBlog')}
                     </Button>
                 </Link>
             </main>
@@ -222,8 +228,8 @@ const BlogArticlePage = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Accueil", item: "https://mariable.fr" },
-      { "@type": "ListItem", position: 2, name: isPro ? "Conseils professionnels" : "Conseils mariage", item: `https://mariable.fr${basePath}` },
+      { "@type": "ListItem", position: 1, name: t('article.breadcrumbHome'), item: "https://mariable.fr" },
+      { "@type": "ListItem", position: 2, name: isPro ? t('article.breadcrumbPro') : t('article.breadcrumbCouple'), item: `https://mariable.fr${listPath}` },
       { "@type": "ListItem", position: 3, name: h1Title, item: canonicalUrl },
     ],
   };
@@ -233,46 +239,25 @@ const BlogArticlePage = () => {
 
   // CTA contextuel choisi selon le sujet de l'article
   const contextualCta = (() => {
-    if (isPro) {
-      return {
-        title: 'Développez votre activité mariage',
-        description: 'Référencement auprès de couples qualifiés, visibilité éditoriale et accès à la plateforme Mariable : découvrez Mariable Pro et Mariable Studio.',
-        label: 'Découvrir Mariable Pro',
-        href: '/partenariat',
-      };
-    }
+    const buildCta = (key: string, href: string) => ({
+      title: t(`article.cta.${key}.title`),
+      description: t(`article.cta.${key}.description`),
+      label: t(`article.cta.${key}.label`),
+      href,
+    });
+    if (isPro) return buildCta('pro', '/partenariat');
     const haystack = `${post.slug} ${post.title}`.toLowerCase();
 
     if (haystack.includes('budget') || haystack.includes('prix') || haystack.includes('coût')) {
-      return {
-        title: 'Estimez le budget de votre mariage',
-        description: 'Utilisez le calculateur de budget Mariable pour répartir vos postes de dépenses et suivre vos devis.',
-        label: 'Ouvrir le calculateur',
-        href: '/services/budget',
-      };
+      return buildCta('budget', '/services/budget');
     }
     if (haystack.includes('checklist') || haystack.includes('planning') || haystack.includes('retroplanning') || haystack.includes('organiser')) {
-      return {
-        title: 'Votre checklist de mariage personnalisée',
-        description: 'Générez un rétroplanning adapté à votre date et cochez vos préparatifs étape par étape.',
-        label: 'Voir la checklist',
-        href: '/checklist-mariage',
-      };
+      return buildCta('checklist', '/checklist-mariage');
     }
     if (haystack.includes('jour-j') || haystack.includes('jour j') || haystack.includes('coordination') || haystack.includes('témoin')) {
-      return {
-        title: 'Préparez le déroulé de votre jour J',
-        description: 'Construisez votre planning heure par heure et partagez-le avec vos témoins et prestataires.',
-        label: 'Créer mon planning jour J',
-        href: '/coordination-jour-j',
-      };
+      return buildCta('dday', '/coordination-jour-j');
     }
-    return {
-      title: 'Trouvez vos prestataires de mariage',
-      description: 'Lieux de réception, traiteurs, photographes : découvrez la sélection éditoriale de Mariable.',
-      label: 'Explorer la sélection',
-      href: '/professionnelsmariable',
-    };
+    return buildCta('vendors', '/professionnelsmariable');
   })();
 
 
@@ -313,10 +298,10 @@ const BlogArticlePage = () => {
       <main className="flex-grow bg-gray-50/50 page-content">
         <article className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
             <div className="mb-6">
-                <Link to={basePath}>
+                <Link to={listPath}>
                     <Button variant="outline" size="sm">
                         <ArrowLeft className="mr-2 h-4 w-4" />
-                        Retour aux articles
+                        {t('article.backToArticles')}
                     </Button>
                 </Link>
             </div>
@@ -333,7 +318,7 @@ const BlogArticlePage = () => {
             <div className="mb-8 text-center bg-white p-8 rounded-lg shadow-sm">
                 <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">{h1Title}</h1>
                 {post.subtitle && <p className="text-xl md:text-2xl text-gray-600">{post.subtitle}</p>}
-                {post.published_at && <p className="text-sm text-gray-500 mt-4">Publié le {new Date(post.published_at).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}</p>}
+                {post.published_at && <p className="text-sm text-gray-500 mt-4">{t('article.publishedOn', { date: new Date(post.published_at).toLocaleDateString(isEnglish ? 'en-US' : 'fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }) })}</p>}
             </div>
 
             <div className="bg-white p-8 rounded-lg shadow-sm">
@@ -349,7 +334,7 @@ const BlogArticlePage = () => {
             {/* CTA contextuel : convertit le trafic éditorial vers l'outil correspondant */}
             {!hasInlineCta && <aside className="mt-10 bg-editorial-beige border border-wedding-olive/20 p-8 text-center">
                 {!suppliedArticle && <p className="text-sm uppercase tracking-widest text-wedding-olive mb-3">
-                    Passez à l'action
+                    {t('article.ctaEyebrow')}
                 </p>}
                 {suppliedArticle ? <h3 className="text-2xl font-serif text-editorial-noir mb-3">{suppliedArticle.ctaTitle}</h3> : <h2 className="text-2xl font-serif text-editorial-noir mb-3">
                     {contextualCta.title}
@@ -360,7 +345,7 @@ const BlogArticlePage = () => {
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                     <Link to={suppliedArticle ? '/register-gratuit' : contextualCta.href}>
                         <Button className="rounded-none bg-wedding-olive hover:bg-wedding-olive/90 text-white uppercase tracking-wide">
-                            {suppliedArticle ? 'Créer mon compte gratuit' : contextualCta.label}
+                            {suppliedArticle ? t('article.createMyFreeAccount') : contextualCta.label}
                         </Button>
                     </Link>
                      {!suppliedArticle && <Link to={isPro ? "/register-gratuit?type=pro" : "/register-gratuit"}>
@@ -368,7 +353,7 @@ const BlogArticlePage = () => {
                             variant="outline"
                             className="rounded-none border-editorial-noir text-editorial-noir uppercase tracking-wide"
                         >
-                             {isPro ? 'Créer mon compte Pro' : 'Créer un compte gratuit'}
+                             {isPro ? t('article.createProAccount') : t('article.createFreeAccount')}
                         </Button>
                     </Link>}
                 </div>
@@ -378,7 +363,7 @@ const BlogArticlePage = () => {
 
             {relatedPosts.length > 0 && (
                 <div className="mt-12 bg-white p-8 rounded-lg shadow-sm">
-                    <h2 className="text-2xl font-bold text-gray-900 mb-6">Autres articles qui pourraient vous intéresser</h2>
+                    <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('article.related')}</h2>
                     <div className="grid gap-6 md:grid-cols-3">
                         {relatedPosts.map((relatedPost) => (
                             <Link 
