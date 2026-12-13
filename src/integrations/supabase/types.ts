@@ -1561,6 +1561,25 @@ export type Database = {
           },
         ]
       }
+      internal_call_nonces: {
+        Row: {
+          created_at: string
+          function_name: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          function_name: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          function_name?: string
+          id?: string
+        }
+        Relationships: []
+      }
       jour_m_reservations: {
         Row: {
           admin_notes: string | null
@@ -5149,7 +5168,7 @@ export type Database = {
         Returns: string
       }
       get_immersion_feedback: {
-        Args: { pin_value: string }
+        Args: { pin_value?: string }
         Returns: {
           comment: string | null
           created_at: string
@@ -5170,7 +5189,7 @@ export type Database = {
         }
       }
       get_immersion_leads: {
-        Args: { pin_value: string }
+        Args: { pin_value?: string }
         Returns: {
           created_at: string
           email: string
@@ -5193,7 +5212,7 @@ export type Database = {
         }
       }
       get_immersion_qr_stats: {
-        Args: { pin_value: string }
+        Args: { pin_value?: string }
         Returns: {
           label: string
           last_scanned_at: string
@@ -5298,9 +5317,14 @@ export type Database = {
           planner_name: string
         }[]
       }
+      has_premium_access: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_wedding_access: {
         Args: { _user_id: string; _wedding_id: string }
         Returns: boolean
+      }
+      invoke_internal_function: {
+        Args: { _function_name: string; _payload?: Json }
+        Returns: undefined
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_user_premium: { Args: { user_uuid: string }; Returns: boolean }
@@ -5363,7 +5387,7 @@ export type Database = {
         Returns: number
       }
       update_immersion_qr_target: {
-        Args: { pin_value: string; slug_value: string; target_value: string }
+        Args: { pin_value?: string; slug_value?: string; target_value?: string }
         Returns: boolean
       }
       validate_apres_jour_j_share_token: {
