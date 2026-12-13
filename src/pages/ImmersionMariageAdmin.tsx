@@ -261,12 +261,12 @@ const ImmersionMariageAdmin = () => {
                   <p className="font-serif text-3xl text-foreground">{totalScans}</p>
                 </div>
               </div>
-              <Button variant="outline" size="sm" onClick={() => loadStats(pin)} aria-label="Actualiser">
+              <Button variant="outline" size="sm" onClick={() => loadStats()} aria-label="Actualiser">
                 <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
               </Button>
             </div>
             {qrStats.map((qrStat) => (
-              <QrCard key={qrStat.slug + qrStat.target_url} qrStat={qrStat} pin={pin} onSaved={() => loadStats(pin)} />
+              <QrCard key={qrStat.slug + qrStat.target_url} qrStat={qrStat} onSaved={() => loadStats()} />
             ))}
           </section>
             </TabsContent>
