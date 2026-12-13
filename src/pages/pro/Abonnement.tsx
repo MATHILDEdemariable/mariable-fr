@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-import { Crown, MessageCircle, Mail } from 'lucide-react';
+import { Crown, MessageCircle, Mail, Loader2, ExternalLink } from 'lucide-react';
 import DashboardLayout from '@/components/dashboard/DashboardLayout';
 import ProPricingPlans from '@/components/pro/ProPricingPlans';
 import { Button } from '@/components/ui/button';
@@ -14,11 +14,13 @@ const Abonnement: React.FC = () => {
   const isEnglish = !!i18n.language?.startsWith('en');
   const tr = (frText: string, enText: string) => (isEnglish ? enText : frText);
   const { user } = useAuth();
-  const [profile, setProfile] = useState<{ created_at: string | null; subscription_type: string | null } | null>(null);
+  const [profile, setProfile] = useState<{ created_at: string | null; subscription_type: string | null; stripe_subscription_id: string | null; subscription_status: string | null } | null>(null);
+  const [isPortalLoading, setIsPortalLoading] = useState(false);
+  const [portalError, setPortalError] = useState('');
 
   useEffect(() => {
     if (!user) return;
-    supabase.from('profiles').select('created_at, subscription_type').eq('id', user.id).maybeSingle()
+    supabase.from('profiles').select('created_at, subscription_type, stripe_subscription_id, subscription_status').eq('id', user.id).maybeSingle()
       .then(({ data, error }) => {
         if (error) console.error('❌ Abonnement: profile load failed', error);
         setProfile((data as any) ?? null);
@@ -28,6 +30,26 @@ const Abonnement: React.FC = () => {
   const subscriptionType = profile?.subscription_type ?? '';
   const isSubscribed = subscriptionType === 'pro_premium' || subscriptionType === 'pro_jour_j';
   const daysLeft = profile?.created_at ? getProTrialDaysLeft(profile.created_at) : null;
+  const canManageSubscription = isSubscribed && profile?.subscription_status !== 'canceled';
+
+  const handleOpenStripePortal = async () => {
+    setIsPortalLoading(true);
+    setPortalError('');
+    try {
+      const { data, error } = await supabase.functions.invoke('create-pro-portal', {
+        body: { language: isEnglish ? 'en' : 'fr' },
+      });
+      if (error || !data?.url) throw error || new Error('Portal URL missing');
+      const portalUrl = new URL(data.url);
+      if (portalUrl.protocol !== 'https:' || portalUrl.hostname !== 'billing.stripe.com') throw new Error('Invalid portal URL');
+      window.location.assign(portalUrl.href);
+    } catch (error) {
+      console.error('❌ Abonnement: Stripe portal failed');
+      setPortalError(tr("Impossible d’ouvrir Stripe pour le moment. Réessayez ou contactez Mathilde.", 'Unable to open Stripe right now. Try again or contact Mathilde.'));
+    } finally {
+      setIsPortalLoading(false);
+    }
+  };
 
   let statusText = '';
   if (isSubscribed) statusText = subscriptionType === 'pro_premium' ? tr('Formule active : Organisation complète', 'Active plan: Full organisation') : tr('Formule active : Coordination Jour J', 'Active plan: Wedding-day coordination');
@@ -47,6 +69,30 @@ const Abonnement: React.FC = () => {
         </div>
 
         <ProPricingPlans isEnglish={isEnglish} />
+
+        {canManageSubscription && (
+          <div className="border border-border bg-card p-6 space-y-3">
+            <h2 className="font-serif text-xl">{tr('Résilier mon abonnement', 'Cancel my subscription')}</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {profile?.stripe_subscription_id
+                ? tr('La résiliation se confirme directement dans Stripe. Vous conservez votre accès jusqu’à la fin de la période déjà payée.', 'Confirm cancellation directly in Stripe. You keep access until the end of your paid period.')
+                : tr('Votre abonnement a été activé hors Stripe. Contactez Mathilde pour demander sa résiliation.', 'Your subscription was activated outside Stripe. Contact Mathilde to request cancellation.')}
+            </p>
+            {profile?.stripe_subscription_id ? (
+              <Button variant="outline" className="rounded-none min-h-11 w-full sm:w-auto" disabled={isPortalLoading} onClick={handleOpenStripePortal}>
+                {isPortalLoading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <ExternalLink className="h-4 w-4 mr-2" />}
+                {tr('Résilier mon abonnement', 'Cancel my subscription')}
+              </Button>
+            ) : (
+              <Button asChild variant="outline" className="rounded-none min-h-11 w-full sm:w-auto">
+                <a href={`mailto:mathilde@mariable.fr?subject=${encodeURIComponent(tr('Résiliation de mon abonnement Mariable Pro', 'Cancel my Mariable Pro subscription'))}`}>
+                  <Mail className="h-4 w-4 mr-2" />{tr('Demander la résiliation', 'Request cancellation')}
+                </a>
+              </Button>
+            )}
+            {portalError && <p role="alert" className="text-sm text-destructive">{portalError}</p>}
+          </div>
+        )}
 
         <div className="border border-border bg-card p-6 space-y-3">
           <h2 className="font-serif text-xl">{tr('Vous préférez régler sur facture ou par virement ?', 'Prefer to pay by invoice or bank transfer?')}</h2>

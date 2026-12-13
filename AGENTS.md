@@ -49,3 +49,4 @@
 
 - Edge functions triggered by the database (triggers, pg_cron: notifications, daily report, onboarding sequences) are called only through `public.invoke_internal_function`, which issues a one-time nonce consumed by `isInternalCall` (`supabase/functions/_shared/internalCall.ts`) — no shared secret stored in the database, and outside callers get 401.
 - Server-side Premium checks (RLS, edge functions) use `public.has_premium_access()`, the SQL mirror of `getPremiumAccess` (active subscription or 30-day Pro trial) — change both together so the paywall stays identical in the app and on the server.
+- Pro cancellation uses create-pro-portal: verify Stripe subscription owner metadata before issuing a portal session; use an isolated at-period-end portal configuration so existing Stripe settings and paid access remain unchanged.

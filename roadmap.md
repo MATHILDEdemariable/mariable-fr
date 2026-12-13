@@ -1,5 +1,10 @@
 # Roadmap
 
+## Résiliation Pro — 13 décembre 2026
+- [x] Ajouter le bouton sous les formules et ouvrir une confirmation Stripe sécurisée
+- [x] Déployer : appels sans session et jeton invalide refusés (401), 2 tests passent, affichage et redirection simulés FR/EN ordinateur/mobile, compilation OK
+- [ ] Confirmer une ouverture Stripe avec un compte Pro abonné réel (session externe indisponible)
+
 ## Accueil principal et FAQ — 6 décembre 2026
 - [x] Afficher Homepage à l'accueil principal et conserver /homepage
 - [x] Ajouter six questions FR/EN en trois catégories avec liens tarifs et contact, et données FAQ SEO
