@@ -67,7 +67,6 @@ const ContactRequests = () => {
 
     setSendingReply(true);
     try {
-      console.log('🚀 Sending reply to:', selectedRequest.email);
       const { data, error } = await supabase.functions.invoke('reply-contact-request', {
         body: {
           to: selectedRequest.email,

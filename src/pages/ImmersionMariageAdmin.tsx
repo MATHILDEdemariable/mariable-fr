@@ -12,7 +12,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 type QrStat = { slug: string; label: string; target_url: string; scan_count: number; last_scanned_at: string | null };
 
-const PIN_STORAGE_KEY = 'immersion_admin_pin';
 const PUBLIC_BASE_URL = 'https://mariable.fr';
 
 const downloadFile = (href: string, fileName: string) => {
@@ -22,7 +21,7 @@ const downloadFile = (href: string, fileName: string) => {
   link.click();
 };
 
-const QrCard = ({ qrStat, pin, onSaved }: { qrStat: QrStat; pin: string; onSaved: () => void }) => {
+const QrCard = ({ qrStat, onSaved }: { qrStat: QrStat; onSaved: () => void }) => {
   const scanUrl = `${PUBLIC_BASE_URL}/qr/${qrStat.slug}`;
   const [previewUrl, setPreviewUrl] = useState('');
   const [targetUrl, setTargetUrl] = useState(qrStat.target_url);
@@ -44,7 +43,7 @@ const QrCard = ({ qrStat, pin, onSaved }: { qrStat: QrStat; pin: string; onSaved
   };
 
   const handleSaveTarget = async () => {
-    const { error } = await supabase.rpc('update_immersion_qr_target' as never, { pin_value: pin, slug_value: qrStat.slug, target_value: targetUrl } as never);
+    const { error } = await supabase.rpc('update_immersion_qr_target' as never, { slug_value: qrStat.slug, target_value: targetUrl } as never);
     if (error) {
       console.error('❌ update_immersion_qr_target failed:', error);
       toast({ variant: 'destructive', description: "Impossible d'enregistrer la page d'arrivée." });
@@ -96,19 +95,20 @@ const FEEDBACK_LABELS: { key: keyof Feedback; label: string }[] = [
   { key: 'rating_recommend', label: 'Recommandation' },
 ];
 
-const usePinData = <T,>(rpcName: string, pin: string) => {
+// Accès réservé aux administrateurs connectés : la vérification est faite côté serveur à chaque appel
+const useAdminData = <T,>(rpcName: string) => {
   const [rows, setRows] = useState<T[]>([]);
   useEffect(() => {
-    supabase.rpc(rpcName as never, { pin_value: pin } as never).then(({ data, error }) => {
+    supabase.rpc(rpcName as never).then(({ data, error }) => {
       if (error) { console.error(`❌ ${rpcName} failed:`, error); return; }
       setRows((data as T[]) || []);
     });
-  }, [rpcName, pin]);
+  }, [rpcName]);
   return rows;
 };
 
-const LeadsTab = ({ pin }: { pin: string }) => {
-  const leads = usePinData<Lead>('get_immersion_leads', pin);
+const LeadsTab = () => {
+  const leads = useAdminData<Lead>('get_immersion_leads');
   const [vendorFilter, setVendorFilter] = useState('all');
   const vendorNames = Array.from(new Set(leads.map((lead) => lead.vendor_name))).sort();
   const visibleLeads = vendorFilter === 'all' ? leads : leads.filter((lead) => lead.vendor_name === vendorFilter);
@@ -158,8 +158,8 @@ const LeadsTab = ({ pin }: { pin: string }) => {
   );
 };
 
-const FeedbackTab = ({ pin }: { pin: string }) => {
-  const feedbacks = usePinData<Feedback>('get_immersion_feedback', pin);
+const FeedbackTab = () => {
+  const feedbacks = useAdminData<Feedback>('get_immersion_feedback');
   if (!feedbacks.length) return <p className="text-sm text-muted-foreground border border-border bg-card p-6">Aucun avis pour le moment.</p>;
   const average = (key: keyof Feedback) => feedbacks.reduce((total, feedback) => total + Number(feedback[key]), 0) / feedbacks.length;
   const globalAverage = FEEDBACK_LABELS.reduce((total, item) => total + average(item.key), 0) / FEEDBACK_LABELS.length;
@@ -206,40 +206,25 @@ const FeedbackTab = ({ pin }: { pin: string }) => {
 };
 
 const ImmersionMariageAdmin = () => {
-  const [pin, setPin] = useState(() => localStorage.getItem(PIN_STORAGE_KEY) || '');
-  const [pinInput, setPinInput] = useState('');
   const [qrStats, setQrStats] = useState<QrStat[] | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const loadStats = async (pinValue: string) => {
-    setIsLoading(true);
-    const { data, error } = await supabase.rpc('get_immersion_qr_stats' as never, { pin_value: pinValue } as never);
+  const loadStats = async () => {
+    const { data, error } = await supabase.rpc('get_immersion_qr_stats' as never);
     setIsLoading(false);
     if (error) {
       console.error('❌ get_immersion_qr_stats failed:', error);
-      localStorage.removeItem(PIN_STORAGE_KEY);
-      setPin('');
       setQrStats(null);
-      toast({ variant: 'destructive', description: 'Code PIN incorrect.' });
       return;
     }
-    localStorage.setItem(PIN_STORAGE_KEY, pinValue);
-    setPin(pinValue);
     setQrStats((data as QrStat[]) || []);
   };
 
   useEffect(() => {
-    if (!pin) return;
-    loadStats(pin);
-    const intervalId = window.setInterval(() => loadStats(pin), 30000);
+    loadStats();
+    const intervalId = window.setInterval(loadStats, 30000);
     return () => window.clearInterval(intervalId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pin]);
-
-  const handlePinSubmit = (event: React.FormEvent) => {
-    event.preventDefault();
-    loadStats(pinInput.trim());
-  };
+  }, []);
 
   const totalScans = (qrStats || []).reduce((total, qrStat) => total + qrStat.scan_count, 0);
 
@@ -254,11 +239,9 @@ const ImmersionMariageAdmin = () => {
         <h1 className="font-serif text-3xl md:text-4xl text-foreground mb-8">Tableau de bord</h1>
 
         {!qrStats ? (
-          <form onSubmit={handlePinSubmit} className="max-w-xs space-y-3 border border-border bg-card p-6">
-            <Label htmlFor="adminPin">Code PIN</Label>
-            <Input id="adminPin" type="password" inputMode="numeric" autoComplete="off" value={pinInput} onChange={(event) => setPinInput(event.target.value)} />
-            <Button type="submit" className="w-full" disabled={isLoading || !pinInput}>Accéder</Button>
-          </form>
+          <p className="max-w-md border border-border bg-card p-6 text-sm text-muted-foreground" role="status">
+            {isLoading ? 'Chargement…' : 'Accès réservé aux administrateurs Mariable. Connectez-vous avec votre compte administrateur, puis rechargez cette page.'}
+          </p>
         ) : (
           <Tabs defaultValue="qr">
             <TabsList className="w-full grid grid-cols-3 rounded-none mb-6">
@@ -266,8 +249,8 @@ const ImmersionMariageAdmin = () => {
               <TabsTrigger value="leads" className="rounded-none">Demandes</TabsTrigger>
               <TabsTrigger value="avis" className="rounded-none">Avis</TabsTrigger>
             </TabsList>
-            <TabsContent value="leads"><LeadsTab pin={pin} /></TabsContent>
-            <TabsContent value="avis"><FeedbackTab pin={pin} /></TabsContent>
+            <TabsContent value="leads"><LeadsTab /></TabsContent>
+            <TabsContent value="avis"><FeedbackTab /></TabsContent>
             <TabsContent value="qr">
           <section className="space-y-6">
             <div className="flex items-center justify-between border border-border bg-card p-5">

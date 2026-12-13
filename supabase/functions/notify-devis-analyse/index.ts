@@ -41,10 +41,19 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ error: "fichier invalide" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
     const since = new Date(Date.now() - 30 * 60 * 1000).toISOString();
-    const { data: submission } = await createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!).from("devis_analyses")
-      .select("id").eq("file_path", filePath).eq("email", email).gte("created_at", since).maybeSingle();
-    if (!submission) {
+    const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    // Le tout premier dépôt enregistré pour ce fichier fait foi : un fichier plus ancien ne peut pas être ré-attribué à une nouvelle demande
+    const { data: submission } = await admin.from("devis_analyses")
+      .select("id, email, created_at").eq("file_path", filePath).order("created_at", { ascending: true }).limit(1).maybeSingle();
+    if (!submission || submission.email !== email || submission.created_at < since) {
       return new Response(JSON.stringify({ error: "dépôt introuvable" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+    // Une seule notification par dépôt
+    const { error: claimError } = await admin.from("system_settings").insert({
+      setting_key: `devis_analyse_notified_${submission.id}`, setting_value: true, description: "Analyse de devis notifiée",
+    });
+    if (claimError) {
+      return new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
     // Lien signé (7 jours) vers le devis déposé
@@ -140,7 +149,7 @@ Deno.serve(async (req) => {
     });
   } catch (error) {
     console.error("notify-devis-analyse failed:", error);
-    return new Response(JSON.stringify({ error: String(error) }), {
+    return new Response(JSON.stringify({ error: "Erreur serveur" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

@@ -39,10 +39,23 @@ serve(async (req) => {
     }
     const userId = authData.user.id;
 
+    // Même règle que dans l'application : 1 checklist IA offerte, illimité avec le Premium ou l'essai Pro
+    const { data: hasPremiumAccess } = await supabase.rpc('has_premium_access');
+    if (hasPremiumAccess !== true) {
+      const { data: previousChecklists, error: usageError } = await supabase
+        .from('planning_avant_jour_j').select('id').eq('user_id', userId).limit(1);
+      if (usageError || (previousChecklists ?? []).length > 0) {
+        return new Response(
+          JSON.stringify({ error: 'premium_required' }),
+          { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+    }
+
     const { text, language } = await req.json();
     const lang = language === 'en' ? 'en' : 'fr';
 
-    if (!text) {
+    if (typeof text !== 'string' || !text.trim() || text.length > 4000) {
       return new Response(
         JSON.stringify({ error: 'Text is required' }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 }

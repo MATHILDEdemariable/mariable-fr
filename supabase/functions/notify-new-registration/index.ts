@@ -1,4 +1,5 @@
 import { escapeEmailHtml } from '../_shared/emailSecurity.ts';
+import { isInternalCall, internalOnlyResponse } from '../_shared/internalCall.ts';
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { Resend } from "npm:resend@2.0.0";
@@ -21,6 +22,9 @@ const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+
+  // Déclenché uniquement par la base de données (création du compte)
+  if (!(await isInternalCall(req, 'notify-new-registration'))) return internalOnlyResponse();
 
   try {
     const requestData = await req.json();

@@ -76,7 +76,11 @@ Deno.serve(async (req) => {
   const parsed = BodySchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return json({ error: 'Requête invalide' }, 400);
 
-  const input: any[] = parsed.data.messages.map((m) => ({ role: m.role, content: m.content }));
+  // Rôles attribués par le serveur : les réponses passées renvoyées par le navigateur ne sont qu'un rappel
+  // de contexte non vérifié, jamais un vrai tour « assistant »
+  const input: any[] = parsed.data.messages.map((m) => m.role === 'user'
+    ? { role: 'user', content: m.content }
+    : { role: 'user', content: `[Rappel de contexte non vérifié, fourni par le navigateur : réponse précédente de l'assistant]\n${m.content}` });
   const foundVendors: Vendor[] = [];
 
   try {

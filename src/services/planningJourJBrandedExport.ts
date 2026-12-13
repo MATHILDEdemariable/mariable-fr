@@ -161,6 +161,10 @@ const getCategoryColor = (category: string) => {
   }
 };
 
+// Texte saisi par l'utilisateur : toujours échappé avant d'être inséré dans le HTML du PDF
+const escapeHtml = (value: unknown): string =>
+  String(value ?? '').replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character] as string));
+
 const generateCompactPlanningContent = (data: PlanningJourJExportData): string => {
   const currentDate = new Date().toLocaleDateString('fr-FR');
   const groupedEvents = groupEventsByCategory(data.events);
@@ -174,11 +178,11 @@ const generateCompactPlanningContent = (data: PlanningJourJExportData): string =
             Planning personnalisé
           </h1>
           <div style="font-size: 16px; color: #7F9474; font-weight: 600; margin: 0;">
-            ${data.coupleNames || 'Votre mariage'}
+            ${escapeHtml(data.coupleNames || 'Votre mariage')}
           </div>
           ${data.weddingDate ? `
             <div style="font-size: 14px; color: #666; margin-top: 4px;">
-              ${data.weddingDate}
+              ${escapeHtml(data.weddingDate)}
             </div>
           ` : ''}
         </div>
@@ -203,7 +207,7 @@ const generateCompactPlanningContent = (data: PlanningJourJExportData): string =
               <!-- Category Header -->
               <div style="margin-bottom: 12px;">
                 <h2 style="font-size: 18px; font-weight: 600; color: ${colors.primary}; margin: 0 0 6px 0; font-family: 'Playfair Display', serif; padding: 8px 0; border-bottom: 1px solid ${colors.light};">
-                  ${categoryName}
+                  ${escapeHtml(categoryName)}
                 </h2>
               </div>
               
@@ -217,12 +221,12 @@ const generateCompactPlanningContent = (data: PlanningJourJExportData): string =
                           ${formatTime(event.startTime)}
                         </div>
                         <div style="font-weight: 600; color: ${colors.text}; font-size: 14px; flex: 1;">
-                          ${event.title}
+                          ${escapeHtml(event.title)}
                         </div>
                       </div>
                       ${event.notes ? `
                         <div style="font-size: 12px; color: #666; margin-top: 4px; margin-left: 62px;">
-                          ${event.notes}
+                          ${escapeHtml(event.notes)}
                         </div>
                       ` : ''}
                     </div>
@@ -233,7 +237,7 @@ const generateCompactPlanningContent = (data: PlanningJourJExportData): string =
                         </div>
                       ` : ''}
                       <div style="font-size: 11px; color: ${colors.primary}; background: white; padding: 2px 8px; border-radius: 10px; font-weight: 600;">
-                        ${event.duration} min
+                        ${Number(event.duration) || 0} min
                       </div>
                     </div>
                   </div>
@@ -257,7 +261,7 @@ const generateCompactPlanningContent = (data: PlanningJourJExportData): string =
               return `
                 <div style="text-align: center; padding: 12px; background: white; border-radius: 4px; border: 1px solid ${colors.light};">
                   <div style="font-size: 12px; font-weight: 600; color: ${colors.primary}; margin-bottom: 4px;">
-                    ${categoryName}
+                    ${escapeHtml(categoryName)}
                   </div>
                   <div style="font-size: 10px; color: #666; margin-bottom: 2px;">
                     ${events.length} étape${events.length > 1 ? 's' : ''}

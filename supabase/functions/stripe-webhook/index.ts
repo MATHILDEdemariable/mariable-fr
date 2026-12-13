@@ -577,15 +577,8 @@ async function handleEbookPurchase(session: Stripe.Checkout.Session, supabaseCli
     accessToken = existing.access_token;
     logStep("Ebook purchase already exists — skipping insert", { sessionId: session.id });
   } else {
-    // Tente de réutiliser un token existant pour cet email (regroupement)
-    const { data: prior } = await supabaseClient
-      .from("ebook_purchases")
-      .select("access_token")
-      .eq("email", email)
-      .limit(1)
-      .maybeSingle();
-
-    accessToken = prior?.access_token || generateToken();
+    // Un lien d'accès neuf par achat : l'email saisi au paiement n'est pas vérifié, il ne doit jamais ouvrir les achats d'un autre
+    accessToken = generateToken();
 
     const { error: insertError } = await supabaseClient
       .from("ebook_purchases")

@@ -1,4 +1,5 @@
 import { escapeEmailHtml } from '../_shared/emailSecurity.ts';
+import { isInternalCall, internalOnlyResponse } from '../_shared/internalCall.ts';
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "npm:resend@2.0.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -17,6 +18,9 @@ const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+
+  // Déclenché uniquement par la base de données (nouveau message enregistré)
+  if (!(await isInternalCall(req, 'notify-vendor-message'))) return internalOnlyResponse();
 
   try {
     const { record: bodyRecord } = await req.json();

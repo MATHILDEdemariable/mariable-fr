@@ -96,9 +96,6 @@ const AdminUsers = () => {
         }
         const status = getUserStatus(user.profile);
         const matches = status === statusFilter;
-        if (matches) {
-          console.log('✅ User matches filter:', user.email, 'status:', status);
-        }
         return matches;
       });
       console.log('📊 Filtered results:', filtered.length, 'users with status:', statusFilter);
@@ -323,9 +320,6 @@ const AdminUsers = () => {
     const premiumCount = users.filter(user => {
       const status = getUserStatus(user.profile);
       const isPremium = status === 'premium' || status === 'pro_premium';
-      if (isPremium) {
-        console.log('👑 Premium user found:', user.email, user.profile);
-      }
       return isPremium;
     }).length;
     console.log('📊 Local premium count:', premiumCount, 'out of', users.length, 'users');

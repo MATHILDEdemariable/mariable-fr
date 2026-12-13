@@ -1,5 +1,5 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
-import { serviceClient, loadAlbumByToken } from '../_shared/album.ts';
+import { serviceClient, loadAlbumByToken, MAX_VIDEO_BYTES, MAX_PHOTO_BYTES } from '../_shared/album.ts';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -11,10 +11,8 @@ Deno.serve(async (req) => {
     const thumbPath: string | null = body?.thumbPath ?? null;
     const uploaderName: string = (body?.uploaderName ?? '').toString().trim().slice(0, 60);
     const mimeType: string = body?.mimeType ?? 'application/octet-stream';
-    const fileSize: number = Number(body?.fileSize ?? 0);
     const durationSeconds: number | null =
       body?.durationSeconds != null ? Math.round(Number(body.durationSeconds)) : null;
-    const kind: string = body?.kind === 'video' ? 'video' : 'photo';
 
     if (!token || !storagePath) return json({ error: 'Requête invalide' }, 400);
 
@@ -27,6 +25,24 @@ Deno.serve(async (req) => {
       return json({ error: 'Chemin invalide' }, 400);
     }
 
+    // Le fichier réellement stocké fait foi : type et taille sont relus dans le stockage, pas dans la requête
+    const fileNameInAlbum = storagePath.slice(album.id.length + 1);
+    if (!/^[0-9a-f-]{36}\.[a-z0-9]{1,8}$/i.test(fileNameInAlbum)) return json({ error: 'Chemin invalide' }, 400);
+    const { data: storedFiles } = await supabase.storage.from('guest-album').list(album.id, { search: fileNameInAlbum, limit: 5 });
+    const storedFile = (storedFiles ?? []).find((f) => f.name === fileNameInAlbum);
+    const storedSize = Number(storedFile?.metadata?.size ?? 0);
+    const storedType = String(storedFile?.metadata?.mimetype ?? '');
+    const storedIsVideo = storedType.startsWith('video/');
+    const storedIsImage = storedType.startsWith('image/') || /\.(heic|heif)$/i.test(fileNameInAlbum);
+    if (!storedFile || !storedSize) return json({ error: 'Fichier introuvable' }, 400);
+    if ((!storedIsVideo && !storedIsImage) || storedSize > (storedIsVideo ? MAX_VIDEO_BYTES : MAX_PHOTO_BYTES)) {
+      await supabase.storage.from('guest-album').remove([storagePath, ...(thumbPath ? [thumbPath] : [])]);
+      return json({ error: 'Format ou taille non acceptés' }, 400);
+    }
+    if (thumbPath && thumbPath !== `${album.id}/thumbs/${fileNameInAlbum.replace(/\.[a-z0-9]+$/i, '.jpg')}`) {
+      return json({ error: 'Chemin invalide' }, 400);
+    }
+
     const { data, error } = await supabase
       .from('guest_album_media')
       .insert({
@@ -34,10 +50,10 @@ Deno.serve(async (req) => {
         uploader_name: uploaderName || null,
         storage_path: storagePath,
         thumb_path: thumbPath,
-        mime_type: mimeType,
-        file_size: fileSize,
+        mime_type: storedType || mimeType,
+        file_size: storedSize,
         duration_seconds: durationSeconds,
-        kind,
+        kind: storedIsVideo ? 'video' : 'photo',
       })
       .select('id')
       .single();

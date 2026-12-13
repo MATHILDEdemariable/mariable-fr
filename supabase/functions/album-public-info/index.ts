@@ -27,7 +27,7 @@ Deno.serve(async (req) => {
       return json(base, 200);
     }
 
-    // Derniers dépôts : vignettes signées pour les photos, métadonnées seules pour les vidéos
+    // Derniers dépôts : vignettes signées (5 min : un album fermé cesse vite d'être visible) pour les photos, métadonnées seules pour les vidéos
     const { data: media } = await supabase
       .from('guest_album_media')
       .select('id, uploader_name, kind, thumb_path, duration_seconds, created_at')
@@ -42,7 +42,7 @@ Deno.serve(async (req) => {
       if (m.kind === 'photo' && m.thumb_path) {
         const { data: signed } = await supabase.storage
           .from('guest-album')
-          .createSignedUrl(m.thumb_path, 3600);
+          .createSignedUrl(m.thumb_path, 300);
         thumbUrl = signed?.signedUrl ?? null;
       }
       items.push({

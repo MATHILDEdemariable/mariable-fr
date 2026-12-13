@@ -1,6 +1,9 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { isInternalCall, internalOnlyResponse } from '../_shared/internalCall.ts';
 const RESEND_API_KEY = Deno.env.get('RESEND');
 const handler = async (_request)=>{
+  // Déclenché uniquement par la base de données (changement de statut du rendez-vous)
+  if (!(await isInternalCall(_request, 'notifyValidate'))) return internalOnlyResponse();
   const { record } = await _request.json().catch(()=>({
       record: {
         id: 'inconnu',

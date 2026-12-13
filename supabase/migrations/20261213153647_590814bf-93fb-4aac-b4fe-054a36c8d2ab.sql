@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public."notifyUpdateDate"() FROM PUBLIC, anon, authenticated;

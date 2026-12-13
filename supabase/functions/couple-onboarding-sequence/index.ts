@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { Resend } from 'npm:resend@2.0.0';
+import { isInternalCall, internalOnlyResponse } from '../_shared/internalCall.ts';
 
 // Séquence d'emails d'accompagnement couples (FR puis EN dans chaque mail), lancée chaque jour par pg_cron.
 // Chaque étape part une seule fois, suivie dans profiles.couple_onboarding_sequence.
@@ -77,6 +78,8 @@ export const buildCoupleEmail = (email: Email, firstName: string) => {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  // Déclenché uniquement par la tâche planifiée de la base de données
+  if (!(await isInternalCall(req, 'couple-onboarding-sequence'))) return internalOnlyResponse();
   console.log('🚀 couple-onboarding-sequence started');
   try {
     const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);

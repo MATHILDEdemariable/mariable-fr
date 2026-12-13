@@ -1,4 +1,5 @@
 import { Resend } from "npm:resend@2.0.0";
+import { createClient } from "npm:@supabase/supabase-js@2";
 import { IMMERSION_VENDOR_EMAILS } from "./vendorEmails.ts";
 
 const resend = new Resend(Deno.env.get("RESEND"));
@@ -16,21 +17,37 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   try {
     const body = await req.json();
-    const lead = {
-      vendorName: String(body.vendorName ?? "").slice(0, 200),
-      vendorEmail: IMMERSION_VENDOR_EMAILS[String(body.vendorSlug ?? "")] ?? "",
-      firstName: String(body.firstName ?? "").slice(0, 100),
-      lastName: String(body.lastName ?? "").slice(0, 100),
-      email: String(body.email ?? "").trim(),
-      phone: String(body.phone ?? "").slice(0, 40),
-      weddingDate: String(body.weddingDate ?? "").slice(0, 20),
-      weddingLocation: String(body.weddingLocation ?? "").slice(0, 200),
-      message: String(body.message ?? "").slice(0, 2000),
-      wantsQuote: body.wantsQuote === true,
-    };
-    if (!lead.vendorName || !lead.firstName || !isValidEmail(lead.email)) {
+    const requestedEmail = String(body.email ?? "").trim();
+    const requestedSlug = String(body.vendorSlug ?? "").slice(0, 100);
+    if (!requestedSlug || !isValidEmail(requestedEmail)) {
       return new Response(JSON.stringify({ error: "Invalid input" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
+    // La demande est relue en base (enregistrée à l'instant par le formulaire) : le contenu envoyé par l'appelant est ignoré
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    const { data: storedLead } = await admin.from("immersion_leads")
+      .select("id, vendor_slug, vendor_name, first_name, last_name, email, phone, wedding_date, wedding_location, message, wants_quote")
+      .eq("vendor_slug", requestedSlug).eq("email", requestedEmail).gte("created_at", since)
+      .order("created_at", { ascending: false }).limit(1).maybeSingle();
+    const success = () => new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    if (!storedLead) return success();
+    // Un seul envoi par demande : un appel répété ne renvoie pas d'email
+    const { error: claimError } = await admin.from("system_settings").insert({
+      setting_key: `immersion_lead_notified_${storedLead.id}`, setting_value: true, description: "Demande Immersion transmise",
+    });
+    if (claimError) return success();
+    const lead = {
+      vendorName: String(storedLead.vendor_name ?? ""),
+      vendorEmail: IMMERSION_VENDOR_EMAILS[String(storedLead.vendor_slug ?? "")] ?? "",
+      firstName: String(storedLead.first_name ?? ""),
+      lastName: String(storedLead.last_name ?? ""),
+      email: String(storedLead.email ?? ""),
+      phone: String(storedLead.phone ?? ""),
+      weddingDate: String(storedLead.wedding_date ?? ""),
+      weddingLocation: String(storedLead.wedding_location ?? ""),
+      message: String(storedLead.message ?? ""),
+      wantsQuote: storedLead.wants_quote === true,
+    };
     console.log("🚀 notify-immersion-lead started:", { vendor: lead.vendorName });
 
     const details = `
@@ -51,7 +68,7 @@ Deno.serve(async (req) => {
       to: hasVendorEmail ? [lead.vendorEmail] : [ADMIN_EMAIL, "contact@immersion-mariage.fr"],
       cc: hasVendorEmail ? [ADMIN_EMAIL, "contact@immersion-mariage.fr"] : undefined,
       reply_to: lead.email,
-      subject: `[Immersion Mariage] Nouvelle demande pour ${lead.vendorName}`,
+      subject: `[Immersion Mariage] Nouvelle demande pour ${lead.vendorName.replace(/[\r\n]+/g, " ")}`,
       html: wrap(`<h2 style="color:#63745A">Nouvelle demande de contact</h2>${hasVendorEmail ? "" : `<p style="color:#a33"><em>Email du prestataire non renseigné : à transférer manuellement.</em></p>`}${details}<p style="margin-top:20px;padding:12px;background:#f4f6f2">Pour répondre à cette demande, contactez directement le couple avec les coordonnées ci-dessus, ou répondez simplement à cet email (« Répondre à tous »).</p>`),
     });
 
@@ -60,7 +77,7 @@ Deno.serve(async (req) => {
       from: "Mariable <noreply@mariable.fr>",
       to: [lead.email],
       reply_to: ADMIN_EMAIL,
-      subject: `Votre demande à ${lead.vendorName} est bien transmise`,
+      subject: `Votre demande à ${lead.vendorName.replace(/[\r\n]+/g, " ")} est bien transmise`,
       html: wrap(`<h2 style="color:#63745A">Merci ${escapeHtml(lead.firstName)} !</h2>
         <p>Votre demande de contact auprès de <strong>${escapeHtml(lead.vendorName)}</strong>, rencontré(e) à Immersion Mariage, a bien été transmise.</p>
         <p>Récapitulatif :</p>${details}
@@ -71,6 +88,6 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
   } catch (error) {
     console.error("❌ notify-immersion-lead failed:", error);
-    return new Response(JSON.stringify({ error: String(error) }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ error: "Erreur serveur" }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   }
 });

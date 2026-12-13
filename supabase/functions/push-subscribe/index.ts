@@ -40,6 +40,16 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
     );
 
+    // Un abonnement déjà rattaché à un autre compte ne change de propriétaire que si l'appelant prouve
+    // qu'il détient ce navigateur (mêmes clés que celles enregistrées)
+    const { data: existing } = await service.from('push_subscriptions')
+      .select('user_id, p256dh, auth').eq('endpoint', sub.endpoint).maybeSingle();
+    if (existing && existing.user_id !== userId && (existing.p256dh !== sub.keys.p256dh || existing.auth !== sub.keys.auth)) {
+      return new Response(JSON.stringify({ error: 'Subscription already registered' }), {
+        status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     const { error } = await service.from('push_subscriptions').upsert({
       user_id: userId,
       endpoint: sub.endpoint,

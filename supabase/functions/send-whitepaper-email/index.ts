@@ -27,12 +27,16 @@ Deno.serve(async (req) => {
     }
     const { fullName, email, language } = parsed.data;
     const since = new Date(Date.now() - 15 * 60 * 1000).toISOString();
-    const { data: leads } = await createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!).from('whitepaper_leads')
-      .select('created_at').eq('email', email).limit(2);
+    const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const { data: leads } = await admin.from('whitepaper_leads').select('id, created_at').eq('email', email).limit(2);
+    // Réponse identique dans tous les cas : impossible de savoir si une adresse a demandé le livre blanc
+    const accepted = () => new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     // L'adresse doit venir d'une demande enregistrée à l'instant, et ne reçoit le livre blanc qu'une fois
-    if (!leads || leads.length !== 1 || leads[0].created_at < since) {
-      return new Response(JSON.stringify({ error: 'Demande introuvable' }), { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-    }
+    if (!leads || leads.length !== 1 || leads[0].created_at < since) return accepted();
+    const { error: claimError } = await admin.from('system_settings').insert({
+      setting_key: `whitepaper_sent_${leads[0].id}`, setting_value: true, description: 'Livre blanc envoyé',
+    });
+    if (claimError) return accepted();
     const isEnglish = language === 'en';
     const name = escapeHtml(fullName);
     const button = (href: string, label: string, dark: boolean) =>
@@ -80,7 +84,7 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
   } catch (error) {
     console.error('❌ send-whitepaper-email failed:', error);
-    return new Response(JSON.stringify({ error: (error as Error).message }), {
+    return new Response(JSON.stringify({ error: 'Erreur serveur' }), {
       status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   }

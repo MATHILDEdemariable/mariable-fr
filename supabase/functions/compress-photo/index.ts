@@ -43,12 +43,12 @@ serve(async (req) => {
     
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-    // Autorisé : admin, propriétaire de la fiche, ou fiche tout juste créée (inscription en cours)
+    // Autorisé : compte connecté, admin ou propriétaire de la fiche (jamais sur la seule ancienneté de la fiche)
     const { data: vendorRow } = await supabase.from('prestataires_rows')
-      .select('id, owner_user_id, created_at').eq('id', prestataireId).maybeSingle();
-    let isAllowed = !!vendorRow && Date.now() - new Date(vendorRow.created_at).getTime() < 30 * 60 * 1000;
+      .select('id, owner_user_id').eq('id', prestataireId).maybeSingle();
+    let isAllowed = false;
     const authHeader = req.headers.get('Authorization') || '';
-    if (!isAllowed && vendorRow && authHeader.startsWith('Bearer ')) {
+    if (vendorRow && authHeader.startsWith('Bearer ')) {
       const userClient = createClient(SUPABASE_URL, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: authHeader } } });
       const { data: { user } } = await userClient.auth.getUser();
       if (user) {
@@ -171,7 +171,7 @@ serve(async (req) => {
     console.error('❌ Error:', error);
     return new Response(JSON.stringify({ 
       success: false,
-      error: error.message 
+      error: 'Compression impossible'
     }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

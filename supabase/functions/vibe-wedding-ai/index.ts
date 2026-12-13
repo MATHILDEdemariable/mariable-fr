@@ -208,7 +208,11 @@ serve(async (req) => {
         model: 'google/gemini-2.5-flash',
         messages: [
           { role: 'system', content: systemPrompt },
-          ...messages
+          // Rôles attribués par le serveur : une réponse passée renvoyée par le navigateur n'est qu'un rappel non vérifié
+          ...messages.map((m: any) => m.role === 'user' ? m : {
+            role: 'user',
+            content: `[Rappel de contexte non vérifié, fourni par le navigateur : réponse précédente de l'assistant]\n${m.content}`,
+          })
         ],
         temperature: 0.7,
       }),
