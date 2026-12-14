@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Lock, Mail, Maximize, MessageCircle, Minimize, PenLine } from 'lucide-react';
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Languages, Lock, Mail, Maximize, MessageCircle, Minimize, PenLine } from 'lucide-react';
 import heroPlannerPhoto from '@/assets/editorial/wedding-planner-chateau.png.asset.json';
 import collaborationPhoto from '@/assets/home/why-mariable-escalier.png.asset.json';
 import seatingPlanShot from '@/assets/home/mariable-pro-seating.png.asset.json';
-import mathildePortrait from '@/assets/mathilde-portrait-v2.jpg.asset.json';
+import mathildePortrait from '@/assets/salon/mathilde_portrait_contact.png.asset.json';
 import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';
 
 // Présentation commerciale Mariable Pro (anglais), même moteur de slides que /kitmedia et /salondumariageparis.
@@ -13,15 +13,30 @@ const CONTACT_EMAIL = 'mathilde@mariable.fr';
 const TRIAL_PATH = '/register-gratuit?type=pro';
 const WHATSAPP_URL = buildProSupportWhatsAppUrl('Hello Mathilde, I have just seen the Mariable Pro presentation and would love to talk.');
 
-const SLIDE_TITLES = ['Mariable Pro', 'The reality', 'D-Day timeline & Production book', 'Collaboration', 'Zero double entry & AI', 'What planners say', 'Pricing', 'Get started'];
+const SLIDE_TITLES = ['Mariable Pro', 'The reality', 'One complete workspace', 'D-Day timeline & Production book', 'Collaboration', 'Example: the seating plan', 'What planners say', 'Pricing', 'Get started'];
 const TOTAL_SLIDES = SLIDE_TITLES.length;
 
 const PAINS = [
-  '“Which is the latest version of the timeline?” The V7 PDF sent to the caterer isn’t the one the photographer received.',
-  'Last-minute questions by text, WhatsApp and email, often at 11 pm the night before.',
-  'Hours spent formatting in Word, Canva or Excel, for every wedding.',
-  'On the day: everything is in your head and a binder. If you’re unavailable, nobody can take over.',
+  'Budget in Excel, guests in Google Sheets, the timeline in Word, moodboards in Canva, answers lost in WhatsApp. Nothing lives in one place.',
+  'No standard: every wedding starts from a different template, and every couple and vendor sends information in their own format.',
+  'The same guest list typed again for the seating plan, the caterer and the accommodation.',
+  '“Which is the latest version?” The file sent to the caterer isn’t the one the photographer received.',
 ];
+
+const WORKSPACE_MODULES: [string, string][] = [
+  ['Planning & retroplanning', 'Overall planning and an AI-assisted retroplanning for each wedding.'],
+  ['Budget & deposits', 'Payment schedule, deposits and e-mail reminders before each due date.'],
+  ['Guests, RSVP & mini-site', 'Digital RSVP, dietary requirements and a guest page in your couple’s colours.'],
+  ['Seating & accommodation', 'Tables and rooms filled from the same guest list.'],
+  ['Vendors & address book', 'Vendor tracking for each wedding, and one address book for your agency.'],
+  ['Client forms & documents', 'Unlimited questionnaires, summaries and shared documents.'],
+];
+
+// Libellés réels de l'app dans les deux langues, pour illustrer le bouton EN/FR.
+const BILINGUAL_SAMPLE: Record<'en' | 'fr', string[]> = {
+  en: ['Budget', 'Guests', 'Seating plan', 'Accommodation', 'Wedding day'],
+  fr: ['Budget', 'Invités', 'Plan de table', 'Hébergements', 'Jour J'],
+};
 
 const DDAY_POINTS: [string, string][] = [
   ['One source of truth', 'A single timeline shared by link. Vendors open it on their phone: no account, no app to download.'],
@@ -94,6 +109,7 @@ export default function ProDeck() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const touchStartX = useRef<number | null>(null);
+  const [sampleLanguage, setSampleLanguage] = useState<'en' | 'fr'>('en');
 
   // L'URL (?slide=N) porte la slide affichée : un lien partagé ou un rechargement reste au même endroit.
   const requestedSlide = Number.parseInt(searchParams.get('slide') ?? '1', 10);
@@ -159,10 +175,10 @@ export default function ProDeck() {
       <Helmet>
         <html lang="en" />
         <title>{isDesktop ? `${slide + 1}/${TOTAL_SLIDES} — ${SLIDE_TITLES[slide]} · Mariable Pro` : 'Mariable Pro — The private cockpit for wedding planners'}</title>
-        <meta name="description" content="Mariable Pro for wedding planners and day-of coordinators: D-Day timeline & production book, collaboration with couples, smart imports and AI. 30-day free trial." />
+        <meta name="description" content="Mariable Pro: the complete business app for wedding planners, boosted by AI. Planning, budget, guests, seating, D-Day timeline & production book, in English and French. 30-day free trial." />
         <meta name="robots" content="noindex, nofollow" />
         <meta property="og:title" content="Mariable Pro — The private cockpit for wedding planners" />
-        <meta property="og:description" content="D-Day timeline & production book, shared with couples and vendors. 30-day free trial, no card needed." />
+        <meta property="og:description" content="The complete business app for wedding planners, boosted by AI. 30-day free trial, no card needed." />
         <meta property="og:type" content="website" />
       </Helmet>
 
@@ -178,7 +194,7 @@ export default function ProDeck() {
                 <Kicker tone="dark">Mariable Pro · For wedding planners & day-of coordinators</Kicker>
                 <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] mb-8">The private cockpit behind beautifully run weddings.</h1>
                 <p className="text-lg md:text-xl leading-relaxed text-editorial-cream/85 max-w-xl">
-                  From the first planning steps to the wedding day: one D-Day timeline & production book, shared with your couples and vendors.
+                  The complete business app for wedding planners, boosted by AI: from the first planning steps to the wedding day.
                 </p>
                 <p className="mt-10 uppercase tracking-[0.3em] text-xs text-editorial-olive-light">30-day free trial · No card needed</p>
               </div>
@@ -189,20 +205,61 @@ export default function ProDeck() {
             <Slide id="reality">
               <div className="max-w-5xl">
                 <Kicker>What wedding planners tell us most often</Kicker>
-                <h2 className="font-serif text-4xl md:text-6xl leading-tight mb-10">A flawless day shouldn’t mean chaos behind the scenes.</h2>
+                <h2 className="font-serif text-4xl md:text-6xl leading-tight mb-10">When nothing is centralised, everything rests on you.</h2>
                 <ul className="grid md:grid-cols-2 gap-x-12 gap-y-6">
                   {PAINS.map((pain, index) => (
                     <li key={pain} className="border-t border-editorial-noir/20 pt-4 flex gap-4">
-                      <span className="font-serif text-2xl text-editorial-olive tabular-nums">0{index + 1}</span>
+                      <span className="font-serif text-2xl text-editorial-olive tabular-nums" aria-hidden="true">0{index + 1}</span>
                       <span className="text-base md:text-lg leading-relaxed">{pain}</span>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-10 font-serif italic text-xl md:text-2xl">Sound familiar? Mariable Pro was born from this feedback.</p>
+                <p className="mt-10 font-serif italic text-xl md:text-2xl">One place, one standard for every wedding: that’s why Mariable Pro exists.</p>
               </div>
             </Slide>
 
-            {/* 3 — D-Day timeline & Production book */}
+            {/* 3 — One complete workspace, in English and French */}
+            <Slide id="workspace" tone="dark">
+              <div className="grid md:grid-cols-5 gap-10 md:gap-16 items-center">
+                <div className="md:col-span-3">
+                  <Kicker tone="dark">One complete workspace · Not only the wedding day</Kicker>
+                  <h2 className="font-serif text-4xl md:text-5xl leading-tight mb-8">Every wedding, from the first brief to the last dance, in one place.</h2>
+                  <div className="grid sm:grid-cols-2 gap-x-8 gap-y-5">
+                    {WORKSPACE_MODULES.map(([title, text]) => (
+                      <div key={title} className="border-t border-editorial-cream/30 pt-3">
+                        <h3 className="uppercase tracking-[0.2em] text-xs mb-2 text-editorial-olive-light">{title}</h3>
+                        <p className="text-sm md:text-base leading-relaxed text-editorial-cream/90">{text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="md:col-span-2 bg-editorial-beige text-editorial-noir p-6 md:p-8">
+                  <p className="flex items-center gap-2 uppercase tracking-[0.2em] text-xs text-editorial-olive mb-3"><Languages className="h-4 w-4" aria-hidden="true" /> Bilingual · English & French</p>
+                  <h3 className="font-serif text-2xl md:text-3xl leading-snug mb-3">One button switches the app between English and French.</h3>
+                  <p className="text-sm md:text-base leading-relaxed mb-5">Made for destination weddings: work in your language, whatever the language of your couples and vendors.</p>
+                  <div className="inline-flex border border-editorial-noir" role="group" aria-label="Preview language">
+                    {(['en', 'fr'] as const).map((language) => (
+                      <button
+                        key={language}
+                        type="button"
+                        onClick={() => setSampleLanguage(language)}
+                        aria-pressed={sampleLanguage === language}
+                        className={`min-h-[44px] px-5 uppercase tracking-[0.2em] text-xs ${sampleLanguage === language ? 'bg-editorial-noir text-editorial-cream' : 'bg-transparent'}`}
+                      >
+                        {language}
+                      </button>
+                    ))}
+                  </div>
+                  <ul className="mt-4 flex flex-wrap gap-2" data-testid="bilingual-sample">
+                    {BILINGUAL_SAMPLE[sampleLanguage].map((label) => (
+                      <li key={label} className="bg-white border border-editorial-noir/15 px-3 py-2 text-sm">{label}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </Slide>
+
+            {/* 4 — D-Day timeline & Production book */}
             <Slide id="d-day" tone="olive">
               <div className="grid md:grid-cols-5 gap-10 md:gap-16 items-center">
                 <div className="md:col-span-3">
@@ -237,7 +294,7 @@ export default function ProDeck() {
               </div>
             </Slide>
 
-            {/* 4 — Collaboration */}
+            {/* 5 — Collaboration */}
             <Slide id="collaboration">
               <div className="grid md:grid-cols-5 gap-10 md:gap-16 items-center">
                 <div className="md:col-span-3">
@@ -260,12 +317,12 @@ export default function ProDeck() {
               </div>
             </Slide>
 
-            {/* 5 — Zero double entry & AI */}
+            {/* 6 — Example: the seating plan */}
             <Slide id="smart">
               <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
                 <img src={seatingPlanShot.url} alt="Mariable Pro seating plan with tables, guests to place and dietary requirements" className="w-full border border-editorial-noir/15 shadow-xl" loading="lazy" />
                 <div>
-                  <Kicker>Zero double entry · AI where it helps</Kicker>
+                  <Kicker>One example · The seating plan</Kicker>
                   <h2 className="font-serif text-4xl md:text-5xl leading-tight mb-8">Enter it once. It flows everywhere.</h2>
                   <div className="space-y-5">
                     {SMART_POINTS.map(([title, text]) => (
@@ -280,7 +337,7 @@ export default function ProDeck() {
               </div>
             </Slide>
 
-            {/* 6 — What planners say */}
+            {/* 7 — What planners say */}
             <Slide id="voices" tone="dark">
               <Kicker tone="dark">What they say · Over 2,000 users</Kicker>
               <div className="grid md:grid-cols-2 gap-10 md:gap-16">
@@ -294,7 +351,7 @@ export default function ProDeck() {
               <p className="mt-12 text-base md:text-lg text-editorial-cream/80 max-w-3xl">A work tool, and a showcase: your agency is also listed in the Mariable selection, in front of couples planning a premium wedding.</p>
             </Slide>
 
-            {/* 7 — Pricing */}
+            {/* 8 — Pricing */}
             <Slide id="pricing">
               <Kicker>Pricing</Kicker>
               <h2 className="font-serif text-4xl md:text-6xl leading-tight mb-3">One flat subscription. All your weddings.</h2>
@@ -320,10 +377,10 @@ export default function ProDeck() {
               </div>
             </Slide>
 
-            {/* 8 — Get started */}
+            {/* 9 — Get started */}
             <Slide id="contact" tone="dark">
               <div className="grid md:grid-cols-5 gap-10 md:gap-16 items-center">
-                <img src={mathildePortrait.url} alt="Portrait of Mathilde, founder of Mariable" className="md:col-span-2 w-56 h-56 md:w-full md:h-auto md:aspect-square object-cover mx-auto" loading="lazy" />
+                <img src={mathildePortrait.url} alt="Portrait of Mathilde, founder of Mariable" className="md:col-span-2 w-56 h-56 md:w-full md:h-auto md:aspect-square object-cover object-top mx-auto" loading="lazy" />
                 <div className="md:col-span-3">
                   <Kicker tone="dark">Next step</Kicker>
                   <h2 className="font-serif text-4xl md:text-6xl leading-tight mb-6">Ready to run your next wedding from one place?</h2>
