@@ -1,5 +1,11 @@
 # Roadmap
 
+## Présentation Pro bilingue — 14 décembre 2026
+- [x] Remplacer la slide 2 par le hook validé et quatre solutions concrètes
+- [x] Traduire les neuf slides et ajouter EN/FR avec langue conservée dans le lien
+- [x] Ajouter les accès au site et à Pro Solutions dans la langue choisie
+- [x] Vérifier les neuf slides EN/FR en 1280, 722 et 390 px, la navigation, le rechargement, les liens et la compilation
+
 ## Résiliation Pro — 13 décembre 2026
 - [x] Ajouter le bouton sous les formules et ouvrir une confirmation Stripe sécurisée
 - [x] Déployer : appels sans session et jeton invalide refusés (401), 2 tests passent, affichage et redirection simulés FR/EN ordinateur/mobile, compilation OK

@@ -21,6 +21,7 @@ import frMonJourM from './locales/fr/monJourM.json';
 import frContentCreator from './locales/fr/contentCreator.json';
 import frRefonteJuillet from './locales/fr/refonteJuillet.json';
 import frGuides from './locales/fr/guides.json';
+import frProDeck from './locales/fr/proDeck.json';
 import frPro from './locales/fr/pro.json';
 import enCommon from './locales/en/common.json';
 import enHome from './locales/en/home.json';
@@ -41,6 +42,7 @@ import enMonJourM from './locales/en/monJourM.json';
 import enContentCreator from './locales/en/contentCreator.json';
 import enRefonteJuillet from './locales/en/refonteJuillet.json';
 import enGuides from './locales/en/guides.json';
+import enProDeck from './locales/en/proDeck.json';
 import enPro from './locales/en/pro.json';
 
 export const SUPPORTED_LANGUAGES = ['fr', 'en'] as const;
@@ -68,6 +70,7 @@ const resources = {
     refonteJuillet: frRefonteJuillet,
     guides: frGuides,
     pro: frPro,
+    proDeck: frProDeck,
   },
   en: {
     common: enCommon,
@@ -90,6 +93,7 @@ const resources = {
     refonteJuillet: enRefonteJuillet,
     guides: enGuides,
     pro: enPro,
+    proDeck: enProDeck,
   },
 };
 
@@ -123,7 +127,7 @@ i18n
     load: 'languageOnly',
     nonExplicitSupportedLngs: true,
     defaultNS: 'common',
-    ns: ['common', 'home', 'homeV2', 'pricing', 'professionals', 'partenariat', 'contact', 'blog', 'auth', 'dashboard', 'budget', 'checklist', 'seating', 'ceremonie', 'weddingDay', 'monJourM', 'contentCreator', 'refonteJuillet', 'guides', 'pro'],
+    ns: ['common', 'home', 'homeV2', 'pricing', 'professionals', 'partenariat', 'contact', 'blog', 'auth', 'dashboard', 'budget', 'checklist', 'seating', 'ceremonie', 'weddingDay', 'monJourM', 'contentCreator', 'refonteJuillet', 'guides', 'pro', 'proDeck'],
     interpolation: {
       escapeValue: false,
     },
