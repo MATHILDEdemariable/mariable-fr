@@ -53,6 +53,7 @@ const HomepageRefonte = lazy(() => import("./pages/HomepageRefonte"));
 const OrganiserMonMariage = lazy(() => import("./pages/OrganiserMonMariage"));
 const MediaKit = lazy(() => import("./pages/MediaKit"));
 const SalonDuMariageParis = lazy(() => import("./pages/SalonDuMariageParis"));
+const ProDeck = lazy(() => import("./pages/ProDeck"));
 const GuidesShop = lazy(() => import("./pages/GuidesShop"));
 const MesGuides = lazy(() => import("./pages/MesGuides"));
 const MesGuidesPending = lazy(() => import("./pages/MesGuidesPending"));
@@ -236,6 +237,8 @@ function App() {
                   <Route path="/kitmedia" element={<MediaKit />} />
                   <Route path="/salon-du-mariage-paris" element={<SalonDuMariageParis />} />
                   <Route path="/salondumariageparis" element={<SalonDuMariageParis />} />
+                  <Route path="/pro-deck" element={<ProDeck />} />
+                  <Route path="/prodeck" element={<ProDeck />} />
                   <Route path="/KITMEDIA" element={<MediaKit />} />
                   <Route path="/mariable" element={<Mariable />} />
                   <Route path="/mariable-v1" element={<Mariable />} />
