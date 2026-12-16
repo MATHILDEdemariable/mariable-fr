@@ -1,5 +1,9 @@
 # Roadmap
 
+## Exemples du Pro Deck — 16 décembre 2026
+- [x] Clarifier les trois exemples et la citation sur la capacité d’exécution, en FR/EN
+- [x] Vérifier les trois exemples et la citation EN/FR, la bascule, le rechargement et la lisibilité à 1280/390 px ; compilation OK
+
 ## Présentation Pro bilingue — 14 décembre 2026
 - [x] Remplacer la slide 2 par le hook validé et quatre solutions concrètes
 - [x] Traduire les neuf slides et ajouter EN/FR avec langue conservée dans le lien
