@@ -1,5 +1,11 @@
 # Roadmap
 
+## Identité Pro et informations Jour J — 19 décembre 2026
+- [ ] Deux imports distincts portrait / logo sur la fiche Pro
+- [ ] Titre, date, lieu et invités du mariage dans le Jour J, sa consultation et son PDF
+- [ ] Logo en haut à gauche, consultation neutre et boutons noirs
+- [ ] Vérifications FR/EN ordinateur/mobile et tests
+
 ## Co-signature Jour J et fond de plan — 19 décembre 2026
 - [x] Champ « Logo de votre agence » dans les paramètres du compte Pro
 - [x] En-tête du lien Jour J et du PDF signé par le wedding planner, Mariable en mention avec lien, FR/EN
