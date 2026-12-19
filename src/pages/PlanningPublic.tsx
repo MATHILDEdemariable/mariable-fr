@@ -13,6 +13,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { exportPublicPlanningBrandedToPDF } from '@/services/publicPlanningBrandedExportService';
 import { useToast } from '@/components/ui/use-toast';
 import { buildInstagramCredits } from '@/lib/instagramCredits';
+import { getJourJWeddingDetails } from '@/lib/jourJWeddingDetails';
+import LanguageToggle from '@/components/LanguageToggle';
 
 interface CoordinationData {
   coordination: any;
@@ -112,10 +114,14 @@ const PlanningPublic: React.FC = () => {
         throw new Error(t('public.loadError', { message: coordError.message }));
       }
 
-      const coordination = (publicData as any)?.coordination;
-      if (!coordination) {
+      const sourceCoordination = (publicData as any)?.coordination;
+      if (!sourceCoordination) {
         throw new Error(t('public.planningNotFound'));
       }
+      const coordination = {
+        ...sourceCoordination,
+        ...getJourJWeddingDetails((publicData as any)?.wedding, sourceCoordination),
+      };
 
       // Détecter le type de planning basé sur l'URL ou les paramètres
       const planningType = window.location.pathname.includes('/planning-public-project/') ? 'project' : 'jour-m';
@@ -346,7 +352,7 @@ const PlanningPublic: React.FC = () => {
         </Helmet>
         <div className="min-h-screen bg-gray-50 flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-wedding-olive mx-auto mb-4"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-editorial-noir mx-auto mb-4"></div>
             <p className="text-gray-600">{t('public.loading')}</p>
           </div>
         </div>
@@ -417,21 +423,17 @@ const PlanningPublic: React.FC = () => {
         {/* En-tête */}
         <div className="bg-white shadow-sm border-b">
           <div className="container mx-auto px-4 md:px-6 py-4 md:py-6">
+            <div className="flex items-start justify-between gap-4 mb-5">
+              <div className="flex flex-col items-start gap-2" data-testid="planner-branding">
+                {plannerLogoUrl && (
+                  <img src={plannerLogoUrl} alt={plannerCompanyName ? `Logo ${plannerCompanyName}` : (isEnglish ? 'Wedding planner logo' : 'Logo du wedding planner')}
+                    className="h-14 md:h-16 w-auto max-w-[180px] sm:max-w-[220px] object-contain" />
+                )}
+                {plannerCompanyName && <p className="text-xs md:text-sm uppercase tracking-[0.2em] text-wedding-black font-medium">{plannerCompanyName}</p>}
+              </div>
+              <LanguageToggle className="shrink-0 bg-white" />
+            </div>
             <div className="text-center">
-              {(plannerLogoUrl || plannerCompanyName) && (
-                <div className="flex flex-col items-center gap-2 mb-4" data-testid="planner-branding">
-                  {plannerLogoUrl && (
-                    <img
-                      src={plannerLogoUrl}
-                      alt={plannerCompanyName ? `Logo ${plannerCompanyName}` : (isEnglish ? 'Wedding planner logo' : 'Logo du wedding planner')}
-                      className="h-14 md:h-16 w-auto max-w-[220px] object-contain"
-                    />
-                  )}
-                  {plannerCompanyName && (
-                    <p className="text-xs md:text-sm uppercase tracking-[0.2em] text-wedding-black font-medium">{plannerCompanyName}</p>
-                  )}
-                </div>
-              )}
               <h1 className="text-xl md:text-3xl font-serif text-wedding-black mb-2">
                 {coordination.title}
               </h1>
@@ -442,13 +444,13 @@ const PlanningPublic: React.FC = () => {
                   href={isEnglish ? 'https://mariableapp.com' : 'https://mariable.fr'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-wedding-olive"
+                  className="underline underline-offset-2 hover:text-editorial-noir"
                 >
                   Mariable
                 </a>
               </p>
               {coordination.wedding_date && (
-                <p className="text-xs md:text-sm text-wedding-olive font-medium mt-2">
+                <p className="text-xs md:text-sm text-editorial-noir font-medium mt-2">
                   {new Date(coordination.wedding_date).toLocaleDateString(i18n.language.startsWith('en') ? 'en-US' : 'fr-FR', {
                     weekday: 'long',
                     year: 'numeric',
@@ -457,8 +459,12 @@ const PlanningPublic: React.FC = () => {
                   })}
                 </p>
               )}
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-2 md:p-3 mt-4 max-w-md mx-auto">
-                <p className="text-xs md:text-sm text-blue-700">
+              <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-3 text-sm text-wedding-black" data-testid="wedding-details">
+                {coordination.wedding_location && <p className="inline-flex items-center gap-2"><Building className="h-4 w-4" aria-hidden="true" />{coordination.wedding_location}</p>}
+                {coordination.guest_count != null && <p className="inline-flex items-center gap-2"><Users className="h-4 w-4" aria-hidden="true" />{coordination.guest_count} {isEnglish ? 'guests' : 'invités'}</p>}
+              </div>
+              <div className="bg-gray-50 border border-gray-200 rounded-none p-2 md:p-3 mt-4 max-w-md mx-auto">
+                <p className="text-xs md:text-sm text-gray-700">
                   <strong>{t('public.consultationMode')}</strong> {t('public.consultationModeDesc')}
                 </p>
               </div>
@@ -467,7 +473,7 @@ const PlanningPublic: React.FC = () => {
                 <Button 
                   onClick={handleExportPDF}
                   disabled={isExporting}
-                  className="bg-wedding-olive hover:bg-wedding-olive/90 text-white"
+                  className="bg-editorial-noir hover:bg-editorial-noir/90 text-white rounded-none"
                 >
                   {isExporting ? (
                     <>
@@ -490,15 +496,15 @@ const PlanningPublic: React.FC = () => {
           <Tabs defaultValue="planning" className="w-full">
             {/* Navigation desktop */}
             <TabsList className="hidden md:grid w-full grid-cols-3 mb-6">
-              <TabsTrigger value="planning" className="flex items-center gap-2 data-[state=active]:bg-wedding-olive data-[state=active]:text-white">
+              <TabsTrigger value="planning" className="flex items-center gap-2 data-[state=active]:bg-editorial-noir data-[state=active]:text-white">
                 <Calendar className="h-4 w-4" />
                 Planning ({filteredTasks.length})
               </TabsTrigger>
-              <TabsTrigger value="equipe" className="flex items-center gap-2 data-[state=active]:bg-wedding-olive data-[state=active]:text-white">
+              <TabsTrigger value="equipe" className="flex items-center gap-2 data-[state=active]:bg-editorial-noir data-[state=active]:text-white">
                 <Users className="h-4 w-4" />
                 {t('public.tabs.team')} ({teamMembers.length})
               </TabsTrigger>
-              <TabsTrigger value="documents" className="flex items-center gap-2 data-[state=active]:bg-wedding-olive data-[state=active]:text-white">
+              <TabsTrigger value="documents" className="flex items-center gap-2 data-[state=active]:bg-editorial-noir data-[state=active]:text-white">
                 <FileText className="h-4 w-4" />
                 {t('public.tabs.documents')} ({documents.length + pinterestLinks.length})
               </TabsTrigger>
@@ -509,7 +515,7 @@ const PlanningPublic: React.FC = () => {
               <TabsList className="grid w-full grid-cols-3 rounded-none h-16">
                 <TabsTrigger 
                   value="planning" 
-                  className="flex flex-col items-center gap-1 text-xs h-full data-[state=active]:bg-wedding-olive data-[state=active]:text-white"
+                  className="flex flex-col items-center gap-1 text-xs h-full data-[state=active]:bg-editorial-noir data-[state=active]:text-white"
                 >
                   <Calendar className="h-4 w-4" />
                   <span>{t('public.tabs.planning')}</span>
@@ -517,7 +523,7 @@ const PlanningPublic: React.FC = () => {
                 </TabsTrigger>
                 <TabsTrigger 
                   value="equipe" 
-                  className="flex flex-col items-center gap-1 text-xs h-full data-[state=active]:bg-wedding-olive data-[state=active]:text-white"
+                  className="flex flex-col items-center gap-1 text-xs h-full data-[state=active]:bg-editorial-noir data-[state=active]:text-white"
                 >
                   <Users className="h-4 w-4" />
                   <span>{t('public.tabs.team')}</span>
@@ -525,7 +531,7 @@ const PlanningPublic: React.FC = () => {
                 </TabsTrigger>
                 <TabsTrigger 
                   value="documents" 
-                  className="flex flex-col items-center gap-1 text-xs h-full data-[state=active]:bg-wedding-olive data-[state=active]:text-white"
+                  className="flex flex-col items-center gap-1 text-xs h-full data-[state=active]:bg-editorial-noir data-[state=active]:text-white"
                 >
                   <FileText className="h-4 w-4" />
                   <span>{t('public.tabs.docs')}</span>
@@ -547,7 +553,7 @@ const PlanningPublic: React.FC = () => {
                         <div className="flex items-center gap-2">
                           <Calendar className="h-4 w-4 text-gray-500" />
                           <Select value={selectedDay} onValueChange={setSelectedDay}>
-                            <SelectTrigger className="w-40 bg-wedding-olive/10 border-wedding-olive/30 hover:bg-wedding-olive/20">
+                            <SelectTrigger className="w-40 bg-gray-50 border-gray-300 hover:bg-gray-100">
                               <SelectValue placeholder={t("public.chooseDay")} />
                             </SelectTrigger>
                             <SelectContent>
@@ -566,11 +572,11 @@ const PlanningPublic: React.FC = () => {
                         <div className="flex items-center gap-2">
                           <Filter className="h-4 w-4 text-gray-500" />
                           <Select value={selectedTeamMember} onValueChange={setSelectedTeamMember}>
-                            <SelectTrigger className="w-48 bg-wedding-olive/10 border-wedding-olive/30 hover:bg-wedding-olive/20">
+                            <SelectTrigger className="w-48 bg-gray-50 border-gray-300 hover:bg-gray-100">
                               <SelectValue placeholder={t("public.filterMember")} />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="all" className="font-medium text-wedding-olive">{t("public.allTasks")}</SelectItem>
+                              <SelectItem value="all" className="font-medium text-editorial-noir">{t("public.allTasks")}</SelectItem>
                               {teamMembers.map((member) => (
                                 <SelectItem key={member.id} value={member.id}>
                                   {member.name} ({member.role})
@@ -606,17 +612,17 @@ const PlanningPublic: React.FC = () => {
                                    {/* Heure sur mobile directement sous le titre */}
                                    {task.start_time && (
                                      <div className="flex items-center gap-1 mt-1 md:hidden">
-                                       <Clock className="h-3 w-3 text-wedding-olive" />
-                                       <div className="text-sm font-semibold text-wedding-olive bg-wedding-olive/10 px-2 py-1 rounded">
+                                       <Clock className="h-3 w-3 text-editorial-noir" />
+                                       <div className="text-sm font-semibold text-editorial-noir bg-gray-100 px-2 py-1 rounded">
                                          {formatTime(task.start_time)}
                                          {task.end_time && (
-                                           <span className="text-wedding-olive/70 ml-1">
+                                           <span className="text-gray-600 ml-1">
                                              - {formatTime(task.end_time)}
                                            </span>
                                          )}
                                        </div>
                                        {task.duration > 0 && (
-                                         <span className="text-xs text-wedding-olive/70">
+                                         <span className="text-xs text-gray-600">
                                            {task.duration} min
                                          </span>
                                        )}
@@ -648,17 +654,17 @@ const PlanningPublic: React.FC = () => {
                                  {/* Heure sur desktop */}
                                  {task.start_time && (
                                    <div className="hidden md:flex md:items-center md:justify-end md:gap-1">
-                                     <Clock className="h-4 w-4 text-wedding-olive" />
-                                     <div className="text-base font-semibold text-wedding-olive bg-wedding-olive/10 px-2 py-1 rounded">
+                                     <Clock className="h-4 w-4 text-editorial-noir" />
+                                     <div className="text-base font-semibold text-editorial-noir bg-gray-100 px-2 py-1 rounded">
                                        {formatTime(task.start_time)}
                                        {task.end_time && (
-                                         <span className="text-wedding-olive/70 ml-1">
+                                         <span className="text-gray-600 ml-1">
                                            - {formatTime(task.end_time)}
                                          </span>
                                        )}
                                      </div>
                                      {task.duration > 0 && (
-                                       <span className="text-xs text-wedding-olive/70">
+                                       <span className="text-xs text-gray-600">
                                          {task.duration} min
                                        </span>
                                      )}

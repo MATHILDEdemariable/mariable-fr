@@ -1,10 +1,11 @@
 # Roadmap
 
 ## Identité Pro et informations Jour J — 19 décembre 2026
-- [ ] Deux imports distincts portrait / logo sur la fiche Pro
-- [ ] Titre, date, lieu et invités du mariage dans le Jour J, sa consultation et son PDF
-- [ ] Logo en haut à gauche, consultation neutre et boutons noirs
-- [ ] Vérifications FR/EN ordinateur/mobile et tests
+- [x] Deux imports distincts portrait / logo sur la fiche Pro
+- [x] Titre, date, lieu et invités du mariage dans le Jour J, sa consultation et son PDF
+- [x] Logo en haut à gauche, consultation neutre et boutons noirs
+- [x] RPC publique réelle, consultation à 1280/722/390 px avec données de démonstration, PDF FR/EN, bascule et rechargement ; 6 tests passent, compilation OK
+- [ ] Vérifier les imports portrait/logo et le Jour J interne dans un compte connecté (connexion de test indisponible pour ce projet externe)
 
 ## Co-signature Jour J et fond de plan — 19 décembre 2026
 - [x] Champ « Logo de votre agence » dans les paramètres du compte Pro

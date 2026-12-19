@@ -17,7 +17,7 @@ const MonJourMLayout: React.FC<MonJourMLayoutProps> = ({ children, coordinationI
   const location = useLocation();
   const currentPath = location.pathname;
   const { t, i18n } = useTranslation('monJourM');
-  const { isWeddingCollaborator } = useWedding();
+  const { isWeddingCollaborator, currentWedding } = useWedding();
   const isEnglish = i18n.language?.startsWith('en');
 
   return (
@@ -45,6 +45,16 @@ const MonJourMLayout: React.FC<MonJourMLayoutProps> = ({ children, coordinationI
             </div>
           </div>
 
+          {!isWeddingCollaborator && currentWedding && (
+            <div className="py-3 border-t border-gray-100">
+              <h2 className="font-serif text-xl text-wedding-black">{currentWedding.title}</h2>
+              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-700">
+                {currentWedding.wedding_date && <span>{new Date(`${currentWedding.wedding_date}T12:00:00`).toLocaleDateString(isEnglish ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>}
+                {currentWedding.wedding_location && <span>{currentWedding.wedding_location}</span>}
+                {currentWedding.guest_count != null && <span>{currentWedding.guest_count} {isEnglish ? 'guests' : 'invités'}</span>}
+              </div>
+            </div>
+          )}
           {!isWeddingCollaborator && <div className="hidden md:block mt-2 sm:mt-4 pb-3 sm:pb-4">
             <div className="bg-gray-100 rounded-lg p-1">
               <div className="grid grid-cols-4 gap-1 max-w-3xl">

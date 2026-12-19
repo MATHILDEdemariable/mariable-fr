@@ -4,6 +4,8 @@ interface PublicPlanningBrandedData {
   coordination: {
     title: string;
     wedding_date?: string;
+    wedding_location?: string;
+    guest_count?: number | null;
   };
   tasks: Array<{
     title: string;
@@ -107,7 +109,7 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
         pdf.addImage(plannerLogo.dataUrl, 'PNG', margin, 8, logoWidth, logoHeight);
         nameX = margin + logoWidth + 5;
       }
-      pdf.setTextColor(77, 85, 73);
+      pdf.setTextColor(15, 15, 15);
       if (plannerName) {
         pdf.setFontSize(15);
         pdf.setFont('helvetica', 'bold');
@@ -117,26 +119,22 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
       pdf.setFontSize(11);
       pdf.setFont('helvetica', 'normal');
       pdf.text(isEnglish ? 'Wedding day timeline' : 'Déroulé du Jour J', pageWidth - margin, 19, { align: 'right' });
-      pdf.setDrawColor(77, 85, 73);
+      pdf.setDrawColor(15, 15, 15);
       pdf.setLineWidth(0.5);
       pdf.line(margin, 30, pageWidth - margin, 30);
     } else {
-      pdf.setFillColor(77, 85, 73); // wedding-olive
-      pdf.rect(0, 0, pageWidth, 30, 'F');
-
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(24);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('MARIABLE', margin, 20);
-
+      pdf.setTextColor(15, 15, 15);
       pdf.setFontSize(12);
-      pdf.text('Planning Jour-J', pageWidth - margin - 50, 20);
+      pdf.setFont('helvetica', 'normal');
+      pdf.text(isEnglish ? 'Wedding day timeline' : 'Déroulé du Jour J', margin, 20);
+      pdf.setDrawColor(15, 15, 15);
+      pdf.line(margin, 30, pageWidth - margin, 30);
     }
 
     yPosition = 45;
 
     // Titre du planning
-    pdf.setTextColor(77, 85, 73);
+    pdf.setTextColor(15, 15, 15);
     pdf.setFontSize(20);
     pdf.setFont('helvetica', 'bold');
     writeWrapped(data.coordination.title, margin, contentWidth, 9);
@@ -148,7 +146,7 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
       pdf.setFontSize(14);
       pdf.setFont('helvetica', 'normal');
       const weddingDate = new Date(data.coordination.wedding_date);
-      const formattedDate = weddingDate.toLocaleDateString('fr-FR', {
+      const formattedDate = weddingDate.toLocaleDateString(isEnglish ? 'en-GB' : 'fr-FR', {
         weekday: 'long',
         year: 'numeric',
         month: 'long',
@@ -158,17 +156,29 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
       yPosition += 4;
     }
 
+    // Les informations proviennent du dossier mariage, comme sur le lien partagé.
+    pdf.setTextColor(15, 15, 15);
+    pdf.setFontSize(11);
+    pdf.setFont('helvetica', 'normal');
+    if (data.coordination.wedding_location) {
+      writeWrapped(data.coordination.wedding_location, margin, contentWidth, 6);
+    }
+    if (data.coordination.guest_count != null) {
+      writeWrapped(`${data.coordination.guest_count} ${isEnglish ? 'guests' : 'invités'}`, margin, contentWidth, 6);
+    }
+    yPosition += 4;
+
     // Ligne de séparation
-    pdf.setDrawColor(77, 85, 73);
+    pdf.setDrawColor(15, 15, 15);
     pdf.setLineWidth(0.5);
     pdf.line(margin, yPosition, pageWidth - margin, yPosition);
     yPosition += 12;
 
     // Section Timeline
-    pdf.setTextColor(77, 85, 73);
+    pdf.setTextColor(15, 15, 15);
     pdf.setFontSize(16);
     pdf.setFont('helvetica', 'bold');
-    pdf.text('Timeline du Jour-J', margin, yPosition);
+    pdf.text(isEnglish ? 'Wedding day timeline' : 'Déroulé du Jour J', margin, yPosition);
     yPosition += 10;
 
     // Tâches triées par heure
@@ -188,7 +198,7 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
       // Heure (+ durée)
       const timeStr = task.start_time
         ? (task.end_time ? `${task.start_time} - ${task.end_time}` : task.start_time)
-        : 'Heure TBD';
+        : (isEnglish ? 'Time TBC' : 'Heure à confirmer');
 
       pdf.setTextColor(0, 0, 0);
       pdf.setFontSize(10);
@@ -255,10 +265,10 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
       };
 
       ensureSpace(24);
-      pdf.setTextColor(77, 85, 73);
+      pdf.setTextColor(15, 15, 15);
       pdf.setFontSize(16);
       pdf.setFont('helvetica', 'bold');
-      pdf.text('Équipe du Jour-J', margin, yPosition);
+      pdf.text(isEnglish ? 'Wedding day team' : 'Équipe du Jour J', margin, yPosition);
       yPosition += 10;
 
       const people = data.teamMembers.filter(m => m.type === 'person' && m.role !== 'Autre prestataire');
@@ -269,7 +279,7 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
         pdf.setTextColor(0, 0, 0);
         pdf.setFontSize(12);
         pdf.setFont('helvetica', 'bold');
-        pdf.text('Équipe personnelle :', margin, yPosition);
+        pdf.text(isEnglish ? 'Personal team:' : 'Équipe personnelle :', margin, yPosition);
         yPosition += 7;
 
         people.forEach(renderMember);
@@ -281,7 +291,7 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
         pdf.setTextColor(0, 0, 0);
         pdf.setFontSize(12);
         pdf.setFont('helvetica', 'bold');
-        pdf.text('Prestataires :', margin, yPosition);
+        pdf.text(isEnglish ? 'Vendors:' : 'Prestataires :', margin, yPosition);
         yPosition += 7;
 
         vendors.forEach(renderMember);
@@ -292,7 +302,7 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
     // Section Documents et Pinterest (si présents)
     if (data.documents.length > 0 || (data.pinterestLinks && data.pinterestLinks.length > 0)) {
       ensureSpace(24);
-      pdf.setTextColor(77, 85, 73);
+      pdf.setTextColor(15, 15, 15);
       pdf.setFontSize(16);
       pdf.setFont('helvetica', 'bold');
       pdf.text('Documents & Inspiration', margin, yPosition);
@@ -330,7 +340,7 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
         pdf.setTextColor(0, 0, 0);
         pdf.setFontSize(12);
         pdf.setFont('helvetica', 'bold');
-        pdf.text('Inspiration Pinterest :', margin, yPosition);
+        pdf.text(isEnglish ? 'Pinterest inspiration:' : 'Inspiration Pinterest :', margin, yPosition);
         yPosition += 7;
 
         data.pinterestLinks.forEach((link) => {
@@ -355,20 +365,15 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
     for (let i = 1; i <= pageCount; i++) {
       pdf.setPage(i);
 
-      pdf.setDrawColor(77, 85, 73);
+      pdf.setDrawColor(15, 15, 15);
       pdf.setLineWidth(0.3);
       pdf.line(margin, 280, pageWidth - margin, 280);
 
       pdf.setFontSize(8);
-      pdf.setTextColor(77, 85, 73);
-      pdf.setFont('helvetica', hasPlannerBranding ? 'normal' : 'bold');
-      pdf.text(
-        hasPlannerBranding
-          ? (isEnglish ? 'Powered by Mariable · mariableapp.com' : 'Propulsé par Mariable · mariable.fr')
-          : 'MARIABLE.FR - Votre wedding planner digital',
-        margin,
-        287
-      );
+      pdf.setTextColor(15, 15, 15);
+      pdf.setFont('helvetica', 'normal');
+      pdf.textWithLink(isEnglish ? 'Powered by Mariable · mariableapp.com' : 'Propulsé par Mariable · mariable.fr', margin, 287,
+        { url: isEnglish ? 'https://mariableapp.com' : 'https://mariable.fr' });
 
       pdf.setTextColor(150, 150, 150);
       pdf.setFont('helvetica', 'normal');

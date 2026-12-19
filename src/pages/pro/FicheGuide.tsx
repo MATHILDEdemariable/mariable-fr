@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { buildGuideSlug, countGuideProfileCompletion, GUIDE_PROFILE_FIELDS, GuideProfileField } from '@/lib/proGuideProfile';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 type GuideForm = Record<GuideProfileField, string>;
 const EMPTY_FORM: GuideForm = { nom: '', responsable_nom: '', ville: '', pays: 'France', telephone: '', email: '', instagram: '', site_web: '', photo_portrait_url: '', description: '' };
@@ -31,6 +32,46 @@ const FicheGuide: React.FC = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [showOnlineMessage, setShowOnlineMessage] = useState(false);
+  const queryClient = useQueryClient();
+  const logoQueryKey = ['pro-company-logo', user?.id];
+  const { data: companyLogoUrl, isLoading: isLogoLoading, isError: isLogoError } = useQuery({
+    queryKey: logoQueryKey,
+    enabled: !!user,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('profiles').select('company_logo_url').eq('id', user!.id).single();
+      if (error) throw error;
+      return data.company_logo_url ?? '';
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+  const logoMutation = useMutation({
+    mutationFn: async (file: File | null) => {
+      if (!user) throw new Error('Utilisateur non authentifié');
+      let logoUrl: string | null = null;
+      if (file) {
+        if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || !file.size || file.size > 5_000_000) {
+          throw new Error(tr('Image PNG, JPG ou WebP requise (5 Mo max)', 'PNG, JPG or WebP image required (5 MB max)'));
+        }
+        const path = `guide/${user.id}/logo-${Date.now()}.${file.name.split('.').pop() || 'png'}`;
+        const { error } = await supabase.storage.from('prestataires-photos').upload(path, file);
+        if (error) throw error;
+        logoUrl = supabase.storage.from('prestataires-photos').getPublicUrl(path).data.publicUrl;
+      }
+      const { error } = await supabase.from('profiles').update({ company_logo_url: logoUrl }).eq('id', user.id);
+      if (error) throw error;
+      return logoUrl ?? '';
+    },
+    onSuccess: async (logoUrl) => {
+      queryClient.setQueryData(logoQueryKey, logoUrl);
+      await queryClient.invalidateQueries({ queryKey: ['pro-company-logo'] });
+      await queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+      toast({ title: tr('Logo enregistré', 'Logo saved') });
+    },
+    onError: (error) => {
+      console.error('❌ FicheGuide: enregistrement du logo impossible', error);
+      toast({ title: tr('Enregistrement du logo impossible', 'Could not save logo'), description: error.message, variant: 'destructive' });
+    },
+  });
 
   useEffect(() => {
     if (!user) return;
@@ -147,7 +188,10 @@ const FicheGuide: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="border p-4 space-y-3">
+              <h2 className="font-medium">{tr('Photo portrait', 'Portrait photo')}</h2>
+              <div className="flex flex-wrap items-center gap-4">
               {form.photo_portrait_url
                 ? <img src={form.photo_portrait_url} alt={tr('Portrait de la wedding planner', 'Wedding planner portrait')} className="h-24 w-24 object-cover" />
                 : <div className="h-24 w-24 bg-muted flex items-center justify-center"><UserRound className="h-10 w-10 text-muted-foreground" /></div>}
@@ -156,6 +200,23 @@ const FicheGuide: React.FC = () => {
                 {tr('Ajouter votre photo portrait', 'Add your portrait photo')}
                 <input type="file" accept="image/*" className="sr-only" onChange={(e) => handlePortraitUpload(e.target.files?.[0])} />
               </Label>
+              </div>
+              <p className="text-xs text-muted-foreground">{tr('Votre photo sur la fiche publique. Elle ne remplace pas votre logo.', 'Your photo on your public profile. It does not replace your logo.')}</p>
+            </div>
+            <div className="border p-4 space-y-3">
+              <h2 className="font-medium">{tr('Logo de votre agence', 'Your agency logo')}</h2>
+              {isLogoLoading && <Loader2 className="h-5 w-5 animate-spin" />}
+              {isLogoError && <p role="alert" className="text-sm">{tr('Chargement du logo impossible. Rechargez la page.', 'Could not load your logo. Reload the page.')}</p>}
+              {companyLogoUrl && <img src={companyLogoUrl} alt={tr('Logo de votre agence', 'Your agency logo')} className="h-24 w-auto max-w-full object-contain" />}
+              <Label htmlFor="guide-company-logo" className="inline-flex items-center gap-2 cursor-pointer border px-4 min-h-[44px] text-sm">
+                {logoMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+                {tr('Ajouter votre logo', 'Add your logo')}
+              </Label>
+              <input id="guide-company-logo" type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" disabled={logoMutation.isPending || isLogoLoading || isLogoError}
+                onChange={(e) => { const file = e.target.files?.[0]; if (file) logoMutation.mutate(file); e.target.value = ''; }} />
+              {companyLogoUrl && <Button variant="outline" disabled={logoMutation.isPending} onClick={() => logoMutation.mutate(null)} className="rounded-none">{tr('Retirer le logo', 'Remove logo')}</Button>}
+              <p className="text-xs text-muted-foreground">{tr('Enregistré dès l’import. Utilisé en haut à gauche du Jour J partagé et sur son PDF, indépendamment du portrait. C’est le même logo que dans vos paramètres du compte.', 'Saved on upload. Used at the top left of your shared wedding day timeline and its PDF, independently of your portrait. This is the same logo as in your account settings.')}</p>
+            </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
