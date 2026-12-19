@@ -8,6 +8,7 @@ import { classifyDietaryRestriction, DIETARY_FAMILIES, type DietaryFamily } from
 import { cn } from '@/lib/utils';
 import { normalizeGuestName } from '@/lib/guestTags';
 import { getStandardTableMeters, getRoomCapacity } from '@/lib/seatingStandards';
+import { fileToFloorPlanImage, isFloorPlanFileAccepted } from '@/lib/floorPlanImage';
 
 type RoomShape = 'rectangle' | 'square' | 'L' | 'U';
 type FixedElementKind = 'dancefloor' | 'stage' | 'buffet' | 'door';
@@ -22,6 +23,8 @@ interface RoomConfig {
   // Dimensions physiques par table (mètres) : w = diamètre ou longueur, h = largeur
   tableSizes?: Record<string, { w: number; h: number }>;
   showTableNames?: boolean;
+  // Plan officiel de la salle affiché en fond : largeur réelle représentée (m), ratio hauteur/largeur, opacité 0-1
+  floorPlan?: { url: string; ratio: number; widthM: number; opacity: number } | null;
 }
 const ROOM_MARGIN = 50;
 const DEFAULT_ROOM: RoomConfig = { enabled: false, shape: 'rectangle', widthM: 16, lengthM: 10, pxPerMeter: 35, showComfort: true, fixedElements: [] };
@@ -86,6 +89,8 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
   const [showGuestNames, setShowGuestNames] = useState(true);
   const [roomConfig, setRoomConfig] = useState<RoomConfig>(DEFAULT_ROOM);
   const [areaInput, setAreaInput] = useState('');
+  const [showFloorPlanPanel, setShowFloorPlanPanel] = useState(false);
+  const [uploadingFloorPlan, setUploadingFloorPlan] = useState(false);
   const roomStateRef = useRef<{ id: string | null; weddingId: string | null }>({ id: null, weddingId: null });
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
@@ -366,8 +371,39 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
     updateRoom({ fixedElements: [...roomConfig.fixedElements, { id, kind, x: ROOM_MARGIN + roomW / 2, y: ROOM_MARGIN + roomL / 2 }] });
   };
 
-  const canvasW = roomConfig.enabled ? Math.max(roomW + ROOM_MARGIN * 2, 600) : 1000;
-  const canvasH = roomConfig.enabled ? Math.max(roomL + ROOM_MARGIN * 2, 600) : 600;
+  // Fond de plan : image posée sous les tables, à l'échelle via la largeur réelle qu'elle représente
+  const floorPlan = roomConfig.floorPlan ?? null;
+  const floorPlanW = floorPlan ? floorPlan.widthM * ppm : 0;
+  const floorPlanH = floorPlan ? floorPlanW * floorPlan.ratio : 0;
+  const handleFloorPlanUpload = async (file: File | undefined) => {
+    if (!file) return;
+    if (!isFloorPlanFileAccepted(file)) {
+      toast({ title: tr('PDF ou image requis (15 Mo max)', 'PDF or image required (15 MB max)'), variant: 'destructive' });
+      return;
+    }
+    setUploadingFloorPlan(true);
+    try {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) throw new Error('Utilisateur non authentifié');
+      const image = await fileToFloorPlanImage(file);
+      const filePath = `${auth.user.id}/seating-floor-plans/${seatingPlanId ?? 'default'}-${Date.now()}.jpg`;
+      const { error } = await supabase.storage.from('wedding-documents').upload(filePath, image.blob, { contentType: 'image/jpeg' });
+      if (error) throw error;
+      const url = supabase.storage.from('wedding-documents').getPublicUrl(filePath).data.publicUrl;
+      updateRoom({ floorPlan: { url, ratio: image.ratio, widthM: floorPlan?.widthM ?? (roomConfig.enabled ? roomConfig.widthM : 25), opacity: floorPlan?.opacity ?? 0.5 } });
+      toast({ title: tr('Fond de plan ajouté', 'Floor plan added') });
+    } catch (error) {
+      console.error('❌ handleFloorPlanUpload failed:', error);
+      toast({ title: tr('Import du plan impossible', 'Floor plan import failed'), description: tr('Essayez avec un autre PDF ou une image (JPG, PNG).', 'Try another PDF or an image (JPG, PNG).'), variant: 'destructive' });
+    } finally {
+      setUploadingFloorPlan(false);
+    }
+  };
+
+  const baseCanvasW = roomConfig.enabled ? Math.max(roomW + ROOM_MARGIN * 2, 600) : 1000;
+  const baseCanvasH = roomConfig.enabled ? Math.max(roomL + ROOM_MARGIN * 2, 600) : 600;
+  const canvasW = Math.max(baseCanvasW, floorPlan ? floorPlanW + ROOM_MARGIN * 2 : 0);
+  const canvasH = Math.max(baseCanvasH, floorPlan ? floorPlanH + ROOM_MARGIN * 2 : 0);
 
   return (
     <div className="space-y-3">
@@ -382,6 +418,9 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
         <button type="button" onClick={() => updateRoom({ showTableNames: !showTableNames })} className="min-h-[44px] px-3 border border-wedding-olive/40 bg-white hover:bg-editorial-cream" aria-pressed={!showTableNames}>
           {showTableNames ? tr('Masquer les noms des tables', 'Hide table names') : tr('Afficher les noms des tables', 'Show table names')}
         </button>
+        <button type="button" onClick={() => setShowFloorPlanPanel((v) => !v)} className={cn('min-h-[44px] px-3 border border-wedding-olive/40', showFloorPlanPanel || floorPlan ? 'bg-wedding-olive text-white' : 'bg-white hover:bg-editorial-cream')} aria-pressed={showFloorPlanPanel}>
+          🗺️ {tr('Fond de plan (PDF / image)', 'Floor plan (PDF / image)')}
+        </button>
         <div className="flex items-center border border-wedding-olive/40 bg-white" role="group" aria-label={tr('Zoom', 'Zoom')}>
           <button type="button" onClick={() => setZoom((z) => clampZoom(z / 1.2))} className="min-h-[44px] min-w-[44px] hover:bg-editorial-cream" aria-label={tr('Dézoomer', 'Zoom out')}>−</button>
           <button type="button" onClick={() => setZoom(1)} className="min-h-[44px] px-2 text-xs hover:bg-editorial-cream" aria-label={tr('Zoom 100 %', 'Zoom 100%')}>{Math.round(zoom * 100)}%</button>
@@ -392,6 +431,35 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
           {saveStatus === 'saving' ? tr('Enregistrement…', 'Saving…') : saveStatus === 'saved' ? `✓ ${tr('Enregistré', 'Saved')}` : tr('Enregistrer le plan', 'Save plan')}
         </button>
       </div>
+
+      {/* Fond de plan : plan officiel de la salle sous les tables */}
+      {showFloorPlanPanel && (
+        <div className="flex flex-wrap items-end gap-3 p-3 bg-white border border-wedding-olive/30 text-sm">
+          <label className="flex flex-col gap-1">
+            <span className="text-xs text-muted-foreground">{floorPlan ? tr('Remplacer le plan', 'Replace the plan') : tr('Plan de la salle (PDF, JPG, PNG)', 'Venue plan (PDF, JPG, PNG)')}</span>
+            <input type="file" accept="application/pdf,image/*" disabled={uploadingFloorPlan} onChange={(e) => { handleFloorPlanUpload(e.target.files?.[0]); e.target.value = ''; }} className="min-h-[44px] max-w-[260px] text-sm" aria-label={tr('Importer le plan de la salle', 'Import the venue plan')} />
+          </label>
+          {uploadingFloorPlan && <p className="min-h-[44px] flex items-center text-muted-foreground" role="status">{tr('Import en cours…', 'Importing…')}</p>}
+          {floorPlan && (
+            <>
+              <label className="flex flex-col gap-1">
+                <span className="text-xs text-muted-foreground">{tr('Largeur réelle du plan (m)', 'Real width of the plan (m)')}</span>
+                <input type="number" min={2} max={200} step={0.5} className="min-h-[44px] w-28 border px-2" value={floorPlan.widthM} onChange={(e) => updateRoom({ floorPlan: { ...floorPlan, widthM: Math.min(200, Math.max(2, Number(e.target.value) || 2)) } })} />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-xs text-muted-foreground">{tr('Opacité', 'Opacity')} : {Math.round(floorPlan.opacity * 100)} %</span>
+                <input type="range" min={10} max={100} step={5} value={Math.round(floorPlan.opacity * 100)} onChange={(e) => updateRoom({ floorPlan: { ...floorPlan, opacity: Number(e.target.value) / 100 } })} className="min-h-[44px]" aria-label={tr('Opacité du fond de plan', 'Floor plan opacity')} />
+              </label>
+              <button type="button" onClick={() => updateRoom({ floorPlan: null })} className="min-h-[44px] px-4 border border-destructive text-destructive font-medium">
+                ✕ {tr('Retirer le fond', 'Remove the plan')}
+              </button>
+            </>
+          )}
+          <p className="basis-full text-xs text-muted-foreground">
+            {tr('Le plan s’affiche sous vos tables. Indiquez la largeur réelle qu’il représente pour le mettre à l’échelle ; pour des tables aux dimensions réelles, activez aussi la configuration de la salle.', 'The plan is shown under your tables. Enter the real width it covers to set its scale; for true-to-size tables, also turn on the room setup.')}
+          </p>
+        </div>
+      )}
 
       {/* Panneau de l'élément sélectionné */}
       {selectedTable && (() => {
@@ -572,6 +640,18 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
           <line x1={ROOM_MARGIN} y1={ROOM_MARGIN + roomL + 20} x2={ROOM_MARGIN + ppm} y2={ROOM_MARGIN + roomL + 20} stroke="#333" strokeWidth={2} />
           <text x={ROOM_MARGIN + ppm + 6} y={ROOM_MARGIN + roomL + 24} fontSize={11} fill="#333">1 m</text>
         </svg>
+      )}
+
+      {floorPlan && (
+        <img
+          src={floorPlan.url}
+          alt={tr('Plan de la salle', 'Venue floor plan')}
+          crossOrigin="anonymous"
+          draggable={false}
+          data-testid="seating-floor-plan"
+          className="absolute pointer-events-none select-none max-w-none"
+          style={{ left: ROOM_MARGIN, top: ROOM_MARGIN, width: floorPlanW, height: floorPlanH, opacity: floorPlan.opacity }}
+        />
       )}
 
       {roomConfig.enabled && roomConfig.fixedElements.map((element) => {

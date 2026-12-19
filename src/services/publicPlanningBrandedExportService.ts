@@ -32,7 +32,31 @@ interface PublicPlanningBrandedData {
     description?: string;
     pinterest_url: string;
   }>;
+  // Co-signature : l'agence du wedding planner signe le document
+  planner?: { companyName?: string | null; logoUrl?: string | null } | null;
+  language?: 'fr' | 'en';
 }
+
+// Logo distant converti en PNG (jsPDF ne lit pas le webp) ; null si illisible
+const loadLogoForPdf = (logoUrl: string): Promise<{ dataUrl: string; width: number; height: number } | null> =>
+  new Promise((resolve) => {
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.onload = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        canvas.getContext('2d')?.drawImage(image, 0, 0);
+        resolve({ dataUrl: canvas.toDataURL('image/png'), width: image.naturalWidth, height: image.naturalHeight });
+      } catch (error) {
+        console.error('❌ loadLogoForPdf failed:', error);
+        resolve(null);
+      }
+    };
+    image.onerror = () => resolve(null);
+    image.src = logoUrl;
+  });
 
 const PAGE_BOTTOM_LIMIT = 270; // le footer est tracé à 280mm
 
@@ -69,16 +93,45 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
     };
 
     // Header avec branding Mariable
-    pdf.setFillColor(77, 85, 73); // wedding-olive
-    pdf.rect(0, 0, pageWidth, 30, 'F');
+    const isEnglish = data.language === 'en';
+    const plannerName = data.planner?.companyName?.trim() || '';
+    const plannerLogo = data.planner?.logoUrl ? await loadLogoForPdf(data.planner.logoUrl) : null;
+    const hasPlannerBranding = Boolean(plannerName || plannerLogo);
 
-    pdf.setTextColor(255, 255, 255);
-    pdf.setFontSize(24);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('MARIABLE', margin, 20);
+    if (hasPlannerBranding) {
+      // En-tête signé par le wedding planner : logo + nom de l'agence
+      let nameX = margin;
+      if (plannerLogo) {
+        const logoHeight = 16;
+        const logoWidth = Math.min(60, (logoHeight * plannerLogo.width) / plannerLogo.height);
+        pdf.addImage(plannerLogo.dataUrl, 'PNG', margin, 8, logoWidth, logoHeight);
+        nameX = margin + logoWidth + 5;
+      }
+      pdf.setTextColor(77, 85, 73);
+      if (plannerName) {
+        pdf.setFontSize(15);
+        pdf.setFont('helvetica', 'bold');
+        const nameLines: string[] = pdf.splitTextToSize(plannerName, pageWidth - margin - 55 - nameX);
+        pdf.text(nameLines[0], nameX, 19);
+      }
+      pdf.setFontSize(11);
+      pdf.setFont('helvetica', 'normal');
+      pdf.text(isEnglish ? 'Wedding day timeline' : 'Déroulé du Jour J', pageWidth - margin, 19, { align: 'right' });
+      pdf.setDrawColor(77, 85, 73);
+      pdf.setLineWidth(0.5);
+      pdf.line(margin, 30, pageWidth - margin, 30);
+    } else {
+      pdf.setFillColor(77, 85, 73); // wedding-olive
+      pdf.rect(0, 0, pageWidth, 30, 'F');
 
-    pdf.setFontSize(12);
-    pdf.text('Planning Jour-J', pageWidth - margin - 50, 20);
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFontSize(24);
+      pdf.setFont('helvetica', 'bold');
+      pdf.text('MARIABLE', margin, 20);
+
+      pdf.setFontSize(12);
+      pdf.text('Planning Jour-J', pageWidth - margin - 50, 20);
+    }
 
     yPosition = 45;
 
@@ -308,8 +361,14 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
 
       pdf.setFontSize(8);
       pdf.setTextColor(77, 85, 73);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('MARIABLE.FR - Votre wedding planner digital', margin, 287);
+      pdf.setFont('helvetica', hasPlannerBranding ? 'normal' : 'bold');
+      pdf.text(
+        hasPlannerBranding
+          ? (isEnglish ? 'Powered by Mariable · mariableapp.com' : 'Propulsé par Mariable · mariable.fr')
+          : 'MARIABLE.FR - Votre wedding planner digital',
+        margin,
+        287
+      );
 
       pdf.setTextColor(150, 150, 150);
       pdf.setFont('helvetica', 'normal');

@@ -2890,6 +2890,7 @@ export type Database = {
         Row: {
           account_type: string
           city: string | null
+          company_logo_url: string | null
           company_name: string | null
           couple_onboarding_sequence: NonNullable<Json>
           created_at: string
@@ -2916,6 +2917,7 @@ export type Database = {
         Insert: {
           account_type?: string
           city?: string | null
+          company_logo_url?: string | null
           company_name?: string | null
           couple_onboarding_sequence?: NonNullable<Json>
           created_at?: string
@@ -2941,6 +2943,7 @@ export type Database = {
         Update: {
           account_type?: string
           city?: string | null
+          company_logo_url?: string | null
           company_name?: string | null
           couple_onboarding_sequence?: NonNullable<Json>
           created_at?: string

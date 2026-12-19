@@ -20,6 +20,8 @@ interface CoordinationData {
   teamMembers: any[];
   documents: any[];
   planningType?: string;
+  // Co-signature : agence du wedding planner (nom + logo)
+  planner?: { company_name?: string | null; logo_url?: string | null } | null;
 }
 
 const PlanningPublic: React.FC = () => {
@@ -138,7 +140,8 @@ const PlanningPublic: React.FC = () => {
         tasks: tasks || [],
         teamMembers: teamMembers || [],
         documents: documents || [],
-        planningType
+        planningType,
+        planner: (publicData as any)?.planner ?? null
       };
 
       setPinterestLinks(pinterest || []);
@@ -304,7 +307,12 @@ const PlanningPublic: React.FC = () => {
           email: member.email
         })),
         documents: coordinationData.documents,
-        pinterestLinks: pinterestLinks
+        pinterestLinks: pinterestLinks,
+        planner: {
+          companyName: coordinationData.planner?.company_name ?? null,
+          logoUrl: coordinationData.planner?.logo_url ?? null
+        },
+        language: (i18n.language?.startsWith('en') ? 'en' : 'fr') as 'fr' | 'en'
       };
 
 
@@ -370,6 +378,8 @@ const PlanningPublic: React.FC = () => {
   }
 
   const { coordination, tasks, teamMembers, documents, planningType } = coordinationData;
+  const plannerCompanyName = coordinationData.planner?.company_name?.trim() || '';
+  const plannerLogoUrl = coordinationData.planner?.logo_url || '';
   const dedicatedMember = dedicatedMemberId ? teamMembers.find((m: any) => m.id === dedicatedMemberId) : null;
   const people = teamMembers.filter(m => m.type === 'person' && m.role !== 'Autre prestataire');
   const vendors = teamMembers.filter(m => m.type === 'vendor' || m.role === 'Autre prestataire');
@@ -408,11 +418,34 @@ const PlanningPublic: React.FC = () => {
         <div className="bg-white shadow-sm border-b">
           <div className="container mx-auto px-4 md:px-6 py-4 md:py-6">
             <div className="text-center">
+              {(plannerLogoUrl || plannerCompanyName) && (
+                <div className="flex flex-col items-center gap-2 mb-4" data-testid="planner-branding">
+                  {plannerLogoUrl && (
+                    <img
+                      src={plannerLogoUrl}
+                      alt={plannerCompanyName ? `Logo ${plannerCompanyName}` : (isEnglish ? 'Wedding planner logo' : 'Logo du wedding planner')}
+                      className="h-14 md:h-16 w-auto max-w-[220px] object-contain"
+                    />
+                  )}
+                  {plannerCompanyName && (
+                    <p className="text-xs md:text-sm uppercase tracking-[0.2em] text-wedding-black font-medium">{plannerCompanyName}</p>
+                  )}
+                </div>
+              )}
               <h1 className="text-xl md:text-3xl font-serif text-wedding-black mb-2">
                 {coordination.title}
               </h1>
               <p className="text-sm md:text-base text-gray-600">
-                {dedicatedMember ? `${t('public.dedicatedRoadmap', 'Feuille de route')} — ${dedicatedMember.name}${dedicatedMember.role ? ` (${dedicatedMember.role})` : ''}` : t('public.jourMByMariable')}
+                {dedicatedMember ? `${t('public.dedicatedRoadmap', 'Feuille de route')} — ${dedicatedMember.name}${dedicatedMember.role ? ` (${dedicatedMember.role})` : ''}` : t('public.dayTimeline')}
+                {' · '}{t('public.poweredBy')}{' '}
+                <a
+                  href={isEnglish ? 'https://mariableapp.com' : 'https://mariable.fr'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-wedding-olive"
+                >
+                  Mariable
+                </a>
               </p>
               {coordination.wedding_date && (
                 <p className="text-xs md:text-sm text-wedding-olive font-medium mt-2">

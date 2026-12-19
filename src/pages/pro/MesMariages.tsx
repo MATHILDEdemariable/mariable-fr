@@ -30,6 +30,7 @@ interface ProProfileForm {
   first_name: string;
   last_name: string;
   company_name: string;
+  company_logo_url: string;
   phone: string;
   city: string;
 }
@@ -38,6 +39,7 @@ const emptyForm: ProProfileForm = {
   first_name: '',
   last_name: '',
   company_name: '',
+  company_logo_url: '',
   phone: '',
   city: '',
 };
@@ -107,6 +109,7 @@ const MesMariages: React.FC = () => {
   const [editingWedding, setEditingWedding] = useState<Wedding | null>(null);
   const [form, setForm] = useState<ProProfileForm>(emptyForm);
   const [savingProfile, setSavingProfile] = useState(false);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
   const [profileLoaded, setProfileLoaded] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isProPremium, setIsProPremium] = useState(false);
@@ -165,7 +168,7 @@ const MesMariages: React.FC = () => {
 
         const { data, error } = await (supabase as any)
           .from('profiles')
-          .select('first_name, last_name, company_name, phone, city')
+          .select('first_name, last_name, company_name, company_logo_url, phone, city')
           .eq('id', user.id)
           .maybeSingle();
 
@@ -176,6 +179,7 @@ const MesMariages: React.FC = () => {
             first_name: data.first_name ?? '',
             last_name: data.last_name ?? '',
             company_name: data.company_name ?? '',
+            company_logo_url: data.company_logo_url ?? '',
             phone: data.phone ?? '',
             city: data.city ?? '',
           });
@@ -219,6 +223,7 @@ const MesMariages: React.FC = () => {
           first_name: form.first_name.trim() || null,
           last_name: form.last_name.trim() || null,
           company_name: form.company_name.trim() || null,
+          company_logo_url: form.company_logo_url || null,
           phone: form.phone.trim() || null,
           city: form.city.trim() || null,
         })
@@ -236,6 +241,48 @@ const MesMariages: React.FC = () => {
       });
     } finally {
       setSavingProfile(false);
+    }
+  };
+
+  // Logo de l'agence : signe les feuilles Jour J partagées (distinct de la photo portrait de la fiche)
+  const saveCompanyLogo = async (logoUrl: string | null) => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) throw new Error('Utilisateur non authentifié');
+    const { error } = await (supabase as any).from('profiles').update({ company_logo_url: logoUrl }).eq('id', user.id);
+    if (error) throw error;
+    setForm((previous) => ({ ...previous, company_logo_url: logoUrl ?? '' }));
+  };
+
+  const handleCompanyLogoUpload = async (file: File | undefined) => {
+    if (!file) return;
+    const english = i18n.language?.startsWith('en');
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 5_000_000) {
+      toast({ title: english ? 'PNG, JPG or WebP image required (5 MB max)' : 'Image PNG, JPG ou WebP requise (5 Mo max)', variant: 'destructive' });
+      return;
+    }
+    setUploadingLogo(true);
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error('Utilisateur non authentifié');
+      const logoPath = `guide/${user.id}/logo-${Date.now()}.${file.name.split('.').pop() || 'png'}`;
+      const { error } = await supabase.storage.from('prestataires-photos').upload(logoPath, file, { upsert: false });
+      if (error) throw error;
+      await saveCompanyLogo(supabase.storage.from('prestataires-photos').getPublicUrl(logoPath).data.publicUrl);
+      toast({ title: english ? 'Logo saved' : 'Logo enregistré' });
+    } catch (error) {
+      console.error('❌ EspacePro: envoi du logo impossible', error);
+      toast({ title: english ? 'Logo upload failed' : 'Envoi du logo impossible', variant: 'destructive' });
+    } finally {
+      setUploadingLogo(false);
+    }
+  };
+
+  const handleCompanyLogoRemove = async () => {
+    try {
+      await saveCompanyLogo(null);
+    } catch (error) {
+      console.error('❌ EspacePro: suppression du logo impossible', error);
+      toast({ title: i18n.language?.startsWith('en') ? 'Logo could not be removed' : 'Suppression du logo impossible', variant: 'destructive' });
     }
   };
 
@@ -643,6 +690,38 @@ const MesMariages: React.FC = () => {
                     onChange={(e) => setForm({ ...form, company_name: e.target.value })}
                     className="rounded-none"
                   />
+                </div>
+                <div className="space-y-1.5 sm:col-span-2">
+                  <Label htmlFor="pro-company-logo">{isEnglish ? 'Your agency logo' : 'Logo de votre agence'}</Label>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {form.company_logo_url && (
+                      <img
+                        src={form.company_logo_url}
+                        alt={isEnglish ? 'Your agency logo' : 'Logo de votre agence'}
+                        className="h-14 w-auto max-w-[160px] object-contain border border-border bg-white p-1"
+                      />
+                    )}
+                    <Input
+                      id="pro-company-logo"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      disabled={uploadingLogo}
+                      onChange={(e) => { handleCompanyLogoUpload(e.target.files?.[0]); e.target.value = ''; }}
+                      className="rounded-none max-w-xs"
+                    />
+                    {form.company_logo_url && (
+                      <Button type="button" variant="outline" className="rounded-none" onClick={handleCompanyLogoRemove}>
+                        {isEnglish ? 'Remove' : 'Retirer'}
+                      </Button>
+                    )}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {uploadingLogo
+                      ? (isEnglish ? 'Uploading…' : 'Envoi en cours…')
+                      : (isEnglish
+                        ? 'Shown with your company name at the top of the wedding day sheets you share with your team (link and PDF). Your portrait stays on your public profile.'
+                        : 'Affiché avec le nom de votre société en tête des feuilles Jour J que vous partagez à votre équipe (lien et PDF). Votre photo portrait reste sur votre fiche.')}
+                  </p>
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="pro-phone">{t('profile.phone')}</Label>

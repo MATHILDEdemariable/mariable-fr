@@ -1,5 +1,12 @@
 # Roadmap
 
+## Co-signature Jour J et fond de plan — 19 décembre 2026
+- [x] Champ « Logo de votre agence » dans les paramètres du compte Pro
+- [x] En-tête du lien Jour J et du PDF signé par le wedding planner, Mariable en mention avec lien, FR/EN
+- [x] Fond de plan (PDF ou image) sous les tables du plan de table, avec largeur réelle et opacité
+- [x] Vérifier le lien Jour J FR/EN (ordinateur et mobile), le PDF co-signé, la conversion d’un PDF de plan ; 3 tests passent, compilation OK
+- [ ] Vérifier dans un compte connecté : import du logo et fond de plan dans le plan de table (session indisponible)
+
 ## Exemples du Pro Deck — 16 décembre 2026
 - [x] Clarifier les trois exemples et la citation sur la capacité d’exécution, en FR/EN
 - [x] Vérifier les trois exemples et la citation EN/FR, la bascule, le rechargement et la lisibilité à 1280/390 px ; compilation OK
