@@ -37,7 +37,7 @@ interface PersonalizedScenarioTabProps {
     isPremium: boolean;
     loading: boolean;
     feature: string;
-    description: string;
+    description: string | undefined;
   };
 }
 
@@ -126,7 +126,7 @@ Instructions spécifiques :
         setSummary(data.summary || '');
         
         // Sélectionner automatiquement toutes les tâches générées
-        const allTaskIds = data.tasks.map((_, index) => index.toString());
+        const allTaskIds = data.tasks.map((_: unknown, index: number) => index.toString());
         setSelectedTasks(allTaskIds);
         
         toast({
@@ -140,7 +140,8 @@ Instructions spécifiques :
     } catch (error) {
       console.error('❌ Error generating personalized planning:', error);
       
-      const errorMessage = error?.message || '';
+      const rawErrorMessage = typeof error === 'object' && error !== null && 'message' in error ? error.message : undefined;
+      const errorMessage = typeof rawErrorMessage === 'string' ? rawErrorMessage : '';
       let userMessage = t('scenario.toast.errorDefault');
       
       if (errorMessage.includes('Rate limit') || errorMessage.includes('429')) {
@@ -164,7 +165,7 @@ Instructions spécifiques :
 
   // Conversion des tâches IA en événements de planning basés sur l'heure de référence
   const convertTasksToPlanningEvents = (tasks: PersonalizedTask[]): PlanningEvent[] => {
-    const [refHours, refMinutes] = referenceTime.split(':').map(Number);
+    const [refHours = NaN, refMinutes = NaN] = referenceTime.split(':').map(Number);
     const referenceDateTime = new Date();
     referenceDateTime.setHours(refHours, refMinutes, 0, 0);
 
@@ -193,6 +194,7 @@ Instructions spécifiques :
     let currentTime = new Date(referenceDateTime);
     for (let i = preCeremonyTasks.length - 1; i >= 0; i--) {
       const task = preCeremonyTasks[i];
+      if (!task) continue;
       currentTime = addMinutes(currentTime, -(task.duration + 15)); // 15 min de buffer
       
       events.unshift({

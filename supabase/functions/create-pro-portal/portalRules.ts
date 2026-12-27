@@ -2,7 +2,7 @@
 export function ownsProSubscription(subscription: {
   metadata: Record<string, string>;
 }, userId: string): boolean {
-  return subscription.metadata.type === 'pro_subscription' && subscription.metadata.userId === userId;
+  return subscription.metadata['type'] === 'pro_subscription' && subscription.metadata['userId'] === userId;
 }
 
 export const PRO_PORTAL_FEATURES = {

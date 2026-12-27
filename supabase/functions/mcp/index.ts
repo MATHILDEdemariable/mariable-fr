@@ -1180,6 +1180,15 @@ var delete_item_default = defineTool13({
 
 // src/lib/mcp/index.ts
 var projectRef = "bgidfcqktsttzlwlumtz";
+var eraseTool = (tool) => ({
+  name: tool.name,
+  title: tool.title,
+  description: tool.description,
+  ...tool.inputSchema !== void 0 ? { inputSchema: tool.inputSchema } : {},
+  ...tool.outputSchema !== void 0 ? { outputSchema: tool.outputSchema } : {},
+  ...tool.annotations !== void 0 ? { annotations: tool.annotations } : {},
+  handler: tool.handler
+});
 var mcp_default = defineMcp({
   name: "mariable-mcp",
   title: "Mariable",
@@ -1203,7 +1212,7 @@ var mcp_default = defineMcp({
     ...tasks_default,
     ...jour_j_default,
     delete_item_default
-  ]
+  ].map(eraseTool)
 });
 
 // lovable-mcp-supabase-entry.ts

@@ -116,11 +116,11 @@ const ImportFromCatalogDialog: React.FC<ImportFromCatalogDialogProps> = ({ open,
                     />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">
-                        <span aria-hidden className="mr-1">{category.icon}</span>
+                        <span aria-hidden className="mr-1">{category?.icon}</span>
                         {item.name}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {isEnglish ? category.en : category.fr} · {new Intl.NumberFormat('fr-FR').format(item.base_price)} € · {isEnglish ? unit.en : unit.fr}
+                        {isEnglish ? category?.en : category?.fr} · {new Intl.NumberFormat('fr-FR').format(item.base_price)} € · {isEnglish ? unit.en : unit.fr}
                       </p>
                     </div>
                     {isSelected && item.price_unit !== 'forfait' && (

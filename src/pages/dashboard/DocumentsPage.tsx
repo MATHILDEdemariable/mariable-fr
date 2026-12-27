@@ -14,6 +14,8 @@ import PremiumModal from '@/components/premium/PremiumModal';
 import { useWeddingScope } from '@/hooks/useWeddingScope';
 import { useWedding } from '@/contexts/WeddingContext';
 
+type WeddingDocument = React.ComponentProps<typeof DocumentCard>['document'];
+
 const DocumentsPage = () => {
   const { toast } = useToast();
   const { t } = useTranslation('weddingDay');
@@ -90,7 +92,7 @@ const DocumentsPage = () => {
   };
 
   const filterByType = (type: string) => {
-    return documents?.filter(doc => doc.document_type === type) || [];
+    return documents?.filter((doc: WeddingDocument) => doc.document_type === type) || [];
   };
 
   return (
@@ -124,7 +126,7 @@ const DocumentsPage = () => {
                 <Loader2 className="h-8 w-8 animate-spin text-wedding-olive" />
               </div>
             ) : documents && documents.length > 0 ? (
-              documents.map(doc => (
+              documents.map((doc: WeddingDocument) => (
                 <DocumentCard
                   key={doc.id}
                   document={doc}
@@ -150,7 +152,7 @@ const DocumentsPage = () => {
                   <Loader2 className="h-8 w-8 animate-spin text-wedding-olive" />
                 </div>
               ) : filterByType(type).length > 0 ? (
-                filterByType(type).map(doc => (
+                filterByType(type).map((doc: WeddingDocument) => (
                   <DocumentCard
                     key={doc.id}
                     document={doc}

@@ -223,8 +223,9 @@ const ScraperManager = () => {
   const extractPlaceName = (url: string) => {
     try {
       const match = url.match(/place\/([^\/]+)/);
-      if (match) {
-        return decodeURIComponent(match[1].replace(/\+/g, ' ')).substring(0, 40);
+      const placeName = match?.[1];
+      if (placeName) {
+        return decodeURIComponent(placeName.replace(/\+/g, ' ')).substring(0, 40);
       }
       return url.substring(0, 40);
     } catch {

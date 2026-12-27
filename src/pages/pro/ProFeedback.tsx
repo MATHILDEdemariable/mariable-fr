@@ -20,7 +20,7 @@ const ProFeedback = () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { toast.error(isEnglish ? "Please log in first" : "Connectez-vous d'abord"); window.location.href = "/login?redirect=/pro-feedback"; return; }
       const { error } = await supabase.from("pro_satisfaction_feedback").insert({
-        user_id: user.id, email: user.email, rating, comment: comment.trim().slice(0, 2000) || null,
+        user_id: user.id, ...(user.email !== undefined ? { email: user.email } : {}), rating, comment: comment.trim().slice(0, 2000) || null,
       });
       if (error) throw error;
       setIsSent(true);

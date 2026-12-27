@@ -55,7 +55,7 @@ const MonJourMEventCard: React.FC<MonJourMEventCardProps> = ({
 
     // Parse et valider l'heure modifiée
     const [hours, minutes] = editedStartTime.split(':').map(Number);
-    if (isNaN(hours) || isNaN(minutes) || hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
+    if (hours === undefined || minutes === undefined || isNaN(hours) || isNaN(minutes) || hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
       console.warn('⚠️ Invalid time format');
       return;
     }
@@ -64,10 +64,12 @@ const MonJourMEventCard: React.FC<MonJourMEventCardProps> = ({
     const newStartTime = new Date(event.startTime);
     newStartTime.setHours(hours, minutes, 0, 0);
 
+    const { notes: _previousNotes, ...eventWithoutNotes } = event;
+    const trimmedNotes = editedNotes.trim();
     const updatedEvent: PlanningEvent = {
-      ...event,
+      ...eventWithoutNotes,
       title: editedTitle.trim(),
-      notes: editedNotes.trim() || undefined,
+      ...(trimmedNotes ? { notes: trimmedNotes } : {}),
       duration: Math.max(editedDuration, 5),
       startTime: newStartTime,
       endTime: addMinutes(newStartTime, Math.max(editedDuration, 5))
@@ -400,7 +402,7 @@ const MonJourMEventCard: React.FC<MonJourMEventCardProps> = ({
                         <span className="text-sm text-gray-500">
                           {(() => {
                             const [hours, minutes] = editedStartTime.split(':').map(Number);
-                            if (!isNaN(hours) && !isNaN(minutes)) {
+                            if (hours !== undefined && minutes !== undefined && !isNaN(hours) && !isNaN(minutes)) {
                               const start = new Date();
                               start.setHours(hours, minutes, 0, 0);
                               const end = addMinutes(start, editedDuration);

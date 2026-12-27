@@ -28,6 +28,7 @@ const HeaderLogo = () => (
 );
 
 function Menus({ onClick, isLoggedIn }: { onClick?: () => void, isLoggedIn?: boolean }) {
+  const clickProps: { onClick?: () => void } = onClick ? { onClick } : {};
   return (
     <>
       {/* Menu principal - Label conditionnel selon l'état de connexion */}
@@ -39,13 +40,13 @@ function Menus({ onClick, isLoggedIn }: { onClick?: () => void, isLoggedIn?: boo
                 label="Mon tableau de bord"
                 description="Accéder à votre espace personnel"
                 to="/dashboard"
-                onClick={onClick}
+                {...clickProps}
               />
               <HeaderDropdownItem
                 label="Mon Jour-J"
                 description="Coordonnez tous les détails de votre mariage"
                 to="/mon-jour-m"
-                onClick={onClick}
+                {...clickProps}
               />
             </>
           ) : (
@@ -54,13 +55,13 @@ function Menus({ onClick, isLoggedIn }: { onClick?: () => void, isLoggedIn?: boo
                 label="Créer un compte"
                 description="Rejoindre Mariable et organiser votre mariage"
                 to="/register"
-                onClick={onClick}
+                {...clickProps}
               />
               <HeaderDropdownItem
                 label="Se connecter"
                 description="Accéder à votre compte existant"
                 to="/login"
-                onClick={onClick}
+                {...clickProps}
               />
             </>
           )}
@@ -74,7 +75,7 @@ function Menus({ onClick, isLoggedIn }: { onClick?: () => void, isLoggedIn?: boo
             label="Conseils"
             description="Blog et conseils pour votre mariage"
             to="/conseilsmariage"
-            onClick={onClick}
+            {...clickProps}
           />
         </HeaderDropdownMenu>
       </HeaderDropdown>
@@ -87,25 +88,25 @@ function Menus({ onClick, isLoggedIn }: { onClick?: () => void, isLoggedIn?: boo
             label="Notre histoire"
             description="Découvrez comment Mariable est né d'une passion"
             to="/about/histoire"
-            onClick={onClick}
+            {...clickProps}
           />
           <HeaderDropdownItem
             label="Notre charte"
             description="Une méthode innovante et personnalisée pour organiser votre mariage"
             to="/about/charte"
-            onClick={onClick}
+            {...clickProps}
           />
           <HeaderDropdownItem
             label="Nous contacter"
             description="Discutez avec notre équipe pour toutes vos questions"
             to="/contact"
-            onClick={onClick}
+            {...clickProps}
           />
           <HeaderDropdownItem
             label="FAQ"
             description="Réponses aux questions fréquemment posées"
             to="/contact/faq"
-            onClick={onClick}
+            {...clickProps}
           />
         </HeaderDropdownMenu>
       </HeaderDropdown>

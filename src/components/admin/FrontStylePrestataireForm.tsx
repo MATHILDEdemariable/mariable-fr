@@ -29,10 +29,13 @@ const FrontStylePrestataireForm: React.FC<{
     const { name, value } = e.target;
     // For 'categorie' and 'region', use undefined if empty, else valid value
     if (name === "categorie") {
-      setFields((prev) => ({
-        ...prev,
-        categorie: value === "" ? undefined : (value as Prestataire["categorie"]), // safe due to select options
-      }));
+      setFields((prev) => {
+        if (value === "") {
+          const { categorie: _categorie, ...rest } = prev;
+          return rest;
+        }
+        return { ...prev, categorie: value as Prestataire["categorie"] }; // safe due to select options
+      });
       return;
     }
     // regions is now handled by PrestatairePrimaryInfo multi-select
@@ -96,7 +99,7 @@ const FrontStylePrestataireForm: React.FC<{
         toast.success("Prestataire ajouté");
       } else {
         // Edition existant
-        result = await supabase.from("prestataires_rows").update(payload).eq("id", prestataire?.id).select().single();
+        result = await supabase.from("prestataires_rows").update(payload).eq("id", prestataire?.id ?? "").select().single();
         if (result.error) throw result.error;
         toast.success("Modifié !");
       }

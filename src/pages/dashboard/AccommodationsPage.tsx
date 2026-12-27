@@ -273,7 +273,7 @@ export default function AccommodationsPage() {
         open={formOpen}
         onOpenChange={setFormOpen}
         onSubmit={handleSubmit}
-        accommodation={editingAccommodation}
+        {...(editingAccommodation !== undefined ? { accommodation: editingAccommodation } : {})}
       />
 
       <AccommodationDetailsModal

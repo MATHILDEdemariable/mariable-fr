@@ -136,6 +136,7 @@ const WeddingQuiz: React.FC = () => {
 
       return () => clearTimeout(timeoutId);
     }
+    return undefined;
   }, [answers, saveQuizResponse]);
 
   const handleAnswer = (questionId: string, answer: string, score: number) => {
@@ -226,6 +227,7 @@ const WeddingQuiz: React.FC = () => {
 
   const progress = ((currentQuestion + 1) / questions.length) * 100;
   const currentQ = questions[currentQuestion];
+  if (!currentQ) return null;
 
   return (
     <div className="space-y-6">

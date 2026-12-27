@@ -5,8 +5,8 @@ interface VendorFilter {
   search: string;
   category: string;
   region: string | null;
-  minPrice?: number;
-  maxPrice?: number;
+  minPrice?: number | undefined;
+  maxPrice?: number | undefined;
 }
 
 interface UsePaginatedVendorsOptions {

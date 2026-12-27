@@ -293,7 +293,7 @@ const ProPricingPlans = ({ isEnglish, organisationAnnualDiscount = 0 }: { isEngl
         </table>
       </div>
       </details>
-      <ContactProModal open={subscribeSubject !== null} onOpenChange={(open) => !open && setSubscribeSubject(null)} defaultSubject={subscribeSubject ?? undefined} />
+      <ContactProModal open={subscribeSubject !== null} onOpenChange={(open) => !open && setSubscribeSubject(null)} {...(subscribeSubject !== null ? { defaultSubject: subscribeSubject } : {})} />
     </div>
   );
 };

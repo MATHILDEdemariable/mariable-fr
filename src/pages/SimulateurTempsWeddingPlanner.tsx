@@ -112,11 +112,11 @@ const SimulateurTempsWeddingPlanner = () => {
               </div>
               <div>
                 <label className="mb-3 block text-sm font-semibold">Mariages par an : <span className="text-editorial-olive">{weddingsPerYear}</span></label>
-                <Slider min={3} max={20} step={1} value={[weddingsPerYear]} onValueChange={(value) => setWeddingsPerYear(value[0])} aria-label="Nombre de mariages par an" />
+                <Slider min={3} max={20} step={1} value={[weddingsPerYear]} onValueChange={(value) => setWeddingsPerYear(value[0] ?? weddingsPerYear)} aria-label="Nombre de mariages par an" />
               </div>
               <div>
                 <label className="mb-3 block text-sm font-semibold">Valeur de votre heure : <span className="text-editorial-olive">{hourlyRate} €</span></label>
-                <Slider min={30} max={80} step={5} value={[hourlyRate]} onValueChange={(value) => setHourlyRate(value[0])} aria-label="Taux horaire" />
+                <Slider min={30} max={80} step={5} value={[hourlyRate]} onValueChange={(value) => setHourlyRate(value[0] ?? hourlyRate)} aria-label="Taux horaire" />
               </div>
             </div>
 

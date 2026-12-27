@@ -190,7 +190,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: "twitter:description", content: description, ...rh },
         { name: "twitter:site", content: "@mariable_fr", ...rh },
         { name: "google-site-verification", content: "phowAN_tytjuWJ6kTrzHJLTDW00RpLQbtu3QYdeyl-k" },
-        ...(seo?.jsonLd ?? []).map((json) => ({ "script:ld+json": JSON.parse(json) as Record<string, unknown> })),
       ],
       links: [
         { rel: "icon", type: "image/png", href: "/logo-mariable-clean.png" },
@@ -204,7 +203,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         ...(seo ? [{ rel: "canonical", href: seo.url, ...rh }] : []),
         ...(seo?.alternates ?? []).map((alternate) => ({ rel: "alternate", hrefLang: alternate.hreflang, href: alternate.href, ...rh })),
       ],
-      scripts: [{ children: CONSENT_DEFAULTS_SCRIPT }],
+      scripts: [
+        { children: CONSENT_DEFAULTS_SCRIPT },
+        // Données structurées de la page (JSON-LD), lues par les moteurs de recherche et les IA.
+        ...(seo?.jsonLd ?? []).map((json) => ({ type: "application/ld+json", children: json.replace(/</g, "\\u003c") })),
+      ],
     };
   },
   scripts: () => [{ children: HEADER_HEIGHT_SCRIPT }, { children: LAZY_ANALYTICS_SCRIPT }],

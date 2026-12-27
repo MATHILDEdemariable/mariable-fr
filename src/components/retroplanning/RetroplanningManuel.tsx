@@ -213,7 +213,7 @@ const RetroplanningManuel = () => {
 
   const [isExcelImportOpen, setIsExcelImportOpen] = useState(false);
   const handleExcelStepImport = async (rows: Record<string, string>[]) => {
-    const newSteps = rows.map((r) => ({ ...EMPTY_STEP, id: crypto.randomUUID(), title: r["title"].slice(0, 200), period: r["period"] || '', date: parseImportDate(r["date"]), category: r["category"] || '', note: r["note"] || '' }));
+    const newSteps = rows.map((r) => ({ ...EMPTY_STEP, id: crypto.randomUUID(), title: (r["title"] ?? '').slice(0, 200), period: r["period"] || '', date: parseImportDate(r["date"]), category: r["category"] || '', note: r["note"] || '' }));
     await persistSteps([...steps, ...newSteps]);
     return newSteps.length;
   };

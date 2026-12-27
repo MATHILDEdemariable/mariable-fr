@@ -154,7 +154,7 @@ const CopilotWidget = () => {
                 </div>
                 {(conversation.vendorsByIndex[index] ?? []).length > 0 && (
                   <div className="grid gap-2">
-                    {conversation.vendorsByIndex[index].map((vendor) => (
+                    {(conversation.vendorsByIndex[index] ?? []).map((vendor) => (
                       <Link
                         key={vendor.slug}
                         to={`/prestataire/${vendor.slug}`}

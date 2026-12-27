@@ -163,9 +163,9 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
     const records = rows.map((r) => ({
       user_id: user.id,
       wedding_id: currentWeddingId || null,
-      vendor_name: r["vendor_name"],
+      vendor_name: r["vendor_name"] ?? '',
       category: r["category"] || 'Autre',
-      status: matchVendorStatus(r["status"]),
+      status: matchVendorStatus(r["status"] ?? ''),
       email: r["email"] || null,
       phone: r["phone"] || null,
       location: r["location"] || null,
@@ -318,8 +318,8 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
           return { 
             ...vendor, 
             status: newStatus,
-            contact_date: newStatus === 'contactés' ? new Date() : vendor.contact_date,
-            response_date: newStatus === 'réponse reçue' ? new Date() : vendor.response_date
+            ...(newStatus === 'contactés' ? { contact_date: new Date() } : {}),
+            ...(newStatus === 'réponse reçue' ? { response_date: new Date() } : {})
           };
         }
         return vendor;
@@ -383,9 +383,22 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
     setIsExporting(true);
     try {
       const exportData = {
-        vendors: filteredVendors,
-        userName: profile ? `${profile.first_name || ''} ${profile.last_name || ''}`.trim() : undefined,
-        weddingDate: profile?.wedding_date ? new Date(profile.wedding_date).toLocaleDateString('fr-FR') : undefined
+        vendors: filteredVendors.map((vendor) => ({
+          vendor_name: vendor.vendor_name,
+          category: vendor.category,
+          status: vendor.status,
+          ...(vendor.budget ? { budget: vendor.budget } : {}),
+          ...(vendor.feeling ? { feeling: vendor.feeling } : {}),
+          ...(vendor.user_notes ? { user_notes: vendor.user_notes } : {}),
+          ...(vendor.points_forts ? { points_forts: vendor.points_forts } : {}),
+          ...(vendor.points_faibles ? { points_faibles: vendor.points_faibles } : {}),
+          ...(vendor.contact_date !== undefined ? { contact_date: vendor.contact_date } : {}),
+          ...(vendor.email ? { email: vendor.email } : {}),
+          ...(vendor.phone ? { phone: vendor.phone } : {}),
+          ...(vendor.location ? { location: vendor.location } : {}),
+        })),
+        ...(profile ? { userName: `${profile.first_name || ''} ${profile.last_name || ''}`.trim() } : {}),
+        ...(profile?.wedding_date ? { weddingDate: new Date(profile.wedding_date).toLocaleDateString('fr-FR') } : {})
       };
 
       const success = await exportVendorTrackingToPDF(exportData);

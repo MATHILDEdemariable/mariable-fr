@@ -1,6 +1,7 @@
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import type { Database } from '@/integrations/supabase/types';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { getPremiumAccess } from '@/lib/proAccess';
@@ -83,9 +84,9 @@ export const useUserProfile = () => {
     }
   });
 
-  const updateProfile = async (updates: Partial<UserProfile>) => {
+  const updateProfile = async (updates: Database['public']['Tables']['profiles']['Update']) => {
     try {
-      if (!user) return;
+      if (!user) return undefined;
 
       const { data, error } = await supabase
         .from('profiles')
@@ -109,6 +110,7 @@ export const useUserProfile = () => {
         description: "Impossible de mettre à jour votre profil",
         variant: "destructive"
       });
+      return undefined;
     }
   };
 

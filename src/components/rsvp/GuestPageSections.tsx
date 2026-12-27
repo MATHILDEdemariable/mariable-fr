@@ -24,7 +24,7 @@ export const GuestPageHero: React.FC<{
   eventDate?: string | null;
   location?: string | null;
   welcomeMessage?: string | null;
-  customization?: GuestPageCustomization | null;
+  customization?: GuestPageCustomization | null | undefined;
 }> = ({ theme, title, formattedDate, eventDate, location, welcomeMessage, customization }) => {
   const photoUrl = customization?.heroPhotoUrl;
   const showCountdown = customization?.showCountdown !== false && !!eventDate;
@@ -92,7 +92,7 @@ export const GuestPageHero: React.FC<{
 };
 
 /** Programme de la journée en timeline verticale */
-export const GuestPageProgram: React.FC<{ theme: GuestTheme; customization?: GuestPageCustomization | null }> = ({ theme, customization }) => {
+export const GuestPageProgram: React.FC<{ theme: GuestTheme; customization?: GuestPageCustomization | null | undefined }> = ({ theme, customization }) => {
   const items = (customization?.program ?? []).filter((item) => item.title?.trim());
   if (items.length === 0) return null;
   return (
@@ -122,7 +122,7 @@ export const GuestPageProgram: React.FC<{ theme: GuestTheme; customization?: Gue
 };
 
 /** Coordonnées des mariés, façon signature */
-export const GuestPageContactCard: React.FC<{ theme: GuestTheme; customization?: GuestPageCustomization | null }> = ({ theme, customization }) => {
+export const GuestPageContactCard: React.FC<{ theme: GuestTheme; customization?: GuestPageCustomization | null | undefined }> = ({ theme, customization }) => {
   const contact = customization?.contact;
   const showAddress = !!contact?.showPostalAddress && !!contact?.postalAddress?.trim();
   if (!contact || contact.visible === false || !(contact.names || contact.email || contact.phone || showAddress)) return null;

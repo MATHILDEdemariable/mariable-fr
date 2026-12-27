@@ -595,14 +595,14 @@ const SimpleTeamManager: React.FC<SimpleTeamManagerProps> = ({ coordination }) =
         isOpen={addMemberAction.showPremiumModal}
         onClose={addMemberAction.closePremiumModal}
         feature={addMemberAction.feature}
-        description={addMemberAction.description}
+        {...(addMemberAction.description !== undefined ? { description: addMemberAction.description } : {})}
       />
 
       <PremiumModal
         isOpen={editMemberAction.showPremiumModal}
         onClose={editMemberAction.closePremiumModal}
         feature={editMemberAction.feature}
-        description={editMemberAction.description}
+        {...(editMemberAction.description !== undefined ? { description: editMemberAction.description } : {})}
       />
     </>
   );

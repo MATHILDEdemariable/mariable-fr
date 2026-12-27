@@ -17,14 +17,14 @@ import ImportFromDashboardModal from './ImportFromDashboardModal';
 interface Document {
   id: string;
   title: string;
-  description?: string;
+  description?: string | null;
   file_url?: string;
-  file_path?: string;
-  file_type?: string;
-  file_size?: number;
-  mime_type?: string;
-  category: string;
-  assigned_to?: string;
+  file_path?: string | null;
+  file_type?: string | null;
+  file_size?: number | null;
+  mime_type?: string | null;
+  category: string | null;
+  assigned_to?: string | null;
   source_document_id?: string | null;
   created_at: string;
   updated_at: string;
@@ -56,7 +56,7 @@ interface PinterestLink {
   id: string;
   title: string;
   pinterest_url: string;
-  description?: string;
+  description?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -421,7 +421,7 @@ const MonJourMDocuments: React.FC = () => {
 
     try {
       setUploadingFile(true);
-      let fileData = {};
+      let fileData: object | null = {};
 
       if (formData.file) {
         fileData = await handleFileUpload(formData.file);
@@ -542,7 +542,7 @@ const MonJourMDocuments: React.FC = () => {
     return Math.round(bytes / Math.pow(1024, i) * 100) / 100 + ' ' + sizes[i];
   };
 
-  const getCategoryColor = (category: string) => {
+  const getCategoryColor = (category: string | null) => {
     switch (category) {
       case 'contract': return 'bg-blue-100 text-blue-800';
       case 'invoice': return 'bg-green-100 text-green-800';
@@ -832,7 +832,7 @@ const MonJourMDocuments: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium mb-1">{t("documents.fields.category")}</label>
-                  <Select value={editingDocument.category} onValueChange={(value) => setEditingDocument({ ...editingDocument, category: value })}>
+                  <Select value={editingDocument.category ?? ''} onValueChange={(value) => setEditingDocument({ ...editingDocument, category: value })}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>

@@ -18,7 +18,8 @@ type PrestataireCategorie = Database['public']['Enums']['prestataire_categorie']
 
 interface VendorFiltersProps {
   filters: VendorFilter;
-  onFilterChange: (newFilters: Partial<VendorFilter>) => void;
+  // Method signature (bivariant parameter): resets pass explicit `undefined` to clear a filter
+  onFilterChange(newFilters: { [K in keyof VendorFilter]?: VendorFilter[K] | undefined }): void;
 }
 
 
@@ -51,7 +52,7 @@ const VendorFilters: React.FC<VendorFiltersProps> = ({ filters, onFilterChange }
   );
   
   const handlePriceChange = (value: number[]) => {
-    setPriceRange([value[0], value[1]]);
+    setPriceRange([value[0] ?? 0, value[1] ?? 10000]);
   };
   
   const applyPriceFilter = () => {

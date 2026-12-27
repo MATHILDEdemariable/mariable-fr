@@ -119,7 +119,7 @@ const FormulairesClients: React.FC = () => {
         toast({ title: tr('Génération impossible', 'Could not generate the form'), description: generated?.error, variant: 'destructive' });
         return;
       }
-      const questions = generated.questions.map((question: Omit<ClientFormQuestion, 'id'>) => ({ ...createEmptyQuestion(question.section || tr('Questions', 'Questions')), ...question }));
+      const questions = generated.questions.map((question) => ({ ...createEmptyQuestion(question.section || tr('Questions', 'Questions')), ...question }));
       const { data, error } = await clientFormsTable()
         .insert({ owner_id: user.id, title: generated.title || tr('Nouveau formulaire', 'New form'), intro: generated.intro ?? '', form_type: 'custom', language, questions })
         .select('id, title, intro, form_type, language, questions, share_token, is_open, created_at')
@@ -181,10 +181,10 @@ const FormulairesClients: React.FC = () => {
     setIsSaving(true);
     const cleanedQuestions = selectedForm.questions
       .filter((question) => question.label.trim())
-      .map((question) => ({
+      .map(({ options, ...question }) => ({
         ...question,
         section: question.section.trim() || tr('Questions', 'Questions'),
-        options: question.type === 'choice' || question.type === 'multi' ? (question.options ?? []).map((option) => option.trim()).filter(Boolean) : undefined,
+        ...(question.type === 'choice' || question.type === 'multi' ? { options: (options ?? []).map((option) => option.trim()).filter(Boolean) } : {}),
       }));
     const { error } = await clientFormsTable()
       .update({ title: selectedForm.title.trim() || tr('Formulaire', 'Form'), intro: selectedForm.intro, language: selectedForm.language, questions: cleanedQuestions, is_open: selectedForm.is_open })
@@ -249,7 +249,11 @@ const FormulairesClients: React.FC = () => {
     const target = index + direction;
     if (target < 0 || target >= selectedForm.questions.length) return;
     const questions = [...selectedForm.questions];
-    [questions[index], questions[target]] = [questions[target], questions[index]];
+    const currentQuestion = questions[index];
+    const targetQuestion = questions[target];
+    if (!currentQuestion || !targetQuestion) return;
+    questions[index] = targetQuestion;
+    questions[target] = currentQuestion;
     setSelectedForm({ ...selectedForm, questions });
   };
 

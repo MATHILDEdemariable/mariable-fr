@@ -25,7 +25,7 @@ export async function generateUniqueSlug(nom: string, excludeId?: string): Promi
     if (
       !data ||
       data.length === 0 ||
-      (excludeId && data.length === 1 && data[0].id === excludeId)
+      (excludeId && data.length === 1 && data[0]?.id === excludeId)
     ) {
       return uniqueSlug;
     }

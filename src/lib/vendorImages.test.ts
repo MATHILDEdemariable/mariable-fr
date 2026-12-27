@@ -22,9 +22,10 @@ describe('vendor images', () => {
   });
 
   it('places vendors with images before even featured partners without images', () => {
-    const vendors = [
+    const portraitPhoto = getVendorImage([], 'portrait.jpg');
+    const vendors: { id: string; photo?: string; _priority: number }[] = [
       { id: 'no-image-partner', _priority: 2 },
-      { id: 'portrait', photo: getVendorImage([], 'portrait.jpg'), _priority: 0 },
+      { id: 'portrait', ...(portraitPhoto !== undefined ? { photo: portraitPhoto } : {}), _priority: 0 },
       { id: 'no-image', _priority: 0 },
       { id: 'photo-partner', photo: 'gallery.jpg', _priority: 2 },
     ];

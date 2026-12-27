@@ -4,7 +4,8 @@
 - [x] Retirer 14 anciennes pages et les fichiers qui n’étaient plus utilisés nulle part
 - [x] Rediriger /accueil, /landing-generale et /detail-coordination-jourm (301) et les sortir du plan du site
 - [x] Retirer les paquets inutilisés (airtable, uuid) et quatre services sans appelant
-- [ ] Terminer les corrections de la mise à niveau et vérifier les pages principales
+- [x] Terminer les corrections de la mise à niveau ; 217 pages répondent, pages protégées renvoyées vers la connexion avec leur adresse de retour, 100 tests passent
+- [ ] Vérifier dans un compte connecté : tableau de bord, espace Pro, Jour J (connexion de test indisponible)
 - [ ] Plus tard : remplacer l’ancienne bibliothèque de glisser-déposer (12 écrans la utilisent encore)
 
 ## SEO conseils professionnels et page Jour J FR/EN — 27 décembre 2026

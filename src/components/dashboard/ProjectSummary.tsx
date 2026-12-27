@@ -43,8 +43,8 @@ import coupleHeroPhoto from '@/assets/editorial/baiser-arche-oliviers.png.asset.
 interface Task {
   id: string;
   label: string;
-  completed: boolean;
-  priority?: string;
+  completed: boolean | null;
+  priority?: string | null;
   category: string;
 }
 
@@ -276,8 +276,8 @@ const ProjectSummary = () => {
 
       {/* Hero Section with Stats */}
       <HeroStats
-        firstName={profile?.first_name}
-        weddingDate={localWeddingDate}
+        {...(profile?.first_name !== undefined ? { firstName: profile.first_name } : {})}
+        {...(localWeddingDate !== undefined ? { weddingDate: localWeddingDate } : {})}
         guestCount={localGuestCount}
         completionPercentage={completionPercentage}
         onWeddingDateChange={handleWeddingDateChange}

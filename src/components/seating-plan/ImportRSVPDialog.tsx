@@ -35,8 +35,8 @@ interface RSVPGuest {
 interface RSVPResponse {
   id: string;
   guest_name: string;
-  number_of_adults: number;
-  number_of_children: number;
+  number_of_adults: number | null;
+  number_of_children: number | null;
   dietary_restrictions: string | null;
   attendance_status: string;
   guests?: RSVPGuest[];

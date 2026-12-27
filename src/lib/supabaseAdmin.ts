@@ -30,7 +30,7 @@ export const fetchAllUsers = async () => {
     
   } catch (error) {
     console.error('❌ Erreur complète fetchAllUsers:', error);
-    throw new Error(`Impossible de récupérer les utilisateurs: ${error.message}`);
+    throw new Error(`Impossible de récupérer les utilisateurs: ${typeof error === 'object' && error !== null && 'message' in error ? error.message : undefined}`);
   }
 };
 
@@ -63,6 +63,6 @@ export const fetchJourMReservations = async () => {
     
   } catch (error) {
     console.error('❌ Erreur complète fetchJourMReservations:', error);
-    throw new Error(`Impossible de récupérer les réservations Jour-M: ${error.message}`);
+    throw new Error(`Impossible de récupérer les réservations Jour-M: ${typeof error === 'object' && error !== null && 'message' in error ? error.message : undefined}`);
   }
 };

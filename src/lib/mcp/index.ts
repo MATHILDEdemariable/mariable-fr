@@ -1,4 +1,4 @@
-import { auth, defineMcp } from "@lovable.dev/mcp-js";
+import { auth, defineMcp, type McpDefinitionInput } from "@lovable.dev/mcp-js";
 import searchPrestataires from "./tools/search-prestataires";
 import listBlogPosts from "./tools/list-blog-posts";
 import getMyProfile from "./tools/get-my-profile";
@@ -17,6 +17,24 @@ import deleteItem from "./tools/delete-item";
 // the project ref which Vite inlines at build time — keeps this file import-safe.
 const projectRef =
   import.meta.env["VITE_SUPABASE_PROJECT_ID"] ?? "project-ref-unset";
+
+// The library's type-erased tool shape rejects explicit `undefined` on optional
+// keys under exactOptionalPropertyTypes; copy each tool leaving unset keys out.
+type AnyTool = McpDefinitionInput["tools"][number];
+type LooseTool = Pick<AnyTool, "name" | "title" | "description" | "handler"> & {
+  readonly inputSchema?: AnyTool["inputSchema"] | undefined;
+  readonly outputSchema?: AnyTool["outputSchema"] | undefined;
+  readonly annotations?: AnyTool["annotations"] | undefined;
+};
+const eraseTool = (tool: LooseTool): AnyTool => ({
+  name: tool.name,
+  title: tool.title,
+  description: tool.description,
+  ...(tool.inputSchema !== undefined ? { inputSchema: tool.inputSchema } : {}),
+  ...(tool.outputSchema !== undefined ? { outputSchema: tool.outputSchema } : {}),
+  ...(tool.annotations !== undefined ? { annotations: tool.annotations } : {}),
+  handler: tool.handler,
+});
 
 export default defineMcp({
   name: "mariable-mcp",
@@ -42,5 +60,5 @@ export default defineMcp({
     ...taskTools,
     ...jourJTools,
     deleteItem,
-  ],
+  ].map(eraseTool),
 });

@@ -153,7 +153,7 @@ const ProFeuilleRouteJourJ = ({ englishPage = false }: { englishPage?: boolean }
                 [t("aiLink"), "/pro/ia-organisation-mariage"],
                 [t("coordinationLink"), englishPage ? "/en/conseils-professionnels/wedding-day-coordination-guide-en" : "/conseils-professionnels/coordination-jour-j"],
                 [t("venueLink"), englishPage ? "/en/conseils-professionnels/wedding-venues-centralise-timelines" : "/conseils-professionnels/lieux-reception"],
-              ].map(([label, href]) => <Link key={href} to={href} className="flex items-center justify-between border border-editorial-noir/15 p-5 transition-colors hover:border-editorial-olive"><span>{label}</span><ArrowRight className="h-4 w-4" /></Link>)}
+              ].map(([label, href = ""]) => <Link key={href} to={href} className="flex items-center justify-between border border-editorial-noir/15 p-5 transition-colors hover:border-editorial-olive"><span>{label}</span><ArrowRight className="h-4 w-4" /></Link>)}
             </div>
           </div>
         </section>

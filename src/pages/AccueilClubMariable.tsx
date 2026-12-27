@@ -434,12 +434,12 @@ const AccueilClubMariable = () => {
                       ))}
                     </div>
                     <p className="text-lg text-foreground mb-6 italic leading-relaxed">
-                      "{testimonials[currentTestimonial].quote}"
+                      "{testimonials[currentTestimonial]?.quote}"
                     </p>
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="font-bold text-foreground font-serif">{testimonials[currentTestimonial].name}</p>
-                        <p className="text-sm text-muted-foreground">{testimonials[currentTestimonial].date}</p>
+                        <p className="font-bold text-foreground font-serif">{testimonials[currentTestimonial]?.name}</p>
+                        <p className="text-sm text-muted-foreground">{testimonials[currentTestimonial]?.date}</p>
                       </div>
                       <motion.div 
                         initial={{ scale: 0.9 }}
@@ -447,7 +447,7 @@ const AccueilClubMariable = () => {
                         transition={{ type: "spring", stiffness: 200 }}
                         className="bg-premium-sage/10 px-4 py-2 rounded-full"
                       >
-                        <span className="text-premium-sage font-bold">{testimonials[currentTestimonial].savings} économisés</span>
+                        <span className="text-premium-sage font-bold">{testimonials[currentTestimonial]?.savings} économisés</span>
                       </motion.div>
                     </div>
                   </CardContent>

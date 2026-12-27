@@ -172,7 +172,7 @@ const UnifiedTaskModal: React.FC<UnifiedTaskModalProps> = ({
       setIsLoading(true);
 
       try {
-        const [hours, minutes] = formData.startTime.split(':').map(Number);
+        const [hours = NaN, minutes = NaN] = formData.startTime.split(':').map(Number);
         const startDateTime = new Date(referenceTime);
         startDateTime.setHours(hours, minutes, 0, 0);
 
@@ -202,10 +202,11 @@ const UnifiedTaskModal: React.FC<UnifiedTaskModalProps> = ({
 
 
 
+        const trimmedDescription = formData.description.trim();
         const newEvent: PlanningEvent = {
           id: data.id,
           title: formData.title.trim(),
-          notes: formData.description.trim() || undefined,
+          ...(trimmedDescription ? { notes: trimmedDescription } : {}),
           startTime: startDateTime,
           endTime: new Date(startDateTime.getTime() + durationNum * 60000),
           duration: durationNum,
@@ -506,8 +507,8 @@ const UnifiedTaskModal: React.FC<UnifiedTaskModalProps> = ({
         <TabsContent value="excel" className="mt-4">
           <ImportExcelTasksTab
             coordinationId={coordinationId}
-            activeDay={activeDay}
-            startPosition={startPosition}
+            {...(activeDay !== undefined ? { activeDay } : {})}
+            {...(startPosition !== undefined ? { startPosition } : {})}
             premiumAction={importExcelAction}
             onImported={() => onPlanningGenerated([])}
             onClose={onClose}
@@ -520,28 +521,28 @@ const UnifiedTaskModal: React.FC<UnifiedTaskModalProps> = ({
         isOpen={manualTaskAction.showPremiumModal}
         onClose={manualTaskAction.closePremiumModal}
         feature={manualTaskAction.feature}
-        description={manualTaskAction.description}
+        {...(manualTaskAction.description !== undefined ? { description: manualTaskAction.description } : {})}
       />
 
       <PremiumModal
         isOpen={suggestionsAction.showPremiumModal}
         onClose={suggestionsAction.closePremiumModal}
         feature={suggestionsAction.feature}
-        description={suggestionsAction.description}
+        {...(suggestionsAction.description !== undefined ? { description: suggestionsAction.description } : {})}
       />
 
       <PremiumModal
         isOpen={aiPersonalizedAction.showPremiumModal}
         onClose={aiPersonalizedAction.closePremiumModal}
         feature={aiPersonalizedAction.feature}
-        description={aiPersonalizedAction.description}
+        {...(aiPersonalizedAction.description !== undefined ? { description: aiPersonalizedAction.description } : {})}
       />
 
       <PremiumModal
         isOpen={importExcelAction.showPremiumModal}
         onClose={importExcelAction.closePremiumModal}
         feature={importExcelAction.feature}
-        description={importExcelAction.description}
+        {...(importExcelAction.description !== undefined ? { description: importExcelAction.description } : {})}
       />
     </>
   );

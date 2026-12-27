@@ -107,7 +107,7 @@ export default function MediaKit() {
   useEffect(() => {
     if (!statsRef.current) return;
     const obs = new IntersectionObserver(
-      ([e]) => e.isIntersecting && setStatsVisible(true),
+      ([e]) => e?.isIntersecting && setStatsVisible(true),
       { threshold: 0.3 }
     );
     obs.observe(statsRef.current);
