@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import ProResourcesModal from '@/components/pro/ProResourcesModal';
 import { OPEN_COOKIE_SETTINGS_EVENT } from '@/components/consent/CookieConsentBanner';
 
 const Footer = () => {
@@ -85,6 +86,7 @@ const Footer = () => {
               <li><Link to="/pro/alternative-mariages-net" className="text-wedding-black/70 hover:text-wedding-black transition-colors">{t('footer.links.proAlternative')}</Link></li>
               <li><Link to="/pro/ia-organisation-mariage" className="text-wedding-black/70 hover:text-wedding-black transition-colors">{t('footer.links.proPlaybook')}</Link></li>
               <li><Link to="/demo-pro" className="text-wedding-black/70 hover:text-wedding-black transition-colors">{t('footer.links.proDemo')}</Link></li>
+              <li><ProResourcesModal isEnglish={Boolean(i18n.language?.startsWith("en"))} variant="link" /></li>
               <li><Link to="/conseils-professionnels" className="text-wedding-black/70 hover:text-wedding-black transition-colors">{t('footer.links.proAdvice')}</Link></li>
             </ul>
           </div>

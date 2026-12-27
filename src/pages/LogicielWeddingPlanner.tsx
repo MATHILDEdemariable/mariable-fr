@@ -305,7 +305,6 @@ const LogicielWeddingPlanner = ({ englishPage = false }: { englishPage?: boolean
               <Button asChild variant="outline" className="min-h-12 rounded-none border-editorial-noir bg-transparent px-7">
                 <a href="#demo">{isEnglish ? "Learn more" : "En savoir plus"} <ArrowDown className="ml-2 h-4 w-4" /></a>
               </Button>
-              <ProResourcesModal isEnglish={isEnglish} />
             </div>
             <p className="mt-3 text-sm text-editorial-noir/70">{isEnglish ? "✓ 1-month free trial · No credit card · No commitment" : "✓ 1 mois d'essai offert · Sans carte bancaire · Sans engagement"}</p>
             </div>
@@ -416,7 +415,10 @@ const LogicielWeddingPlanner = ({ englishPage = false }: { englishPage?: boolean
         </section>
 
         <section id="tarifs" aria-label={content.priceTitle} className="scroll-mt-24 px-4 py-16 md:py-20">
-          <div className="mx-auto max-w-5xl"><ProPricingPlans isEnglish={isEnglish} /></div>
+          <div className="mx-auto max-w-5xl">
+            <ProPricingPlans isEnglish={isEnglish} />
+            <div className="mt-8 flex justify-center"><ProResourcesModal isEnglish={isEnglish} /></div>
+          </div>
         </section>
 
         <section id="temoignages" aria-labelledby="temoignages-title" className="scroll-mt-24 bg-editorial-noir px-4 py-16 text-primary-foreground md:py-20">

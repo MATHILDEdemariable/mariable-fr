@@ -1,5 +1,11 @@
 # Roadmap
 
+## Ressources pros gratuites — 27 décembre 2026
+- [x] Retirer la coordination Jour J de la fenêtre FR/EN
+- [x] Déplacer le bouton sous les tarifs Pro et ajouter l’accès au footer
+- [x] Ajouter la liste du blog B2B au sitemap
+- [x] Vérifier les fenêtres FR/EN à 1280/390 px, les boutons sous les tarifs et du footer ; compilation OK
+
 ## Identité Pro et informations Jour J — 19 décembre 2026
 - [x] Deux imports distincts portrait / logo sur la fiche Pro
 - [x] Titre, date, lieu et invités du mariage dans le Jour J, sa consultation et son PDF

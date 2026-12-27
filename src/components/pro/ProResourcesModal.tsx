@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Calculator, CalendarClock, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, Sparkles } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
@@ -9,7 +9,7 @@ interface ProResourcesModalProps {
   variant?: "outline" | "link";
 }
 
-// Fenêtre « Ressources pros gratuites » : met en avant les contenus B2B (playbook IA, simulateur, feuille de route).
+// Fenêtre « Ressources pros gratuites » : met en avant les contenus B2B (playbook IA, simulateur).
 const RESOURCES = {
   fr: {
     trigger: "Ressources pros gratuites",
@@ -21,7 +21,6 @@ const RESOURCES = {
     items: [
       { icon: BookOpen, eyebrow: "Livre blanc gratuit", title: "Le Playbook IA du Wedding Planner", text: "Méthode en 4 étapes, 6 cas d'usage et 11 prompts offerts pour gagner 2 à 4 h par semaine.", to: "/pro/ia-organisation-mariage", cta: "Lire le playbook" },
       { icon: Calculator, eyebrow: "Outil interactif", title: "Simulateur de temps gagné", text: "Comparez Drive, Excel et WhatsApp, ChatGPT seul et Mariable Pro, mariage par mariage.", to: "/simulateur-temps-wedding-planner", cta: "Lancer le simulateur" },
-      { icon: CalendarClock, eyebrow: "Jour J", title: "Timeline D-Day partagée par lien", text: "Un seul lien toujours à jour pour tous vos prestataires, sans compte à créer.", to: "/pro/feuille-de-route-jour-j", cta: "Voir l'exemple" },
     ],
   },
   en: {
@@ -34,7 +33,6 @@ const RESOURCES = {
     items: [
       { icon: BookOpen, eyebrow: "Free white paper", title: "The Wedding Planner AI Playbook", text: "A 4-step method, 6 use cases and 11 ready-to-use prompts to save 2 to 4 hours a week.", to: "/pro/ia-organisation-mariage", cta: "Read the playbook" },
       { icon: Calculator, eyebrow: "Interactive tool", title: "Time-savings simulator", text: "Compare Drive, Excel and WhatsApp, ChatGPT alone and Mariable Pro, wedding by wedding.", to: "/simulateur-temps-wedding-planner", cta: "Run the simulator" },
-      { icon: CalendarClock, eyebrow: "Wedding day", title: "D-Day timeline shared by link", text: "One always up-to-date link for every vendor, with no account to create.", to: "/pro/feuille-de-route-jour-j", cta: "See the example" },
     ],
   },
 };
