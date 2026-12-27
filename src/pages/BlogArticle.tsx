@@ -140,8 +140,8 @@ const BlogArticlePage = () => {
   // Libellés d'interface dans la langue de l'article (et non celle du toggle)
   const labelLanguage = post ? (postIsEnglish ? 'en' : 'fr') : (location.pathname.startsWith('/en/') ? 'en' : 'fr');
   const t = i18n.getFixedT(labelLanguage, 'blog');
-  // Liste des articles : la liste anglaise n'existe que pour les conseils mariage
-  const listPath = labelLanguage === 'en' && !isPro ? `/en${rootPath}` : rootPath;
+  // Retour à la liste dans la langue de l’article, couples et professionnels.
+  const listPath = labelLanguage === 'en' ? `/en${rootPath}` : rootPath;
   const counterpartPath = counterpart
     ? `${counterpart.language === 'en' ? '/en' : ''}${rootPath}/${counterpart.slug}`
     : null;

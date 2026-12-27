@@ -1,0 +1,80 @@
+{
+  "serviceName": "Application timeline D-Day & production book Mariable Pro",
+  "serviceType": "Logiciel de coordination de mariage",
+  "seoTitle": "Feuille de route mariage prestataires à partager | Mariable Pro",
+  "seoDescription": "Partagez le conducteur du mariage à tous les prestataires avec un seul lien, sans compte. Planning filtrable et toujours à jour avec Mariable Pro.",
+  "keywords": "feuille de route mariage prestataires, timeline D-Day, production book mariage, planning jour j partagé, feuille de service traiteur",
+  "back": "Retour à Mariable Pro",
+  "eyebrow": "Mariable Pro · Coordination Jour-J",
+  "try": "Essayer l’appli Jour-J",
+  "example": "Voir un exemple",
+  "price": "Essai gratuit 1 mois sans carte · Dès 16 € HT/mois ou 149 € HT/an, projets illimités",
+  "problemEyebrow": "Le problème des versions multiples",
+  "problemTitle": "Une timeline D-Day & production book unique plutôt que dix pièces jointes",
+  "problemText": "Un horaire change à J-7, le traiteur conserve l’ancien fichier et le DJ ne retrouve plus le dernier mail. Le lien Mariable devient la source commune : une seule timeline D-Day, consultable sur mobile et actualisée automatiquement.",
+  "linkTitle": "Un lien permanent",
+  "linkText": "Partagez la dernière version sans renvoyer de fichier.",
+  "accountTitle": "Aucun compte prestataire",
+  "accountText": "Le planning est consultable directement depuis le lien.",
+  "liveTitle": "Toujours à jour",
+  "liveText": "Planning, équipe, documents et informations évoluent en temps réel.",
+  "stepsTitle": "Votre timeline D-Day & production book en 5 étapes",
+  "download": "Télécharger le modèle Excel",
+  "rolesTitle": "Une feuille de service adaptée à chaque métier",
+  "planner": "Wedding planner",
+  "plannerText": "Pilotez plusieurs mariages, centralisez les versions et donnez une expérience client plus structurée.",
+  "coordinator": "Coordinatrice Jour-J",
+  "coordinatorText": "Retrouvez horaires, responsables, contacts d’urgence et documents depuis votre téléphone.",
+  "venue": "Lieu de réception",
+  "venueText": "Partagez un conducteur commun avec le traiteur, le DJ et les équipes du domaine.",
+  "agency": "Agence événementielle",
+  "agencyText": "Gérez autant de projets que nécessaire et donnez à chaque intervenant une lecture filtrée.",
+  "ecosystem": "L’écosystème Mariable",
+  "ecosystemTitle": "Du premier brief au débrief du mariage",
+  "ecosystemText": "Planning Jour-J, équipe, documents, budget, checklist et suivi de plusieurs mariages restent réunis dans le même espace professionnel.",
+  "discover": "Découvrir Mariable Pro",
+  "whyTitle": "Pourquoi Mariable existe",
+  "whyText": "Pour que les outils servent la coordination au lieu de l’alourdir. Les professionnels gardent la maîtrise de la timeline D-Day ; chaque prestataire accède simplement à l’information utile, sans nouvelle application à apprendre.",
+  "further": "Pour aller plus loin",
+  "softwareLink": "Découvrir le logiciel wedding planner Mariable Pro",
+  "excelLink": "Remplacer Excel pour le déroulé du mariage",
+  "compareLink": "Comparer les logiciels wedding planner",
+  "aiLink": "Le Playbook IA du Wedding Planner",
+  "coordinationLink": "Réussir sa coordination Jour-J",
+  "venueLink": "Organiser le conducteur d’un lieu de réception",
+  "finalTitle": "Une seule version. Tous vos prestataires alignés.",
+  "finalText": "Essayez Mariable Pro pendant 1 mois sans carte. Dès 16 € HT/mois ou 149 € HT/an, gérez autant de projets que nécessaire et bénéficiez du référencement Mariable.",
+  "create": "Créer mon compte Pro",
+  "faqTitle": "Questions fréquentes",
+  "title": "Un seul lien pour partager votre timeline D-Day & production book",
+  "description": "Créez votre timeline D-Day & production book, partagez-les sans compte à tous les prestataires et gardez toujours la dernière version du planning du mariage.",
+  "steps": [
+    "Créez le mariage",
+    "Importez ou ajoutez les étapes",
+    "Assignez l’équipe",
+    "Ajoutez les documents",
+    "Partagez le lien"
+  ],
+  "faq": [
+    [
+      "Les prestataires doivent-ils créer un compte ?",
+      "Non. Ils consultent le lien partagé sans compte et peuvent filtrer le planning par personne ou par métier."
+    ],
+    [
+      "Le planning partagé est-il mis à jour automatiquement ?",
+      "Oui. Les changements du planning, de l’équipe, des documents et des informations générales apparaissent sur le lien partagé sans nouvelle version à envoyer."
+    ],
+    [
+      "Peut-on remplacer notre conducteur Excel ?",
+      "Oui. Vous pouvez importer vos étapes depuis Excel, puis centraliser la timeline D-Day, les contacts et les documents dans Mariable."
+    ],
+    [
+      "Combien de mariages peut-on gérer ?",
+      "Mariable Pro permet de gérer autant de projets que nécessaire, dès 16 € HT/mois ou 149 € HT/an. Un essai gratuit de 1 mois sans carte est proposé."
+    ],
+    [
+      "Le filtre DJ masque-t-il automatiquement le reste ?",
+      "Le lien ouvre la vue complète. Chaque prestataire peut ensuite sélectionner son nom ou son métier pour afficher les étapes qui le concernent."
+    ]
+  ]
+}

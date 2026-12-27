@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
 import { Loader2 } from 'lucide-react';
 
-const BASE_URL = 'https://www.mariable.fr'; // URL de production pour le SEO
+const BASE_URL = 'https://mariable.fr'; // URL de production pour le SEO
 
 const fetchPrestataires = async () => {
     const { data, error } = await supabase
@@ -23,7 +23,7 @@ const fetchPrestataires = async () => {
 const fetchBlogPosts = async () => {
     const { data, error } = await supabase
         .from('blog_posts')
-        .select('slug, updated_at, audience')
+        .select('slug, updated_at, audience, translation_of')
         .eq('status', 'published');
 
     if (error) {
@@ -58,6 +58,11 @@ const SitemapPage = () => {
         { url: '/detail-coordination-jourm', lastmod: '2026-02-16', priority: 0.9, changefreq: 'monthly' },
         { url: '/conseilsmariage', lastmod: '2026-02-16', priority: 0.9, changefreq: 'weekly' },
         { url: '/conseils-professionnels', lastmod: '2026-09-09', priority: 0.8, changefreq: 'weekly' },
+        { url: '/en/conseils-professionnels', priority: 0.8, changefreq: 'weekly' },
+        { url: '/pro-solutions', priority: 1.0, changefreq: 'weekly' },
+        { url: '/en/pro-solutions', priority: 0.9, changefreq: 'weekly' },
+        { url: '/pro/feuille-de-route-jour-j', priority: 0.9, changefreq: 'weekly' },
+        { url: '/en/pro/wedding-day-timeline', priority: 0.9, changefreq: 'weekly' },
         { url: '/fonctionnalites', lastmod: '2026-02-16', priority: 0.7, changefreq: 'monthly' },
         { url: '/professionnelsmariable', lastmod: '2026-02-16', priority: 0.9, changefreq: 'weekly' },
         { url: '/partenariat', lastmod: '2026-02-16', priority: 0.7, changefreq: 'monthly' },
@@ -115,7 +120,7 @@ const SitemapPage = () => {
   ${staticPages.map(page => `
     <url>
       <loc>${BASE_URL}${page.url}</loc>
-      <lastmod>${page.lastmod || format(new Date(), 'yyyy-MM-dd')}</lastmod>
+      ${page.lastmod ? `<lastmod>${page.lastmod}</lastmod>` : ''}
       <changefreq>${page.changefreq}</changefreq>
       <priority>${page.priority}</priority>
     </url>`).join('')}
@@ -130,7 +135,7 @@ const SitemapPage = () => {
   ${staticPages.map(page => `
     <url>
       <loc>${BASE_URL}${page.url}</loc>
-      <lastmod>${page.lastmod || format(new Date(), 'yyyy-MM-dd')}</lastmod>
+      ${page.lastmod ? `<lastmod>${page.lastmod}</lastmod>` : ''}
       <changefreq>${page.changefreq}</changefreq>
       <priority>${page.priority}</priority>
     </url>`).join('')}
@@ -143,8 +148,8 @@ const SitemapPage = () => {
     </url>`).join('')}
   ${blogPosts.map(post => `
     <url>
-      <loc>${BASE_URL}${(post as any).audience === 'pro' ? '/conseils-professionnels' : '/conseilsmariage'}/${post.slug}</loc>
-      <lastmod>${format(new Date(post.updated_at), 'yyyy-MM-dd')}</lastmod>
+      <loc>${BASE_URL}${post.audience === 'pro' && post.translation_of ? '/en' : ''}${(post as any).audience === 'pro' ? '/conseils-professionnels' : '/conseilsmariage'}/${post.slug}</loc>
+      ${post.updated_at ? `<lastmod>${format(new Date(post.updated_at), 'yyyy-MM-dd')}</lastmod>` : ''}
       <changefreq>monthly</changefreq>
       <priority>0.7</priority>
     </url>`).join('')}

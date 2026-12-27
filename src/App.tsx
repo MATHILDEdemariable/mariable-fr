@@ -267,6 +267,7 @@ function App() {
           <Route path="/outils-planning-mariage" element={<OutilsPlanningMariage />} />
                     <Route path="/coordination-jour-j" element={<CoordinationJourJ />} />
                     <Route path="/pro/feuille-de-route-jour-j" element={<ProFeuilleRouteJourJ />} />
+                    <Route path="/en/pro/wedding-day-timeline" element={<ProFeuilleRouteJourJ englishPage />} />
                     <Route path="/pro-solutions" element={<LogicielWeddingPlanner />} />
                     <Route path="/en/pro-solutions" element={<LogicielWeddingPlanner englishPage />} />
                     <Route path="/logiciel-wedding-planner" element={<Navigate to="/pro-solutions" replace />} />
@@ -333,6 +334,7 @@ function App() {
                   <Route path="/conseils-professionnels/:slug" element={<BlogPost />} />
                   <Route path="/en/conseilsmariage" element={<Blog englishList />} />
                   <Route path="/en/conseilsmariage/:slug" element={<BlogPost />} />
+                  <Route path="/en/conseils-professionnels" element={<Blog audience="pro" englishList />} />
                   <Route path="/en/conseils-professionnels/:slug" element={<BlogPost />} />
 
                   {/* Redirection de l'ancienne route /blog vers /conseilsmariage */}

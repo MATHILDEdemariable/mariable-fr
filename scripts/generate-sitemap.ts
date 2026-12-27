@@ -37,7 +37,13 @@ const staticPages: StaticPage[] = [
   { url: "/detail-coordination-jourm", priority: "0.9", changefreq: "monthly" },
   { url: "/conseilsmariage", priority: "0.9", changefreq: "weekly" },
   { url: "/fonctionnalites", priority: "0.7", changefreq: "monthly" },
-  { url: "/logiciel-wedding-planner", priority: "0.9", changefreq: "weekly" },
+  { url: "/pro-solutions", priority: "1.0", changefreq: "weekly" },
+  { url: "/en/pro-solutions", priority: "0.9", changefreq: "weekly" },
+  { url: "/en/conseilsmariage", priority: "0.9", changefreq: "weekly" },
+  { url: "/conseils-professionnels", priority: "0.8", changefreq: "weekly" },
+  { url: "/en/conseils-professionnels", priority: "0.8", changefreq: "weekly" },
+  { url: "/simulateur-temps-wedding-planner", priority: "0.8", changefreq: "monthly" },
+  { url: "/demo-pro", priority: "0.7", changefreq: "monthly" },
   { url: "/pro/alternative-mariages-net", priority: "0.8", changefreq: "monthly" },
   { url: "/pro/ia-organisation-mariage", priority: "0.8", changefreq: "monthly" },
   { url: "/partenariat", priority: "0.7", changefreq: "monthly" },
@@ -69,6 +75,7 @@ const staticPages: StaticPage[] = [
   
   { url: "/coordination-jour-j", priority: "0.7", changefreq: "monthly" },
   { url: "/pro/feuille-de-route-jour-j", priority: "0.9", changefreq: "weekly" },
+  { url: "/en/pro/wedding-day-timeline", priority: "0.9", changefreq: "weekly" },
   { url: "/outils-planning-mariage", priority: "0.7", changefreq: "monthly" },
   { url: "/to-do-list-mariage", priority: "0.6", changefreq: "monthly" },
   { url: "/liste-preparatif-mariage", priority: "0.6", changefreq: "monthly" },
@@ -129,7 +136,7 @@ function buildXml(prestataires: Row[], blogPosts: Row[]): string {
     ),
     ...blogPosts.map(
       (p) =>
-        `  <url>\n    <loc>${BASE_URL}${['wedding-photographer-videographer-duo', 'wedding-entertainment-ideas-2027', 'should-you-go-to-a-wedding-fair', 'wedding-fairs-france-2027', 'christmas-gifts-for-engaged-couples', 'christmas-gifts-for-the-bride-to-be', 'christmas-gifts-for-the-groom-to-be'].includes(p.slug ?? '') && p.translation_of ? '/en' : ''}${p.audience === "pro" ? "/conseils-professionnels" : "/conseilsmariage"}/${p.slug}</loc>${lastmodTag(formatDate(p.updated_at))}\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`,
+        `  <url>\n    <loc>${BASE_URL}${(p.audience === 'pro' && p.translation_of) || ['wedding-photographer-videographer-duo', 'wedding-entertainment-ideas-2027', 'should-you-go-to-a-wedding-fair', 'wedding-fairs-france-2027', 'christmas-gifts-for-engaged-couples', 'christmas-gifts-for-the-bride-to-be', 'christmas-gifts-for-the-groom-to-be'].includes(p.slug ?? '') && p.translation_of ? '/en' : ''}${p.audience === "pro" ? "/conseils-professionnels" : "/conseilsmariage"}/${p.slug}</loc>${lastmodTag(formatDate(p.updated_at))}\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`,
     ),
   ];
 

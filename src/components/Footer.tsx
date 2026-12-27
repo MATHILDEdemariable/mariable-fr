@@ -81,13 +81,13 @@ const Footer = () => {
           <div>
             <h3 className="font-serif text-base mb-3">{t('footer.section.pro')}</h3>
             <ul className="space-y-1 text-sm">
-              <li><Link to="/pro-solutions" className="text-wedding-black/70 hover:text-wedding-black transition-colors">{i18n.language?.startsWith("en") ? "For pros" : "Pour les pros"}</Link></li>
-              <li><Link to="/pro/feuille-de-route-jour-j" className="text-wedding-black/70 hover:text-wedding-black transition-colors">{t('footer.links.proRoadmap')}</Link></li>
+              <li><Link to={i18n.language?.startsWith("en") ? "/en/pro-solutions" : "/pro-solutions"} className="text-wedding-black/70 hover:text-wedding-black transition-colors">{i18n.language?.startsWith("en") ? "For pros" : "Pour les pros"}</Link></li>
+              <li><Link to={i18n.language?.startsWith("en") ? "/en/pro/wedding-day-timeline" : "/pro/feuille-de-route-jour-j"} className="text-wedding-black/70 hover:text-wedding-black transition-colors">{t('footer.links.proRoadmap')}</Link></li>
               <li><Link to="/pro/alternative-mariages-net" className="text-wedding-black/70 hover:text-wedding-black transition-colors">{t('footer.links.proAlternative')}</Link></li>
               <li><Link to="/pro/ia-organisation-mariage" className="text-wedding-black/70 hover:text-wedding-black transition-colors">{t('footer.links.proPlaybook')}</Link></li>
               <li><Link to="/demo-pro" className="text-wedding-black/70 hover:text-wedding-black transition-colors">{t('footer.links.proDemo')}</Link></li>
               <li><ProResourcesModal isEnglish={Boolean(i18n.language?.startsWith("en"))} variant="link" /></li>
-              <li><Link to="/conseils-professionnels" className="text-wedding-black/70 hover:text-wedding-black transition-colors">{t('footer.links.proAdvice')}</Link></li>
+              <li><Link to={i18n.language?.startsWith("en") ? "/en/conseils-professionnels" : "/conseils-professionnels"} className="text-wedding-black/70 hover:text-wedding-black transition-colors">{t('footer.links.proAdvice')}</Link></li>
             </ul>
           </div>
 

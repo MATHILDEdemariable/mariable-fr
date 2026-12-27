@@ -10,7 +10,7 @@ import PremiumHeader from '@/components/home/PremiumHeader';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import { Helmet } from 'react-helmet-async';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Calendar, ArrowRight, Clock, ChevronLeft } from 'lucide-react';
 import InstagramHighlightsGrid from '@/components/instagram/InstagramHighlightsGrid';
 
@@ -54,12 +54,21 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple', englishList = 
 
   // /en/conseilsmariage : la page s'ouvre en anglais ; repasser en FR ramène à la liste française
   const hasBeenEnglish = React.useRef(false);
+  const proLanguageInitialized = React.useRef(false);
   React.useEffect(() => {
+    if (isPro) {
+      const target = englishList ? 'en' : 'fr';
+      if (!proLanguageInitialized.current) {
+        proLanguageInitialized.current = true;
+        i18n.changeLanguage(target);
+      } else if (siteLanguage !== target) navigate(siteLanguage === 'en' ? `/en${basePath}` : basePath);
+      return;
+    }
     if (!englishList) return;
     if (siteLanguage === 'en') { hasBeenEnglish.current = true; return; }
     if (hasBeenEnglish.current) navigate(basePath);
     else i18n.changeLanguage('en');
-  }, [englishList, siteLanguage, basePath, navigate, i18n]);
+  }, [englishList, siteLanguage, basePath, navigate, i18n, isPro]);
 
   const { data: posts, isLoading, error } = useQuery({
     queryKey: ['published_blog_posts', audience],
@@ -67,14 +76,33 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple', englishList = 
   });
 
 
-  const proCopy = {
-    seoTitle: "Conseils professionnels du mariage : marketing, Instagram, clients | Mariable",
-    seoDescription: "Conseils marketing et communication pour les professionnels du mariage : trouver des clients, gérer son Instagram, tarifs community manager, publicité mariage.",
-    seoKeywords: "communication mariage, publicité mariage, clients mariage, marketing wedding planner, instagram prestataire mariage, community manager mariage",
+  const proCopy = englishList ? {
+    seoTitle: "Wedding planner guides & professional advice | Mariable Pro",
+    seoDescription: "Guides for wedding planners and coordinators: D-Day timeline & production book, wedding planning software, marketing, Instagram and client acquisition.",
+    seoKeywords: "wedding planner guides, wedding planner software, wedding production book, wedding day coordination, wedding business marketing",
+    heroTitle: "Advice for wedding professionals",
+    heroSubtitle: "Wedding planning, coordination, software and marketing: practical guides for wedding planners and wedding professionals.",
+    schemaName: "Advice for wedding professionals - Mariable",
+    back: "Back to Mariable Pro", newsletterTitle: "Grow your business with Mariable",
+    newsletterText: "A professional workspace, editorial visibility and a presence among engaged couples: discover Mariable Pro and Mariable Studio.",
+    discover: "Discover Mariable Pro", roadmapTitle: "One link to coordinate all your vendors",
+    roadmapText: "Discover the wedding day app, its filterable D-Day timeline & production book and sharing without a vendor account.",
+    roadmapCta: "Explore the wedding day app",
+  } : {
+    seoTitle: "Conseils & guides wedding planners | Mariable Pro",
+    seoDescription: "Guides pour wedding planners et coordinatrices : timeline D-Day & production book, logiciel mariage, marketing, Instagram et acquisition de clients.",
+    seoKeywords: "conseils wedding planner, logiciel wedding planner, production book mariage, coordination jour j, marketing mariage",
     heroTitle: "Conseils professionnels du mariage",
-    heroSubtitle: "Marketing, communication, Instagram et acquisition de clients : nos guides pour les professionnels du mariage.",
+    heroSubtitle: "Organisation, coordination, logiciels et marketing : nos guides pratiques pour les wedding planners et professionnels du mariage.",
     schemaName: "Conseils professionnels du mariage - Mariable",
+    back: "Retour à Mariable Pro", newsletterTitle: "Développez votre activité avec Mariable",
+    newsletterText: "Référencement auprès de couples qualifiés, visibilité éditoriale et accès à la plateforme : découvrez Mariable Pro et Mariable Studio.",
+    discover: "Découvrir Mariable Pro", roadmapTitle: "Un seul lien pour coordonner tous vos prestataires",
+    roadmapText: "Découvrez l’application Jour-J, sa timeline D-Day & production book filtrable et son partage sans compte prestataire.",
+    roadmapCta: "Voir l’appli Jour-J",
   };
+  const proPath = englishList ? '/en/pro-solutions' : '/pro-solutions';
+  const roadmapPath = englishList ? '/en/pro/wedding-day-timeline' : '/pro/feuille-de-route-jour-j';
 
   const blogSchema = {
     "@context": "https://schema.org",
@@ -83,17 +111,17 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple', englishList = 
     "description": isPro
       ? proCopy.seoDescription
       : tSeo('seo.description'),
-    "url": `https://www.mariable.fr${listPath}`,
+    "url": `https://mariable.fr${listPath}`,
     "publisher": {
       "@type": "Organization",
       "name": "Mariable",
-      "url": "https://www.mariable.fr"
+      "url": "https://mariable.fr"
     },
-    "blogPost": posts?.map(post => ({
+    "blogPost": posts?.filter(post => !isPro || ((post as any).language === 'en' ? 'en' : 'fr') === (englishList ? 'en' : 'fr')).map(post => ({
       "@type": "BlogPosting",
       "headline": post.title,
       "description": post.meta_description || post.title,
-      "url": `https://www.mariable.fr${getPostPath(post)}`,
+      "url": `https://mariable.fr${getPostPath(post)}`,
       "datePublished": post.published_at,
       "dateModified": post.updated_at,
       "author": { "@type": "Organization", "name": "Mariable" }
@@ -120,7 +148,7 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple', englishList = 
   const getPostLang = (post: BlogPost): 'fr' | 'en' =>
     ((post as any).language === 'en' ? 'en' : 'fr');
 
-  const filteredPosts = (posts || []).filter(p => getPostLang(p) === siteLanguage);
+  const filteredPosts = (posts || []).filter(p => getPostLang(p) === (isPro ? englishList ? 'en' : 'fr' : siteLanguage));
 
   if (isLoading) {
     return (
@@ -154,9 +182,9 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple', englishList = 
         keywords={isPro ? proCopy.seoKeywords : tSeo('seo.keywords')}
         canonical={listPath}
       >
-        {!isPro && <link rel="alternate" hrefLang="fr" href="https://mariable.fr/conseilsmariage" />}
-        {!isPro && <link rel="alternate" hrefLang="en" href="https://mariable.fr/en/conseilsmariage" />}
-        {!isPro && <link rel="alternate" hrefLang="x-default" href="https://mariable.fr/conseilsmariage" />}
+        <link rel="alternate" hrefLang="fr" href={`https://mariable.fr${basePath}`} />
+        <link rel="alternate" hrefLang="en" href={`https://mariable.fr/en${basePath}`} />
+        <link rel="alternate" hrefLang="x-default" href={`https://mariable.fr${basePath}`} />
         <script type="application/ld+json">
           {JSON.stringify(blogSchema)}
         </script>
@@ -176,11 +204,11 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple', englishList = 
           <div className="container mx-auto max-w-4xl text-center">
             <Button
               variant="ghost"
-              onClick={() => navigate(isPro ? '/partenariat' : '/')}
+              onClick={() => navigate(isPro ? proPath : '/')}
               className="mb-6 hover:bg-wedding-olive/10"
             >
               <ChevronLeft className="mr-2 h-4 w-4" />
-              {isPro ? 'Retour à Mariable Pro' : t('hero.backHome')}
+              {isPro ? proCopy.back : t('hero.backHome')}
             </Button>
             <h1 className="text-4xl md:text-5xl font-serif mb-6 text-wedding-black">
               {isPro ? proCopy.heroTitle : t('hero.title')}
@@ -239,7 +267,7 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple', englishList = 
                             )}
                           </div>
                           <CardTitle className="font-serif text-xl text-wedding-black line-clamp-2">
-                            {post.title}
+                            <Link to={getPostPath(post)} onClick={(event) => event.stopPropagation()}>{post.title}</Link>
                           </CardTitle>
                           {post.subtitle && (
                             <p className="text-muted-foreground text-sm line-clamp-2">
@@ -298,18 +326,18 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple', englishList = 
         <section className="py-12 px-4 bg-wedding-olive/5">
           <div className="container mx-auto max-w-4xl text-center">
             <h2 className="text-2xl md:text-3xl font-serif mb-6 text-wedding-black">
-              {isPro ? 'Développez votre activité avec Mariable' : t('newsletter.title')}
+              {isPro ? proCopy.newsletterTitle : t('newsletter.title')}
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
               {isPro
-                ? 'Référencement auprès de couples qualifiés, visibilité éditoriale et accès à la plateforme : découvrez Mariable Pro et Mariable Studio.'
+                ? proCopy.newsletterText
                 : t('newsletter.subtitle')}
             </p>
             <Button
-              onClick={() => navigate(isPro ? '/partenariat' : '/register')}
+              onClick={() => navigate(isPro ? proPath : '/register')}
               className="bg-wedding-olive hover:bg-wedding-olive/90 text-white px-8 py-3"
             >
-              {isPro ? 'Découvrir Mariable Pro' : t('newsletter.cta')}
+              {isPro ? proCopy.discover : t('newsletter.cta')}
             </Button>
           </div>
         </section>
@@ -317,10 +345,10 @@ const BlogPage: React.FC<BlogPageProps> = ({ audience = 'couple', englishList = 
         {isPro && (
           <section className="px-4 py-12 bg-white">
             <div className="container mx-auto max-w-4xl border-l-4 border-editorial-olive pl-6 md:pl-8">
-              <h2 className="text-2xl md:text-3xl font-serif text-wedding-black">Un seul lien pour coordonner tous vos prestataires</h2>
-              <p className="mt-3 max-w-2xl text-muted-foreground">Découvrez l’application Jour-J, sa feuille de route filtrable et son partage sans compte prestataire.</p>
-              <Button onClick={() => navigate('/pro/feuille-de-route-jour-j')} variant="link" className="mt-3 h-auto p-0 text-editorial-olive">
-                Voir l’appli Jour-J <ArrowRight className="ml-2 h-4 w-4" />
+              <h2 className="text-2xl md:text-3xl font-serif text-wedding-black">{proCopy.roadmapTitle}</h2>
+              <p className="mt-3 max-w-2xl text-muted-foreground">{proCopy.roadmapText}</p>
+              <Button onClick={() => navigate(roadmapPath)} variant="link" className="mt-3 h-auto p-0 text-editorial-olive">
+                {proCopy.roadmapCta} <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </div>
           </section>

@@ -1,5 +1,11 @@
 # Roadmap
 
+## SEO conseils professionnels et page Jour J FR/EN — 27 décembre 2026
+- [x] Corriger le sitemap et son générateur pour les articles Pro EN
+- [x] Ajouter la liste Pro EN et les alternances FR/EN pré-rendues
+- [x] Traduire la page Jour J, ses liens et sa démo ; corriger vocabulaire et tarifs HT
+- [x] Vérifier les parcours FR/EN, métadonnées, sitemap et affichages 1280/390 px
+
 ## Ressources pros gratuites — 27 décembre 2026
 - [x] Retirer la coordination Jour J de la fenêtre FR/EN
 - [x] Déplacer le bouton sous les tarifs Pro et ajouter l’accès au footer

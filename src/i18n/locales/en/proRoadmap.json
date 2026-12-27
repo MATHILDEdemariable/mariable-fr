@@ -1,0 +1,80 @@
+{
+  "serviceName": "Mariable Pro D-Day timeline & production book app",
+  "serviceType": "Wedding coordination software",
+  "seoTitle": "Wedding day timeline & production book | Mariable Pro",
+  "seoDescription": "Share your D-Day timeline & production book with every vendor through one link. No vendor account needed. Always up to date with Mariable Pro.",
+  "keywords": "wedding day timeline, wedding production book, wedding planner software, shared wedding timeline, vendor coordination",
+  "back": "Back to Mariable Pro",
+  "eyebrow": "Mariable Pro · Wedding day coordination",
+  "try": "Try the wedding day app",
+  "example": "See an example",
+  "price": "1-month free trial, no card required · From €16/month or €149/year excluding VAT, unlimited projects",
+  "problemEyebrow": "The problem with multiple versions",
+  "problemTitle": "One D-Day timeline & production book, not ten attachments",
+  "problemText": "A timing changes a week before the wedding, the caterer keeps the old file and the DJ cannot find the latest email. The Mariable link becomes your shared source: one D-Day timeline, available on mobile and updated automatically.",
+  "linkTitle": "One permanent link",
+  "linkText": "Share the latest version without resending files.",
+  "accountTitle": "No vendor account",
+  "accountText": "The timeline is available directly through the link.",
+  "liveTitle": "Always up to date",
+  "liveText": "Timeline, team, documents and details update in real time.",
+  "stepsTitle": "Your D-Day timeline & production book in 5 steps",
+  "download": "Download the Excel template (French)",
+  "rolesTitle": "A production book tailored to every role",
+  "planner": "Wedding planner",
+  "plannerText": "Manage multiple weddings, centralise versions and create a more structured client experience.",
+  "coordinator": "Wedding day coordinator",
+  "coordinatorText": "Access timings, responsibilities, emergency contacts and documents from your phone.",
+  "venue": "Wedding venue",
+  "venueText": "Share one production book with the caterer, DJ and venue teams.",
+  "agency": "Event agency",
+  "agencyText": "Manage as many projects as needed and give every contributor a filtered view.",
+  "ecosystem": "The Mariable ecosystem",
+  "ecosystemTitle": "From the first brief to the wedding debrief",
+  "ecosystemText": "Wedding day timeline, team, documents, budget, checklist and multiple weddings stay together in one professional workspace.",
+  "discover": "Discover Mariable Pro",
+  "whyTitle": "Why Mariable exists",
+  "whyText": "To make tools support coordination, not add to it. Professionals stay in control of the D-Day timeline; every vendor can easily access the relevant information, without learning a new app.",
+  "further": "Explore more",
+  "softwareLink": "Discover Mariable Pro wedding planner software",
+  "excelLink": "Replace Excel for your wedding timeline",
+  "compareLink": "Compare wedding planner software",
+  "aiLink": "The Wedding Planner AI Playbook",
+  "coordinationLink": "Your wedding day coordination guide",
+  "venueLink": "Organise a wedding venue production book",
+  "finalTitle": "One version. Every vendor aligned.",
+  "finalText": "Try Mariable Pro for 1 month without a card. From €16/month or €149/year excluding VAT, manage unlimited projects and benefit from a Mariable listing.",
+  "create": "Create my Pro account",
+  "faqTitle": "Frequently asked questions",
+  "title": "One link to share your D-Day timeline & production book",
+  "description": "Create your D-Day timeline & production book, share them with every vendor without requiring an account, and keep everyone on the latest version of your wedding timeline.",
+  "steps": [
+    "Create the wedding",
+    "Import or add the steps",
+    "Assign the team",
+    "Add the documents",
+    "Share the link"
+  ],
+  "faq": [
+    [
+      "Do vendors need to create an account?",
+      "No. They can view the shared link without an account and filter the timeline by person or role."
+    ],
+    [
+      "Does the shared timeline update automatically?",
+      "Yes. Changes to the timeline, team, documents and general details appear through the shared link without sending a new version."
+    ],
+    [
+      "Can we replace our Excel production book?",
+      "Yes. You can import your steps from Excel, then centralise the D-Day timeline, contacts and documents in Mariable."
+    ],
+    [
+      "How many weddings can we manage?",
+      "Mariable Pro offers unlimited projects, from €16/month or €149/year excluding VAT. A 1-month free trial is available without a card."
+    ],
+    [
+      "Does the DJ filter automatically hide everything else?",
+      "The link opens the full view. Each vendor can then select their name or role to see the steps that concern them."
+    ]
+  ]
+}
