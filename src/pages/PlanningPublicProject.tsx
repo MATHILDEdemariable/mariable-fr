@@ -54,7 +54,7 @@ const PlanningPublicProject: React.FC = () => {
 
   useEffect(() => {
     if (availableDays.length > 0 && !availableDays.includes(selectedDay)) {
-      setSelectedDay(availableDays.includes('Jour J') ? 'Jour J' : availableDays[0]);
+      setSelectedDay(availableDays.includes('Jour J') ? 'Jour J' : availableDays[0]!);
     }
   }, [availableDays, selectedDay]);
 

@@ -87,9 +87,13 @@ const BlogAdmin = () => {
       }
 
       if (data) {
-        const postsWithParsedTags = data.map(post => ({
+        const postsWithParsedTags = data.map(({ subtitle, content, category, published_at, tags, ...post }) => ({
           ...post,
-          tags: typeof post.tags === 'string' ? JSON.parse(post.tags || '[]') : (post.tags || [])
+          ...(subtitle !== null ? { subtitle } : {}),
+          ...(content !== null ? { content } : {}),
+          ...(category !== null ? { category } : {}),
+          ...(published_at !== null ? { published_at } : {}),
+          tags: typeof tags === 'string' ? JSON.parse(tags || '[]') : (tags || [])
         }));
         setPosts(postsWithParsedTags);
         setFilteredPosts(postsWithParsedTags);
@@ -161,7 +165,7 @@ const BlogAdmin = () => {
     }
   };
 
-  const uniqueCategories = [...new Set(posts.map(p => p.category).filter(Boolean))];
+  const uniqueCategories = [...new Set(posts.map(p => p.category).filter((c): c is string => Boolean(c)))];
 
   return (
     <div className="space-y-6">

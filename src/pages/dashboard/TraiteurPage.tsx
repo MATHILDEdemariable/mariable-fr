@@ -47,7 +47,7 @@ const TraiteurPage: React.FC = () => {
   }, [weddingId]);
 
   const days = getCateringDays(plan);
-  const activeDay = days.find((day) => day.id === activeDayId) ?? days[0];
+  const activeDay = days.find((day) => day.id === activeDayId) ?? days[0] ?? createCateringDay('Jour J');
 
   // Toute modification d'un jour enregistre la liste complète des jours (reprise automatique des anciennes données)
   const updateDay = (dayId: string, updater: (day: CateringDay) => CateringDay) =>

@@ -70,7 +70,7 @@ export const parseImportDate = (value: string | undefined) => {
   const trimmed = value.trim();
   if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) return trimmed.slice(0, 10);
   const fr = trimmed.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/);
-  if (fr) return `${fr[3]}-${fr[2].padStart(2, '0')}-${fr[1].padStart(2, '0')}`;
+  if (fr) return `${fr[3]}-${(fr[2] ?? '').padStart(2, '0')}-${(fr[1] ?? '').padStart(2, '0')}`;
   if (/^\d{5}$/.test(trimmed)) {
     const date = new Date(Date.UTC(1899, 11, 30) + Number(trimmed) * 86400000);
     return date.toISOString().slice(0, 10);
@@ -99,6 +99,8 @@ export const readImportFile = async (file: File) => {
   const XLSX = await import('xlsx');
   const workbook = XLSX.read(await file.arrayBuffer(), { cellDates: false });
   const sheetName = workbook.SheetNames.find((n) => normalizeHeader(n) === 'donnees') ?? workbook.SheetNames[0];
-  return XLSX.utils.sheet_to_json<Record<string, unknown>>(workbook.Sheets[sheetName], { defval: '', raw: false, dateNF: 'yyyy-mm-dd' });
+  const sheet = sheetName ? workbook.Sheets[sheetName] : undefined;
+  if (!sheet) return [];
+  return XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: '', raw: false, dateNF: 'yyyy-mm-dd' });
 };
 

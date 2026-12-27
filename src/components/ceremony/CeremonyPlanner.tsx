@@ -168,7 +168,7 @@ const CeremonyPlanner: React.FC<Props> = ({ type }) => {
       if (error) throw error;
       const { data: { publicUrl } } = supabase.storage.from('coordination-files').getPublicUrl(path);
       const speeches = [...(data.speeches || [])];
-      speeches[index] = { ...speeches[index], file_url: publicUrl, file_name: file.name };
+      speeches[index] = { speaker: '', moment: '', text: '', ...speeches[index], file_url: publicUrl, file_name: file.name };
       updateList('speeches', speeches);
     } catch (error) {
       console.error('❌ uploadSpeechFile failed:', error);

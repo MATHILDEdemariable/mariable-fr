@@ -36,7 +36,7 @@ export const Message: React.FC<MessageProps> = ({ message, recommendations }) =>
         // Replace markdown links with actual Link components
         while ((match = linkRegex.exec(line)) !== null) {
           const linkText = match[1];
-          const linkUrl = match[2];
+          const linkUrl = match[2] ?? '';
           
           // Add text before the link
           if (match.index > lastIndex) {

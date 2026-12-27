@@ -6,9 +6,9 @@ import { useWeddingScope } from '@/hooks/useWeddingScope';
 interface ProjectCoordination {
   id: string;
   title: string;
-  description?: string;
-  wedding_date?: string;
-  wedding_location?: string;
+  description?: string | null;
+  wedding_date?: string | null;
+  wedding_location?: string | null;
   user_id: string;
   created_at: string;
   updated_at: string;
@@ -220,6 +220,7 @@ export const useProjectCoordination = (): UseProjectCoordinationReturn => {
         clearTimeout(timeoutId);
       };
     }
+    return undefined;
   }, [coordination, isInitializing, initializeCoordination]);
 
   return {

@@ -174,10 +174,7 @@ const ApresJourJPublic: React.FC = () => {
 
   // Group tasks by category
   const groupedTasks = checklistData.tasks.reduce((acc, task) => {
-    if (!acc[task.category]) {
-      acc[task.category] = [];
-    }
-    acc[task.category].push(task);
+    (acc[task.category] ??= []).push(task);
     return acc;
   }, {} as Record<string, Task[]>);
 

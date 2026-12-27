@@ -1,4 +1,5 @@
 import { Check, X, Crown, Users, Clock, Heart, Shield, Sparkles } from 'lucide-react';
+import type { JSX } from 'react';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 interface ComparisonOption {

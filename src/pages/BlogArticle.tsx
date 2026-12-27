@@ -273,8 +273,8 @@ const BlogArticlePage = () => {
       )}
       <SEO 
         title={metaTitle}
-        description={metaDescription || undefined}
-        image={post.background_image_url || undefined}
+        {...(metaDescription ? { description: metaDescription } : {})}
+        {...(post.background_image_url ? { image: post.background_image_url } : {})}
         canonical={`${basePath}/${post.slug}`}
         ogType="article"
       >

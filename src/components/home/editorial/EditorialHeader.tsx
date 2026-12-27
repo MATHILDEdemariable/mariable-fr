@@ -117,7 +117,7 @@ const EditorialHeader: React.FC<Props> = ({ transparent = false, languagePrefere
           </nav>
 
           <div className={`flex shrink-0 items-center gap-1 sm:gap-3 ${headerText}`}>
-            <LanguageToggle variant={isOverlay ? 'light' : 'dark'} preferenceKey={languagePreferenceKey} />
+            <LanguageToggle variant={isOverlay ? 'light' : 'dark'} {...(languagePreferenceKey !== undefined ? { preferenceKey: languagePreferenceKey } : {})} />
             {isAuthenticated ? (
               <Link to="/dashboard" className="inline-flex min-h-11 items-center gap-2 px-2 text-xs uppercase tracking-[0.15em] transition-opacity hover:opacity-70" aria-label={t('header.account')}>
                 <UserRound className="h-4 w-4" strokeWidth={1.25} />
@@ -161,7 +161,7 @@ const EditorialHeader: React.FC<Props> = ({ transparent = false, languagePrefere
           <div className="container mx-auto flex h-16 shrink-0 items-center justify-between border-b border-editorial-noir/10 px-4 md:h-20 md:px-8">
             <Link to="/" onClick={closeMenu} aria-label="Mariable — Accueil"><Logo /></Link>
             <div className="flex items-center gap-2 sm:gap-4">
-              <LanguageToggle preferenceKey={languagePreferenceKey} />
+              <LanguageToggle {...(languagePreferenceKey !== undefined ? { preferenceKey: languagePreferenceKey } : {})} />
               <button ref={closeButtonRef} type="button" onClick={closeMenu} className="flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-70" aria-label={t('header.closeMenu')}>
                 <X className="h-6 w-6" strokeWidth={1.25} />
               </button>

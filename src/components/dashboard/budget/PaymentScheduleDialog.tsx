@@ -48,7 +48,7 @@ const PaymentScheduleDialog: React.FC<Props> = ({ open, onOpenChange, itemName, 
   const cash = Math.min(cashDay, remaining);
 
   const update = (index: number, patch: Partial<Installment>) =>
-    setInstallments((prev) => prev.map((inst, i) => (i === index ? { ...inst, ...patch, reminder_sent: patch.due_date !== undefined || patch.reminder !== undefined ? false : inst.reminder_sent } : inst)));
+    setInstallments((prev) => prev.map((inst, i) => (i === index ? { ...inst, ...patch, ...(patch.due_date !== undefined || patch.reminder !== undefined ? { reminder_sent: false } : {}) } : inst)));
 
   return (
     <>

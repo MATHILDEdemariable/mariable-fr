@@ -42,8 +42,8 @@ const DrinksPlanPublic: React.FC = () => {
   // Regroupement : jour > moment
   const groups: Record<string, Record<string, DrinkPlanRow[]>> = {};
   (plan?.rows ?? []).forEach((row) => {
-    groups[row.day] ??= {};
-    (groups[row.day][row.moment] ??= []).push(row);
+    const dayGroups = (groups[row.day] ??= {});
+    (dayGroups[row.moment] ??= []).push(row);
   });
 
   return (
@@ -83,13 +83,13 @@ const DrinksPlanPublic: React.FC = () => {
               <h2 className="font-serif text-2xl border-b border-editorial-olive/40 pb-2 mb-4 text-editorial-olive">
                 {translateDrinkLabel(day, isEnglish)}
               </h2>
-              {Object.keys(groups[day])
+              {Object.keys(groups[day] ?? {})
                 .sort((a, b) => DRINK_MOMENTS.indexOf(a) - DRINK_MOMENTS.indexOf(b))
                 .map((moment) => (
                   <div key={moment} className="mb-5">
                     <h3 className="font-serif text-lg mb-2">{translateDrinkLabel(moment, isEnglish)}</h3>
                     <ul className="space-y-2">
-                      {groups[day][moment].map((row) => (
+                      {(groups[day]?.[moment] ?? []).map((row) => (
                         <li key={row.id} className="bg-background border border-border p-3 flex flex-col sm:flex-row sm:items-center gap-2">
                           <span className={`text-xs px-2 py-1 w-fit ${DRINK_TYPE_COLORS[row.drinkType] ?? 'bg-muted'}`}>
                             {translateDrinkLabel(row.drinkType, isEnglish)}

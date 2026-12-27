@@ -207,7 +207,10 @@ const GuestPageCustomizer: React.FC<GuestPageCustomizerProps> = ({ eventId, init
                   size="sm"
                   variant="secondary"
                   className="absolute top-2 right-2 rounded-none"
-                  onClick={() => setCustomization((prev) => ({ ...prev, heroPhotoUrl: undefined }))}
+                  onClick={() => setCustomization((prev) => {
+                    const { heroPhotoUrl: _removedHeroPhotoUrl, ...rest } = prev;
+                    return rest;
+                  })}
                 >
                   <Trash2 className="h-4 w-4 mr-1" />{isEnglish ? 'Remove' : 'Retirer'}
                 </Button>

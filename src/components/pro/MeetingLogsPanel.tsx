@@ -111,7 +111,7 @@ const MeetingLogsPanel = ({ weddingId, isEnglish }: { weddingId: string; isEngli
               <li key={log.id} className="relative">
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <span className="font-medium">{format(new Date(log.meeting_date), 'd MMM yyyy', { locale: dateLocale })}</span>
-                  <span className={`text-xs px-2 py-0.5 ${typeInfo.badgeClass}`}>{isEnglish ? typeInfo.en : typeInfo.fr}</span>
+                  <span className={`text-xs px-2 py-0.5 ${typeInfo?.badgeClass}`}>{isEnglish ? typeInfo?.en : typeInfo?.fr}</span>
                   {log.next_meeting_date && (
                     <span className="text-xs text-muted-foreground inline-flex items-center gap-1">
                       <CalendarCheck className="h-3 w-3" /> {format(new Date(log.next_meeting_date), 'd MMM', { locale: dateLocale })}

@@ -22,7 +22,7 @@ interface ParsedTaskRow {
   people: string[];
   description: string;
   valid: boolean;
-  error?: string;
+  error?: string | undefined;
 }
 
 interface ImportExcelTasksTabProps {
@@ -138,8 +138,8 @@ const ImportExcelTasksTab: React.FC<ImportExcelTasksTabProps> = ({
     try {
       const buffer = await file.arrayBuffer();
       const workbook = XLSX.read(buffer, { type: 'array' });
-      const sheet = workbook.Sheets[workbook.SheetNames[0]];
-      const raw = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: '' });
+      const sheet = workbook.Sheets[workbook.SheetNames[0] ?? ''];
+      const raw = sheet ? XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: '' }) : [];
 
       const parsed: ParsedTaskRow[] = raw.map(record => {
         const mapped: Record<string, unknown> = {};

@@ -38,10 +38,14 @@ const Login = () => {
   const safeNext = nextParam && nextParam.startsWith('/') && !nextParam.startsWith('//')
     ? nextParam
     : null;
-  const redirectPath = safeNext || location.state?.redirectAfterLogin || '/professionnelsmariable';
+  const locationState = location.state;
+  const stateRedirect = typeof locationState === 'object' && locationState !== null && 'redirectAfterLogin' in locationState && typeof locationState.redirectAfterLogin === 'string'
+    ? locationState.redirectAfterLogin
+    : undefined;
+  const redirectPath = safeNext || stateRedirect || '/professionnelsmariable';
 
 
-  const hasExplicitRedirect = Boolean(safeNext || location.state?.redirectAfterLogin);
+  const hasExplicitRedirect = Boolean(safeNext || stateRedirect);
 
   // Une seule redirection par utilisateur : évite une boucle /login ↔ /dashboard
   // quand une session expirée apparaît puis disparaît (réseau instable).

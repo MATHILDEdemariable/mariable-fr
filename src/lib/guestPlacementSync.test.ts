@@ -14,10 +14,10 @@ function createMemoryDatabase(initial: Record<string, any[]> = {}) {
     const run = () => {
       if (action === 'insert') {
         const inserted = (Array.isArray(payload) ? payload : [payload]).map((row) => ({ id: `${tableName}-${nextId++}`, ...row }));
-        tables[tableName].push(...inserted);
+        tables[tableName]?.push(...inserted);
         return { data: single ? inserted[0] : inserted, error: null };
       }
-      const matching = tables[tableName].filter((row) => filters.every((filter) => filter(row)));
+      const matching = (tables[tableName] ?? []).filter((row) => filters.every((filter) => filter(row)));
       if (action === 'update') matching.forEach((row) => Object.assign(row, payload));
       return { data: single ? matching[0] : matching, error: null };
     };
@@ -55,8 +55,8 @@ describe('Guest import places guests in the seating plan', () => {
     const result = await placeGuestsAtTables(db, guests, WEDDING);
 
     expect(result).toEqual({ placed: 3, tablesCreated: 1 });
-    expect(tables["seating_tables"].map((table) => table.table_name)).toEqual(['Table 1', 'Table 2']);
-    const tableOf = (name: string) => tables["seating_assignments"].find((row) => row.guest_name === name)?.table_id;
+    expect(tables["seating_tables"]?.map((table) => table.table_name)).toEqual(['Table 1', 'Table 2']);
+    const tableOf = (name: string) => tables["seating_assignments"]?.find((row) => row.guest_name === name)?.table_id;
     expect(tableOf('Julie Durand')).toBe('table-1');
     expect(tableOf('Marc Petit')).toBe(tableOf('Léa Petit'));
     expect(tableOf('Marc Petit')).not.toBe('table-1');
@@ -75,7 +75,7 @@ describe('Guest import places guests in the seating plan', () => {
 
     expect(result.placed).toBe(1);
     expect(tables["seating_assignments"]).toHaveLength(1);
-    expect(tables["seating_assignments"][0].table_id).toBe('table-1');
+    expect(tables["seating_assignments"]?.[0].table_id).toBe('table-1');
   });
 });
 
@@ -95,10 +95,10 @@ describe('Guest import places guests in their accommodation', () => {
     const result = await assignGuestsToAccommodations(db, guests, WEDDING);
 
     expect(result).toEqual({ assigned: 3, accommodationsCreated: 1 });
-    expect(tables["wedding_accommodations"].map((accommodation) => accommodation.nom_logement)).toEqual(['Gîte du Domaine', 'Hôtel de la Gare']);
-    expect(tables["accommodation_assignments"].filter((row) => row.accommodation_id === 'gite').map((row) => row.guest_name)).toEqual(['Julie Durand', 'Marc Petit', 'Léa Petit']);
+    expect(tables["wedding_accommodations"]?.map((accommodation) => accommodation.nom_logement)).toEqual(['Gîte du Domaine', 'Hôtel de la Gare']);
+    expect(tables["accommodation_assignments"]?.filter((row) => row.accommodation_id === 'gite').map((row) => row.guest_name)).toEqual(['Julie Durand', 'Marc Petit', 'Léa Petit']);
     // La capacité suit le nombre d'invités logés
-    expect(tables["wedding_accommodations"][0].capacite_totale).toBe(3);
-    expect(tables["accommodation_assignments"].some((row) => row.guest_name === 'Paul Martin')).toBe(false);
+    expect(tables["wedding_accommodations"]?.[0].capacite_totale).toBe(3);
+    expect(tables["accommodation_assignments"]?.some((row) => row.guest_name === 'Paul Martin')).toBe(false);
   });
 });

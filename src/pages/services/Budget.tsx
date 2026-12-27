@@ -243,7 +243,7 @@ const Budget = () => {
 
     const breakdown: BudgetLine[] = [];
     const serviceMultiplier = PRICE_MODIFIERS[serviceLevel];
-    const regionMultiplier = REGION_MODIFIERS[region];
+    const regionMultiplier = REGION_MODIFIERS[region] ?? 1;
     const seasonMultiplier = season === 'haute' ? 1.0 : 0.8;
     
     selectedVendors.forEach(vendor => {

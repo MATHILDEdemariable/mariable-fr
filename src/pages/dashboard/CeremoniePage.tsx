@@ -659,8 +659,8 @@ const CeremoniePage: React.FC = () => {
         </Tabs>
       </div>
 
-      <PremiumModal isOpen={showModalLaique} onClose={closeModalLaique} feature={featureLaique} description={descriptionLaique} />
-      <PremiumModal isOpen={showModalCatholique} onClose={closeModalCatholique} feature={featureCatholique} description={descriptionCatholique} />
+      <PremiumModal isOpen={showModalLaique} onClose={closeModalLaique} feature={featureLaique} {...(descriptionLaique !== undefined ? { description: descriptionLaique } : {})} />
+      <PremiumModal isOpen={showModalCatholique} onClose={closeModalCatholique} feature={featureCatholique} {...(descriptionCatholique !== undefined ? { description: descriptionCatholique } : {})} />
     </>
   );
 };

@@ -351,9 +351,9 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
 
   const roomPolygon = () => {
     const x0 = ROOM_MARGIN, y0 = ROOM_MARGIN, w = roomW, l = roomL;
-    if (roomConfig.shape === 'L') return [[0,0],[w,0],[w,l*0.5],[w*0.5,l*0.5],[w*0.5,l],[0,l]].map(([x,y]) => `${x0+x},${y0+y}`).join(' ');
-    if (roomConfig.shape === 'U') return [[0,0],[w*0.33,0],[w*0.33,l*0.5],[w*0.67,l*0.5],[w*0.67,0],[w,0],[w,l],[0,l]].map(([x,y]) => `${x0+x},${y0+y}`).join(' ');
-    return [[0,0],[w,0],[w,l],[0,l]].map(([x,y]) => `${x0+x},${y0+y}`).join(' ');
+    if (roomConfig.shape === 'L') return [[0,0],[w,0],[w,l*0.5],[w*0.5,l*0.5],[w*0.5,l],[0,l]].map(([x = 0, y = 0]) => `${x0+x},${y0+y}`).join(' ');
+    if (roomConfig.shape === 'U') return [[0,0],[w*0.33,0],[w*0.33,l*0.5],[w*0.67,l*0.5],[w*0.67,0],[w,0],[w,l],[0,l]].map(([x = 0, y = 0]) => `${x0+x},${y0+y}`).join(' ');
+    return [[0,0],[w,0],[w,l],[0,l]].map(([x = 0, y = 0]) => `${x0+x},${y0+y}`).join(' ');
   };
   const showTableNames = roomConfig.showTableNames !== false;
   const selectedTable = selectedItem && !selectedItem.startsWith('fixed:') ? tables.find((t) => t.id === selectedItem) : undefined;

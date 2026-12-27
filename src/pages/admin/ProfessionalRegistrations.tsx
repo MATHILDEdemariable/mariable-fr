@@ -287,7 +287,7 @@ const AdminProfessionalRegistrations = () => {
               >
                 <option value="all">Toutes les catégories</option>
                 {getUniqueCategories().map(category => (
-                  <option key={category} value={category}>{category}</option>
+                  <option key={category} value={category ?? undefined}>{category}</option>
                 ))}
               </select>
             </div>

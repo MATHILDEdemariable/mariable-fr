@@ -17,7 +17,7 @@ const MonJourMEquipePage: React.FC = () => {
         <meta name="description" content={t('pages.team.metaDescription')} />
       </Helmet>
       
-      <MonJourMLayout coordinationId={coordination?.id}>
+      <MonJourMLayout {...(coordination ? { coordinationId: coordination.id } : {})}>
         {coordination ? (
           <SimpleTeamManager coordination={coordination} />
         ) : (

@@ -224,14 +224,14 @@ const DecorationPage: React.FC = () => {
         <p className="text-xs text-muted-foreground">{tr('Responsable', 'Owner')} : {decorLabel(DECOR_RESPONSIBLES, item.responsible, isEnglish)}</p>
         {item.notes && <p className="text-sm whitespace-pre-line">{item.notes}</p>}
         <div className="flex items-center justify-between pt-1">
-          <button type="button" disabled={statusIndex <= 0} onClick={() => updateItemStatus(item, DECOR_STATUSES[statusIndex - 1].key)}
+          <button type="button" disabled={statusIndex <= 0} onClick={() => { const previous = DECOR_STATUSES[statusIndex - 1]; if (previous) updateItemStatus(item, previous.key); }}
             className="min-h-[36px] px-2 text-xs inline-flex items-center gap-1 disabled:opacity-30 hover:bg-muted" aria-label={tr('Étape précédente', 'Previous step')}>
             <ChevronLeft className="h-4 w-4" />
           </button>
           {view !== 'kanban' && <span className="text-xs text-wedding-olive">{isEnglish ? DECOR_STATUSES[statusIndex]?.en : DECOR_STATUSES[statusIndex]?.fr}</span>}
-          <button type="button" disabled={statusIndex >= DECOR_STATUSES.length - 1} onClick={() => updateItemStatus(item, DECOR_STATUSES[statusIndex + 1].key)}
+          <button type="button" disabled={statusIndex >= DECOR_STATUSES.length - 1} onClick={() => { const next = DECOR_STATUSES[statusIndex + 1]; if (next) updateItemStatus(item, next.key); }}
             className="min-h-[36px] px-2 text-xs inline-flex items-center gap-1 disabled:opacity-30 hover:bg-muted" aria-label={tr('Étape suivante', 'Next step')}>
-            {statusIndex < DECOR_STATUSES.length - 1 && (isEnglish ? DECOR_STATUSES[statusIndex + 1].en : DECOR_STATUSES[statusIndex + 1].fr)}
+            {statusIndex < DECOR_STATUSES.length - 1 && (isEnglish ? DECOR_STATUSES[statusIndex + 1]?.en : DECOR_STATUSES[statusIndex + 1]?.fr)}
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>

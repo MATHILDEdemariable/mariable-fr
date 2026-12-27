@@ -32,6 +32,7 @@ const MonJourMTimeline: React.FC<MonJourMTimelineProps> = ({
     
     const items = Array.from(events);
     const [reorderedItem] = items.splice(result.source.index, 1);
+    if (!reorderedItem) return;
     items.splice(result.destination.index, 0, reorderedItem);
 
     console.log('✅ Drag & drop completed, maintaining existing times');
@@ -65,7 +66,7 @@ const MonJourMTimeline: React.FC<MonJourMTimelineProps> = ({
             onUpdate={handleEventUpdate}
             selectionMode={selectionMode}
             isSelected={selectedEvents.includes(event.id)}
-            onSelectionChange={onSelectionChange}
+            {...(onSelectionChange !== undefined ? { onSelectionChange } : {})}
           />
         ))}
       </div>

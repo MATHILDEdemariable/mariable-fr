@@ -43,7 +43,7 @@ export async function generateUniqueCustomPageSlug(
     if (
       !data ||
       data.length === 0 ||
-      (excludeId && data.length === 1 && data[0].id === excludeId)
+      (excludeId && data.length === 1 && data[0]?.id === excludeId)
     ) {
       return uniqueSlug;
     }

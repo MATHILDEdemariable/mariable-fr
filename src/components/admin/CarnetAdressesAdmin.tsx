@@ -15,16 +15,16 @@ import { escapeCsvCell } from '@/lib/csvSecurity';
 interface CarnetAdressesRequest {
   id: string;
   email: string;
-  date_mariage: string;
-  region: string;
-  nombre_invites: string;
-  style_recherche: string;
-  budget_approximatif: string;
+  date_mariage: string | null;
+  region: string | null;
+  nombre_invites: string | null;
+  style_recherche: string | null;
+  budget_approximatif: string | null;
   categories_prestataires?: string[];
-  commentaires?: string;
+  commentaires?: string | null;
   created_at: string;
-  source_lieu?: string;
-  whatsapp?: string;
+  source_lieu?: string | null;
+  whatsapp?: string | null;
 }
 
 const CarnetAdressesAdmin: React.FC = () => {

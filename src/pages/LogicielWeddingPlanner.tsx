@@ -459,7 +459,7 @@ const LogicielWeddingPlanner = ({ englishPage = false }: { englishPage?: boolean
               {[
                 [isEnglish ? "Mariages.net alternative for pros" : "L'alternative à Mariages.net pour les pros", "/pro/alternative-mariages-net"],
                 [isEnglish ? "Free AI Playbook for wedding planners" : "Le Playbook IA du Wedding Planner (gratuit)", "/pro/ia-organisation-mariage"],
-              ].map(([label, href]) => <Link key={href} to={href} className="flex min-h-11 items-center justify-between border border-editorial-noir/15 p-5 hover:border-editorial-olive"><span>{label}</span><ArrowRight className="h-4 w-4" /></Link>)}
+              ].map(([label, href]) => <Link key={href} to={href ?? ""} className="flex min-h-11 items-center justify-between border border-editorial-noir/15 p-5 hover:border-editorial-olive"><span>{label}</span><ArrowRight className="h-4 w-4" /></Link>)}
             </div>
           </div>
         </section>

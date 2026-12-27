@@ -11,10 +11,10 @@ import { supabase } from '@/integrations/supabase/client';
 interface ChecklistItem {
   id: string;
   title: string;
-  description?: string;
+  description?: string | null;
   category: string;
   completed: boolean;
-  due_date?: string;
+  due_date?: string | null;
   position: number;
 }
 
@@ -181,7 +181,7 @@ const ChecklistPublic: React.FC = () => {
               return (
                 <Card 
                   key={category.key} 
-                  className={`relative overflow-hidden bg-gradient-to-br ${categoryData.color} ${categoryData.borderColor} border-2`}
+                  className={`relative overflow-hidden bg-gradient-to-br ${categoryData?.color} ${categoryData?.borderColor} border-2`}
                 >
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between">
@@ -191,7 +191,7 @@ const ChecklistPublic: React.FC = () => {
                     </div>
                     
                     <div className="flex items-center gap-2">
-                      <Badge className={`text-xs px-2 py-0.5 ${categoryData.badgeColor} border-0`}>
+                      <Badge className={`text-xs px-2 py-0.5 ${categoryData?.badgeColor} border-0`}>
                         {completedCount} / {categoryItems.length}
                       </Badge>
                       {categoryItems.length > 0 && (

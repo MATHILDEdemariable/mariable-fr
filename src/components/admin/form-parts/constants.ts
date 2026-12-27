@@ -37,7 +37,6 @@ export const PRESTATAIRE_REGIONS = [
 // Fix default values: don't assign "" to enum fields, use undefined.
 export const DEFAULT_PRESTATAIRE: Partial<Prestataire> = {
   nom: "",
-  categorie: undefined,
   ville: "",
   regions: [],
   capacite_invites: null,

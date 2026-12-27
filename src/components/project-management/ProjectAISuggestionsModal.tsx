@@ -286,7 +286,7 @@ const ProjectAISuggestionsModal: React.FC<ProjectAISuggestionsModalProps> = ({
     if (!acc[task.category]) {
       acc[task.category] = [];
     }
-    acc[task.category].push(task);
+    acc[task.category]?.push(task);
     return acc;
   }, {} as Record<string, WeddingTask[]>);
 

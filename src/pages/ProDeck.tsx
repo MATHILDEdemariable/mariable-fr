@@ -172,10 +172,10 @@ export default function ProDeck() {
     };
   }, [isDesktop, goToNextSlide, goToPreviousSlide, toggleFullscreen]);
 
-  const handleTouchStart = (event: React.TouchEvent) => { touchStartX.current = event.touches[0].clientX; };
+  const handleTouchStart = (event: React.TouchEvent) => { touchStartX.current = event.touches[0]?.clientX ?? null; };
   const handleTouchEnd = (event: React.TouchEvent) => {
     if (!isDesktop || touchStartX.current === null) return;
-    const delta = event.changedTouches[0].clientX - touchStartX.current;
+    const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
     if (delta < -50) goToNextSlide();
     if (delta > 50) goToPreviousSlide();
     touchStartX.current = null;
@@ -187,7 +187,7 @@ export default function ProDeck() {
     <>
       <Helmet>
         <html lang={presentationLanguage} />
-        <title>{isDesktop ? `${slide + 1}/${TOTAL_SLIDES} — ${t(SLIDE_TITLES[slide])} · Mariable Pro` : t('mariableProThePrivateCockpitForWeddingPlanners')}</title>
+        <title>{isDesktop ? `${slide + 1}/${TOTAL_SLIDES} — ${t(SLIDE_TITLES[slide] ?? '')} · Mariable Pro` : t('mariableProThePrivateCockpitForWeddingPlanners')}</title>
         <meta name="description" content={t('mariableProTheCompleteBusinessAppForWeddingPlannersBoostedByAiPlanningBudgetGuestsSeating')} />
         <meta name="robots" content="noindex, nofollow" />
         <meta property="og:title" content={t('mariableProThePrivateCockpitForWeddingPlanners')} />

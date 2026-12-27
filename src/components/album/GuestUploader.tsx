@@ -24,7 +24,7 @@ interface QueueItem {
   file: File;
   progress: number;
   status: ItemStatus;
-  error?: string;
+  error?: string | undefined;
 }
 
 const MAX_PARALLEL = 3;
@@ -126,6 +126,7 @@ const GuestUploader: React.FC<GuestUploaderProps> = ({ token, onUploaded }) => {
       while (cursor < queue.length) {
         const item = queue[cursor];
         cursor += 1;
+        if (!item) continue;
         await uploadOne(item);
       }
     };

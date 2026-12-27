@@ -113,9 +113,9 @@ const DetailedBudget: React.FC<DetailedBudgetProps> = ({
       return {
         user_id: userData.user!.id,
         wedding_id: weddingId || null,
-        category_name: matchBudgetCategory(r["category"]),
+        category_name: matchBudgetCategory(r["category"] ?? ""),
         item_id: crypto.randomUUID(),
-        item_name: r["item_name"].slice(0, 200),
+        item_name: (r["item_name"] ?? "").slice(0, 200),
         estimated,
         actual,
         deposit,
@@ -648,6 +648,7 @@ else existingQuery = existingQuery.eq('user_id', userData.user.id);
   // Add a new item to a category (limited to 3 for free users)
   const handleAddItem = (categoryIndex: number) => {
     const category = categories[categoryIndex];
+    if (!category) return;
     
     // Vérifier la limite de 3 items pour les utilisateurs non-premium
     if (!isPremium && category.items.length >= 3) {
@@ -668,7 +669,7 @@ else existingQuery = existingQuery.eq('user_id', userData.user.id);
       payment_note: ''
     };
     
-    newCategories[categoryIndex].items.push(newItem);
+    category.items.push(newItem);
     const updatedCategories = calculateTotalsFromCategories(newCategories);
     setCategories(updatedCategories);
   };
@@ -676,14 +677,16 @@ else existingQuery = existingQuery.eq('user_id', userData.user.id);
   // Remove an item from a category
   const handleRemoveItem = async (categoryIndex: number, itemIndex: number) => {
     const newCategories = [...categories];
-    const itemToRemove = newCategories[categoryIndex].items[itemIndex];
+    const category = newCategories[categoryIndex];
+    const itemToRemove = category?.items[itemIndex];
+    if (!category || !itemToRemove) return;
     
     // Delete from database if item has data
     if (itemToRemove.name || itemToRemove.estimated || itemToRemove.actual || itemToRemove.deposit) {
       await deleteBudgetItemMutation.mutateAsync(itemToRemove.id);
     }
     
-    newCategories[categoryIndex].items.splice(itemIndex, 1);
+    category.items.splice(itemIndex, 1);
     const updatedCategories = calculateTotalsFromCategories(newCategories);
     setCategories(updatedCategories);
   };
@@ -719,8 +722,10 @@ else existingQuery = existingQuery.eq('user_id', userData.user.id);
   // Update an item property with automatic saving
   const handleItemChange = useCallback((categoryIndex: number, itemIndex: number, field: keyof BudgetItem, value: string | number) => {
     const newCategories = [...categories];
-    const item = newCategories[categoryIndex].items[itemIndex];
-    const categoryName = newCategories[categoryIndex].name;
+    const category = newCategories[categoryIndex];
+    const item = category?.items[itemIndex];
+    if (!category || !item) return;
+    const categoryName = category.name;
     
     // Update field value
     if (field === 'name' || field === 'payment_note') {
@@ -756,12 +761,15 @@ else existingQuery = existingQuery.eq('user_id', userData.user.id);
   // Échéancier : acomptes payés → colonne acompte, reste à payer recalculé, sauvegarde immédiate
   const handleScheduleSave = (categoryIndex: number, itemIndex: number, schedule: PaymentSchedule) => {
     const newCategories = [...categories];
-    const item = { ...newCategories[categoryIndex].items[itemIndex], payment_schedule: schedule };
+    const category = newCategories[categoryIndex];
+    const existing = category?.items[itemIndex];
+    if (!category || !existing) return;
+    const item = { ...existing, payment_schedule: schedule };
     if (schedule.installments?.length) item.deposit = paidFromSchedule(schedule);
     item.remaining = calculateRemaining(item.estimated, item.actual, item.deposit);
-    newCategories[categoryIndex] = { ...newCategories[categoryIndex], items: newCategories[categoryIndex].items.map((entry, i) => (i === itemIndex ? item : entry)) };
+    newCategories[categoryIndex] = { ...category, items: category.items.map((entry, i) => (i === itemIndex ? item : entry)) };
     setCategories(calculateTotalsFromCategories(newCategories));
-    saveBudgetItemMutation.mutate({ item, categoryName: newCategories[categoryIndex].name });
+    saveBudgetItemMutation.mutate({ item, categoryName: category.name });
   };
 
   // Save budget to database
@@ -808,7 +816,7 @@ else existingQuery = existingQuery.eq('user_id', userData.user.id);
       additions.forEach(({ categoryName, item }) => {
         const categoryIndex = newCategories.findIndex(category => category.name === categoryName);
         if (categoryIndex === -1) return;
-        newCategories[categoryIndex].items.push(item);
+        newCategories[categoryIndex]?.items.push(item);
       });
 
       return calculateTotalsFromCategories(newCategories);
@@ -855,7 +863,7 @@ else existingQuery = existingQuery.eq('user_id', userData.user.id);
       if (categoryIndex === -1) return;
 
       // Check if vendor already exists in the category
-      const existingItem = newCategories[categoryIndex].items.find(
+      const existingItem = newCategories[categoryIndex]?.items.find(
         item => item.name.toLowerCase() === cartItem.vendorName.toLowerCase()
       );
 
@@ -876,7 +884,7 @@ else existingQuery = existingQuery.eq('user_id', userData.user.id);
           payment_note: t('detailed.cartImportNote', { category: cartItem.category })
         };
 
-        newCategories[categoryIndex].items.push(newItem);
+        newCategories[categoryIndex]?.items.push(newItem);
         importedCount++;
       }
     });
@@ -968,10 +976,11 @@ else existingQuery = existingQuery.eq('user_id', userData.user.id);
         isOpen={showPremiumModal}
         onClose={closePremiumModal}
         feature={feature}
-        description={description}
+        {...(description !== undefined ? { description } : {})}
       />
       {scheduleTarget && categories[scheduleTarget.categoryIndex]?.items[scheduleTarget.itemIndex] && (() => {
-        const target = categories[scheduleTarget.categoryIndex].items[scheduleTarget.itemIndex];
+        const target = categories[scheduleTarget.categoryIndex]?.items[scheduleTarget.itemIndex];
+        if (!target) return null;
         return (
           <PaymentScheduleDialog
             open

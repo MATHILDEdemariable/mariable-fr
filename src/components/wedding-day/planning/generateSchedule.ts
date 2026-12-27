@@ -98,7 +98,7 @@ export const generateSchedule = ({
     label: 'Cocktail',
     time: cocktailStart,
     duration: 90,
-    note: hasPhotoSession ? 'Inclut la séance photo de groupe (30 min)' : undefined,
+    ...(hasPhotoSession ? { note: 'Inclut la séance photo de groupe (30 min)' } : {}),
     type: 'cocktail',
     id: idx++
   });
@@ -127,7 +127,7 @@ export const generateSchedule = ({
     label: "Dîner",
     time: currentTime,
     duration: 180,
-    note: dinnerNote,
+    ...(dinnerNote !== undefined ? { note: dinnerNote } : {}),
     type: "dinner",
     id: idx++,
   });

@@ -80,7 +80,7 @@ const PrestatairesAdmin = () => {
         // 4. Associer les données à chaque prestataire (en mémoire, pas de requête)
         for (const presta of prestataireData) {
           presta.prestataires_brochures = allBrochures?.filter(b => b.prestataire_id === presta.id) || [];
-          presta.prestataires_meta = allMeta?.filter(m => m.prestataire_id === presta.id) || [];
+          presta.prestataires_meta = allMeta?.filter(m => m.prestataire_id === presta.id).map(({ meta_key, meta_value, ...rest }) => ({ ...rest, ...(meta_key !== null ? { meta_key } : {}), ...(meta_value !== null ? { meta_value } : {}) })) || [];
         }
         
         setPrestataires(prestataireData);
@@ -148,8 +148,8 @@ const PrestatairesAdmin = () => {
   }, [debouncedSearchTerm, prestataires, categoryFilter, cityFilter, regionFilter, visibilityFilter, sourceFilter]);
 
   // Obtenir les valeurs uniques pour les filtres
-  const uniqueCategories = [...new Set(prestataires.map(p => p.categorie).filter(Boolean))];
-  const uniqueCities = [...new Set(prestataires.map(p => p.ville).filter(Boolean))];
+  const uniqueCategories = [...new Set(prestataires.map(p => p.categorie).filter((value): value is NonNullable<typeof value> => Boolean(value)))];
+  const uniqueCities = [...new Set(prestataires.map(p => p.ville).filter((value): value is NonNullable<typeof value> => Boolean(value)))];
   const uniqueRegions = [...new Set(prestataires.flatMap(p => (p.regions as any) || []))];
 
   const handleDelete = async (id: string) => {

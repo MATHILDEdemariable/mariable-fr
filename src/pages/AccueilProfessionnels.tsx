@@ -22,10 +22,10 @@ const AccueilProfessionnels = () => {
   }, []);
 
   // Calculs simulateur
-  const couplesUtilisant = Math.round(mariagesParAn[0] * 0.6);
-  const commissionMoyenne = Math.round(panierMoyen[0] * 0.025);
+  const couplesUtilisant = Math.round((mariagesParAn[0] ?? 0) * 0.6);
+  const commissionMoyenne = Math.round((panierMoyen[0] ?? 0) * 0.025);
   const revenusAnnuels = couplesUtilisant * commissionMoyenne;
-  const tempsInvesti = mariagesParAn[0] * 0.5;
+  const tempsInvesti = (mariagesParAn[0] ?? 0) * 0.5;
   const tauxHoraire = Math.round(revenusAnnuels / (tempsInvesti / 60));
 
   const problemesLieux = [
@@ -450,20 +450,20 @@ const AccueilProfessionnels = () => {
                   <Card className="border-2 shadow-xl">
                     <CardContent className="p-8">
                       <div className="flex gap-1 mb-4">
-                        {[...Array(testimonials[currentTestimonial].stars)].map((_, i) => (
+                        {[...Array(testimonials[currentTestimonial]?.stars)].map((_, i) => (
                           <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
                         ))}
                       </div>
                       <p className="text-lg text-foreground mb-6 italic leading-relaxed">
-                        "{testimonials[currentTestimonial].quote}"
+                        "{testimonials[currentTestimonial]?.quote}"
                       </p>
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-bold text-foreground font-serif">{testimonials[currentTestimonial].name}</p>
-                          <p className="text-sm text-muted-foreground">{testimonials[currentTestimonial].company}</p>
+                          <p className="font-bold text-foreground font-serif">{testimonials[currentTestimonial]?.name}</p>
+                          <p className="text-sm text-muted-foreground">{testimonials[currentTestimonial]?.company}</p>
                         </div>
-                        <div className={`px-4 py-2 rounded-full text-sm font-medium ${testimonials[currentTestimonial].type === 'lieu' ? 'bg-slate-100 text-slate-600' : 'bg-premium-sage/10 text-premium-sage'}`}>
-                          {testimonials[currentTestimonial].type === 'lieu' ? 'Lieu' : 'Marque'}
+                        <div className={`px-4 py-2 rounded-full text-sm font-medium ${testimonials[currentTestimonial]?.type === 'lieu' ? 'bg-slate-100 text-slate-600' : 'bg-premium-sage/10 text-premium-sage'}`}>
+                          {testimonials[currentTestimonial]?.type === 'lieu' ? 'Lieu' : 'Marque'}
                         </div>
                       </div>
                     </CardContent>
@@ -544,7 +544,7 @@ const AccueilProfessionnels = () => {
                     <div>
                       <div className="flex justify-between mb-3">
                         <label className="font-medium text-foreground">Panier moyen de vos couples ?</label>
-                        <span className="font-bold text-premium-sage text-lg">{panierMoyen[0].toLocaleString()}€</span>
+                        <span className="font-bold text-premium-sage text-lg">{(panierMoyen[0] ?? 0).toLocaleString()}€</span>
                       </div>
                       <Slider
                         value={panierMoyen}

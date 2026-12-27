@@ -31,13 +31,13 @@ const BlogHtmlImport: React.FC<BlogHtmlImportProps> = ({ open, onOpenChange, onI
     // Chercher un h1
     const h1Match = html.match(/<h1[^>]*>(.*?)<\/h1>/i);
     if (h1Match) {
-      return h1Match[1].replace(/<[^>]*>/g, '').trim();
+      return (h1Match[1] ?? '').replace(/<[^>]*>/g, '').trim();
     }
     
     // Sinon chercher un title
     const titleMatch = html.match(/<title[^>]*>(.*?)<\/title>/i);
     if (titleMatch) {
-      return titleMatch[1].replace(/<[^>]*>/g, '').trim();
+      return (titleMatch[1] ?? '').replace(/<[^>]*>/g, '').trim();
     }
     
     // Défaut
@@ -48,7 +48,7 @@ const BlogHtmlImport: React.FC<BlogHtmlImportProps> = ({ open, onOpenChange, onI
     // Extraire le contenu du body si présent
     const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
     if (bodyMatch) {
-      return bodyMatch[1].trim();
+      return (bodyMatch[1] ?? '').trim();
     }
     
     // Sinon retourner tout le HTML
@@ -59,7 +59,7 @@ const BlogHtmlImport: React.FC<BlogHtmlImportProps> = ({ open, onOpenChange, onI
     // Extraire les styles CSS de la balise <style>
     const styleMatch = html.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
     if (styleMatch) {
-      return styleMatch[1].trim();
+      return (styleMatch[1] ?? '').trim();
     }
     return null;
   };

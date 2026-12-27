@@ -31,7 +31,8 @@ export default function MesGuides() {
         toast({ title: 'Erreur', description: 'Impossible de charger vos guides.', variant: 'destructive' });
       } else if (data && data.length > 0) {
         setPurchases(data as Purchase[]);
-        setEmail((data as Purchase[])[0].email);
+        const first = (data as Purchase[])[0];
+        if (first) setEmail(first.email);
       }
       setLoading(false);
     };

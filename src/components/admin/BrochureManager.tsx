@@ -24,6 +24,10 @@ const BrochureManager: React.FC<BrochureManagerProps> = ({ prestataire, onUpdate
     setIsUploading(true);
 
     const file = e.target.files[0];
+    if (!file) {
+      setIsUploading(false);
+      return;
+    }
     
     try {
       // Vérifier le type de fichier
@@ -108,7 +112,7 @@ const BrochureManager: React.FC<BrochureManagerProps> = ({ prestataire, onUpdate
       
       const { error: storageError } = await supabase.storage
         .from("prestataires-brochures")
-        .remove([path]);
+        .remove([path ?? '']);
         
       if (storageError) {
         console.error('❌ Storage delete error:', storageError);

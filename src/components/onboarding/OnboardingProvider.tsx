@@ -55,6 +55,7 @@ export const OnboardingProvider: React.FC<OnboardingProviderProps> = ({ children
       }, 1000);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, []);
 
   const startOnboarding = () => {

@@ -90,7 +90,7 @@ export const exportUsersToCSV = (users: any[]): void => {
     
   } catch (error) {
     console.error('❌ Erreur lors de l\'export CSV:', error);
-    throw new Error(`Impossible d'exporter les données: ${error.message}`);
+    throw new Error(`Impossible d'exporter les données: ${typeof error === 'object' && error !== null && 'message' in error ? error.message : undefined}`);
   }
 };
 
@@ -175,7 +175,7 @@ export const exportPrestatairesToCSV = (prestataires: any[]): void => {
     
   } catch (error) {
     console.error('❌ Erreur lors de l\'export CSV prestataires:', error);
-    throw new Error(`Impossible d'exporter les prestataires: ${error.message}`);
+    throw new Error(`Impossible d'exporter les prestataires: ${typeof error === 'object' && error !== null && 'message' in error ? error.message : undefined}`);
   }
 };
 
@@ -232,7 +232,7 @@ export const generateBlogCSVTemplate = (): void => {
     
   } catch (error) {
     console.error('❌ Erreur lors de la génération du template:', error);
-    throw new Error(`Impossible de générer le template: ${error.message}`);
+    throw new Error(`Impossible de générer le template: ${typeof error === 'object' && error !== null && 'message' in error ? error.message : undefined}`);
   }
 };
 
@@ -287,7 +287,7 @@ export const exportVendorContactsToCSV = (contacts: any[]): void => {
     
   } catch (error) {
     console.error('❌ Erreur lors de l\'export CSV contacts:', error);
-    throw new Error(`Impossible d'exporter les contacts: ${error.message}`);
+    throw new Error(`Impossible d'exporter les contacts: ${typeof error === 'object' && error !== null && 'message' in error ? error.message : undefined}`);
   }
 };
 
@@ -354,6 +354,6 @@ export const exportPaymentLeadsToCSV = (leads: any[]): void => {
     
   } catch (error) {
     console.error('❌ Erreur lors de l\'export CSV paiements:', error);
-    throw new Error(`Impossible d'exporter les paiements: ${error.message}`);
+    throw new Error(`Impossible d'exporter les paiements: ${typeof error === 'object' && error !== null && 'message' in error ? error.message : undefined}`);
   }
 };

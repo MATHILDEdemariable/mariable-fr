@@ -214,10 +214,11 @@ function pickWedding(weddings, userId, isProAccount, requestedWeddingId) {
     if (!requested) throw new Error("Mariage introuvable ou non accessible. Appelez list_weddings.");
     return requested;
   }
-  if (weddings.length === 0) throw new Error("Aucun mariage sur ce compte. Ouvrez d'abord votre espace Mariable.");
-  if (weddings.length === 1) return weddings[0];
+  const firstWedding = weddings[0];
+  if (!firstWedding) throw new Error("Aucun mariage sur ce compte. Ouvrez d'abord votre espace Mariable.");
+  if (weddings.length === 1) return firstWedding;
   if (!isProAccount) {
-    return weddings.find((wedding) => wedding.owner_id !== userId) ?? weddings.find((wedding) => wedding.is_default) ?? weddings[0];
+    return weddings.find((wedding) => wedding.owner_id !== userId) ?? weddings.find((wedding) => wedding.is_default) ?? firstWedding;
   }
   const titles = weddings.map((wedding) => `${wedding.title ?? "Sans titre"} (${wedding.id})`).join(" ; ");
   throw new Error(`Plusieurs mariages : pr\xE9cisez wedding_id. ${titles}`);

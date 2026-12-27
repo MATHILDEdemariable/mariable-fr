@@ -108,7 +108,7 @@ export const exportVendorTrackingToPDF = async (data: VendorTrackingData): Promi
     let xPos = margin + 2;
     headers.forEach((header, index) => {
       pdf.text(header, xPos, yPosition + 2);
-      xPos += colWidths[index];
+      xPos += colWidths[index] ?? 0;
     });
     yPosition += 10;
 
@@ -132,19 +132,19 @@ export const exportVendorTrackingToPDF = async (data: VendorTrackingData): Promi
       // Nom du prestataire (tronqué si trop long)
       const name = vendor.vendor_name.length > 25 ? vendor.vendor_name.substring(0, 22) + '...' : vendor.vendor_name;
       pdf.text(name, xPos, yPosition + 2);
-      xPos += colWidths[0];
+      xPos += colWidths[0] ?? 0;
       
       // Catégorie
       pdf.text(vendor.category, xPos, yPosition + 2);
-      xPos += colWidths[1];
+      xPos += colWidths[1] ?? 0;
       
       // Statut
       pdf.text(vendor.status, xPos, yPosition + 2);
-      xPos += colWidths[2];
+      xPos += colWidths[2] ?? 0;
       
       // Budget
       pdf.text(vendor.budget || '-', xPos, yPosition + 2);
-      xPos += colWidths[3];
+      xPos += colWidths[3] ?? 0;
       
       // Feeling
       pdf.text(vendor.feeling || '-', xPos, yPosition + 2);

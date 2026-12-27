@@ -1,4 +1,9 @@
-const FeaturedImage = ({ presta }) => {
+type FeaturedPhoto = { url: string; is_cover?: boolean | null; principale?: boolean | null };
+type FeaturedImageProps = {
+  presta: { nom: string; photo_portrait_url?: string | null; prestataires_photos_preprod?: FeaturedPhoto[] | null };
+};
+
+const FeaturedImage = ({ presta }: FeaturedImageProps) => {
   const photos = presta.prestataires_photos_preprod;
   const featured = Array.isArray(photos)
     ? photos.find((photo) => photo.is_cover) || photos.find((photo) => photo.principale) || (photos.length > 0 ? photos[0] : null)

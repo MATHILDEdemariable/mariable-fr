@@ -55,15 +55,15 @@ describe('Sources sent by guest and vendor insertion handlers', () => {
     const rows = Array.from({ length: 77 }, (_, index) => ({ first_name: `Guest ${index}`, last_name: 'Example', type: 'Adulte', table: index < 10 ? 'Table 1' : '', accommodation: index < 4 ? 'Gîte du Domaine' : '' }));
     expect(await handler(rows)).toBe(77);
     // Les colonnes Table et Hébergement du fichier sont transmises au plan de table et à l'hébergement
-    expect((placeGuestsAtTables.mock.calls[0][1] as { tableLabel: string }[]).filter((guest) => guest.tableLabel === 'Table 1')).toHaveLength(10);
-    expect((assignGuestsToAccommodations.mock.calls[0][1] as { accommodationLabel: string }[]).filter((guest) => guest.accommodationLabel === 'Gîte du Domaine')).toHaveLength(4);
-    expect(placeGuestsAtTables.mock.calls[0][2]).toBe('test-wedding');
+    expect((placeGuestsAtTables.mock.calls[0]?.[1] as { tableLabel: string }[]).filter((guest) => guest.tableLabel === 'Table 1')).toHaveLength(10);
+    expect((assignGuestsToAccommodations.mock.calls[0]?.[1] as { accommodationLabel: string }[]).filter((guest) => guest.accommodationLabel === 'Gîte du Domaine')).toHaveLength(4);
+    expect(placeGuestsAtTables.mock.calls[0]?.[2]).toBe('test-wedding');
     expect(recordsByTable["wedding_guest_list"]).toHaveLength(77);
-    expect(recordsByTable["wedding_guest_list"].every((row) => row["source"] === 'excel' && row["wedding_id"] === 'test-wedding')).toBe(true);
+    expect(recordsByTable["wedding_guest_list"]?.every((row) => row["source"] === 'excel' && row["wedding_id"] === 'test-wedding')).toBe(true);
     expect(loadGuests).toHaveBeenCalledOnce();
     // Les invités importés sont transmis au plan de table du même mariage
-    expect(syncGuestsToSeatingPlan.mock.calls[0][1]).toHaveLength(77);
-    expect(syncGuestsToSeatingPlan.mock.calls[0][2]).toBe('test-wedding');
+    expect(syncGuestsToSeatingPlan.mock.calls[0]?.[1]).toHaveLength(77);
+    expect(syncGuestsToSeatingPlan.mock.calls[0]?.[2]).toBe('test-wedding');
   });
 
   it('imports external vendors with the allowed personal source', async () => {
@@ -73,7 +73,7 @@ describe('Sources sent by guest and vendor insertion handlers', () => {
       supabase, currentWeddingId: 'test-wedding', matchVendorStatus, fetchVendors,
     });
     expect(await handler([{ vendor_name: 'Example vendor', status: '' }])).toBe(1);
-    expect(recordsByTable["vendors_tracking_preprod"][0]).toMatchObject({ source: 'personal', wedding_id: 'test-wedding', status: 'à contacter' });
+    expect(recordsByTable["vendors_tracking_preprod"]?.[0]).toMatchObject({ source: 'personal', wedding_id: 'test-wedding', status: 'à contacter' });
     expect(fetchVendors).toHaveBeenCalledOnce();
   });
 
@@ -88,8 +88,8 @@ describe('Sources sent by guest and vendor insertion handlers', () => {
       setLoading: vi.fn(), setGuestName: vi.fn(), setGuestType: vi.fn(), setDietaryRestrictions: vi.fn(), setNotes: vi.fn(), setTableId: vi.fn(),
     });
     await handler();
-    expect(recordsByTable["wedding_guest_list"][0]).toMatchObject({ source: 'manual', wedding_id: 'test-wedding', guest_first_name: 'Example', guest_last_name: 'Guest' });
-    expect(recordsByTable["seating_assignments"][0]).toMatchObject({ seating_plan_id: 'test-plan', guest_name: 'Example Guest' });
+    expect(recordsByTable["wedding_guest_list"]?.[0]).toMatchObject({ source: 'manual', wedding_id: 'test-wedding', guest_first_name: 'Example', guest_last_name: 'Guest' });
+    expect(recordsByTable["seating_assignments"]?.[0]).toMatchObject({ seating_plan_id: 'test-plan', guest_name: 'Example Guest' });
     expect(onAdded).toHaveBeenCalledOnce();
   });
 });

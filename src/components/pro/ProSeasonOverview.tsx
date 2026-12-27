@@ -49,7 +49,7 @@ const ProSeasonOverview: React.FC<{ weddings: Wedding[] }> = ({ weddings }) => {
     : null;
 
   const seasonYear = isDemo
-    ? seasonWeddings[0].date!.getFullYear()
+    ? (seasonWeddings[0]?.date ?? today).getFullYear()
     : (upcoming[0]?.date ?? today).getFullYear();
   const months = Array.from({ length: 12 }, (_, index) => index);
 

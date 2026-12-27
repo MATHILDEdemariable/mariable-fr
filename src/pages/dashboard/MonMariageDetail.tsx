@@ -40,7 +40,7 @@ const MonMariageDetail = () => {
       const { data, error } = await supabase
         .from('wedding_projects')
         .select('*')
-        .eq('id', projectId)
+        .eq('id', projectId ?? '')
         .eq('user_id', user.id)
         .single();
 

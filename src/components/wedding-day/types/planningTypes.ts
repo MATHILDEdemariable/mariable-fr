@@ -84,7 +84,7 @@ export type PlanningEvent = {
   duration: number;
   type: string;
   
-  notes?: string;
+  notes?: string | undefined;
   location?: string;
   assignedTo?: string[]; // Ajout de la propriété assignedTo
   eventDay?: string; // Libellé du jour (ex: "J-1", "Jour J", "J+1")
@@ -151,7 +151,7 @@ const getDurationFromQuestionOrOption = (
   if (typeof selectedValue === 'string') {
     const durationMatch = selectedValue.match(/\((\d+)\s*minutes?\)/);
     if (durationMatch) {
-      return parseInt(durationMatch[1]);
+      return parseInt(durationMatch[1] ?? '');
     }
   }
 
@@ -179,7 +179,7 @@ const parseTimeToDate = (timeString: string): Date => {
   
   const [hours, minutes] = timeString.split(':').map(Number);
   const date = new Date();
-  date.setHours(hours, minutes, 0, 0);
+  date.setHours(hours ?? NaN, minutes ?? NaN, 0, 0);
   return date;
 };
 
@@ -228,7 +228,7 @@ export const fetchPlanningQuestions = async (
       };
     }
     
-    sections[question.categorie].questions.push(question);
+    sections[question.categorie]?.questions.push(question);
   });
   
   return {

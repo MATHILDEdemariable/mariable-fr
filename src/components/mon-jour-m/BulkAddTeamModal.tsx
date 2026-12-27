@@ -17,8 +17,8 @@ const VALID_ROLES = [
 interface ParsedRow {
   name: string;
   role: string;
-  email?: string;
-  phone?: string;
+  email?: string | undefined;
+  phone?: string | undefined;
   roleAdjusted: boolean;
   valid: boolean;
 }

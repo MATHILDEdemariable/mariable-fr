@@ -26,7 +26,7 @@ interface OnboardingStep {
   title: string;
   content: string;
   icon: React.ReactNode;
-  highlight?: string;
+  highlight?: string | undefined;
 }
 
 interface MonJourMOnboardingModalProps {

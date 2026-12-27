@@ -80,7 +80,7 @@ const RetroplanningFrise = ({ steps, weddingDate, isEnglish }: RetroplanningFris
                         ].filter(Boolean).join(' · ')}
                       </p>
                       {step.stakeholder && STAKEHOLDER_LABELS[step.stakeholder] && (
-                        <span className="inline-block mt-1 text-[11px] uppercase tracking-wider border border-editorial-olive/40 text-editorial-olive px-2 py-0.5">{STAKEHOLDER_LABELS[step.stakeholder][isEnglish ? 'en' : 'fr']}</span>
+                        <span className="inline-block mt-1 text-[11px] uppercase tracking-wider border border-editorial-olive/40 text-editorial-olive px-2 py-0.5">{STAKEHOLDER_LABELS[step.stakeholder]?.[isEnglish ? 'en' : 'fr']}</span>
                       )}
                       {step.note && <p className="text-xs text-muted-foreground mt-1 whitespace-pre-line">{step.note}</p>}
                     </div>

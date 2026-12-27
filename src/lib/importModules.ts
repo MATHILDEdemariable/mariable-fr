@@ -96,7 +96,7 @@ export const budgetImport: ImportModuleConfig = {
     { key: 'deposit', label: 'Acompte versé', aliases: ['acompte', 'deposit', 'verse'], example: '2500' },
     { key: 'note', label: 'Notes', aliases: ['note', 'commentaire'], example: 'Solde J-15' },
   ],
-  duplicateKey: (r) => normalizeKey(`${matchBudgetCategory(r["category"])}${r["item_name"]}`),
+  duplicateKey: (r) => normalizeKey(`${matchBudgetCategory(r["category"] ?? '')}${r["item_name"]}`),
 };
 
 export const retroplanningImport: ImportModuleConfig = {

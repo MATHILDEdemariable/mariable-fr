@@ -47,6 +47,7 @@ const PhotoGalleryViewer: React.FC<PhotoGalleryViewerProps> = ({
       document.addEventListener('keydown', handleKeyPress);
       return () => document.removeEventListener('keydown', handleKeyPress);
     }
+    return undefined;
   }, [selectedPhotoIndex, isFullscreen]);
 
   const openFullscreen = (index: number) => {
@@ -110,7 +111,7 @@ const PhotoGalleryViewer: React.FC<PhotoGalleryViewerProps> = ({
             <div className="relative w-full h-full flex items-center justify-center">
               {/* Image */}
               <img
-                src={photos[selectedPhotoIndex].url}
+                src={photos[selectedPhotoIndex]?.url}
                 alt={`${vendorName} - photo ${selectedPhotoIndex + 1}`}
                 className="max-w-full max-h-full object-contain"
               />

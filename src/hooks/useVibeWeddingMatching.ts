@@ -192,6 +192,7 @@ export const useVibeWeddingMatching = () => {
     } finally {
       setIsSaving(false);
     }
+    return undefined;
   };
 
   const clearMatching = () => {

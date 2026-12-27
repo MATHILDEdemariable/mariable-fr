@@ -111,7 +111,7 @@ const ChecklistDixEtapes: React.FC = () => {
   const localizedItems = (t('tenSteps.items', { returnObjects: true }) as Array<{ label: string; description: string }>) || [];
   const localizeTask = (task: any) => {
     if (i18n.language?.startsWith('en') && task?.position && localizedItems[task.position - 1]) {
-      return { ...task, label: localizedItems[task.position - 1].label, description: localizedItems[task.position - 1].description };
+      return { ...task, label: localizedItems[task.position - 1]!.label, description: localizedItems[task.position - 1]!.description };
     }
     return task;
   };

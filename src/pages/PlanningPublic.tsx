@@ -73,7 +73,7 @@ const PlanningPublic: React.FC = () => {
   // S'assurer que selectedDay est valide selon les jours disponibles
   useEffect(() => {
     if (availableDays.length > 0 && !availableDays.includes(selectedDay)) {
-      setSelectedDay(availableDays.includes('Jour J') ? 'Jour J' : availableDays[0]);
+      setSelectedDay(availableDays.includes('Jour J') ? 'Jour J' : availableDays[0] ?? selectedDay);
     }
   }, [availableDays, selectedDay]);
 

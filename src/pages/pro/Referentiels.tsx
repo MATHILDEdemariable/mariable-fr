@@ -123,7 +123,8 @@ const Referentiels: React.FC = () => {
       if (!user) return;
       const XLSX = await import('xlsx');
       const workbook = XLSX.read(await file.arrayBuffer());
-      const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(workbook.Sheets[workbook.SheetNames[0]], { defval: '' });
+      const sheet = workbook.Sheets[workbook.SheetNames[0] ?? ''];
+      const rows = sheet ? XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: '' }) : [];
       const normalize = (text: string) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
       const aliases: Record<string, string[]> = {
         title: ['intitule', 'titre', 'tache', 'title', 'task'],
@@ -132,7 +133,7 @@ const Referentiels: React.FC = () => {
         months_before: ['moisavant', 'mois', 'monthsbefore', 'months'],
       };
       const pick = (row: Record<string, unknown>, field: string) => {
-        const key = Object.keys(row).find((column) => aliases[field].includes(normalize(column)));
+        const key = Object.keys(row).find((column) => aliases[field]?.includes(normalize(column)));
         return key ? String(row[key] ?? '').trim() : '';
       };
       const validPeriods = RETROPLANNING_CATALOG_PERIODS.map((period) => period.monthsBefore);
@@ -146,7 +147,7 @@ const Referentiels: React.FC = () => {
           stakeholder: STAKEHOLDER_LABELS[stakeholder] ? stakeholder : 'planner',
           // Période la plus proche du catalogue
           months_before: Number.isFinite(months) && validPeriods.length
-            ? validPeriods.reduce((best, period) => (Math.abs(period - months) < Math.abs(best - months) ? period : best), validPeriods[0])
+            ? validPeriods.reduce((best, period) => (Math.abs(period - months) < Math.abs(best - months) ? period : best), validPeriods[0] ?? 1)
             : 1,
         };
       }).filter((record) => record.title);

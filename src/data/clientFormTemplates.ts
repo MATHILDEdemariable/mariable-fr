@@ -103,7 +103,7 @@ export const buildTemplateQuestions = (formType: ClientFormType, isEnglish: bool
     section: pick(question.section),
     label: pick(question.label),
     type: question.type,
-    options: question.options?.map(pick),
+    ...(question.options ? { options: question.options.map(pick) } : {}),
     required: question.required ?? false,
   }));
 };

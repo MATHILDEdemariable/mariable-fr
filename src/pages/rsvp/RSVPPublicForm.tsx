@@ -231,11 +231,12 @@ const RSVPPublicForm: React.FC = () => {
 
         // Accompagnants adultes
         for (let i = 1; i < numberOfAdults; i++) {
-          if (adults[i]?.firstName && adults[i]?.lastName) {
+          const adult = adults[i];
+          if (adult?.firstName && adult.lastName) {
             guestsToInsert.push({
               response_id: responseData.id,
-              guest_first_name: adults[i].firstName.trim(),
-              guest_last_name: adults[i].lastName.trim(),
+              guest_first_name: adult.firstName.trim(),
+              guest_last_name: adult.lastName.trim(),
               guest_type: 'adult',
               dietary_restrictions: dietaryRestrictions.trim() || null
             });
@@ -361,7 +362,9 @@ const RSVPPublicForm: React.FC = () => {
     );
   }
 
-  const guestTheme = resolveGuestPageTheme(event.customization);
+  const { palette, font } = resolveGuestPageTheme(event.customization);
+  if (!palette || !font) return null;
+  const guestTheme = { palette, font };
   const showSchedule = event.customization?.showSchedule !== false && subEvents.length > 0;
   const visibleInfos = GUEST_PAGE_INFO_FIELDS.filter((field) => {
     const info = event.customization?.infos?.[field.key];
@@ -628,7 +631,7 @@ const RSVPPublicForm: React.FC = () => {
                               value={adults[index + 1]?.firstName || ''}
                               onChange={(e) => {
                                 const newAdults = [...adults];
-                                newAdults[index + 1] = { 
+                                newAdults[index + 1] = { lastName: '', 
                                   ...newAdults[index + 1], 
                                   firstName: e.target.value 
                                 };
@@ -641,7 +644,7 @@ const RSVPPublicForm: React.FC = () => {
                               value={adults[index + 1]?.lastName || ''}
                               onChange={(e) => {
                                 const newAdults = [...adults];
-                                newAdults[index + 1] = { 
+                                newAdults[index + 1] = { firstName: '', 
                                   ...newAdults[index + 1], 
                                   lastName: e.target.value 
                                 };

@@ -121,7 +121,8 @@ const uploadResumable = (
     });
 
     upload.findPreviousUploads().then((previous) => {
-      if (previous.length) upload.resumeFromPreviousUpload(previous[0]);
+      const first = previous[0];
+      if (first) upload.resumeFromPreviousUpload(first);
       upload.start();
     });
   });

@@ -138,6 +138,7 @@ const WeddingRetroplanning = () => {
     const daysUntilWedding = differenceInDays(weddingDate, now);
     
     const period = TIMELINE_PERIODS[periodIndex];
+    if (!period) return 'future';
     
     let currentMonths = monthsUntilWedding;
     if (weeksUntilWedding <= 2 && weeksUntilWedding > 1) currentMonths = 0.5;
@@ -154,6 +155,7 @@ const WeddingRetroplanning = () => {
     if (!retroplanning) return [];
     
     const period = TIMELINE_PERIODS[periodIndex];
+    if (!period) return [];
     const tasks: { task: string; taskId: string; source: string }[] = [];
     
     retroplanning.timeline.forEach((item, idx) => {
@@ -586,7 +588,7 @@ const WeddingRetroplanning = () => {
                       <ChevronLeft className="h-4 w-4" />
                     </Button>
                     <div className="flex-1 text-center">
-                      <span className="font-semibold">{TIMELINE_PERIODS[selectedPeriodIndex].label}</span>
+                      <span className="font-semibold">{TIMELINE_PERIODS[selectedPeriodIndex]?.label}</span>
                     </div>
                     <Button 
                       variant="outline" 
@@ -621,7 +623,7 @@ const WeddingRetroplanning = () => {
                           >
                             <span className="text-sm font-semibold whitespace-nowrap">{period.label}</span>
                             <span className={`text-xs mt-1 ${isSelected ? 'text-white/80' : 'opacity-70'}`}>
-                              {taskCount} tâche{taskCount > 1 ? 's' : ''}
+                              {taskCount} tâche{(taskCount ?? 0) > 1 ? 's' : ''}
                             </span>
                             {status === 'current' && !isSelected && (
                               <span className="absolute -top-1 -right-1 w-3 h-3 bg-orange-500 rounded-full animate-pulse" />
@@ -653,7 +655,7 @@ const WeddingRetroplanning = () => {
                   <div className="mt-6 border-t pt-6">
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="font-semibold text-lg">
-                        {TIMELINE_PERIODS[selectedPeriodIndex].label}
+                        {TIMELINE_PERIODS[selectedPeriodIndex]?.label}
                       </h3>
                       <span className="text-sm text-muted-foreground">
                         {completedTasksInPeriod}/{currentPeriodTasks.length} complétées

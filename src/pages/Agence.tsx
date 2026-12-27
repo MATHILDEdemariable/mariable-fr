@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, type JSX } from "react";
 import { Link } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet-async";
@@ -338,7 +338,7 @@ const Agence = () => {
         <div className="absolute inset-0">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
-              key={slides[current].id}
+              key={slides[current]?.id}
               custom={direction}
               initial={{ opacity: 0, x: direction * 60 }}
               animate={{ opacity: 1, x: 0 }}
@@ -346,7 +346,7 @@ const Agence = () => {
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 overflow-y-auto"
             >
-              {slides[current].render()}
+              {slides[current]?.render()}
             </motion.div>
           </AnimatePresence>
         </div>

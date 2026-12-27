@@ -99,6 +99,7 @@ const ProPlaybookIA = () => {
     } finally {
       setIsSubmitting(false);
     }
+    return undefined;
   };
 
   const inputClass = 'w-full border-b border-editorial-noir/30 bg-transparent py-3 text-base outline-hidden focus:border-editorial-noir transition-colors';

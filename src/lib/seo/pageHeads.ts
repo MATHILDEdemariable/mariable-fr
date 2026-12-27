@@ -34,7 +34,7 @@ const extractFaq = (html: string) => {
   const faq: { q: string; a: string }[] = [];
   const re = /<h[23][^>]*>([\s\S]*?\?)\s*<\/h[23]>\s*((?:<p[^>]*>[\s\S]*?<\/p>\s*)+)/gi;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(html))) faq.push({ q: stripTags(m[1]), a: stripTags(m[2]) });
+  while ((m = re.exec(html))) faq.push({ q: stripTags(m[1] ?? ''), a: stripTags(m[2] ?? '') });
   return faq;
 };
 

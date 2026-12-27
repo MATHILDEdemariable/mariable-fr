@@ -26,6 +26,14 @@ interface SubEvent {
   sub_event_location: string;
 }
 
+interface StoredSubEvent {
+  id?: string;
+  sub_event_name: string;
+  sub_event_date: string | null;
+  sub_event_time: string | null;
+  sub_event_location: string | null;
+}
+
 interface RSVPEvent {
   id: string;
   event_name: string;
@@ -33,12 +41,12 @@ interface RSVPEvent {
   event_location: string | null;
   unique_link_slug: string;
   welcome_message: string | null;
-  require_phone: boolean;
-  require_dietary_restrictions: boolean;
-  max_guests_per_invite: number;
+  require_phone: boolean | null;
+  require_dietary_restrictions: boolean | null;
+  max_guests_per_invite: number | null;
   created_at: string;
   customization?: any;
-  sub_events?: SubEvent[];
+  sub_events?: StoredSubEvent[];
 }
 
 const RSVPManagement: React.FC = () => {
@@ -94,7 +102,7 @@ else eventsQuery = eventsQuery.eq('user_id', user.id);
       // Charger les sous-événements pour chaque événement
       if (data && data.length > 0) {
         const eventsWithSubEvents = await Promise.all(
-          data.map(async (event) => {
+          data.map(async (event: RSVPEvent) => {
             const { data: subEventsData } = await supabase
               .from('wedding_rsvp_sub_events')
               .select('*')
@@ -152,7 +160,9 @@ else eventsQuery = eventsQuery.eq('user_id', user.id);
 
   const updateSubEvent = (index: number, field: keyof SubEvent, value: string) => {
     const updated = [...subEvents];
-    updated[index] = { ...updated[index], [field]: value };
+    const current = updated[index];
+    if (!current) return;
+    updated[index] = { ...current, [field]: value };
     setSubEvents(updated);
   };
 
@@ -228,7 +238,7 @@ else eventsQuery = eventsQuery.eq('user_id', user.id);
           description: t('rsvp.createdDesc', { slug: uniqueSlug }),
         });
 
-        setEvents([{ ...data, sub_events: subEvents }, ...events]);
+        setEvents([{ ...data, created_at: data.created_at ?? new Date().toISOString(), sub_events: subEvents }, ...events]);
         setIsDialogOpen(false);
         resetForm();
       } catch (error) {

@@ -172,7 +172,7 @@ const CustomPagesManager: React.FC = () => {
             .select('id')
             .eq('slug', debouncedSlug);
           
-          const exists = data && data.length > 0 && (!editingPage || data[0].id !== editingPage.id);
+          const exists = data && data.length > 0 && (!editingPage || data[0]?.id !== editingPage.id);
           setSlugValidation({
             isValid: !exists,
             message: exists ? 'Ce slug existe déjà' : 'Slug disponible',

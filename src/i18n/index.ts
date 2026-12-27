@@ -108,7 +108,7 @@ if (typeof window !== 'undefined') {
   try {
     const stored = window.localStorage.getItem('mariable_lang');
     if (stored) {
-      const normalized = stored.toLowerCase().split('-')[0];
+      const normalized = stored.toLowerCase().split('-')[0] ?? '';
       if (!SUPPORTED_LANGUAGES.includes(normalized as SupportedLanguage)) {
         window.localStorage.removeItem('mariable_lang');
       } else if (normalized !== stored) {

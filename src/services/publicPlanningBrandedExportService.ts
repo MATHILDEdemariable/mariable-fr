@@ -114,7 +114,7 @@ export const exportPublicPlanningBrandedToPDF = async (data: PublicPlanningBrand
         pdf.setFontSize(15);
         pdf.setFont('helvetica', 'bold');
         const nameLines: string[] = pdf.splitTextToSize(plannerName, pageWidth - margin - 55 - nameX);
-        pdf.text(nameLines[0], nameX, 19);
+        pdf.text(nameLines[0] ?? '', nameX, 19);
       }
       pdf.setFontSize(11);
       pdf.setFont('helvetica', 'normal');

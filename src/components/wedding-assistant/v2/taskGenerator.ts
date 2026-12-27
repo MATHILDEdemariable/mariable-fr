@@ -271,7 +271,7 @@ const generateTasksFromCategories = (categories: string[]): Omit<GeneratedTask, 
     
     if (matchingKey) {
       // Ajouter les tâches correspondantes avec position incrémentée
-      categoryTaskMapping[matchingKey].forEach(task => {
+      categoryTaskMapping[matchingKey]?.forEach(task => {
         categoryTasks.push({
           ...task,
           position: position++

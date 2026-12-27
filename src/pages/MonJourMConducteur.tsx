@@ -84,7 +84,7 @@ const MonJourMConducteur: React.FC<{ embedded?: boolean }> = ({ embedded = false
 
   useEffect(() => {
     if (availableDays.length > 0 && !availableDays.includes(selectedDay)) {
-      setSelectedDay(availableDays.includes('Jour J') ? 'Jour J' : availableDays[0]);
+      setSelectedDay(availableDays.includes('Jour J') ? 'Jour J' : availableDays[0] ?? 'Jour J');
     }
   }, [availableDays, selectedDay]);
 
@@ -178,7 +178,7 @@ const MonJourMConducteur: React.FC<{ embedded?: boolean }> = ({ embedded = false
         <title>{tr('Conducteur Jour J | Mariable', 'Wedding day run sheet | Mariable')}</title>
         <meta name="robots" content="noindex" />
       </Helmet>
-      <MonJourMLayout coordinationId={coordination?.id}>{conducteurContent}</MonJourMLayout>
+      <MonJourMLayout {...(coordination?.id !== undefined ? { coordinationId: coordination.id } : {})}>{conducteurContent}</MonJourMLayout>
     </>
   );
 };

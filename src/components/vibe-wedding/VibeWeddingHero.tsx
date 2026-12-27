@@ -25,6 +25,7 @@ const VibeWeddingHero: React.FC<VibeWeddingHeroProps> = ({
       return () => clearTimeout(timeout);
     } else {
       setIsTyping(false);
+      return undefined;
     }
   }, [displayedText]);
   useEffect(() => {

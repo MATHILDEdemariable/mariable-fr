@@ -301,16 +301,16 @@ const MariablePartenaire = () => {
                   <Card className="border-2 shadow-xl rounded-none">
                     <CardContent className="p-8">
                       <div className="flex gap-1 mb-4">
-                        {[...Array(testimonials[currentTestimonial].stars)].map((_, i) => (
+                        {[...Array(testimonials[currentTestimonial]?.stars)].map((_, i) => (
                           <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
                         ))}
                       </div>
                       <p className="text-lg text-foreground mb-6 italic leading-relaxed">
-                        "{testimonials[currentTestimonial].quote}"
+                        "{testimonials[currentTestimonial]?.quote}"
                       </p>
                       <div>
-                        <p className="font-bold text-foreground font-serif">{testimonials[currentTestimonial].name}</p>
-                        <p className="text-sm text-muted-foreground">{testimonials[currentTestimonial].company}</p>
+                        <p className="font-bold text-foreground font-serif">{testimonials[currentTestimonial]?.name}</p>
+                        <p className="text-sm text-muted-foreground">{testimonials[currentTestimonial]?.company}</p>
                       </div>
                     </CardContent>
                   </Card>

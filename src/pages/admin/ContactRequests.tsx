@@ -22,7 +22,7 @@ interface ContactRequest {
   phone: string | null;
   message: string;
   status: string;
-  created_at: string;
+  created_at: string | null;
 }
 
 const ContactRequests = () => {
@@ -56,7 +56,7 @@ const ContactRequests = () => {
   };
 
   const openReplyMode = (request: ContactRequest) => {
-    const dateFormatted = format(new Date(request.created_at), 'dd/MM/yyyy', { locale: fr });
+    const dateFormatted = format(new Date(request.created_at ?? 0), 'dd/MM/yyyy', { locale: fr });
     setReplySubject(`Re: Votre demande du ${dateFormatted}`);
     setReplyBody(`Bonjour,\n\nSuite à votre message :\n\n"${request.message.substring(0, 200)}${request.message.length > 200 ? '...' : ''}"\n\nCordialement,\nL'équipe Mariable`);
     setReplyMode(true);
@@ -280,7 +280,7 @@ const ContactRequests = () => {
                   filteredRequests.map((request) => (
                     <TableRow key={request.id}>
                       <TableCell className="whitespace-nowrap">
-                        {format(new Date(request.created_at), 'dd/MM/yyyy HH:mm', { locale: fr })}
+                        {format(new Date(request.created_at ?? 0), 'dd/MM/yyyy HH:mm', { locale: fr })}
                       </TableCell>
                       <TableCell>
                         <Badge className={`${getTypeBadgeColor(request.type)} flex items-center gap-1 w-fit`}>
@@ -342,7 +342,7 @@ const ContactRequests = () => {
                   <div>
                     <p className="text-gray-500 mb-1">Date</p>
                     <p className="font-medium">
-                      {format(new Date(selectedRequest.created_at), 'dd MMMM yyyy à HH:mm', { locale: fr })}
+                      {format(new Date(selectedRequest.created_at ?? 0), 'dd MMMM yyyy à HH:mm', { locale: fr })}
                     </p>
                   </div>
                   <div>

@@ -112,6 +112,7 @@ const CoreWebVitalsMonitor: React.FC = () => {
     };
 
     const threshold = thresholds[metricName];
+    if (!threshold) return 'loading';
     if (value <= threshold.good) return 'success';
     if (value <= threshold.poor) return 'warning';
     return 'error';

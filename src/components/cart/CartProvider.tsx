@@ -68,8 +68,8 @@ export interface CartItem {
   category: string;
   price: number | null;
   priceType: 'fixed' | 'catalog' | 'custom';
-  image?: string;
-  guestCount?: number;
+  image?: string | undefined;
+  guestCount?: number | undefined;
 }
 
 interface CartContextType {
@@ -169,8 +169,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
               category: item.category,
               price: item.price,
               price_type: item.priceType,
-              image: item.image,
-              guest_count: item.guestCount,
+              image: item.image ?? null,
+              guest_count: item.guestCount ?? null,
             })));
         }
       } catch (error) {

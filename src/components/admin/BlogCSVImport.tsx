@@ -123,6 +123,7 @@ const BlogCSVImport: React.FC<{ onImportComplete: () => void }> = ({ onImportCom
     try {
       for (let i = 0; i < csvData.length; i++) {
         const row = csvData[i];
+        if (!row) continue;
         setProgress(((i + 1) / csvData.length) * 100);
 
         try {
@@ -165,7 +166,7 @@ const BlogCSVImport: React.FC<{ onImportComplete: () => void }> = ({ onImportCom
 
         } catch (err) {
           console.error(`❌ Processing error for row ${i + 1}:`, err);
-          results.errors.push({ row: i + 1, error: err.message });
+          results.errors.push({ row: i + 1, error: err instanceof Error ? err.message : (typeof err === 'object' && err !== null && 'message' in err && typeof err.message === 'string' ? err.message : String(err)) });
         }
 
         // Pause pour éviter de surcharger

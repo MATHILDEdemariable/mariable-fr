@@ -47,7 +47,7 @@ const ProjectPlanningContent: React.FC<ProjectPlanningContentProps> = ({
           .from('coordination_planning')
           .update({
             title: event.title,
-            description: event.notes,
+            ...(event.notes !== undefined ? { description: event.notes } : {}),
             start_time: event.startTime.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
             duration: event.duration,
             assigned_to: event.assignedTo || [],
@@ -172,7 +172,7 @@ const ProjectPlanningContent: React.FC<ProjectPlanningContentProps> = ({
       const tasksToSave = aiTasks.map((task, index) => ({
         coordination_id: coordinationId,
         title: task.title,
-        description: task.notes,
+        description: task.notes ?? null,
         start_time: '09:00',
         duration: 30,
         category: 'project',

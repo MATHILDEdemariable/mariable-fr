@@ -93,14 +93,16 @@ export const SECTION_ORDER = [
 export const generateQuizResult = async (answers: Record<string, { answer: string; score: number }>): Promise<PlanningResult> => {
   const counts: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0 };
   Object.values(answers).forEach((a) => {
-    if (counts[a.score] !== undefined) counts[a.score] += 1;
+    const current = counts[a.score];
+    if (current !== undefined) counts[a.score] = current + 1;
   });
 
   let winningCode = 4;
   let maxCount = -1;
   for (const code of [1, 2, 3, 4]) {
-    if (counts[code] > maxCount) {
-      maxCount = counts[code];
+    const count = counts[code] ?? 0;
+    if (count > maxCount) {
+      maxCount = count;
       winningCode = code;
     }
   }
@@ -131,6 +133,9 @@ export const generateQuizResult = async (answers: Record<string, { answer: strin
   }
 
   // Safe fallback: profils fun, jamais l'ancien wording "Début de planification"
+  const defaultFallback: PlanningResult = { score: 4, status: 'Débutante', level: 'Débutante',
+      categories: ['Démarrage', 'Checklist', 'Guides'],
+      objectives: ['Commence par le Guide Débutants', 'Télécharge la Checklist Mariage', 'Définis ton budget'] };
   const fallbackMap: Record<number, PlanningResult> = {
     1: { score: 1, status: 'Militaire', level: 'Militaire',
       categories: ['Organisation stratégique', 'Contrôle & suivi', 'Budget détaillé'],
@@ -141,11 +146,9 @@ export const generateQuizResult = async (answers: Record<string, { answer: strin
     3: { score: 3, status: 'Détente', level: 'Détente',
       categories: ['Inspiration', 'Coup de cœur', 'Personnalisation'],
       objectives: ['Explore les moodboards', 'Utilise le sélecteur par vibe', 'Fais confiance à ton feeling'] },
-    4: { score: 4, status: 'Débutante', level: 'Débutante',
-      categories: ['Démarrage', 'Checklist', 'Guides'],
-      objectives: ['Commence par le Guide Débutants', 'Télécharge la Checklist Mariage', 'Définis ton budget'] },
+    4: defaultFallback,
   };
-  return fallbackMap[winningCode];
+  return fallbackMap[winningCode] ?? defaultFallback;
 };
 
 // Save quiz result to database

@@ -88,10 +88,10 @@ export default function SalonDuMariageParis() {
     };
   }, [isDesktop, goToNextSlide, goToPreviousSlide, toggleFullscreen]);
 
-  const handleTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; };
+  const handleTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0]?.clientX ?? null; };
   const handleTouchEnd = (e: React.TouchEvent) => {
     if (!isDesktop || touchStartX.current === null) return;
-    const delta = e.changedTouches[0].clientX - touchStartX.current;
+    const delta = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
     if (delta < -50) goToNextSlide();
     if (delta > 50) goToPreviousSlide();
     touchStartX.current = null;

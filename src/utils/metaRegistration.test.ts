@@ -19,6 +19,6 @@ describe('trackMetaRegistration', () => {
   it('labels a couple sign-up as "Mariable Couple"', () => {
     sentEvents.length = 0;
     trackMetaRegistration('b2c');
-    expect(sentEvents[0].parameters["content_name"]).toBe('Mariable Couple');
+    expect(sentEvents[0]?.parameters["content_name"]).toBe('Mariable Couple');
   });
 });

@@ -58,6 +58,7 @@ const MonJourMPlanningContent: React.FC<MonJourMPlanningContentProps> = ({
       }, 1000);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, []);
 
   const handleShowOnboarding = () => {
@@ -77,7 +78,7 @@ const MonJourMPlanningContent: React.FC<MonJourMPlanningContentProps> = ({
           .from('coordination_planning')
           .update({
             title: event.title,
-            description: event.notes,
+            ...(event.notes !== undefined ? { description: event.notes } : {}),
             start_time: event.startTime.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
             duration: event.duration,
             assigned_to: event.assignedTo || [],
@@ -134,7 +135,7 @@ const MonJourMPlanningContent: React.FC<MonJourMPlanningContentProps> = ({
           if (params.reference_time) {
             const [hours, minutes] = params.reference_time.split(':').map(Number);
             const refTime = new Date();
-            refTime.setHours(hours, minutes, 0, 0);
+            refTime.setHours(hours ?? 0, minutes ?? 0, 0, 0);
             setReferenceTime(refTime);
           } else {
             const defaultTime = new Date();

@@ -68,10 +68,10 @@ export const exportRetroplanningPdf = (options: RetroplanningPdfOptions) => {
     pdf.setFontSize(11);
     pdf.text(isEnglish ? 'No tasks for this selection.' : 'Aucune tâche pour cette sélection.', margin, cursorY);
   } else if (view === 'list') {
-    const cols = [margin, margin + 28, margin + 112, margin + 148];
+    const cols: [number, number, number, number] = [margin, margin + 28, margin + 112, margin + 148];
     const drawTableHead = () => {
       pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8); pdf.setTextColor(...SAGE);
-      [isEnglish ? 'DATE' : 'DATE', isEnglish ? 'TASK' : 'TÂCHE', isEnglish ? 'WHO' : 'QUI', isEnglish ? 'STATUS' : 'STATUT'].forEach((label, index) => pdf.text(label, cols[index], cursorY));
+      [isEnglish ? 'DATE' : 'DATE', isEnglish ? 'TASK' : 'TÂCHE', isEnglish ? 'WHO' : 'QUI', isEnglish ? 'STATUS' : 'STATUT'].forEach((label, index) => pdf.text(label, cols[index] ?? margin, cursorY));
       cursorY += 5;
     };
     drawTableHead();
@@ -106,14 +106,15 @@ export const exportRetroplanningPdf = (options: RetroplanningPdfOptions) => {
         pdf.setFontSize(9);
         const lines = pdf.splitTextToSize(step.title, colWidth - 6) as string[];
         const cardHeight = lines.length * 4 + 10;
-        if (columnY[index] + cardHeight > pageHeight - 14) return; // débordement : on tronque la colonne
+        const cardY = columnY[index] ?? 0;
+        if (cardY + cardHeight > pageHeight - 14) return; // débordement : on tronque la colonne
         pdf.setFillColor(248, 245, 239); pdf.setDrawColor(210, 210, 200);
-        pdf.rect(x, columnY[index], colWidth, cardHeight, 'FD');
+        pdf.rect(x, cardY, colWidth, cardHeight, 'FD');
         pdf.setFont('helvetica', 'bold'); pdf.setTextColor(...NOIR);
-        pdf.text(lines, x + 3, columnY[index] + 5);
+        pdf.text(lines, x + 3, cardY + 5);
         pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.5); pdf.setTextColor(...MUTED);
-        pdf.text([formatDate(step.date) || step.period, stakeholderLabel(step.stakeholder)].filter(Boolean).join(' · '), x + 3, columnY[index] + cardHeight - 3);
-        columnY[index] += cardHeight + 3;
+        pdf.text([formatDate(step.date) || step.period, stakeholderLabel(step.stakeholder)].filter(Boolean).join(' · '), x + 3, cardY + cardHeight - 3);
+        columnY[index] = cardY + cardHeight + 3;
       });
     });
   } else if (view === 'calendar') {
@@ -141,7 +142,7 @@ export const exportRetroplanningPdf = (options: RetroplanningPdfOptions) => {
       pdf.setFontSize(6.5); pdf.setTextColor(...SAGE);
       steps.filter((step) => step.date === dayKey).forEach((step) => {
         if (lineY > y + cellHeight - 2) return;
-        const label = (pdf.splitTextToSize(`• ${step.title}`, cellWidth - 3) as string[])[0];
+        const label = (pdf.splitTextToSize(`• ${step.title}`, cellWidth - 3) as string[])[0] ?? '';
         pdf.text(label, x + 1.5, lineY); lineY += 3.2;
       });
     });

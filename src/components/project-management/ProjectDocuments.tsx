@@ -120,19 +120,20 @@ const ProjectDocuments: React.FC = () => {
       });
       return;
     }
+    const file = formData.file;
 
     // Intercepter l'action avec le hook premium
     addDocumentAction.executeAction(async () => {
       setUploadingFile(true);
 
       try {
-        const fileExt = formData.file.name.split('.').pop();
+        const fileExt = file.name.split('.').pop();
         const fileName = `${Date.now()}.${fileExt}`;
         const filePath = `project-documents/${coordination.user_id}/${fileName}`;
 
         const { error: uploadError } = await supabase.storage
           .from('coordination-files')
-          .upload(filePath, formData.file);
+          .upload(filePath, file);
 
         if (uploadError) throw uploadError;
 
@@ -149,9 +150,9 @@ const ProjectDocuments: React.FC = () => {
             category: 'project',
             file_url: publicUrl,
             file_path: filePath,
-            file_type: formData.file.type,
-            file_size: formData.file.size,
-            mime_type: formData.file.type
+            file_type: file.type,
+            file_size: file.size,
+            mime_type: file.type
           });
 
         if (dbError) throw dbError;
@@ -416,7 +417,7 @@ const ProjectDocuments: React.FC = () => {
         isOpen={addDocumentAction.showPremiumModal}
         onClose={addDocumentAction.closePremiumModal}
         feature={addDocumentAction.feature}
-        description={addDocumentAction.description}
+        {...(addDocumentAction.description !== undefined ? { description: addDocumentAction.description } : {})}
       />
     </>
   );

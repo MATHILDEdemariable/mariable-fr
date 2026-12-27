@@ -222,7 +222,7 @@ const HomepageRefonte: React.FC = () => {
             <div className="container mx-auto grid px-4 py-10 md:grid-cols-2 md:px-8 md:py-14">
               {[[copy.proDoor, '/pro-solutions'], [copy.coupleDoor, '/organiser-mon-mariage']].map(([label, destination], index) => (
                 <Button key={destination} asChild variant="ghost" className="group h-auto min-h-24 justify-between gap-6 whitespace-normal border-b border-editorial-noir/15 px-4 py-6 text-left hover:bg-editorial-beige md:border-b-0 md:px-8 md:first:border-r">
-                  <Link to={destination}><span className="text-xs text-editorial-olive">0{index + 1}</span><h2 className="flex-1 font-serif text-2xl md:text-3xl">{label}</h2><ArrowRight aria-hidden="true" /></Link>
+                  <Link to={destination ?? ''}><span className="text-xs text-editorial-olive">0{index + 1}</span><h2 className="flex-1 font-serif text-2xl md:text-3xl">{label}</h2><ArrowRight aria-hidden="true" /></Link>
                 </Button>
               ))}
             </div>
@@ -293,7 +293,7 @@ const HomepageRefonte: React.FC = () => {
                   <h3 id={`faq-category-${categoryIndex}`} className="font-serif text-xl text-editorial-olive">{category}</h3>
                   <Accordion type="single" collapsible className="mt-3">
                 {copy.faq.slice(categoryIndex === 0 ? 0 : categoryIndex === 1 ? 2 : 5, categoryIndex === 0 ? 2 : categoryIndex === 1 ? 5 : 6).map(([question, answer]) => (
-                  <AccordionItem key={question} value={question}>
+                  <AccordionItem key={question} value={question ?? ''}>
                     <AccordionTrigger className="text-left font-serif text-lg">{question}</AccordionTrigger>
                     <AccordionContent className="text-base text-editorial-noir/75">
                       <p>{answer}</p>

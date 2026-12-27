@@ -247,7 +247,7 @@ const ChecklistMariageManuelle: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {CATEGORIES.map((category) => {
           const categoryItems = items.filter(item => item.category === category.key);
-          const categoryData = getCategoryData(category.key);
+          const categoryData = getCategoryData(category.key) ?? category;
           const completedCount = categoryItems.filter(item => item.completed).length;
           const progress = categoryItems.length > 0 ? Math.round((completedCount / categoryItems.length) * 100) : 0;
 

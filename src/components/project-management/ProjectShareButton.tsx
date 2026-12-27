@@ -13,7 +13,7 @@ interface ShareToken {
   token: string;
   name: string;
   is_active: boolean;
-  expires_at?: string;
+  expires_at?: string | null;
   created_at: string;
 }
 

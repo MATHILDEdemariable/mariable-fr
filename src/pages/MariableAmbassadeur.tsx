@@ -23,10 +23,10 @@ const MariableAmbassadeur = () => {
   }, []);
 
   // Calculs simulateur
-  const couplesUtilisant = Math.round(mariagesParAn[0] * 0.6);
-  const commissionMoyenne = Math.round(panierMoyen[0] * 0.025);
+  const couplesUtilisant = Math.round((mariagesParAn[0] ?? 0) * 0.6);
+  const commissionMoyenne = Math.round((panierMoyen[0] ?? 0) * 0.025);
   const revenusAnnuels = couplesUtilisant * commissionMoyenne;
-  const tempsInvesti = mariagesParAn[0] * 0.5;
+  const tempsInvesti = (mariagesParAn[0] ?? 0) * 0.5;
   const tauxHoraire = Math.round(revenusAnnuels / (tempsInvesti / 60));
 
   const problemesLieux = [
@@ -243,16 +243,16 @@ const MariableAmbassadeur = () => {
                   <Card className="border-2 shadow-xl rounded-none">
                     <CardContent className="p-8">
                       <div className="flex gap-1 mb-4">
-                        {[...Array(testimonials[currentTestimonial].stars)].map((_, i) => (
+                        {[...Array(testimonials[currentTestimonial]?.stars ?? 0)].map((_, i) => (
                           <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
                         ))}
                       </div>
                       <p className="text-lg text-foreground mb-6 italic leading-relaxed">
-                        "{testimonials[currentTestimonial].quote}"
+                        "{testimonials[currentTestimonial]?.quote}"
                       </p>
                       <div>
-                        <p className="font-bold text-foreground font-serif">{testimonials[currentTestimonial].name}</p>
-                        <p className="text-sm text-muted-foreground">{testimonials[currentTestimonial].company}</p>
+                        <p className="font-bold text-foreground font-serif">{testimonials[currentTestimonial]?.name}</p>
+                        <p className="text-sm text-muted-foreground">{testimonials[currentTestimonial]?.company}</p>
                       </div>
                     </CardContent>
                   </Card>
@@ -332,7 +332,7 @@ const MariableAmbassadeur = () => {
                     <div>
                       <div className="flex justify-between mb-3">
                         <label className="font-medium text-foreground">Panier moyen de vos couples ?</label>
-                        <span className="font-bold text-editorial-noir text-lg">{panierMoyen[0].toLocaleString()}€</span>
+                        <span className="font-bold text-editorial-noir text-lg">{(panierMoyen[0] ?? 0).toLocaleString()}€</span>
                       </div>
                       <Slider
                         value={panierMoyen}

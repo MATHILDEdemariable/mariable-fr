@@ -132,7 +132,7 @@ export const useMonJourMCoordination = (): UseMonJourMCoordinationReturn => {
           throw createError;
         }
 
-        activeCoordination = newCoordination;
+        activeCoordination = newCoordination as WeddingCoordination;
         console.log('✅ useMonJourMCoordination: Created new coordination:', activeCoordination.id);
       }
 
@@ -197,9 +197,10 @@ export const useMonJourMCoordination = (): UseMonJourMCoordinationReturn => {
       if (error) throw error;
       
       // Mettre à jour le cache
-      coordinationCache.set(`${data.user_id}:${weddingId ?? 'default'}`, data);
+      const refreshed = data as WeddingCoordination;
+      coordinationCache.set(`${refreshed.user_id}:${weddingId ?? 'default'}`, refreshed);
       
-      setCoordination(data);
+      setCoordination(refreshed);
       console.log('🔄 useMonJourMCoordination: Coordination refreshed');
     } catch (error: any) {
       if (!mountedRef.current) return;
@@ -243,6 +244,7 @@ export const useMonJourMCoordination = (): UseMonJourMCoordinationReturn => {
         clearTimeout(timeoutId);
       };
     }
+    return undefined;
   }, [coordination, isInitializing, initializeCoordination]);
 
   return {

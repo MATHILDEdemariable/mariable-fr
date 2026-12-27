@@ -97,7 +97,7 @@ const WishlistPage = () => {
     }
   };
 
-  const handleViewVendor = (vendorSlug: string) => {
+  const handleViewVendor = (vendorSlug: string | null) => {
     navigate(`/prestataire/${vendorSlug}`);
   };
 
@@ -189,7 +189,7 @@ const WishlistPage = () => {
 
                     {item.vendor && (
                       <Button
-                        onClick={() => handleViewVendor(item.vendor.slug)}
+                        onClick={() => item.vendor && handleViewVendor(item.vendor.slug)}
                         variant="ghost"
                         className="w-full text-muted-foreground"
                       >

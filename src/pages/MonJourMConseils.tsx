@@ -23,8 +23,9 @@ const MonJourMConseils: React.FC = () => {
             .order('created_at', { ascending: false })
             .limit(1);
 
-          if (coordinations && coordinations.length > 0) {
-            setCoordinationId(coordinations[0].id);
+          const firstCoordination = coordinations?.[0];
+          if (firstCoordination) {
+            setCoordinationId(firstCoordination.id);
           }
         }
       } catch (error) {

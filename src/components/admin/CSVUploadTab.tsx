@@ -11,7 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 interface ParsedUrl {
   url: string;
   status: 'valid' | 'invalid' | 'duplicate';
-  error?: string;
+  error?: string | undefined;
 }
 
 interface CSVUploadTabProps {

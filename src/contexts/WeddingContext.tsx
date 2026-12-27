@@ -135,7 +135,7 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         (type === 'b2b'
           ? stored && active.find((w) => w.id === stored)?.id
           : active.find((w) => w.is_default)?.id || active[0]?.id) ||
-        (type === 'b2b' && active.length === 1 ? active[0].id : null) ||
+        (type === 'b2b' && active.length === 1 ? active[0]?.id : null) ||
         null;
 
       setCurrentWeddingId(resolved ?? null);

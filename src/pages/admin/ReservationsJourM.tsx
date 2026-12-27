@@ -103,7 +103,7 @@ const AdminReservationsJourM = () => {
       
       if (data) {
         // Convertir les données Supabase vers notre interface
-        const transformedData: JourMReservation[] = data.map(item => ({
+        const transformedData: JourMReservation[] = data.map((item: JourMReservation) => ({
           ...item,
           services_souhaites: Array.isArray(item.services_souhaites) 
             ? item.services_souhaites 

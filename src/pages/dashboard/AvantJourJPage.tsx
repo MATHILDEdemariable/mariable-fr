@@ -409,7 +409,7 @@ const AvantJourJPage: React.FC = () => {
           isOpen={showPremiumModal}
           onClose={closePremiumModal}
           feature={feature}
-          description={description}
+          {...(description !== undefined ? { description } : {})}
         />
       </div>
     </>

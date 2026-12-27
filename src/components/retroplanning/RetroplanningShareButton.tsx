@@ -113,7 +113,7 @@ const RetroplanningShareButton = ({ retroplanningId }: RetroplanningShareButtonP
                 <div className="grid grid-cols-2 gap-2">
                   {Object.keys(STAKEHOLDER_LABELS).map((roleKey) => (
                     <Button key={roleKey} variant="outline" size="sm" className="justify-start min-h-11" onClick={() => copyLink(`${shareLink}&role=${roleKey}`)}>
-                      <Copy className="h-3 w-3 mr-2" />{STAKEHOLDER_LABELS[roleKey][isEnglish ? 'en' : 'fr']}
+                      <Copy className="h-3 w-3 mr-2" />{STAKEHOLDER_LABELS[roleKey]?.[isEnglish ? 'en' : 'fr']}
                     </Button>
                   ))}
                 </div>

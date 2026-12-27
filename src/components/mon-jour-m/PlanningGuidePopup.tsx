@@ -24,6 +24,7 @@ export const PlanningGuidePopup: React.FC = () => {
       }, 1000);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, []);
 
   const handleOpenGuide = () => {

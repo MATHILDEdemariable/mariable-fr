@@ -9,7 +9,7 @@ const MonJourMDocumentsPage: React.FC = () => {
   const { coordination } = useMonJourMCoordination();
 
   return (
-    <MonJourMLayout coordinationId={coordination?.id}>
+    <MonJourMLayout {...(coordination?.id !== undefined ? { coordinationId: coordination.id } : {})}>
       <JourJHandoffSheets />
       <MonJourMDocumentsContent />
     </MonJourMLayout>

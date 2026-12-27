@@ -74,7 +74,7 @@ export const AccommodationForm = ({
     queryKey: ['accommodation-guest-picker', weddingId],
     enabled: open,
     staleTime: 5 * 60 * 1000,
-    queryFn: async () => {
+    queryFn: async (): Promise<Array<{ id: string; name: string; accommodationWish: string | null }>> => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return [];
       let query: any = supabase.from('wedding_guest_list').select('id, guest_first_name, guest_last_name, notes, rsvp_status');

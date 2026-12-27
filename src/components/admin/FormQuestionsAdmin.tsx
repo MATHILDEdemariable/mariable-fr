@@ -59,6 +59,7 @@ const FormQuestionsAdmin = () => {
     if (error) return toast.error("Erreur suppression");
     toast.success("Question supprimée");
     fetchQuestions();
+    return undefined;
   };
 
   const handleEdit = (question: Question) => {

@@ -4,9 +4,9 @@ import { guestSyncKey, selectGuestsMissingFrom, syncGuestsToGuestList, syncGuest
 // Base en mémoire minimale : select filtré par eq, insert, order/limit/single
 function createDatabase(tables: Record<string, Record<string, any>[]>) {
   const from = (tableName: string) => {
-    tables[tableName] ??= [];
+    const rows = (tables[tableName] ??= []);
     const filters: [string, unknown][] = [];
-    const read = () => ({ data: tables[tableName].filter((row) => filters.every(([column, value]) => row[column] === value)), error: null });
+    const read = () => ({ data: rows.filter((row) => filters.every(([column, value]) => row[column] === value)), error: null });
     const query: any = {
       select: () => query,
       eq: (column: string, value: unknown) => { filters.push([column, value]); return query; },
@@ -14,8 +14,8 @@ function createDatabase(tables: Record<string, Record<string, any>[]>) {
       limit: () => query,
       then: (resolve: (value: unknown) => void) => resolve(read()),
       insert: (input: Record<string, any> | Record<string, any>[]) => {
-        const records = (Array.isArray(input) ? input : [input]).map((record, index) => ({ id: `${tableName}-${tables[tableName].length + index}`, ...record }));
-        tables[tableName].push(...records);
+        const records = (Array.isArray(input) ? input : [input]).map((record, index) => ({ id: `${tableName}-${rows.length + index}`, ...record }));
+        rows.push(...records);
         const result = { data: records, error: null };
         return { select: () => ({ single: async () => ({ data: records[0], error: null }) }), then: (resolve: (value: unknown) => void) => resolve(result) };
       },
@@ -48,8 +48,8 @@ describe('Guest list and seating plan stay in sync without duplicates', () => {
   it('creates the seating plan of the wedding when none exists yet', async () => {
     const tables: Record<string, Record<string, any>[]> = {};
     expect(await syncGuestsToSeatingPlan(createDatabase(tables), [{ name: 'Paul Martin' }], 'wedding-1')).toBe(1);
-    expect(tables["seating_plans"][0]).toMatchObject({ wedding_id: 'wedding-1', user_id: 'owner' });
-    expect(tables["seating_assignments"][0]["seating_plan_id"]).toBe(tables["seating_plans"][0]["id"]);
+    expect(tables["seating_plans"]?.[0]).toMatchObject({ wedding_id: 'wedding-1', user_id: 'owner' });
+    expect(tables["seating_assignments"]?.[0]?.["seating_plan_id"]).toBe(tables["seating_plans"]?.[0]?.["id"]);
   });
 
   it('adds guests imported in the seating plan to the guest list of the same wedding, once', async () => {

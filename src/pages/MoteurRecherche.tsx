@@ -26,8 +26,8 @@ export interface VendorFilter {
   search: string;
   category: Database['public']['Enums']['prestataire_categorie'] | 'Tous';
   region: string | null;
-  minPrice?: number;
-  maxPrice?: number;
+  minPrice?: number | undefined;
+  maxPrice?: number | undefined;
 }
 
 const MoteurRecherche = () => {

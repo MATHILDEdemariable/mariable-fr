@@ -95,7 +95,7 @@ const RetroplanningPublic = () => {
                     {['all', ...usedStakeholders].map((key) => (
                       <button key={key} type="button" onClick={() => setStakeholderFilter(key)}
                         className={`min-h-11 px-4 text-xs uppercase tracking-wider border transition-colors ${stakeholderFilter === key ? 'bg-editorial-olive text-editorial-beige border-editorial-olive' : 'border-editorial-olive/40 text-editorial-olive hover:bg-editorial-olive/10'}`}>
-                        {key === 'all' ? (isEnglish ? 'Everyone' : 'Tout le monde') : STAKEHOLDER_LABELS[key][isEnglish ? 'en' : 'fr']}
+                        {key === 'all' ? (isEnglish ? 'Everyone' : 'Tout le monde') : STAKEHOLDER_LABELS[key]?.[isEnglish ? 'en' : 'fr']}
                       </button>
                     ))}
                   </div>

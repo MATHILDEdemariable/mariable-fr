@@ -66,7 +66,7 @@ const SinglePrestataire = () => {
       const prestataireData = data as unknown as Prestataire;
 
       const { data: metas } = await supabase.from("prestataires_meta").select("*").eq("prestataire_id", prestataireData.id);
-      prestataireData.prestataires_meta = metas || [];
+      prestataireData.prestataires_meta = (metas || []) as NonNullable<Prestataire["prestataires_meta"]>;
 
       const { data: brochures } = await supabase.from("prestataires_brochures_preprod").select("*").eq("prestataire_id", prestataireData.id);
       prestataireData.prestataires_brochures = brochures || [];
@@ -139,7 +139,7 @@ const SinglePrestataire = () => {
 
   const mainImage =
     photos && photos.length > 0
-      ? photos.find((p) => p.principale)?.url || photos[0].url
+      ? photos.find((p) => p.principale)?.url || photos[0]?.url || "/placeholder.svg"
       : (vendor as any).photo_portrait_url || "/placeholder.svg";
 
   const regionDisplay = (vendor.regions as any)?.[0] || "";

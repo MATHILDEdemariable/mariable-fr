@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type JSX } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PremiumHeader from '@/components/home/PremiumHeader';
 import Footer from '@/components/Footer';
@@ -33,6 +33,7 @@ const FeaturesInteractive = () => {
       return () => clearTimeout(timer);
     } else {
       setCurrentFeature(null);
+      return undefined;
     }
   }, [hoveredFeature]);
   const handleToggleMenu = (menuId: string) => {

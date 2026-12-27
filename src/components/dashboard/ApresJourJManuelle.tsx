@@ -16,10 +16,10 @@ import { useToast } from "@/hooks/use-toast";
 interface AfterWeddingItem {
   id: string;
   title: string;
-  description?: string;
+  description?: string | null;
   category: string;
   completed: boolean;
-  due_date?: string;
+  due_date?: string | null;
   position: number;
 }
 

@@ -489,9 +489,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               <Message 
                 key={message.id} 
                 message={message}
-                recommendations={recommendations[message.id] ? 
-                  recommendations[message.id].slice(0, 3) 
-                  : undefined} 
+                {...(recommendations[message.id] ? { recommendations: (recommendations[message.id] ?? []).slice(0, 3) } : {})}
               />
             ))}
             

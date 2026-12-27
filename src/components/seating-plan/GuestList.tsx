@@ -83,7 +83,7 @@ const GuestList = ({ guests, onDeleteGuest, onDeleteAllGuests }: GuestListProps)
                     key={guest.id} 
                     guest={guest} 
                     index={index} 
-                    onDelete={onDeleteGuest}
+                    {...(onDeleteGuest !== undefined ? { onDelete: onDeleteGuest } : {})}
                   />
                 ))
               )}

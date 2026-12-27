@@ -24,9 +24,9 @@ interface RSVPEvent {
   event_date: string | null;
   event_location: string | null;
   welcome_message: string | null;
-  require_phone: boolean;
-  require_dietary_restrictions: boolean;
-  max_guests_per_invite: number;
+  require_phone: boolean | null;
+  require_dietary_restrictions: boolean | null;
+  max_guests_per_invite: number | null;
 }
 
 interface SubEventResponse {
@@ -403,7 +403,7 @@ const RSVPInlineForm: React.FC<RSVPInlineFormProps> = ({ eventSlug, onSuccess, p
                   variant="outline"
                   size="icon"
                   className="h-8 w-8"
-                  onClick={() => setNumberOfAdults(Math.min(event.max_guests_per_invite, numberOfAdults + 1))}
+                  onClick={() => setNumberOfAdults(Math.min(event.max_guests_per_invite ?? 0, numberOfAdults + 1))}
                 >
                   <Plus className="h-4 w-4" />
                 </Button>

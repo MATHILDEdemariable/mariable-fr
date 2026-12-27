@@ -3,6 +3,7 @@ import { useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Prestataire } from "../types";
+import type { TablesUpdate } from "@/integrations/supabase/types";
 import { generateUniqueSlug } from "@/utils/generateUniqueSlug";
 
 export function usePrestataireAutoSave(prestataire: Prestataire | null, onSaved?: (p: Prestataire) => void) {
@@ -15,7 +16,7 @@ export function usePrestataireAutoSave(prestataire: Prestataire | null, onSaved?
       setIsSaving(true);
       setError(null);
 
-      let patch: Partial<Prestataire> = { [field]: value };
+      let patch: TablesUpdate<"prestataires_rows"> = { [field]: value };
 
       // Si le nom change, regénérer un slug unique (hors ce presta)
       if (field === 'nom' && value) {

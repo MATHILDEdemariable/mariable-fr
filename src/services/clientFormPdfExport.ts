@@ -51,8 +51,8 @@ export const downloadClientFormOnePager = (options: ClientFormOnePagerOptions) =
     section.items.push({ label: question.label, answer });
   });
 
-  const columnY = [36, 36];
-  let column = 0;
+  const columnY: [number, number] = [36, 36];
+  let column: 0 | 1 = 0;
   const startY = 36;
   const bottom = pageHeight - 14;
 

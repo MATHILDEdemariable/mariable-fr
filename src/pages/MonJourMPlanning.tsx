@@ -28,7 +28,7 @@ const MonJourMPlanningPage: React.FC = () => {
         <meta name="description" content={t('pages.planning.metaDescription')} />
       </Helmet>
 
-      <MonJourMLayout coordinationId={coordination?.id}>
+      <MonJourMLayout {...(coordination?.id !== undefined ? { coordinationId: coordination.id } : {})}>
         <div className="max-w-md mb-4 grid grid-cols-2 border border-wedding-olive/30" role="group" aria-label={isEnglish ? 'Planning mode' : 'Mode du planning'}>
           {[false, true].map((live) => (
             <button

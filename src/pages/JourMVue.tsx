@@ -98,7 +98,8 @@ const JourMVue: React.FC = () => {
       setWeddingData(weddingDataResult);
     } catch (error) {
       console.error('❌ Error loading shared data:', error);
-      setError(`Erreur lors du chargement des données: ${error.message}`);
+      const message = typeof error === 'object' && error !== null && 'message' in error ? error.message : undefined;
+      setError(`Erreur lors du chargement des données: ${message}`);
     } finally {
       if (showLoader) setLoading(false);
     }

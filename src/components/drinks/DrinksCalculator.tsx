@@ -133,7 +133,7 @@ const DrinksCalculator = () => {
         isOpen={showPremiumModal}
         onClose={closePremiumModal}
         feature={feature}
-        description={description}
+        {...(description !== undefined ? { description } : {})}
       />
       <Card className="p-6 max-w-2xl mx-auto">
       <h2 className="text-2xl font-serif mb-6">{t('drinks.title')}</h2>

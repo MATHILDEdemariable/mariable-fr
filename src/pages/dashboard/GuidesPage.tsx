@@ -147,7 +147,7 @@ const GuidesPage = () => {
         isOpen={showPremiumModal}
         onClose={closePremiumModal}
         feature={feature}
-        description={description}
+        {...(description !== undefined ? { description } : {})}
       />
     </>
   );

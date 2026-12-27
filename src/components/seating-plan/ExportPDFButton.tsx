@@ -30,7 +30,7 @@ const drawVisualOnePager = (doc: jsPDF, plan: SeatingPlan, tables: SeatingTable[
   doc.rect(0, 0, pageWidth, 22, 'F');
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(16);
-  doc.setFont(undefined, 'bold');
+  doc.setFont(doc.getFont().fontName, 'bold');
   doc.text(`Plan de salle — ${plan.name || 'Mon mariage'}`, pageWidth / 2, 14, { align: 'center' });
 
   if (tables.length === 0) {
@@ -74,9 +74,9 @@ const drawVisualOnePager = (doc: jsPDF, plan: SeatingPlan, tables: SeatingTable[
 
     doc.setTextColor(40, 40, 40);
     doc.setFontSize(8.5);
-    doc.setFont(undefined, 'bold');
+    doc.setFont(doc.getFont().fontName, 'bold');
     doc.text(table.table_name.slice(0, 18), cx, cy - 0.5, { align: 'center' });
-    doc.setFont(undefined, 'normal');
+    doc.setFont(doc.getFont().fontName, 'normal');
     doc.setFontSize(6);
     doc.text(`${tableGuests.length}/${table.capacity}`, cx, cy + 3, { align: 'center' });
 
@@ -152,10 +152,10 @@ const ExportPDFButton = ({ plan, tables, guests }: ExportPDFButtonProps) => {
           doc.rect(0, 0, 210, 28, 'F');
           doc.setTextColor(255, 255, 255);
           doc.setFontSize(18);
-          doc.setFont(undefined, 'bold');
+          doc.setFont(doc.getFont().fontName, 'bold');
           doc.text(title, 105, 13, { align: 'center' });
           doc.setFontSize(10);
-          doc.setFont(undefined, 'normal');
+          doc.setFont(doc.getFont().fontName, 'normal');
           const subtitle = [plan.name || 'Mon mariage', plan.event_date ? new Date(plan.event_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '', plan.venue_name || ''].filter(Boolean).join(' · ');
           doc.text(subtitle, 105, 22, { align: 'center' });
           doc.setTextColor(60, 60, 60);
@@ -166,14 +166,14 @@ const ExportPDFButton = ({ plan, tables, guests }: ExportPDFButtonProps) => {
         let yPos = drawPageHeader('Liste nominative des invités');
         const sortedGuests = [...guests].sort((a, b) => a.guest_name.localeCompare(b.guest_name, 'fr', { sensitivity: 'base' }));
         doc.setFontSize(9);
-        doc.setFont(undefined, 'bold');
+        doc.setFont(doc.getFont().fontName, 'bold');
         doc.text('Invité', 20, yPos);
         doc.text('Table', 150, yPos);
         yPos += 3;
         doc.setDrawColor(200, 200, 200);
         doc.line(20, yPos, 190, yPos);
         yPos += 5;
-        doc.setFont(undefined, 'normal');
+        doc.setFont(doc.getFont().fontName, 'normal');
         if (sortedGuests.length === 0) doc.text('Aucun invité pour le moment.', 20, yPos);
         sortedGuests.forEach((guest) => {
           if (yPos > 280) { doc.addPage(); yPos = 20; }
@@ -194,7 +194,7 @@ const ExportPDFButton = ({ plan, tables, guests }: ExportPDFButtonProps) => {
           doc.setFillColor(248, 245, 239);
           doc.rect(20, yPos - 5, 170, 8, 'F');
           doc.setFontSize(11);
-          doc.setFont(undefined, 'bold');
+          doc.setFont(doc.getFont().fontName, 'bold');
           doc.setTextColor(99, 116, 90);
           doc.text(label, 22, yPos);
           yPos += 8;
@@ -202,7 +202,7 @@ const ExportPDFButton = ({ plan, tables, guests }: ExportPDFButtonProps) => {
           doc.setTextColor(60, 60, 60);
           list.forEach((guest) => {
             if (yPos > 280) { doc.addPage(); yPos = 20; }
-            doc.setFont(undefined, 'normal');
+            doc.setFont(doc.getFont().fontName, 'normal');
             doc.text(guest.guest_name.slice(0, 50), 24, yPos);
             doc.setTextColor(110, 110, 110);
             doc.text(formatMenu(guest).slice(0, 55), 110, yPos);

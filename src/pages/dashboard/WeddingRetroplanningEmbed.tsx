@@ -132,6 +132,7 @@ const WeddingRetroplanningEmbed = () => {
     const daysUntilWedding = differenceInDays(weddingDate, now);
     
     const period = TIMELINE_PERIODS[periodIndex];
+    if (!period) return 'future';
     
     // Convertir les mois en valeur comparable
     let currentMonths = monthsUntilWedding;
@@ -149,6 +150,7 @@ const WeddingRetroplanningEmbed = () => {
     if (!retroplanning) return [];
     
     const period = TIMELINE_PERIODS[periodIndex];
+    if (!period) return [];
     const tasks: { task: string; taskId: string; source: string }[] = [];
     
     // Tâches de la timeline
@@ -647,7 +649,7 @@ const WeddingRetroplanningEmbed = () => {
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
                 <div className="flex-1 text-center">
-                  <span className="font-semibold">{getPeriodLabel(TIMELINE_PERIODS[selectedPeriodIndex].key)}</span>
+                  <span className="font-semibold">{getPeriodLabel(TIMELINE_PERIODS[selectedPeriodIndex]?.key ?? '')}</span>
                 </div>
                 <Button 
                   variant="outline" 
@@ -664,7 +666,7 @@ const WeddingRetroplanningEmbed = () => {
                 <div className="flex items-center gap-2 pb-4 min-w-max">
                   {TIMELINE_PERIODS.map((period, idx) => {
                     const status = getCurrentPeriodStatus(idx);
-                    const taskCount = periodTaskCounts[idx];
+                    const taskCount = periodTaskCounts[idx] ?? 0;
                     const isSelected = selectedPeriodIndex === idx;
                     
                     return (
@@ -713,7 +715,7 @@ const WeddingRetroplanningEmbed = () => {
               <div className="mt-6 border-t pt-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-semibold text-lg">
-                    {getPeriodLabel(TIMELINE_PERIODS[selectedPeriodIndex].key)}
+                    {getPeriodLabel(TIMELINE_PERIODS[selectedPeriodIndex]?.key ?? '')}
                   </h3>
                   <span className="text-sm text-muted-foreground">
                     {t('retroplanning.completedInPeriod', { done: completedTasksInPeriod, total: currentPeriodTasks.length })}

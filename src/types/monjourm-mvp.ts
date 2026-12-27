@@ -72,7 +72,7 @@ export const normalizeTimeString = (timeString: string): string => {
   if (!timeString) return "09:00";
   
   if (timeString.match(/^\d{2}:\d{2}$/)) {
-    const [hours, minutes] = timeString.split(':').map(Number);
+    const [hours = NaN, minutes = NaN] = timeString.split(':').map(Number);
     if (hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59) {
       return timeString;
     }
@@ -85,7 +85,7 @@ export const addMinutesToTime = (timeString: string, minutes: number): string =>
   if (!timeString || !minutes) return timeString;
   
   try {
-    const [hour, minute] = timeString.split(':').map(Number);
+    const [hour = NaN, minute = NaN] = timeString.split(':').map(Number);
     const totalMinutes = hour * 60 + minute + minutes;
     const newHour = Math.floor(totalMinutes / 60) % 24;
     const newMinute = totalMinutes % 60;

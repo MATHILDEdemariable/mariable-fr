@@ -48,7 +48,7 @@ async function fetchVendorsByCategory(category: 'Lieu de réception' | 'Traiteur
       categorie: row.categorie,
       slug: row.slug,
       description: row.description,
-      photo: cover,
+      ...(cover !== undefined ? { photo: cover } : {}),
       _priority: row.partner ? 2 : row.featured ? 1 : 0,
     };
   });
@@ -68,7 +68,7 @@ async function fetchMixedSelection(): Promise<VendorCard[]> {
 }
 
 
-const Carousel: React.FC<{ label: string; items: VendorCard[]; loading: boolean; editorial?: boolean }> = ({
+const Carousel: React.FC<{ label: string; items: VendorCard[]; loading: boolean; editorial?: boolean | undefined }> = ({
   label,
   items,
   loading,

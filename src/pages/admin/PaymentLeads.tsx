@@ -34,8 +34,8 @@ interface PaymentLead {
   phone: string;
   category: string;
   message: string | null;
-  created_at: string;
-  status: string;
+  created_at: string | null;
+  status: string | null;
   admin_notes: string | null;
 }
 
@@ -178,8 +178,8 @@ const AdminPaymentLeads = () => {
     }
   };
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('fr-FR', {
+  const formatDate = (dateString: string | null) => {
+    return new Date(dateString ?? 0).toLocaleDateString('fr-FR', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
@@ -188,7 +188,7 @@ const AdminPaymentLeads = () => {
     });
   };
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status: string | null) => {
     switch (status) {
       case 'nouveau':
         return <Badge className="bg-blue-500 hover:bg-blue-600"><Clock className="w-3 h-3 mr-1" />Nouveau</Badge>;
@@ -216,7 +216,7 @@ const AdminPaymentLeads = () => {
   const getRecentLeads = () => {
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-    return leads.filter(lead => new Date(lead.created_at) > sevenDaysAgo).length;
+    return leads.filter(lead => new Date(lead.created_at ?? 0) > sevenDaysAgo).length;
   };
 
   const getUniqueCategories = () => {
@@ -423,7 +423,7 @@ const AdminPaymentLeads = () => {
                         <TableCell>
                           <div className="flex gap-2">
                             <Select 
-                              value={lead.status} 
+                              value={lead.status ?? ''} 
                               onValueChange={(value) => handleStatusChange(lead.id, value)}
                             >
                               <SelectTrigger className="w-32">

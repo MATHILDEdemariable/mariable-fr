@@ -97,10 +97,10 @@ const BlogPostForm: React.FC<BlogPostFormProps> = ({ post, onClose, onSuccess })
   };
 
   const addTag = () => {
-    if (newTag.trim() && !formData.tags.includes(newTag.trim())) {
+    if (newTag.trim() && !(formData.tags ?? []).includes(newTag.trim())) {
       setFormData(prev => ({
         ...prev,
-        tags: [...prev.tags, newTag.trim()]
+        tags: [...(prev.tags ?? []), newTag.trim()]
       }));
       setNewTag('');
     }
@@ -109,7 +109,7 @@ const BlogPostForm: React.FC<BlogPostFormProps> = ({ post, onClose, onSuccess })
   const removeTag = (tagToRemove: string) => {
     setFormData(prev => ({
       ...prev,
-      tags: prev.tags.filter(tag => tag !== tagToRemove)
+      tags: (prev.tags ?? []).filter(tag => tag !== tagToRemove)
     }));
   };
 
@@ -298,7 +298,7 @@ const BlogPostForm: React.FC<BlogPostFormProps> = ({ post, onClose, onSuccess })
               <CardContent>
                 <ImageUploader
                   onImageUpload={handleImageUpload}
-                  currentImageUrl={formData.background_image_url}
+                  currentImageUrl={formData.background_image_url ?? null}
                   bucketName="blog-images"
                 />
               </CardContent>
@@ -397,7 +397,7 @@ const BlogPostForm: React.FC<BlogPostFormProps> = ({ post, onClose, onSuccess })
                   </div>
                   
                   <div className="flex flex-wrap gap-2">
-                    {formData.tags.map((tag, index) => (
+                    {(formData.tags ?? []).map((tag, index) => (
                       <Badge key={index} variant="secondary" className="flex items-center gap-1">
                         {tag}
                         <X
