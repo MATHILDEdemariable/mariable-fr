@@ -8,7 +8,6 @@ export interface StaticPage {
 
 export const staticPages: StaticPage[] = [
   { url: "/", priority: "1.0", changefreq: "daily" },
-  { url: "/accueil", priority: "0.9", changefreq: "weekly" },
   { url: "/vibewedding", priority: "0.7", changefreq: "monthly" },
   { url: "/domainedelafontaine", priority: "0.6", changefreq: "monthly" },
   { url: "/services/budget", priority: "0.9", changefreq: "monthly" },
@@ -16,7 +15,6 @@ export const staticPages: StaticPage[] = [
   { url: "/comparatif", priority: "0.8", changefreq: "monthly" },
   { url: "/checklist-mariage", priority: "0.9", changefreq: "monthly" },
   { url: "/retroplanning", priority: "0.8", changefreq: "monthly" },
-  { url: "/detail-coordination-jourm", priority: "0.9", changefreq: "monthly" },
   { url: "/conseilsmariage", priority: "0.9", changefreq: "weekly" },
   { url: "/fonctionnalites", priority: "0.7", changefreq: "monthly" },
   { url: "/pro-solutions", priority: "1.0", changefreq: "weekly" },
@@ -61,7 +59,6 @@ export const staticPages: StaticPage[] = [
   { url: "/outils-planning-mariage", priority: "0.7", changefreq: "monthly" },
   { url: "/to-do-list-mariage", priority: "0.6", changefreq: "monthly" },
   { url: "/liste-preparatif-mariage", priority: "0.6", changefreq: "monthly" },
-  { url: "/landing-generale", priority: "0.6", changefreq: "monthly" },
   { url: "/installer-app", priority: "0.5", changefreq: "yearly" },
   { url: "/cgv", priority: "0.5", changefreq: "yearly" },
   { url: "/cgv-couples", priority: "0.4", changefreq: "yearly" },

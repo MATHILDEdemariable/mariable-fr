@@ -16,7 +16,7 @@ import deleteItem from "./tools/delete-item";
 // The OAuth issuer MUST be the direct Supabase host (not a proxy). Built from
 // the project ref which Vite inlines at build time — keeps this file import-safe.
 const projectRef =
-  import.meta.env.VITE_SUPABASE_PROJECT_ID ?? "project-ref-unset";
+  import.meta.env["VITE_SUPABASE_PROJECT_ID"] ?? "project-ref-unset";
 
 export default defineMcp({
   name: "mariable-mcp",

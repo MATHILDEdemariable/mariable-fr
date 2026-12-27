@@ -37,7 +37,7 @@ const MoteurRecherche = () => {
   const isMobile = useIsMobile();
   
   // Déterminer si on affiche la sélection de région ou les résultats
-  const regionSlug = params.region;
+  const regionSlug = params["region"];
   const selectedRegion = regionSlug ? slugToRegion(regionSlug) : null;
   const showRegionSelector = !regionSlug;
   const [isCarnetModalOpen, setIsCarnetModalOpen] = useState(false);

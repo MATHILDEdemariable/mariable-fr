@@ -39,7 +39,7 @@
   {
    "name": "analyze-moodboard-colors",
    "classification": "unknown",
-   "signal": "no internal call sites, no signature signal",
+   "signal": "dead code: no caller in the app or the database; local source removed at the owner's request during cleanup, deployed copy still exists until post-publish cleanup",
    "outcome": "left"
   },
   {
@@ -57,7 +57,7 @@
   {
    "name": "cancel-subscription",
    "classification": "unknown",
-   "signal": "no internal call sites, no signature signal",
+   "signal": "dead code: no caller in the app or the database; local source removed at the owner's request during cleanup, deployed copy still exists until post-publish cleanup",
    "outcome": "left"
   },
   {
@@ -117,7 +117,7 @@
   {
    "name": "fix-blog-articles-styles",
    "classification": "unknown",
-   "signal": "no internal call sites, no signature signal",
+   "signal": "dead code: no caller in the app or the database; local source removed at the owner's request during cleanup, deployed copy still exists until post-publish cleanup",
    "outcome": "left"
   },
   {
@@ -405,7 +405,7 @@
   {
    "name": "translate-blog-post",
    "classification": "unknown",
-   "signal": "no internal call sites, no signature signal",
+   "signal": "dead code: no caller in the app or the database; local source removed at the owner's request during cleanup, deployed copy still exists until post-publish cleanup",
    "outcome": "left"
   },
   {

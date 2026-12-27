@@ -5,8 +5,8 @@ import { guestImport, matchBudgetCategory, matchVendorStatus } from './importMod
 describe('excel import socle', () => {
   it('reads headers with accents, case and required mark', () => {
     const { rows, skipped } = mapImportRows([{ 'PRÉNOM *': 'Julie', nom: 'Durand' }, { Prénom: '', Nom: 'Sans' }], guestImport.columns);
-    expect(rows[0].first_name).toBe('Julie');
-    expect(rows[0].last_name).toBe('Durand');
+    expect(rows[0]["first_name"]).toBe('Julie');
+    expect(rows[0]["last_name"]).toBe('Durand');
     expect(skipped).toBe(1);
   });
   it('flags duplicates from database and inside the file', () => {

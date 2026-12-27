@@ -11,7 +11,6 @@ import { parseImportDate } from '@/lib/excelImport';
 import { RETROPLANNING_TASK_CATALOG } from '@/data/retroplanningTaskCatalog';
 import { computeStepDate, periodLabel } from './ImportTaskCatalogDialog';
 import { fetchProTaskTemplates } from '@/pages/pro/Referentiels';
-import { v4 as uuidv4 } from 'uuid';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -151,7 +150,7 @@ const RetroplanningManuel = () => {
 
   const handleSaveStep = () => {
     if (!editingStep?.title.trim()) return;
-    const stepToSave = { ...editingStep, title: editingStep.title.trim(), id: editingStep.id || uuidv4() };
+    const stepToSave = { ...editingStep, title: editingStep.title.trim(), id: editingStep.id || crypto.randomUUID() };
     const exists = steps.some((step) => step.id === stepToSave.id);
     persistSteps(exists ? steps.map((step) => (step.id === stepToSave.id ? stepToSave : step)) : [...steps, stepToSave]);
     setEditingStep(null);
@@ -182,7 +181,7 @@ const RetroplanningManuel = () => {
         data: { noteText: noteText.trim(), weddingDate, language: isEnglish ? 'en' : 'fr' },
       });
       if (data?.error) throw new Error(data.error);
-      const newSteps: ManualStep[] = (data.steps || []).map((step: Omit<ManualStep, 'id' | 'status'>) => ({ ...step, id: uuidv4(), status: 'pending' }));
+      const newSteps: ManualStep[] = (data.steps || []).map((step: Omit<ManualStep, 'id' | 'status'>) => ({ ...step, id: crypto.randomUUID(), status: 'pending' }));
       if (!newSteps.length) throw new Error(isEnglish ? 'No steps found' : 'Aucune étape trouvée');
       await persistSteps([...steps, ...newSteps]);
       toast({ title: isEnglish ? `${newSteps.length} steps added` : `${newSteps.length} étapes ajoutées` });
@@ -207,20 +206,20 @@ const RetroplanningManuel = () => {
   const handleQuickAdd = () => {
     const titles = quickTitle.split('\n').map((line) => line.replace(/^[-•*\d.)\s]+/, '').trim()).filter(Boolean);
     if (!titles.length) return;
-    const newSteps = titles.map((title) => ({ ...EMPTY_STEP, id: uuidv4(), title: title.slice(0, 200), date: quickDate, stakeholder: quickStakeholder }));
+    const newSteps = titles.map((title) => ({ ...EMPTY_STEP, id: crypto.randomUUID(), title: title.slice(0, 200), date: quickDate, stakeholder: quickStakeholder }));
     persistSteps([...steps, ...newSteps]);
     setQuickTitle('');
   };
 
   const [isExcelImportOpen, setIsExcelImportOpen] = useState(false);
   const handleExcelStepImport = async (rows: Record<string, string>[]) => {
-    const newSteps = rows.map((r) => ({ ...EMPTY_STEP, id: uuidv4(), title: r.title.slice(0, 200), period: r.period || '', date: parseImportDate(r.date), category: r.category || '', note: r.note || '' }));
+    const newSteps = rows.map((r) => ({ ...EMPTY_STEP, id: crypto.randomUUID(), title: r["title"].slice(0, 200), period: r["period"] || '', date: parseImportDate(r["date"]), category: r["category"] || '', note: r["note"] || '' }));
     await persistSteps([...steps, ...newSteps]);
     return newSteps.length;
   };
 
   const handleImportFromCatalog = (drafts: CatalogStepDraft[]) => {
-    const newSteps = drafts.map((draft) => ({ ...EMPTY_STEP, ...draft, id: uuidv4() }));
+    const newSteps = drafts.map((draft) => ({ ...EMPTY_STEP, ...draft, id: crypto.randomUUID() }));
     persistSteps([...steps, ...newSteps]);
     toast({ title: isEnglish ? `${newSteps.length} tasks added` : `${newSteps.length} tâches ajoutées` });
   };
@@ -237,7 +236,7 @@ const RetroplanningManuel = () => {
     const newSteps = templateTasks
       .map((catalogTask) => ({
         ...EMPTY_STEP,
-        id: uuidv4(),
+        id: crypto.randomUUID(),
         title: catalogTask.title,
         date: computeStepDate(weddingDate, catalogTask.monthsBefore),
         period: periodLabel(catalogTask.monthsBefore, isEnglish),
@@ -262,7 +261,7 @@ const RetroplanningManuel = () => {
     }
     const existingTitles = new Set(steps.map((step) => step.title.toLowerCase()));
     const newSteps = proTemplates
-      .map((proTask) => ({ ...EMPTY_STEP, id: uuidv4(), title: proTask.title, date: computeStepDate(weddingDate, proTask.months_before), period: periodLabel(proTask.months_before, isEnglish), category: proTask.category, stakeholder: proTask.stakeholder }))
+      .map((proTask) => ({ ...EMPTY_STEP, id: crypto.randomUUID(), title: proTask.title, date: computeStepDate(weddingDate, proTask.months_before), period: periodLabel(proTask.months_before, isEnglish), category: proTask.category, stakeholder: proTask.stakeholder }))
       .filter((step) => !existingTitles.has(step.title.toLowerCase()) && existingTitles.add(step.title.toLowerCase()));
     if (!newSteps.length) { toast({ title: isEnglish ? 'Already added' : 'Déjà ajoutées' }); return; }
     persistSteps([...steps, ...newSteps]);

@@ -160,7 +160,7 @@ const RSVPPublicForm: React.FC = () => {
       });
 
       if (event?.require_phone && !guestPhone.trim()) {
-        newErrors.guest_phone = 'Le téléphone est obligatoire';
+        newErrors["guest_phone"] = 'Le téléphone est obligatoire';
       }
 
       setErrors(newErrors);
@@ -466,8 +466,8 @@ const RSVPPublicForm: React.FC = () => {
                   placeholder="Marie"
                   required
                 />
-                {errors.guest_first_name && (
-                  <p className="text-sm text-red-500">{errors.guest_first_name}</p>
+                {errors["guest_first_name"] && (
+                  <p className="text-sm text-red-500">{errors["guest_first_name"]}</p>
                 )}
               </div>
 
@@ -481,8 +481,8 @@ const RSVPPublicForm: React.FC = () => {
                   placeholder="Dupont"
                   required
                 />
-                {errors.guest_last_name && (
-                  <p className="text-sm text-red-500">{errors.guest_last_name}</p>
+                {errors["guest_last_name"] && (
+                  <p className="text-sm text-red-500">{errors["guest_last_name"]}</p>
                 )}
               </div>
 
@@ -496,8 +496,8 @@ const RSVPPublicForm: React.FC = () => {
                   onChange={(e) => setGuestEmail(e.target.value)}
                   placeholder="marie@exemple.com"
                 />
-                {errors.guest_email && (
-                  <p className="text-sm text-red-500">{errors.guest_email}</p>
+                {errors["guest_email"] && (
+                  <p className="text-sm text-red-500">{errors["guest_email"]}</p>
                 )}
               </div>
 
@@ -514,8 +514,8 @@ const RSVPPublicForm: React.FC = () => {
                   placeholder="06 12 34 56 78"
                   required={event.require_phone}
                 />
-                {errors.guest_phone && (
-                  <p className="text-sm text-red-500">{errors.guest_phone}</p>
+                {errors["guest_phone"] && (
+                  <p className="text-sm text-red-500">{errors["guest_phone"]}</p>
                 )}
               </div>
 
@@ -529,8 +529,8 @@ const RSVPPublicForm: React.FC = () => {
                   placeholder="Rue, Code postal, Ville, Pays"
                   rows={3}
                 />
-                {errors.guest_address && (
-                  <p className="text-sm text-red-500">{errors.guest_address}</p>
+                {errors["guest_address"] && (
+                  <p className="text-sm text-red-500">{errors["guest_address"]}</p>
                 )}
               </div>
 

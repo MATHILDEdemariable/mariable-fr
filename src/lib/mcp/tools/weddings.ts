@@ -22,14 +22,14 @@ const listWeddings = defineTool({
       const weddings = must(await query) ?? [];
       return ok(
         weddings.map((wedding: Record<string, unknown>) => ({
-          id: wedding.id,
-          title: wedding.title,
-          wedding_date: wedding.wedding_date,
-          wedding_location: wedding.wedding_location,
-          guest_count: wedding.guest_count,
-          prestation_type: wedding.prestation_type,
-          archived: Boolean(wedding.archived_at),
-          access: wedding.owner_id === userId ? "owner" : "shared",
+          id: wedding["id"],
+          title: wedding["title"],
+          wedding_date: wedding["wedding_date"],
+          wedding_location: wedding["wedding_location"],
+          guest_count: wedding["guest_count"],
+          prestation_type: wedding["prestation_type"],
+          archived: Boolean(wedding["archived_at"]),
+          access: wedding["owner_id"] === userId ? "owner" : "shared",
         })),
       );
     }),
@@ -140,7 +140,7 @@ const getWeddingSummary = defineTool({
         }, {});
       const budgetRows: Record<string, number | null>[] = must(budget) ?? [];
       const sum = (key: string) => budgetRows.reduce((total, row) => total + (Number(row[key]) || 0), 0);
-      const committed = budgetRows.reduce((total, row) => total + (Number(row.actual) || Number(row.estimated) || 0), 0);
+      const committed = budgetRows.reduce((total, row) => total + (Number(row["actual"]) || Number(row["estimated"]) || 0), 0);
       const taskRows: { completed: boolean | null }[] = must(tasks) ?? [];
       const stepRows: { status: string | null }[] = must(steps) ?? [];
       const guestRows = must(guests) ?? [];

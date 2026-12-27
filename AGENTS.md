@@ -30,9 +30,9 @@
 
 - Excel/CSV imports go through `ExcelImportDialog` + per-module configs in `src/lib/importModules.ts` (template, header aliases, duplicate key); each module keeps its own insert with a source accepted by its table's CHECK constraint — one preview/dedup UX without rejected insertions.
 
-- All Pro subscription entry points (desktop/mobile navigation, toolbox, settings and legacy #mon-offre) target /pro/abonnement; keep one payment/formula page to prevent divergent upgrade flows.
+- All Pro subscription entry points (navigation, toolbox, settings, legacy #mon-offre) target /pro/abonnement — one payment page, no divergent upgrade flows.
 - Couple onboarding emails run in `couple-onboarding-sequence` (daily pg_cron, history in profiles.couple_onboarding_sequence, only accounts created after launch) — mirrors the Pro sequence so both stay one pattern.
-- Homepage language uses a page-specific explicit preference through the existing language toggle, independent of automatic browser detection — keeps its default isolated from other pages.
+- Homepage language: page-specific explicit preference via the existing toggle, independent of browser detection — isolates its default.
 - The root and /homepage render HomepageRefonte with the root canonical; keep FAQ structured data derived from its visible questions to prevent duplicate indexing and divergent answers.
 - Editorial vendor cards and lazy cards resolve gallery images with portrait fallback via vendorImages; editorial selections sort photographed profiles before partner/featured priority so image-less cards remain secondary.
 
@@ -42,7 +42,7 @@
 - Deposit-reminder recipients (manual and scheduled) are built by `supabase/functions/_shared/depositReminderRecipients.ts`, tested from `src/lib/depositReminderRecipients.test.ts` — one rule for main recipients and the hidden Mariable copy across both edge functions.
 - The Christmas 2026 gift articles (FR + EN) reuse the supplied-article slug lists (overrides, language sync, alternates, /en sitemap paths); their mobile stacked-table layout lives in each row's `blog_posts.custom_styles`, so other articles keep the scrolling tables.
 - Guest import extras (group, comment, accommodation wish) are stored as labelled segments in `wedding_guest_list.notes` via `buildGuestNotes`, read back with `extractDietaryFromGuestNotes` / `extractAccommodationFromGuestNotes` in `src/lib/dietaryFamilies.ts` — no schema change, and only the diet reaches the seating plan.
-- Tests run with `bunx vitest@2.1.9 run` because the installed vitest 5 does not start with the project's Vite 5.
+- Tests run with `bunx vitest run`.
 - Guest import placement: the Table and Hébergement columns go through `placeGuestsAtTables` (`src/lib/guestSeatingSync.ts`) and `assignGuestsToAccommodations` (`src/lib/guestAccommodationSync.ts`), run on every row of the file (duplicates included) — one idempotent rule so re-imports only place guests.
 - Jour J and seating child tables (`coordination_team`, `coordination_planning`, `seating_tables`, `seating_assignments`) carry a "Wedding owners access" policy via `has_wedding_access` on the parent row — the wedding owner must be able to write even when a collaborator created the parent.
 - Blog UI labels follow the article's own language (fixed `t` from the `blog` namespace in BlogArticle), not the site toggle; the English list lives at `/en/conseilsmariage` (`<Blog englishList />`, forces EN, toggling FR returns to `/conseilsmariage`) — the URL, not a stored preference, decides what crawlers see.
@@ -52,3 +52,5 @@
 - Pro cancellation uses create-pro-portal: verify Stripe subscription owner metadata before issuing a portal session; use an isolated at-period-end portal configuration so existing Stripe settings and paid access remain unchanged.
 - Slide-deck pages (`MediaKit`, `SalonDuMariageParis`, `ProDeck` at `/pro-deck`) are self-contained single files sharing the same horizontal-slide pattern (stacked scroll on mobile), noindex; ProDeck keeps the current slide in `?slide=N` and takes its facts from Pro Solutions and the Tutoriels rights grid — update it when prices or couple rights change.
 - Jour J co-branding: planner name/logo come only from the `planner` key of `get_public_coordination`; seating floor plan lives in the room config — anonymous viewers never read profiles.
+
+- Stack: TanStack Start; a retired URL keeps a route file with a 301 `redirect` — keeps SEO.

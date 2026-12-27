@@ -138,8 +138,8 @@ const GuestEditDialog: React.FC<GuestEditDialogProps> = ({ guest, isOpen, onClos
               onChange={(e) => setFirstName(e.target.value)}
               required
             />
-            {errors.firstName && (
-              <p className="text-sm text-red-500">{errors.firstName}</p>
+            {errors["firstName"] && (
+              <p className="text-sm text-red-500">{errors["firstName"]}</p>
             )}
           </div>
 
@@ -151,8 +151,8 @@ const GuestEditDialog: React.FC<GuestEditDialogProps> = ({ guest, isOpen, onClos
               onChange={(e) => setLastName(e.target.value)}
               required
             />
-            {errors.lastName && (
-              <p className="text-sm text-red-500">{errors.lastName}</p>
+            {errors["lastName"] && (
+              <p className="text-sm text-red-500">{errors["lastName"]}</p>
             )}
           </div>
 
@@ -164,8 +164,8 @@ const GuestEditDialog: React.FC<GuestEditDialogProps> = ({ guest, isOpen, onClos
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-            {errors.email && (
-              <p className="text-sm text-red-500">{errors.email}</p>
+            {errors["email"] && (
+              <p className="text-sm text-red-500">{errors["email"]}</p>
             )}
           </div>
 

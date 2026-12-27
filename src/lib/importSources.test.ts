@@ -31,7 +31,7 @@ function createDatabaseMock(allowedSources: Record<string, string[]>) {
     from: (tableName: string) => ({
       insert: async (input: Record<string, unknown> | Record<string, unknown>[]) => {
         const records = Array.isArray(input) ? input : [input];
-        const invalidSource = records.some((record) => allowedSources[tableName] && !allowedSources[tableName].includes(String(record.source)));
+        const invalidSource = records.some((record) => allowedSources[tableName] && !allowedSources[tableName].includes(String(record["source"])));
         if (invalidSource) return { error: new Error('CHECK constraint violated') };
         recordsByTable[tableName] = records;
         return { error: null };
@@ -58,8 +58,8 @@ describe('Sources sent by guest and vendor insertion handlers', () => {
     expect((placeGuestsAtTables.mock.calls[0][1] as { tableLabel: string }[]).filter((guest) => guest.tableLabel === 'Table 1')).toHaveLength(10);
     expect((assignGuestsToAccommodations.mock.calls[0][1] as { accommodationLabel: string }[]).filter((guest) => guest.accommodationLabel === 'Gîte du Domaine')).toHaveLength(4);
     expect(placeGuestsAtTables.mock.calls[0][2]).toBe('test-wedding');
-    expect(recordsByTable.wedding_guest_list).toHaveLength(77);
-    expect(recordsByTable.wedding_guest_list.every((row) => row.source === 'excel' && row.wedding_id === 'test-wedding')).toBe(true);
+    expect(recordsByTable["wedding_guest_list"]).toHaveLength(77);
+    expect(recordsByTable["wedding_guest_list"].every((row) => row["source"] === 'excel' && row["wedding_id"] === 'test-wedding')).toBe(true);
     expect(loadGuests).toHaveBeenCalledOnce();
     // Les invités importés sont transmis au plan de table du même mariage
     expect(syncGuestsToSeatingPlan.mock.calls[0][1]).toHaveLength(77);
@@ -73,7 +73,7 @@ describe('Sources sent by guest and vendor insertion handlers', () => {
       supabase, currentWeddingId: 'test-wedding', matchVendorStatus, fetchVendors,
     });
     expect(await handler([{ vendor_name: 'Example vendor', status: '' }])).toBe(1);
-    expect(recordsByTable.vendors_tracking_preprod[0]).toMatchObject({ source: 'personal', wedding_id: 'test-wedding', status: 'à contacter' });
+    expect(recordsByTable["vendors_tracking_preprod"][0]).toMatchObject({ source: 'personal', wedding_id: 'test-wedding', status: 'à contacter' });
     expect(fetchVendors).toHaveBeenCalledOnce();
   });
 
@@ -88,8 +88,8 @@ describe('Sources sent by guest and vendor insertion handlers', () => {
       setLoading: vi.fn(), setGuestName: vi.fn(), setGuestType: vi.fn(), setDietaryRestrictions: vi.fn(), setNotes: vi.fn(), setTableId: vi.fn(),
     });
     await handler();
-    expect(recordsByTable.wedding_guest_list[0]).toMatchObject({ source: 'manual', wedding_id: 'test-wedding', guest_first_name: 'Example', guest_last_name: 'Guest' });
-    expect(recordsByTable.seating_assignments[0]).toMatchObject({ seating_plan_id: 'test-plan', guest_name: 'Example Guest' });
+    expect(recordsByTable["wedding_guest_list"][0]).toMatchObject({ source: 'manual', wedding_id: 'test-wedding', guest_first_name: 'Example', guest_last_name: 'Guest' });
+    expect(recordsByTable["seating_assignments"][0]).toMatchObject({ seating_plan_id: 'test-plan', guest_name: 'Example Guest' });
     expect(onAdded).toHaveBeenCalledOnce();
   });
 });

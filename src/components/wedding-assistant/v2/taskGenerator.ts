@@ -1,6 +1,5 @@
 
 import { PlanningResult, GeneratedTask } from './types';
-import { v4 as uuidv4 } from 'uuid';
 
 // Définir les tâches pour chaque niveau de préparation
 const beginnerTasks: Omit<GeneratedTask, 'id' | 'user_id' | 'quiz_result_id'>[] = [
@@ -314,7 +313,7 @@ export function generateTasks(answers: Record<string, any>, result: PlanningResu
   // Ajouter un ID unique à chaque tâche
   return tasks.map(task => ({
     ...task,
-    id: uuidv4(),
+    id: crypto.randomUUID(),
   }));
 }
 
@@ -348,6 +347,6 @@ export function generateTasksFromQuizResult(result: PlanningResult): GeneratedTa
   // Ajouter un ID unique à chaque tâche
   return tasks.map(task => ({
     ...task,
-    id: uuidv4(),
+    id: crypto.randomUUID(),
   }));
 }

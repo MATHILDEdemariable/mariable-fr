@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2, Trash2, Star, GripVertical } from "lucide-react";
-import { v4 as uuidv4 } from "uuid";
 import { DragDropContext, Droppable, Draggable, DropResult } from "react-beautiful-dnd";
 import { Database } from "@/integrations/supabase/types";
 
@@ -34,7 +33,7 @@ const PhotoManager: React.FC<PhotoManagerProps> = ({ prestataire, onUpdate }) =>
 
     try {
       for (const file of files) {
-        const tempPath = `${prestataire.id}/temp_${uuidv4()}.jpg`;
+        const tempPath = `${prestataire.id}/temp_${crypto.randomUUID()}.jpg`;
         
         const { data: uploadData, error: uploadError } = await supabase.storage
           .from("prestataires-photos")

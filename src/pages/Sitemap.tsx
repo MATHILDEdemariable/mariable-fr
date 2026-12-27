@@ -55,7 +55,6 @@ const SitemapPage = () => {
         { url: '/comparatif', lastmod: '2026-02-16', priority: 0.8, changefreq: 'monthly' },
         { url: '/checklist-mariage', lastmod: '2026-02-16', priority: 0.9, changefreq: 'monthly' },
         { url: '/retroplanning', lastmod: '2026-02-16', priority: 0.8, changefreq: 'monthly' },
-        { url: '/detail-coordination-jourm', lastmod: '2026-02-16', priority: 0.9, changefreq: 'monthly' },
         { url: '/conseilsmariage', lastmod: '2026-02-16', priority: 0.9, changefreq: 'weekly' },
         { url: '/conseils-professionnels', lastmod: '2026-09-09', priority: 0.8, changefreq: 'weekly' },
         { url: '/en/conseils-professionnels', priority: 0.8, changefreq: 'weekly' },
@@ -103,7 +102,6 @@ const SitemapPage = () => {
         { url: '/to-do-list-mariage', lastmod: '2026-02-16', priority: 0.6, changefreq: 'monthly' },
         { url: '/liste-preparatif-mariage', lastmod: '2026-02-16', priority: 0.6, changefreq: 'monthly' },
         
-        { url: '/landing-generale', lastmod: '2026-02-16', priority: 0.6, changefreq: 'monthly' },
         { url: '/installer-app', lastmod: '2026-02-16', priority: 0.5, changefreq: 'yearly' },
         { url: '/cgv', lastmod: '2026-02-16', priority: 0.5, changefreq: 'yearly' },
         { url: '/cgv-couples', lastmod: '2026-02-16', priority: 0.4, changefreq: 'yearly' },

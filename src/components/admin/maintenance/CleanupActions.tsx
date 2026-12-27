@@ -91,7 +91,7 @@ const CleanupActions: React.FC = () => {
     switch (actionToConfirm) {
       case 'delete-pages':
         toast.success("Pages obsolètes marquées pour suppression", {
-          description: "6 pages : TestAssistantVirtuel, TestFormulaire, LoginFrame, GuideMariableFrame, EmailCapture, SalonJeuConcours"
+          description: "1 page : SalonJeuConcours"
         });
         break;
       case 'refactor-prestataires':
@@ -147,8 +147,8 @@ const CleanupActions: React.FC = () => {
         </CardHeader>
         <CardContent className="space-y-4">
           <ActionItem
-            title="Supprimer 6 pages obsolètes"
-            description="TestAssistantVirtuel, TestFormulaire, LoginFrame, GuideMariableFrame, EmailCapture, SalonJeuConcours"
+            title="Supprimer 1 page obsolète"
+            description="SalonJeuConcours"
             impact="Économie : ~12% bundle JS"
             icon={<Trash2 className="h-5 w-5 text-red-600" />}
             danger

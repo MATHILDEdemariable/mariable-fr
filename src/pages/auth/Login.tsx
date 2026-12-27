@@ -54,7 +54,7 @@ const Login = () => {
 
     // Un compte professionnel arrive sur son espace pro, pas sur un mariage
     const resolveDestination = async () => {
-      let isProfessionalAccount = user.user_metadata?.account_type === 'b2b';
+      let isProfessionalAccount = user.user_metadata?.["account_type"] === 'b2b';
       try {
         const { data } = await (supabase as any)
           .from('profiles')

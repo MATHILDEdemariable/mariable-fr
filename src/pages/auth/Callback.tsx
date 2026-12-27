@@ -118,10 +118,10 @@ const Callback = () => {
           
           // Get user info and send welcome email for new signups
           const { data: { user } } = await supabase.auth.getUser();
-          const isProfessionalAccount = user?.user_metadata?.account_type === 'b2b';
+          const isProfessionalAccount = user?.user_metadata?.["account_type"] === 'b2b';
           if (user && type === 'signup') {
-            const firstName = user.user_metadata?.first_name || '';
-            await sendWelcomeEmail(user.email || '', firstName, isProfessionalAccount, user.user_metadata?.professional_category || user.user_metadata?.categorie || '');
+            const firstName = user.user_metadata?.["first_name"] || '';
+            await sendWelcomeEmail(user.email || '', firstName, isProfessionalAccount, user.user_metadata?.["professional_category"] || user.user_metadata?.["categorie"] || '');
           }
           
           navigate(isProfessionalAccount ? '/pro' : '/dashboard', { replace: true });
@@ -144,10 +144,10 @@ const Callback = () => {
 
           // Get user info and send welcome email for new signups (email confirmation)
           const { data: { user } } = await supabase.auth.getUser();
-          const isProfessionalAccount = user?.user_metadata?.account_type === 'b2b';
+          const isProfessionalAccount = user?.user_metadata?.["account_type"] === 'b2b';
           if (user && type === 'signup') {
-            const firstName = user.user_metadata?.first_name || '';
-            await sendWelcomeEmail(user.email || '', firstName, isProfessionalAccount, user.user_metadata?.professional_category || user.user_metadata?.categorie || '');
+            const firstName = user.user_metadata?.["first_name"] || '';
+            await sendWelcomeEmail(user.email || '', firstName, isProfessionalAccount, user.user_metadata?.["professional_category"] || user.user_metadata?.["categorie"] || '');
           }
 
           navigate(isProfessionalAccount ? '/pro' : '/dashboard', { replace: true });
@@ -167,7 +167,7 @@ const Callback = () => {
         // Check if user is logged in
         const { data: { session } } = await supabase.auth.getSession();
         if (session) {
-          navigate(session.user?.user_metadata?.account_type === 'b2b' ? '/pro' : '/dashboard', { replace: true });
+          navigate(session.user?.user_metadata?.["account_type"] === 'b2b' ? '/pro' : '/dashboard', { replace: true });
         } else {
           navigate('/login', { replace: true });
         }

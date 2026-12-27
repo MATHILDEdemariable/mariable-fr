@@ -1,6 +1,5 @@
 import React from 'react';
 import { VendorRecommendation, Message as MessageType } from '@/types';
-import { v4 as uuidv4 } from 'uuid';
 import { Briefcase, Calendar, Building, HelpCircle, Home, Users, ExternalLink, BookOpen, MapPin, Calculator, CheckSquare, HeadphonesIcon } from 'lucide-react';
 
 export const getInitialOptions = () => {

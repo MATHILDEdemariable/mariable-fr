@@ -149,8 +149,8 @@ const GuestManualAdd: React.FC<GuestManualAddProps> = ({ isOpen, onClose, onAdde
               placeholder="Marie"
               required
             />
-            {errors.firstName && (
-              <p className="text-sm text-red-500">{errors.firstName}</p>
+            {errors["firstName"] && (
+              <p className="text-sm text-red-500">{errors["firstName"]}</p>
             )}
           </div>
 
@@ -163,8 +163,8 @@ const GuestManualAdd: React.FC<GuestManualAddProps> = ({ isOpen, onClose, onAdde
               placeholder="Dupont"
               required
             />
-            {errors.lastName && (
-              <p className="text-sm text-red-500">{errors.lastName}</p>
+            {errors["lastName"] && (
+              <p className="text-sm text-red-500">{errors["lastName"]}</p>
             )}
           </div>
 
@@ -177,8 +177,8 @@ const GuestManualAdd: React.FC<GuestManualAddProps> = ({ isOpen, onClose, onAdde
               onChange={(e) => setEmail(e.target.value)}
               placeholder="marie@exemple.com"
             />
-            {errors.email && (
-              <p className="text-sm text-red-500">{errors.email}</p>
+            {errors["email"] && (
+              <p className="text-sm text-red-500">{errors["email"]}</p>
             )}
           </div>
 

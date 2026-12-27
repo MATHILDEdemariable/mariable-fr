@@ -1,6 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import LandingCouple from "@/pages/LandingCouple";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// Ancienne page retirée : redirection permanente (301) pour conserver le référencement acquis.
 export const Route = createFileRoute("/accueil")({
-  component: LandingCouple,
+  beforeLoad: () => {
+    throw redirect({ to: "/", statusCode: 301 });
+  },
 });

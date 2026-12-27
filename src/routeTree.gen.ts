@@ -43,12 +43,10 @@ import { Route as GuidecoordinationjourJRouteImport } from './routes/guidecoordi
 import { Route as GuidepersonnaliseRouteImport } from './routes/guidepersonnalise'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as HomepageRouteImport } from './routes/homepage'
-import { Route as Homepage2026RouteImport } from './routes/homepage2026'
 import { Route as InscriptionGratuiteRouteImport } from './routes/inscription-gratuite'
 import { Route as InstallerAppRouteImport } from './routes/installer-app'
 import { Route as KitmediaRouteImport } from './routes/kitmedia'
 import { Route as LandingGeneraleRouteImport } from './routes/landing-generale'
-import { Route as LandingjourjRouteImport } from './routes/landingjourj'
 import { Route as ListePreparatifMariageRouteImport } from './routes/liste-preparatif-mariage'
 import { Route as LogicielWeddingPlannerRouteImport } from './routes/logiciel-wedding-planner'
 import { Route as LoginRouteImport } from './routes/login'
@@ -98,7 +96,6 @@ import { Route as SimulateurTempsWeddingPlannerRouteImport } from './routes/simu
 import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ToDoListMariageRouteImport } from './routes/to-do-list-mariage'
-import { Route as Versionjuin26RouteImport } from './routes/versionjuin26'
 import { Route as VibeweddingRouteImport } from './routes/vibewedding'
 import { Route as WeddingacademyRouteImport } from './routes/weddingacademy'
 import { Route as AboutApprocheRouteImport } from './routes/about/approche'
@@ -403,11 +400,6 @@ const HomepageRoute = HomepageRouteImport.update({
   path: '/homepage',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Homepage2026Route = Homepage2026RouteImport.update({
-  id: '/homepage2026',
-  path: '/homepage2026',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const InscriptionGratuiteRoute = InscriptionGratuiteRouteImport.update({
   id: '/inscription-gratuite',
   path: '/inscription-gratuite',
@@ -426,11 +418,6 @@ const KitmediaRoute = KitmediaRouteImport.update({
 const LandingGeneraleRoute = LandingGeneraleRouteImport.update({
   id: '/landing-generale',
   path: '/landing-generale',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LandingjourjRoute = LandingjourjRouteImport.update({
-  id: '/landingjourj',
-  path: '/landingjourj',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ListePreparatifMariageRoute = ListePreparatifMariageRouteImport.update({
@@ -682,11 +669,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const ToDoListMariageRoute = ToDoListMariageRouteImport.update({
   id: '/to-do-list-mariage',
   path: '/to-do-list-mariage',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Versionjuin26Route = Versionjuin26RouteImport.update({
-  id: '/versionjuin26',
-  path: '/versionjuin26',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VibeweddingRoute = VibeweddingRouteImport.update({
@@ -1408,12 +1390,10 @@ export interface FileRoutesByFullPath {
   '/guidepersonnalise': typeof GuidepersonnaliseRoute
   '/guides': typeof GuidesRoute
   '/homepage': typeof HomepageRoute
-  '/homepage2026': typeof Homepage2026Route
   '/inscription-gratuite': typeof InscriptionGratuiteRoute
   '/installer-app': typeof InstallerAppRoute
   '/kitmedia': typeof KitmediaRoute
   '/landing-generale': typeof LandingGeneraleRoute
-  '/landingjourj': typeof LandingjourjRoute
   '/liste-preparatif-mariage': typeof ListePreparatifMariageRoute
   '/logiciel-wedding-planner': typeof LogicielWeddingPlannerRoute
   '/login': typeof LoginRoute
@@ -1463,7 +1443,6 @@ export interface FileRoutesByFullPath {
   '/sitemap': typeof SitemapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/to-do-list-mariage': typeof ToDoListMariageRoute
-  '/versionjuin26': typeof Versionjuin26Route
   '/vibewedding': typeof VibeweddingRoute
   '/weddingacademy': typeof WeddingacademyRoute
   '/about/approche': typeof AboutApprocheRoute
@@ -1631,12 +1610,10 @@ export interface FileRoutesByTo {
   '/guidepersonnalise': typeof GuidepersonnaliseRoute
   '/guides': typeof GuidesRoute
   '/homepage': typeof HomepageRoute
-  '/homepage2026': typeof Homepage2026Route
   '/inscription-gratuite': typeof InscriptionGratuiteRoute
   '/installer-app': typeof InstallerAppRoute
   '/kitmedia': typeof KitmediaRoute
   '/landing-generale': typeof LandingGeneraleRoute
-  '/landingjourj': typeof LandingjourjRoute
   '/liste-preparatif-mariage': typeof ListePreparatifMariageRoute
   '/logiciel-wedding-planner': typeof LogicielWeddingPlannerRoute
   '/login': typeof LoginRoute
@@ -1686,7 +1663,6 @@ export interface FileRoutesByTo {
   '/sitemap': typeof SitemapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/to-do-list-mariage': typeof ToDoListMariageRoute
-  '/versionjuin26': typeof Versionjuin26Route
   '/vibewedding': typeof VibeweddingRoute
   '/weddingacademy': typeof WeddingacademyRoute
   '/about/approche': typeof AboutApprocheRoute
@@ -1855,12 +1831,10 @@ export interface FileRoutesById {
   '/guidepersonnalise': typeof GuidepersonnaliseRoute
   '/guides': typeof GuidesRoute
   '/homepage': typeof HomepageRoute
-  '/homepage2026': typeof Homepage2026Route
   '/inscription-gratuite': typeof InscriptionGratuiteRoute
   '/installer-app': typeof InstallerAppRoute
   '/kitmedia': typeof KitmediaRoute
   '/landing-generale': typeof LandingGeneraleRoute
-  '/landingjourj': typeof LandingjourjRoute
   '/liste-preparatif-mariage': typeof ListePreparatifMariageRoute
   '/logiciel-wedding-planner': typeof LogicielWeddingPlannerRoute
   '/login': typeof LoginRoute
@@ -1910,7 +1884,6 @@ export interface FileRoutesById {
   '/sitemap': typeof SitemapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/to-do-list-mariage': typeof ToDoListMariageRoute
-  '/versionjuin26': typeof Versionjuin26Route
   '/vibewedding': typeof VibeweddingRoute
   '/weddingacademy': typeof WeddingacademyRoute
   '/about/approche': typeof AboutApprocheRoute
@@ -2081,12 +2054,10 @@ export interface FileRouteTypes {
     | '/guidepersonnalise'
     | '/guides'
     | '/homepage'
-    | '/homepage2026'
     | '/inscription-gratuite'
     | '/installer-app'
     | '/kitmedia'
     | '/landing-generale'
-    | '/landingjourj'
     | '/liste-preparatif-mariage'
     | '/logiciel-wedding-planner'
     | '/login'
@@ -2136,7 +2107,6 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/sitemap.xml'
     | '/to-do-list-mariage'
-    | '/versionjuin26'
     | '/vibewedding'
     | '/weddingacademy'
     | '/about/approche'
@@ -2304,12 +2274,10 @@ export interface FileRouteTypes {
     | '/guidepersonnalise'
     | '/guides'
     | '/homepage'
-    | '/homepage2026'
     | '/inscription-gratuite'
     | '/installer-app'
     | '/kitmedia'
     | '/landing-generale'
-    | '/landingjourj'
     | '/liste-preparatif-mariage'
     | '/logiciel-wedding-planner'
     | '/login'
@@ -2359,7 +2327,6 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/sitemap.xml'
     | '/to-do-list-mariage'
-    | '/versionjuin26'
     | '/vibewedding'
     | '/weddingacademy'
     | '/about/approche'
@@ -2527,12 +2494,10 @@ export interface FileRouteTypes {
     | '/guidepersonnalise'
     | '/guides'
     | '/homepage'
-    | '/homepage2026'
     | '/inscription-gratuite'
     | '/installer-app'
     | '/kitmedia'
     | '/landing-generale'
-    | '/landingjourj'
     | '/liste-preparatif-mariage'
     | '/logiciel-wedding-planner'
     | '/login'
@@ -2582,7 +2547,6 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/sitemap.xml'
     | '/to-do-list-mariage'
-    | '/versionjuin26'
     | '/vibewedding'
     | '/weddingacademy'
     | '/about/approche'
@@ -2752,12 +2716,10 @@ export interface RootRouteChildren {
   GuidepersonnaliseRoute: typeof GuidepersonnaliseRoute
   GuidesRoute: typeof GuidesRoute
   HomepageRoute: typeof HomepageRoute
-  Homepage2026Route: typeof Homepage2026Route
   InscriptionGratuiteRoute: typeof InscriptionGratuiteRoute
   InstallerAppRoute: typeof InstallerAppRoute
   KitmediaRoute: typeof KitmediaRoute
   LandingGeneraleRoute: typeof LandingGeneraleRoute
-  LandingjourjRoute: typeof LandingjourjRoute
   ListePreparatifMariageRoute: typeof ListePreparatifMariageRoute
   LogicielWeddingPlannerRoute: typeof LogicielWeddingPlannerRoute
   LoginRoute: typeof LoginRoute
@@ -2807,7 +2769,6 @@ export interface RootRouteChildren {
   SitemapRoute: typeof SitemapRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ToDoListMariageRoute: typeof ToDoListMariageRoute
-  Versionjuin26Route: typeof Versionjuin26Route
   VibeweddingRoute: typeof VibeweddingRoute
   WeddingacademyRoute: typeof WeddingacademyRoute
   AboutApprocheRoute: typeof AboutApprocheRoute
@@ -3137,13 +3098,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomepageRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/homepage2026': {
-      id: '/homepage2026'
-      path: '/homepage2026'
-      fullPath: '/homepage2026'
-      preLoaderRoute: typeof Homepage2026RouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/inscription-gratuite': {
       id: '/inscription-gratuite'
       path: '/inscription-gratuite'
@@ -3170,13 +3124,6 @@ declare module '@tanstack/react-router' {
       path: '/landing-generale'
       fullPath: '/landing-generale'
       preLoaderRoute: typeof LandingGeneraleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/landingjourj': {
-      id: '/landingjourj'
-      path: '/landingjourj'
-      fullPath: '/landingjourj'
-      preLoaderRoute: typeof LandingjourjRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/liste-preparatif-mariage': {
@@ -3520,13 +3467,6 @@ declare module '@tanstack/react-router' {
       path: '/to-do-list-mariage'
       fullPath: '/to-do-list-mariage'
       preLoaderRoute: typeof ToDoListMariageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/versionjuin26': {
-      id: '/versionjuin26'
-      path: '/versionjuin26'
-      fullPath: '/versionjuin26'
-      preLoaderRoute: typeof Versionjuin26RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vibewedding': {
@@ -4605,12 +4545,10 @@ const rootRouteChildren: RootRouteChildren = {
   GuidepersonnaliseRoute: GuidepersonnaliseRoute,
   GuidesRoute: GuidesRoute,
   HomepageRoute: HomepageRoute,
-  Homepage2026Route: Homepage2026Route,
   InscriptionGratuiteRoute: InscriptionGratuiteRoute,
   InstallerAppRoute: InstallerAppRoute,
   KitmediaRoute: KitmediaRoute,
   LandingGeneraleRoute: LandingGeneraleRoute,
-  LandingjourjRoute: LandingjourjRoute,
   ListePreparatifMariageRoute: ListePreparatifMariageRoute,
   LogicielWeddingPlannerRoute: LogicielWeddingPlannerRoute,
   LoginRoute: LoginRoute,
@@ -4660,7 +4598,6 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapRoute: SitemapRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ToDoListMariageRoute: ToDoListMariageRoute,
-  Versionjuin26Route: Versionjuin26Route,
   VibeweddingRoute: VibeweddingRoute,
   WeddingacademyRoute: WeddingacademyRoute,
   AboutApprocheRoute: AboutApprocheRoute,

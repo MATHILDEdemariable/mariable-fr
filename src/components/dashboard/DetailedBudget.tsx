@@ -107,22 +107,22 @@ const DetailedBudget: React.FC<DetailedBudgetProps> = ({
     const { data: userData } = await supabase.auth.getUser();
     if (!userData.user) throw new Error('Utilisateur non connecté');
     const records = rows.map((r) => {
-      const estimated = parseAmount(r.estimated);
-      const actual = parseAmount(r.actual);
-      const deposit = parseAmount(r.deposit);
+      const estimated = parseAmount(r["estimated"]);
+      const actual = parseAmount(r["actual"]);
+      const deposit = parseAmount(r["deposit"]);
       return {
         user_id: userData.user!.id,
         wedding_id: weddingId || null,
-        category_name: matchBudgetCategory(r.category),
+        category_name: matchBudgetCategory(r["category"]),
         item_id: crypto.randomUUID(),
-        item_name: r.item_name.slice(0, 200),
+        item_name: r["item_name"].slice(0, 200),
         estimated,
         actual,
         deposit,
         unit_price: estimated,
         quantity: 1,
         remaining: Math.max((actual || estimated) - deposit, 0),
-        payment_note: r.note || null,
+        payment_note: r["note"] || null,
       };
     });
     if (records.length) {

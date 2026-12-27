@@ -24,9 +24,6 @@ interface PageInfo {
 // Inventaire complet des 93 pages
 const PAGES_INVENTORY: PageInfo[] = [
   // Landing Pages
-  { name: "LandingCouple", route: "/", tables: [], status: "active", category: "Landing" },
-  { name: "LandingGenerale", route: "/generale", tables: [], status: "active", category: "Landing" },
-  { name: "LandingJourJ", route: "/landingjourj", tables: ["jour_m_reservations"], status: "active", category: "Landing" },
   { name: "CoordinationJourJ", route: "/coordinationjourj", tables: ["jour_m_reservations"], status: "active", category: "Landing" },
   
   // Auth
@@ -34,7 +31,6 @@ const PAGES_INVENTORY: PageInfo[] = [
   { name: "Register", route: "/register", tables: ["profiles"], status: "active", category: "Auth" },
   { name: "EmailConfirmation", route: "/auth/confirmation", tables: [], status: "active", category: "Auth" },
   { name: "ResetPassword", route: "/auth/reset-password", tables: [], status: "active", category: "Auth" },
-  { name: "LoginFrame", route: "/login-frame", tables: [], status: "obsolete", category: "Auth" },
   
   // Dashboard User
   { name: "UserDashboard", route: "/dashboard", tables: ["profiles", "budgets_dashboard", "checklist_mariage_manuel"], status: "active", category: "User" },
@@ -95,7 +91,6 @@ const PAGES_INVENTORY: PageInfo[] = [
   { name: "Partenariat", route: "/partenariat", tables: ["partnership_requests"], status: "active", category: "Contact" },
   
   // Pricing
-  { name: "Pricing", route: "/pricing", tables: [], status: "active", category: "Pricing" },
   { name: "Prix", route: "/prix", tables: [], status: "active", category: "Pricing" },
   { name: "Paiement", route: "/paiement", tables: [], status: "active", category: "Pricing" },
   { name: "Comparatif", route: "/comparatif", tables: [], status: "active", category: "Pricing" },
@@ -121,10 +116,6 @@ const PAGES_INVENTORY: PageInfo[] = [
   { name: "AdminMaintenance", route: "/admin/maintenance", tables: ["performance_metrics"], status: "active", category: "Admin" },
   
   // Test pages (obsolete)
-  { name: "TestAssistantVirtuel", route: "/test-assistant-virtuel", tables: [], status: "obsolete", category: "Test" },
-  { name: "TestFormulaire", route: "/test-formulaire", tables: [], status: "obsolete", category: "Test" },
-  { name: "GuideMariableFrame", route: "/guide-mariable-frame", tables: [], status: "obsolete", category: "Test" },
-  { name: "EmailCapture", route: "/email-capture", tables: [], status: "obsolete", category: "Test" },
 ];
 
 const AppArchitectureView: React.FC = () => {

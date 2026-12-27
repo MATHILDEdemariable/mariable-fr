@@ -28,7 +28,7 @@ const AnalyticsProvider: React.FC<AnalyticsProviderProps> = ({
   return (
     <>
       {children}
-      {showDebugConsole && process.env.NODE_ENV === 'development' && (
+      {showDebugConsole && process.env["NODE_ENV"] === 'development' && (
         <AnalyticsDebugConsole />
       )}
     </>

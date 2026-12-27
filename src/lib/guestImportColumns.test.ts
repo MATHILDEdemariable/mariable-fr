@@ -46,8 +46,8 @@ describe('Instagram accounts of the Jour J team', () => {
 describe('Guest import places guests at their table and in their accommodation', () => {
   it('recognises a Table column in the guest file', () => {
     const { rows } = mapImportRows([{ 'Prénom': 'Julie', 'N° table': '3', 'Logement': 'Gîte du Domaine' }], guestImport.columns);
-    expect(rows[0].table).toBe('3');
-    expect(rows[0].accommodation).toBe('Gîte du Domaine');
+    expect(rows[0]["table"]).toBe('3');
+    expect(rows[0]["accommodation"]).toBe('Gîte du Domaine');
   });
 
   it('treats "Table 1", "table n°1" and "1" as the same table', () => {

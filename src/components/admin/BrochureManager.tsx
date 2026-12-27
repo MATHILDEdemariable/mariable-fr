@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2, Trash2, FileText } from "lucide-react";
-import { v4 as uuidv4 } from "uuid";
 
 interface BrochureManagerProps {
   prestataire: Prestataire | null;
@@ -45,7 +44,7 @@ const BrochureManager: React.FC<BrochureManagerProps> = ({ prestataire, onUpdate
       console.log('✅ User authenticated:', user.id);
       console.log('📁 Processing brochure file:', file.name);
 
-      const filePath = `${prestataire.id}/${uuidv4()}-${file.name}`;
+      const filePath = `${prestataire.id}/${crypto.randomUUID()}-${file.name}`;
       console.log('📁 Upload path:', filePath);
       
       const { data: uploadData, error: uploadError } = await supabase.storage

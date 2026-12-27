@@ -49,7 +49,7 @@ export const addressBookImport: ImportModuleConfig = {
     { key: 'instagram', label: 'Instagram', aliases: ['insta', 'ig'], example: '@fleursdelune' },
     { key: 'notes', label: 'Notes', aliases: ['note', 'commentaire', 'commentaires'], example: 'Très réactive' },
   ],
-  duplicateKey: (r) => normalizeKey(r.email) || normalizeKey(r.company_name),
+  duplicateKey: (r) => normalizeKey(r["email"]) || normalizeKey(r["company_name"]),
 };
 
 export const guestImport: ImportModuleConfig = {
@@ -67,7 +67,7 @@ export const guestImport: ImportModuleConfig = {
     { key: 'accommodation', label: 'Hébergement', aliases: ['hebergement', 'logement', 'besoinhebergement', 'commentairehebergement', 'accommodation', 'lodging'], example: 'Gîte du Domaine' },
     { key: 'table', label: 'Table', aliases: ['tables', 'nomtable', 'nomdelatable', 'numerotable', 'numerodetable', 'ntable', 'tablen', 'tableno', 'placement', 'plandetable', 'tablename', 'tablenumber', 'seating'], example: 'Table 1' },
   ],
-  duplicateKey: (r) => normalizeKey(r.email) || normalizeKey(`${r.first_name}${r.last_name}`),
+  duplicateKey: (r) => normalizeKey(r["email"]) || normalizeKey(`${r["first_name"]}${r["last_name"]}`),
 };
 
 export const vendorTrackingImport: ImportModuleConfig = {
@@ -83,7 +83,7 @@ export const vendorTrackingImport: ImportModuleConfig = {
     { key: 'website', label: 'Site web', aliases: ['site', 'url'], example: '' },
     { key: 'notes', label: 'Notes', aliases: ['note', 'commentaire'], example: 'Devis à relancer' },
   ],
-  duplicateKey: (r) => normalizeKey(r.vendor_name),
+  duplicateKey: (r) => normalizeKey(r["vendor_name"]),
 };
 
 export const budgetImport: ImportModuleConfig = {
@@ -96,7 +96,7 @@ export const budgetImport: ImportModuleConfig = {
     { key: 'deposit', label: 'Acompte versé', aliases: ['acompte', 'deposit', 'verse'], example: '2500' },
     { key: 'note', label: 'Notes', aliases: ['note', 'commentaire'], example: 'Solde J-15' },
   ],
-  duplicateKey: (r) => normalizeKey(`${matchBudgetCategory(r.category)}${r.item_name}`),
+  duplicateKey: (r) => normalizeKey(`${matchBudgetCategory(r["category"])}${r["item_name"]}`),
 };
 
 export const retroplanningImport: ImportModuleConfig = {
@@ -108,5 +108,5 @@ export const retroplanningImport: ImportModuleConfig = {
     { key: 'category', label: 'Catégorie', aliases: ['category', 'theme'], example: 'Prestataires' },
     { key: 'note', label: 'Notes', aliases: ['note', 'description', 'commentaire'], example: '' },
   ],
-  duplicateKey: (r) => normalizeKey(r.title),
+  duplicateKey: (r) => normalizeKey(r["title"]),
 };

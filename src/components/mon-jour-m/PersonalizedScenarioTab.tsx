@@ -13,7 +13,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/components/ui/use-toast';
 import { PlanningEvent } from '../wedding-day/types/planningTypes';
 import { addMinutes } from 'date-fns';
-import { v4 as uuidv4 } from 'uuid';
 
 interface PersonalizedTask {
   title: string;
@@ -197,7 +196,7 @@ Instructions spécifiques :
       currentTime = addMinutes(currentTime, -(task.duration + 15)); // 15 min de buffer
       
       events.unshift({
-        id: uuidv4(),
+        id: crypto.randomUUID(),
         title: task.title,
         category: task.category === 'ceremonie' ? 'cérémonie' : 
                  task.category === 'preparation' ? 'préparatifs_final' :
@@ -215,7 +214,7 @@ Instructions spécifiques :
     // 2. Ajouter la cérémonie à l'heure de référence
     if (ceremonyTask) {
       events.push({
-        id: uuidv4(),
+        id: crypto.randomUUID(),
         title: ceremonyTask.title,
         category: 'cérémonie',
         startTime: new Date(referenceDateTime),
@@ -234,7 +233,7 @@ Instructions spécifiques :
 
     postCeremonyTasks.forEach(task => {
       events.push({
-        id: uuidv4(),
+        id: crypto.randomUUID(),
         title: task.title,
         category: task.category === 'ceremonie' ? 'cérémonie' : 
                  task.category === 'preparation' ? 'préparatifs_final' :

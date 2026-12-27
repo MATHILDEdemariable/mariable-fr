@@ -30,7 +30,7 @@ const getBudget = defineTool({
       const lines: Record<string, unknown>[] =
         must(await db.from("budgets_detail").select(BUDGET_COLUMNS).eq("wedding_id", wedding.id).order("category_name")) ?? [];
       const sum = (key: string) => lines.reduce((total, line) => total + (Number(line[key]) || 0), 0);
-      const committed = lines.reduce((total, line) => total + (Number(line.actual) || Number(line.estimated) || 0), 0);
+      const committed = lines.reduce((total, line) => total + (Number(line["actual"]) || Number(line["estimated"]) || 0), 0);
       return ok({
         totals: { estimated: sum("estimated"), actual: sum("actual"), paid: sum("deposit"), remaining: Math.max(committed - sum("deposit"), 0) },
         lines,

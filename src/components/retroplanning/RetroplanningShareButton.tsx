@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Share2, Copy, Check, Loader2 } from 'lucide-react';
-import { v4 as uuidv4 } from 'uuid';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -45,7 +44,7 @@ const RetroplanningShareButton = ({ retroplanningId }: RetroplanningShareButtonP
       if (fetchError) throw fetchError;
       let token = existingToken?.token as string | undefined;
       if (!token) {
-        token = uuidv4();
+        token = crypto.randomUUID();
         const { error: insertError } = await db
           .from('retroplanning_share_tokens')
           .insert({ retroplanning_id: retroplanningId, token, created_by: user.id });

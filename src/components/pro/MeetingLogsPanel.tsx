@@ -106,7 +106,7 @@ const MeetingLogsPanel = ({ weddingId, isEnglish }: { weddingId: string; isEngli
       ) : (
         <ol className="space-y-3 border-l border-border pl-4">
           {meetingLogs.map((log) => {
-            const typeInfo = MEETING_TYPES[log.type] || MEETING_TYPES.visio;
+            const typeInfo = MEETING_TYPES[log.type] || MEETING_TYPES["visio"];
             return (
               <li key={log.id} className="relative">
                 <div className="flex flex-wrap items-center gap-2 text-sm">

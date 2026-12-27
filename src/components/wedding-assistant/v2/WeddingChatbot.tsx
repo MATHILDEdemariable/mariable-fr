@@ -6,7 +6,6 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Loader2, Send } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { v4 as uuidv4 } from 'uuid';
 import { Badge } from '@/components/ui/badge';
 
 type Message = {
@@ -113,7 +112,7 @@ const WeddingChatbot: React.FC<Props> = ({ preventScroll = false }) => {
     if (!messageText.trim()) return;
     
     const userMessage: Message = {
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       content: messageText,
       role: 'user',
       timestamp: new Date(),
@@ -161,7 +160,7 @@ const WeddingChatbot: React.FC<Props> = ({ preventScroll = false }) => {
       }
       
       const botResponse: Message = {
-        id: uuidv4(),
+        id: crypto.randomUUID(),
         content: responseContent,
         role: 'assistant',
         timestamp: new Date(),
@@ -185,7 +184,7 @@ const WeddingChatbot: React.FC<Props> = ({ preventScroll = false }) => {
     } catch (error) {
       console.error('Error fetching response:', error);
       const errorResponse: Message = {
-        id: uuidv4(),
+        id: crypto.randomUUID(),
         content: "Désolé, je n'ai pas pu traiter votre demande pour le moment. Veuillez réessayer plus tard.",
         role: 'assistant',
         timestamp: new Date(),
@@ -202,7 +201,7 @@ const WeddingChatbot: React.FC<Props> = ({ preventScroll = false }) => {
     
     // Add a message indicating category selection
     const assistantMessage: Message = {
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       content: `Voici quelques questions courantes sur "${category}":`,
       role: 'assistant',
       timestamp: new Date(),

@@ -82,15 +82,15 @@ const CarnetAdresses: React.FC = () => {
     if (!user) throw new Error('Utilisateur non authentifié');
     const records = rows.map((r) => ({
       owner_id: user.id,
-      company_name: r.company_name,
-      contact_name: r.contact_name || null,
-      category: r.category || 'Autre',
-      email: r.email || null,
-      phone: r.phone || null,
-      city: r.city || null,
-      website: r.website || null,
-      instagram: r.instagram || null,
-      notes: r.notes || null,
+      company_name: r["company_name"],
+      contact_name: r["contact_name"] || null,
+      category: r["category"] || 'Autre',
+      email: r["email"] || null,
+      phone: r["phone"] || null,
+      city: r["city"] || null,
+      website: r["website"] || null,
+      instagram: r["instagram"] || null,
+      notes: r["notes"] || null,
     }));
     if (records.length) {
       const { error } = await addressBookTable().insert(records);

@@ -37,7 +37,7 @@ const healthChecks = {
       'src/main.tsx',
       'src/components/Footer.tsx',
       'src/components/Header.tsx',
-      'src/pages/Index.tsx',
+      'src/pages/HomepageRefonte.tsx',
       'src/pages/admin/AdminDashboard.tsx',
       'src/components/dashboard/VendorTracking.tsx',
       'src/components/dashboard/EditVendorModal.tsx',

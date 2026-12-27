@@ -5,7 +5,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { v4 as uuidv4 } from "uuid";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 interface AvantJourJShareButtonProps {
@@ -66,7 +65,7 @@ export function AvantJourJShareButton({
     }
     setIsLoading(true);
     try {
-      const token = uuidv4();
+      const token = crypto.randomUUID();
       const {
         error
       } = await supabase.from('avant_jour_j_share_tokens').insert({

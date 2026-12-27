@@ -149,7 +149,7 @@ const RSVPInlineForm: React.FC<RSVPInlineFormProps> = ({ eventSlug, onSuccess, p
       });
 
       if (event?.require_phone && !guestPhone.trim()) {
-        newErrors.guest_phone = 'Le téléphone est obligatoire';
+        newErrors["guest_phone"] = 'Le téléphone est obligatoire';
       }
 
       setErrors(newErrors);
@@ -312,7 +312,7 @@ const RSVPInlineForm: React.FC<RSVPInlineFormProps> = ({ eventSlug, onSuccess, p
             required
             className="rounded-md"
           />
-          {errors.guest_first_name && <p className="text-xs text-red-500">{errors.guest_first_name}</p>}
+          {errors["guest_first_name"] && <p className="text-xs text-red-500">{errors["guest_first_name"]}</p>}
         </div>
         <div className="space-y-1">
           <Label htmlFor="inline_last_name" className="text-sm">Nom *</Label>
@@ -324,7 +324,7 @@ const RSVPInlineForm: React.FC<RSVPInlineFormProps> = ({ eventSlug, onSuccess, p
             required
             className="rounded-md"
           />
-          {errors.guest_last_name && <p className="text-xs text-red-500">{errors.guest_last_name}</p>}
+          {errors["guest_last_name"] && <p className="text-xs text-red-500">{errors["guest_last_name"]}</p>}
         </div>
       </div>
 
@@ -354,7 +354,7 @@ const RSVPInlineForm: React.FC<RSVPInlineFormProps> = ({ eventSlug, onSuccess, p
             required
             className="rounded-md"
           />
-          {errors.guest_phone && <p className="text-xs text-red-500">{errors.guest_phone}</p>}
+          {errors["guest_phone"] && <p className="text-xs text-red-500">{errors["guest_phone"]}</p>}
         </div>
       )}
 

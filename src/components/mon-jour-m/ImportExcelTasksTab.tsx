@@ -148,9 +148,9 @@ const ImportExcelTasksTab: React.FC<ImportExcelTasksTabProps> = ({
           if (field) mapped[field] = value;
         });
 
-        const title = (mapped.title ?? '').toString().trim();
-        const time = parseTimeCell(mapped.time);
-        const durationRaw = parseInt((mapped.duration ?? '').toString(), 10);
+        const title = (mapped["title"] ?? '').toString().trim();
+        const time = parseTimeCell(mapped["time"]);
+        const durationRaw = parseInt((mapped["duration"] ?? '').toString(), 10);
         const duration = Number.isFinite(durationRaw) && durationRaw >= 5 ? durationRaw : 30;
 
         let error: string | undefined;
@@ -161,8 +161,8 @@ const ImportExcelTasksTab: React.FC<ImportExcelTasksTabProps> = ({
           time,
           title,
           duration,
-          people: splitPeople(mapped.people),
-          description: (mapped.description ?? '').toString().trim(),
+          people: splitPeople(mapped["people"]),
+          description: (mapped["description"] ?? '').toString().trim(),
           valid: !error,
           error,
         };

@@ -214,8 +214,7 @@ export const generateShareToken = async (userId: string): Promise<string | null>
     }
     
     // Generate new token
-    const { v4: uuidv4 } = await import('uuid');
-    const token = uuidv4();
+    const token = crypto.randomUUID();
     
     const { error: insertError } = await publicSupabase
       .from('dashboard_share_tokens')

@@ -74,13 +74,13 @@ const GuestListManager: React.FC = () => {
     const records = rows.map((r) => ({
       user_id: user.id,
       wedding_id: weddingId || null,
-      guest_first_name: r.first_name,
-      guest_last_name: r.last_name || '-',
-      guest_email: r.email || null,
-      guest_phone: r.phone || null,
-      guest_address: r.address || null,
-      guest_type: /enfant|child|kid/i.test(r.type) ? 'child' : 'adult',
-      notes: buildGuestNotes({ diet: r.diet, group: r.group, comment: r.notes, accommodation: r.accommodation }),
+      guest_first_name: r["first_name"],
+      guest_last_name: r["last_name"] || '-',
+      guest_email: r["email"] || null,
+      guest_phone: r["phone"] || null,
+      guest_address: r["address"] || null,
+      guest_type: /enfant|child|kid/i.test(r["type"]) ? 'child' : 'adult',
+      notes: buildGuestNotes({ diet: r["diet"], group: r["group"], comment: r["notes"], accommodation: r["accommodation"] }),
       source: 'excel',
     }));
     if (records.length) {
@@ -90,7 +90,7 @@ const GuestListManager: React.FC = () => {
     // Toutes les lignes du fichier (doublons compris) sauf les invités ayant décliné : un invité déjà dans la liste est seulement placé
     const declinedKeys = new Set(guests.filter((g) => g.rsvp_status === 'declined').map((g) => guestSyncKey(`${g.guest_first_name} ${g.guest_last_name}`)));
     const fileGuests = allRows
-      .map((r) => ({ name: `${r.first_name} ${r.last_name || ''}`.trim(), guestType: /enfant|child|kid/i.test(r.type) ? 'child' : 'adult', dietary: r.diet?.trim() || null, tableLabel: r.table, accommodationLabel: r.accommodation }))
+      .map((r) => ({ name: `${r["first_name"]} ${r["last_name"] || ''}`.trim(), guestType: /enfant|child|kid/i.test(r["type"]) ? 'child' : 'adult', dietary: r["diet"]?.trim() || null, tableLabel: r["table"], accommodationLabel: r["accommodation"] }))
       .filter((guest) => guest.name && !declinedKeys.has(guestSyncKey(guest.name)));
     // Les invités arrivent dans le plan de table (sans doublon), puis à leur table si la colonne Table est renseignée
     await syncGuestsToSeatingPlan(supabase, fileGuests, weddingId);
@@ -737,7 +737,7 @@ else guestsQuery = guestsQuery.eq('user_id', user.id);
         config={guestImport}
         existingKeys={new Set(guests.map((g: any) => guestImport.duplicateKey({ email: g.guest_email ?? '', first_name: g.guest_first_name, last_name: g.guest_last_name === '-' ? '' : g.guest_last_name })))}
         onImport={handleExcelGuestImport}
-        hasWorkWithoutNewRows={(allRows) => allRows.some((row) => row.table?.trim() || isAccommodationName(row.accommodation))}
+        hasWorkWithoutNewRows={(allRows) => allRows.some((row) => row["table"]?.trim() || isAccommodationName(row["accommodation"]))}
       />
 
       <GuestBulkNotesDialog

@@ -7,7 +7,6 @@ import { SendHorizontal, MapPin, Calendar, Briefcase, Building, HelpCircle, User
 import { Message as MessageType, VendorRecommendation } from '@/types';
 import Message from './Message';
 import { sendMessage, getInitialOptions, getLocationOptions, handleOptionSelected, getHomeGuideOptions } from '@/services/chatService';
-import { v4 as uuidv4 } from 'uuid';
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate, Link } from '@/lib/router-compat';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -162,7 +161,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       const homeOptions = getHomeGuideOptions();
       setOptionButtons(homeOptions);
       const resetMessage: MessageType = {
-        id: uuidv4(),
+        id: crypto.randomUUID(),
         role: 'assistant',
         content: "Bonjour ! Je suis votre guide interactif Mariable. Comment puis-je vous aider à découvrir nos outils ?",
         timestamp: new Date()
@@ -172,7 +171,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       const initialOptions = getInitialOptions();
       setOptionButtons(initialOptions);
       const resetMessage: MessageType = {
-        id: uuidv4(),
+        id: crypto.randomUUID(),
         role: 'assistant',
         content: "Je vous écoute, quel est votre besoin ?",
         timestamp: new Date()
@@ -205,7 +204,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
   const handleOptionClick = async (option: {text: string, value: string, action?: string}) => {
     const userMessage: MessageType = {
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       role: 'user',
       content: option.text,
       timestamp: new Date()
@@ -229,7 +228,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         switch (option.value) {
           case "budget":
             assistantMessage = {
-              id: uuidv4(),
+              id: crypto.randomUUID(),
               role: 'assistant',
               content: "Parfait ! Voici les outils pour gérer votre budget mariage :",
               timestamp: new Date()
@@ -241,7 +240,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             break;
           case "planning":
             assistantMessage = {
-              id: uuidv4(),
+              id: crypto.randomUUID(),
               role: 'assistant',
               content: "Excellent ! Voici comment planifier votre mariage étape par étape :",
               timestamp: new Date()
@@ -253,7 +252,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             break;
           case "prestataire":
             assistantMessage = {
-              id: uuidv4(),
+              id: crypto.randomUUID(),
               role: 'assistant',
               content: "Super ! Voici comment trouver les meilleurs prestataires :",
               timestamp: new Date()
@@ -265,7 +264,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             break;
           case "support":
             assistantMessage = {
-              id: uuidv4(),
+              id: crypto.randomUUID(),
               role: 'assistant',
               content: "Je suis là pour vous aider ! Voici vos options de support :",
               timestamp: new Date()
@@ -278,19 +277,19 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             break;
           case "compte":
             assistantMessage = {
-              id: uuidv4(),
+              id: crypto.randomUUID(),
               role: 'assistant',
               content: "Créez votre compte pour accéder à tous les outils Mariable :",
               timestamp: new Date()
             };
             buttons = [
               { text: "Créer mon compte", value: "register", icon: <Users className="h-4 w-4" />, link: "/register" },
-              { text: "Découvrir les tarifs", value: "pricing", icon: <Calculator className="h-4 w-4" />, link: "/detail-coordination-jourm" }
+              { text: "Découvrir les tarifs", value: "pricing", icon: <Calculator className="h-4 w-4" />, link: "/coordination-jour-j" }
             ];
             break;
           default:
             assistantMessage = {
-              id: uuidv4(),
+              id: crypto.randomUUID(),
               role: 'assistant',
               content: "Comment puis-je vous aider davantage ?",
               timestamp: new Date()
@@ -314,7 +313,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         setCurrentStep(nextStep);
         
         const assistantMessage: MessageType = {
-          id: uuidv4(),
+          id: crypto.randomUUID(),
           role: 'assistant',
           content: response.message,
           timestamp: new Date()
@@ -343,7 +342,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       });
       
       const errorMessage: MessageType = {
-        id: uuidv4(),
+        id: crypto.randomUUID(),
         role: 'assistant',
         content: "Désolée, j'ai rencontré un problème technique. Pourriez-vous réessayer ?",
         timestamp: new Date()
@@ -369,7 +368,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     if (!message.trim() || isLoading) return;
     
     const userMessage: MessageType = {
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       role: 'user',
       content: message,
       timestamp: new Date()
@@ -403,7 +402,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       }
       
       const assistantMessage: MessageType = {
-        id: uuidv4(),
+        id: crypto.randomUUID(),
         role: 'assistant',
         content: response.message,
         timestamp: new Date()
@@ -433,7 +432,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       });
       
       const errorMessage: MessageType = {
-        id: uuidv4(),
+        id: crypto.randomUUID(),
         role: 'assistant',
         content: "Désolée, j'ai rencontré un problème technique. Pourriez-vous réessayer ?",
         timestamp: new Date()

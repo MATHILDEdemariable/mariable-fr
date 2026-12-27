@@ -30,7 +30,7 @@ const log = {
 // Routes critiques extraites d'App.tsx
 const criticalRoutes = [
   // Routes principales
-  { path: '/', component: 'Index', file: 'src/pages/Index.tsx' },
+  { path: '/', component: 'HomepageRefonte', file: 'src/pages/HomepageRefonte.tsx' },
   { path: '/dashboard', component: 'UserDashboard', file: 'src/pages/dashboard/UserDashboard.tsx' },
   { path: '/blog', component: 'Blog', file: 'src/pages/Blog.tsx' },
   

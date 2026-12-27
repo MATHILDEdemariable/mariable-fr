@@ -48,8 +48,8 @@ describe('Guest list and seating plan stay in sync without duplicates', () => {
   it('creates the seating plan of the wedding when none exists yet', async () => {
     const tables: Record<string, Record<string, any>[]> = {};
     expect(await syncGuestsToSeatingPlan(createDatabase(tables), [{ name: 'Paul Martin' }], 'wedding-1')).toBe(1);
-    expect(tables.seating_plans[0]).toMatchObject({ wedding_id: 'wedding-1', user_id: 'owner' });
-    expect(tables.seating_assignments[0].seating_plan_id).toBe(tables.seating_plans[0].id);
+    expect(tables["seating_plans"][0]).toMatchObject({ wedding_id: 'wedding-1', user_id: 'owner' });
+    expect(tables["seating_assignments"][0]["seating_plan_id"]).toBe(tables["seating_plans"][0]["id"]);
   });
 
   it('adds guests imported in the seating plan to the guest list of the same wedding, once', async () => {

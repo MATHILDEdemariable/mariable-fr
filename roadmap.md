@@ -1,5 +1,12 @@
 # Roadmap
 
+## Nettoyage avant application mobile — 27 décembre 2026
+- [x] Retirer 14 anciennes pages et les fichiers qui n’étaient plus utilisés nulle part
+- [x] Rediriger /accueil, /landing-generale et /detail-coordination-jourm (301) et les sortir du plan du site
+- [x] Retirer les paquets inutilisés (airtable, uuid) et quatre services sans appelant
+- [ ] Terminer les corrections de la mise à niveau et vérifier les pages principales
+- [ ] Plus tard : remplacer l’ancienne bibliothèque de glisser-déposer (12 écrans la utilisent encore)
+
 ## SEO conseils professionnels et page Jour J FR/EN — 27 décembre 2026
 - [x] Corriger le sitemap et son générateur pour les articles Pro EN
 - [x] Ajouter la liste Pro EN et les alternances FR/EN pré-rendues

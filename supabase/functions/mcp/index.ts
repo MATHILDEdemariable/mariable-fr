@@ -35,7 +35,7 @@ function supabasePublishableKey() {
       const parsed = JSON.parse(keyset);
       if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
         const keys = parsed;
-        const key = [keys.default, ...Object.values(keys)].find((v) => typeof v === "string" && v.trim().startsWith("sb_publishable_"))?.trim();
+        const key = [keys["default"], ...Object.values(keys)].find((v) => typeof v === "string" && v.trim().startsWith("sb_publishable_"))?.trim();
         if (key) return key;
       }
     } catch {
@@ -273,14 +273,14 @@ var listWeddings = defineTool5({
     const weddings = must(await query) ?? [];
     return ok(
       weddings.map((wedding) => ({
-        id: wedding.id,
-        title: wedding.title,
-        wedding_date: wedding.wedding_date,
-        wedding_location: wedding.wedding_location,
-        guest_count: wedding.guest_count,
-        prestation_type: wedding.prestation_type,
-        archived: Boolean(wedding.archived_at),
-        access: wedding.owner_id === userId ? "owner" : "shared"
+        id: wedding["id"],
+        title: wedding["title"],
+        wedding_date: wedding["wedding_date"],
+        wedding_location: wedding["wedding_location"],
+        guest_count: wedding["guest_count"],
+        prestation_type: wedding["prestation_type"],
+        archived: Boolean(wedding["archived_at"]),
+        access: wedding["owner_id"] === userId ? "owner" : "shared"
       }))
     );
   })
@@ -372,7 +372,7 @@ var getWeddingSummary = defineTool5({
     }, {});
     const budgetRows = must(budget) ?? [];
     const sum = (key) => budgetRows.reduce((total, row) => total + (Number(row[key]) || 0), 0);
-    const committed = budgetRows.reduce((total, row) => total + (Number(row.actual) || Number(row.estimated) || 0), 0);
+    const committed = budgetRows.reduce((total, row) => total + (Number(row["actual"]) || Number(row["estimated"]) || 0), 0);
     const taskRows = must(tasks) ?? [];
     const stepRows = must(steps) ?? [];
     const guestRows = must(guests) ?? [];
@@ -612,15 +612,15 @@ var getSeatingPlan = defineTool8({
     const tables = must(tablesResponse) ?? [];
     const assignments = must(assignmentsResponse) ?? [];
     const toGuest = (row) => ({
-      assignment_id: row.id,
-      guest_name: row.guest_name,
-      guest_type: row.guest_type,
-      dietary_restrictions: row.dietary_restrictions,
-      notes: row.notes
+      assignment_id: row["id"],
+      guest_name: row["guest_name"],
+      guest_type: row["guest_type"],
+      dietary_restrictions: row["dietary_restrictions"],
+      notes: row["notes"]
     });
     return ok({
-      tables: tables.map((table) => ({ ...table, guests: assignments.filter((row) => row.table_id === table.id).map(toGuest) })),
-      unassigned: assignments.filter((row) => !row.table_id).map(toGuest)
+      tables: tables.map((table) => ({ ...table, guests: assignments.filter((row) => row["table_id"] === table["id"]).map(toGuest) })),
+      unassigned: assignments.filter((row) => !row["table_id"]).map(toGuest)
     });
   })
 });
@@ -723,7 +723,7 @@ var getBudget = defineTool9({
     const wedding = await resolveWedding(db, userId, wedding_id);
     const lines = must(await db.from("budgets_detail").select(BUDGET_COLUMNS).eq("wedding_id", wedding.id).order("category_name")) ?? [];
     const sum = (key) => lines.reduce((total, line) => total + (Number(line[key]) || 0), 0);
-    const committed = lines.reduce((total, line) => total + (Number(line.actual) || Number(line.estimated) || 0), 0);
+    const committed = lines.reduce((total, line) => total + (Number(line["actual"]) || Number(line["estimated"]) || 0), 0);
     return ok({
       totals: { estimated: sum("estimated"), actual: sum("actual"), paid: sum("deposit"), remaining: Math.max(committed - sum("deposit"), 0) },
       lines

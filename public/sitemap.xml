@@ -6,11 +6,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mariable.fr/accueil</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://mariable.fr/vibewedding</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -44,11 +39,6 @@
     <loc>https://mariable.fr/retroplanning</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mariable.fr/detail-coordination-jourm</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mariable.fr/conseilsmariage</loc>
@@ -262,11 +252,6 @@
   </url>
   <url>
     <loc>https://mariable.fr/liste-preparatif-mariage</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mariable.fr/landing-generale</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

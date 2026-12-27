@@ -20,15 +20,15 @@ const getSeatingPlan = defineTool({
       const tables: Record<string, unknown>[] = must(tablesResponse) ?? [];
       const assignments: Record<string, unknown>[] = must(assignmentsResponse) ?? [];
       const toGuest = (row: Record<string, unknown>) => ({
-        assignment_id: row.id,
-        guest_name: row.guest_name,
-        guest_type: row.guest_type,
-        dietary_restrictions: row.dietary_restrictions,
-        notes: row.notes,
+        assignment_id: row["id"],
+        guest_name: row["guest_name"],
+        guest_type: row["guest_type"],
+        dietary_restrictions: row["dietary_restrictions"],
+        notes: row["notes"],
       });
       return ok({
-        tables: tables.map((table) => ({ ...table, guests: assignments.filter((row) => row.table_id === table.id).map(toGuest) })),
-        unassigned: assignments.filter((row) => !row.table_id).map(toGuest),
+        tables: tables.map((table) => ({ ...table, guests: assignments.filter((row) => row["table_id"] === table["id"]).map(toGuest) })),
+        unassigned: assignments.filter((row) => !row["table_id"]).map(toGuest),
       });
     }),
 });
