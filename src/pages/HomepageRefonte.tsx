@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { getHomepageLanguage } from '@/lib/homepageLanguage';
+import ProResourcesModal from '@/components/pro/ProResourcesModal';
 import demoVideoAsset from '@/assets/home/mariable-EN-demo-9x16.mp4.asset.json';
 import phoneShareAsset from '@/assets/home/mariable-pro-phone-share.png.asset.json';
 import whyPhotoAsset from '@/assets/home/why-mariable-escalier.png.asset.json';
@@ -224,6 +225,9 @@ const HomepageRefonte: React.FC = () => {
                   <Link to={destination}><span className="text-xs text-editorial-olive">0{index + 1}</span><h2 className="flex-1 font-serif text-2xl md:text-3xl">{label}</h2><ArrowRight aria-hidden="true" /></Link>
                 </Button>
               ))}
+            </div>
+            <div className="container mx-auto flex justify-center border-t border-editorial-noir/10 px-4 py-4 md:px-8">
+              <ProResourcesModal isEnglish={Boolean(i18n.language?.startsWith('en'))} variant="link" />
             </div>
           </section>
 

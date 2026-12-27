@@ -66,9 +66,24 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mariable.fr/logiciel-wedding-planner</loc>
+    <loc>https://mariable.fr/pro-solutions</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mariable.fr/en/pro-solutions</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mariable.fr/simulateur-temps-wedding-planner</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mariable.fr/demo-pro</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mariable.fr/pro/alternative-mariages-net</loc>

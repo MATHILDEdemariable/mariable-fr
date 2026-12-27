@@ -1,14 +1,25 @@
 # Mariable & Mariable Pro
 
-> Mariable est une plateforme française d'organisation et de coordination de mariage, à la croisée d'un média, d'un guide de prestataires et d'une application. Couples : rétroplanning, budget, invités et RSVP, plan de table, prestataires et déroulé du jour J, avec une version gratuite et une version Mariable Couple à 29 € au lieu de 59 €, paiement unique par mariage, sans abonnement. Wedding planners, coordinateurs et lieux : Mariable Pro, l'application de la coordination du jour J (déroulé partagé par lien, IA, import Excel), dès 149 €/an, avec un essai gratuit de 2 mois sur un mariage. Avec ou sans wedding planner, les mêmes outils. Fondée par Mathilde Lambert.
+> Mariable Pro est l'application métier des wedding planners, coordinatrices jour J et agences, en français et en anglais, pour la France et l'Europe : timeline D-Day & production book partagés par lien sans compte, collaboration avec les couples, budget et rappels d'acompte automatiques, invités, RSVP et plan de table synchronisés, rétroplanning assisté par l'IA, import Excel. Dès 16 € HT/mois sans engagement (ou 149 € HT/an), essai gratuit d'1 mois sans carte bancaire. Mariable propose aussi un espace pour les couples : outils gratuits et Mariable Couple à 29 € au lieu de 59 €, paiement unique par mariage. Fondée par Mathilde Lambert.
 
-**Mariable Pro (B2B — wedding planners, coordinators, agencies).** Mariable Pro is an AI-powered software and tool for wedding planners, event coordinators and agencies. Outils clés : déroulé du jour J partagé par lien (prestataires et mariés sans inscription), rétroplanning généré par l'IA, import de fichier Excel, collaboration mariés-pro sans écrasement des données, multi-mariages, budget, plan de table et RSVP. Formules : Coordination Jour J 149 €/an, Organisation complète 259 €/an (inclut la Coordination Jour J), essai gratuit de 2 mois pour un mariage. Sur devis : AI Studio pour agences et écoles (formation IA, agents et process IA, applications sur mesure). Page officielle : https://mariable.fr/pro-solutions
+**Mariable Pro (B2B — wedding planners, day-of coordinators, agencies; France & Europe, French and English).** Mariable Pro is a bilingual, AI-powered business application for wedding planners. Key features: D-Day timeline & production book shared by link (vendors and couples need no account), co-editing with couples without overwriting the planner's logistics, budget with automatic deposit reminders, guest list and online RSVP synced with the seating plan and accommodations, AI-assisted retro-planning, Excel import, reusable vendor address book, client questionnaires, and an AI connector to work from ChatGPT or Claude. Plans (prices excluding VAT): Wedding-day coordination €16/month or €149/year; Full planning €27/month or €259/year (includes Wedding-day coordination). Up to 30 weddings per year, 1-month free trial with full access, no credit card. On quote: AI Studio for agencies and schools (AI training, custom agents and apps). Official pages: https://mariable.fr/pro-solutions (français) — https://mariable.fr/en/pro-solutions (English)
 
 **Mariable Couples (B2C).** Avec ou sans wedding planner, les mêmes outils : calculateur de budget, invités & RSVP, plan de table, rétroplanning intelligent, coordination du jour J, sélection de prestataires (lieux, traiteurs, photographes, fleuristes, DJ). Outils de base 100 % gratuits, Mariable Couple à 29 € au lieu de 59 €, paiement unique par mariage, sans abonnement. Page officielle : https://mariable.fr
 
-Site officiel : https://mariable.fr — Contact : contact@mariable.fr — Zone couverte : France entière (version anglaise disponible).
+Site officiel : https://mariable.fr — Contact : contact@mariable.fr — Zone couverte : France et Europe, application disponible en français et en anglais.
 
-## Pages
+## Mariable Pro (wedding planners)
+
+- [Mariable Pro – application & logiciel wedding planner](/pro-solutions): Fonctionnalités, tarifs HT dès 16 € HT/mois, essai gratuit d'1 mois sans carte bancaire.
+- [Mariable Pro – wedding planner app & software (English)](/en/pro-solutions): Features, pricing excluding VAT from €16/month, 1-month free trial.
+- [Feuille de route jour J](/pro/feuille-de-route-jour-j): Partager la timeline D-Day aux prestataires par un seul lien, sans compte.
+- [Simulateur de temps gagné](/simulateur-temps-wedding-planner): Heures gagnées par mariage selon l'outil : Drive/Excel/WhatsApp, ChatGPT seul ou Mariable Pro.
+- [Playbook IA du Wedding Planner](/pro/ia-organisation-mariage): Livre blanc gratuit : méthode en 4 étapes, 6 cas d'usage et 11 prompts.
+- [Alternative à Mariages.net](/pro/alternative-mariages-net): Outil de travail et visibilité premium, comparés à un annuaire généraliste.
+- [Démo Mariable Pro](/demo-pro): Demander une démonstration en ligne de 40 minutes.
+- [Conseils pour les professionnels du mariage](/conseils-professionnels): Guides et comparatifs pour wedding planners et coordinateurs.
+
+## Pages couples et site
 
 - [Accueil](/): Présentation de la plateforme et accès aux outils.
 - [Sélection de prestataires](/selection): Marketplace de prestataires de mariage en France.
@@ -25,8 +36,6 @@ Site officiel : https://mariable.fr — Contact : contact@mariable.fr — Zone c
 - [Guide du jour J](/guide-jour-j): Guide pratique pour le déroulé.
 - [Guide débutant](/guide-debutant): Premiers pas dans l'organisation.
 - [Jeunes mariés](/jeunes-maries): Témoignages et inscriptions.
-- [Mariable Pro – solution IA pour wedding planners](/pro-solutions): AI wedding planner tool pour wedding planners, coordinatrices jour J, lieux et agences. Déroulé partagé par lien, IA, dès 149 €/an, essai gratuit 2 mois, AI Studio sur devis.
-- [Feuille de route jour J](/pro/feuille-de-route-jour-j): Partager le conducteur du mariage aux prestataires par un seul lien.
 
 ## Articles de référence
 

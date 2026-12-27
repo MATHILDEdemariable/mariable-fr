@@ -164,7 +164,7 @@ const SEO: React.FC<SEOProps> = ({
               "@type": "ContactPoint",
               "contactType": "customer service",
               "email": "contact@mariable.fr",
-              "availableLanguage": "French"
+              "availableLanguage": ["French", "English"]
             },
             "sameAs": [
               "https://www.instagram.com/mariable.fr/"
@@ -238,13 +238,7 @@ const SEO: React.FC<SEOProps> = ({
                 "priceCurrency": "EUR",
                 "description": "Achat unique, accès à vie. Exports illimités, IA illimitée, plan de table, coordination jour-J, stockage illimité"
               }
-            ],
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.8",
-              "reviewCount": "150",
-              "bestRating": "5"
-            }
+            ]
           }
         `}</script>
         {breadcrumbSchema && (

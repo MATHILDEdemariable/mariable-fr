@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import proVideoFr from "@/assets/mariable-pro-9x16-FR-mathilde.mp4.asset.json";
@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import ProPricingPlans from "@/components/pro/ProPricingPlans";
+import ProResourcesModal from "@/components/pro/ProResourcesModal";
 import dashboardBudgetShot from "@/assets/home/mariable-pro-budget.png.asset.json";
 import dashboardSeatingShot from "@/assets/home/mariable-pro-seating.png.asset.json";
 import dashboardPlanningShot from "@/assets/home/mariable-pro-checklist.png.asset.json";
@@ -20,6 +21,7 @@ import heroPlannerPhoto from "@/assets/editorial/wedding-planner-chateau.png.ass
 // Même bloc "Une seule plateforme des préparatifs au jour J" que la page d'accueil.
 
 const PAGE_PATH = "/pro-solutions";
+const ENGLISH_PAGE_PATH = "/en/pro-solutions";
 const SITE_URL = "https://mariable.fr";
 
 const CONTENT = {
@@ -228,15 +230,26 @@ const TESTIMONIALS = {
   },
 };
 
-const LogicielWeddingPlanner = () => {
+const LogicielWeddingPlanner = ({ englishPage = false }: { englishPage?: boolean }) => {
   const { i18n } = useTranslation();
+  const navigate = useNavigate();
+  // /en/pro-solutions : la page s'ouvre en anglais ; repasser en FR ramène à la page française
+  const siteIsEnglish = Boolean(i18n.language?.startsWith("en"));
+  const hasBeenEnglish = useRef(false);
+  useEffect(() => {
+    if (!englishPage) return;
+    if (siteIsEnglish) { hasBeenEnglish.current = true; return; }
+    if (hasBeenEnglish.current) navigate(PAGE_PATH);
+    else i18n.changeLanguage("en");
+  }, [englishPage, siteIsEnglish, navigate, i18n]);
+  const pagePath = englishPage ? ENGLISH_PAGE_PATH : PAGE_PATH;
   // Meta Ads EN: /pro-solutions?lang=en force l'anglais (toggle + vidéo EN)
   const urlLang = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("lang") : null;
   if ((urlLang === "en" || urlLang === "fr") && !i18n.language?.startsWith(urlLang)) {
     try { window.localStorage.setItem("mariable_lang", urlLang); } catch { /* ignore */ }
     i18n.changeLanguage(urlLang);
   }
-  const isEnglish = urlLang === "en" || (urlLang !== "fr" && i18n.language?.startsWith("en"));
+  const isEnglish = englishPage || urlLang === "en" || (urlLang !== "fr" && i18n.language?.startsWith("en"));
   const content = isEnglish ? CONTENT.en : CONTENT.fr;
   const testimonials = isEnglish ? TESTIMONIALS.en : TESTIMONIALS.fr;
   const [demoLanguage, setDemoLanguage] = useState<"fr" | "en">(isEnglish ? "en" : "fr");
@@ -251,9 +264,9 @@ const LogicielWeddingPlanner = () => {
     name: "Mariable Pro",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web, iOS, Android (PWA)",
-    url: `${SITE_URL}${PAGE_PATH}`,
+    url: `${SITE_URL}${pagePath}`,
     description: content.seoDescription,
-    offers: { "@type": "Offer", price: "149", priceCurrency: "EUR", url: `${SITE_URL}${PAGE_PATH}#tarifs`, description: "À partir de 16 € HT/mois sans engagement ou 149 € HT/an, jusqu'à 30 mariages/an, essai gratuit 1 mois" },
+    offers: { "@type": "Offer", price: "149", priceCurrency: "EUR", url: `${SITE_URL}${pagePath}#tarifs`, description: isEnglish ? "From €16 excl. VAT/month with no commitment or €149 excl. VAT/year, up to 30 weddings per year, 1-month free trial" : "À partir de 16 € HT/mois sans engagement ou 149 € HT/an, jusqu'à 30 mariages/an, essai gratuit 1 mois" },
     publisher: { "@type": "Organization", name: "Mariable", url: SITE_URL },
     keywords: "AI wedding planner tool, wedding planning software, wedding coordinator AI, digital wedding planner, logiciel wedding planner IA, coordination jour J",
   };
@@ -266,8 +279,11 @@ const LogicielWeddingPlanner = () => {
 
   return (
     <>
-      <SEO title={content.seoTitle} description={content.seoDescription} canonical={PAGE_PATH}
+      <SEO title={content.seoTitle} description={content.seoDescription} canonical={pagePath}
         keywords="logiciel wedding planner, application wedding planner, outil wedding planner, logiciel organisation mariage professionnel, logiciel coordination jour J, AI wedding planner, AI for event professionals, agence IA événementiel, formation IA wedding planner">
+        <link rel="alternate" hrefLang="fr" href={`${SITE_URL}${PAGE_PATH}`} />
+        <link rel="alternate" hrefLang="en" href={`${SITE_URL}${ENGLISH_PAGE_PATH}`} />
+        <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}${PAGE_PATH}`} />
         <script type="application/ld+json">{JSON.stringify(softwareSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </SEO>
@@ -289,6 +305,7 @@ const LogicielWeddingPlanner = () => {
               <Button asChild variant="outline" className="min-h-12 rounded-none border-editorial-noir bg-transparent px-7">
                 <a href="#demo">{isEnglish ? "Learn more" : "En savoir plus"} <ArrowDown className="ml-2 h-4 w-4" /></a>
               </Button>
+              <ProResourcesModal isEnglish={isEnglish} />
             </div>
             <p className="mt-3 text-sm text-editorial-noir/70">{isEnglish ? "✓ 1-month free trial · No credit card · No commitment" : "✓ 1 mois d'essai offert · Sans carte bancaire · Sans engagement"}</p>
             </div>

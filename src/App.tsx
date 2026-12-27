@@ -268,6 +268,7 @@ function App() {
                     <Route path="/coordination-jour-j" element={<CoordinationJourJ />} />
                     <Route path="/pro/feuille-de-route-jour-j" element={<ProFeuilleRouteJourJ />} />
                     <Route path="/pro-solutions" element={<LogicielWeddingPlanner />} />
+                    <Route path="/en/pro-solutions" element={<LogicielWeddingPlanner englishPage />} />
                     <Route path="/logiciel-wedding-planner" element={<Navigate to="/pro-solutions" replace />} />
                     <Route path="/landingjourj" element={<LandingJourJ />} />
           
