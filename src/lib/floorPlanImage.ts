@@ -1,5 +1,3 @@
-import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
-
 // Fond de plan du plan de table : un PDF (1re page) ou une image devient une image JPEG légère
 export interface FloorPlanImage {
   blob: Blob;
@@ -29,6 +27,8 @@ const canvasToJpeg = (canvas: HTMLCanvasElement): Promise<Blob> =>
 
 const renderPdfFirstPage = async (file: File): Promise<HTMLCanvasElement> => {
   const pdfjs: any = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  // Chargé à la demande : le lecteur PDF ne s'évalue que dans le navigateur, au moment de l'import d'un plan
+  const { default: pdfWorkerUrl } = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url');
   pdfjs.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
   const pdfDocument = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
   try {
