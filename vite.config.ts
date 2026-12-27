@@ -19,6 +19,11 @@ export default defineConfig({
   vite: {
     // Génère supabase/functions/mcp/index.ts à partir de src/lib/mcp (connecteur IA).
     plugins: [mcpPlugin()],
+    resolve: {
+      // jsPDF n'exporte sa racine qu'aux conditions node/browser, pas workerd.
+      // Tous les usages sont des exports déclenchés par l'utilisateur ; pointer le bundle ESM navigateur.
+      alias: [{ find: /^jspdf$/, replacement: "jspdf/dist/jspdf.es.min.js" }],
+    },
     server: {
       watch: {
         // Exclure les gros répertoires pour éviter les erreurs EMFILE.
