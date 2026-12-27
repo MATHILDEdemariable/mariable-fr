@@ -2,7 +2,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import VendorPreviewWidget from './VendorPreviewWidget';
 const PremiumMarketplaceSection = () => {
@@ -41,7 +41,7 @@ const PremiumMarketplaceSection = () => {
           </h3>
           <div className="grid md:grid-cols-4 gap-6">
             {selectionProcess.map((process, index) => <div key={index} className="flex items-center gap-3">
-                <CheckCircle className="h-6 w-6 text-premium-sage flex-shrink-0" />
+                <CheckCircle className="h-6 w-6 text-premium-sage shrink-0" />
                 <span className="text-premium-charcoal font-medium">{process}</span>
               </div>)}
           </div>

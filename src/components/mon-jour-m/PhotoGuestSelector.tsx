@@ -158,7 +158,7 @@ const PhotoGuestSelector: React.FC<PhotoGuestSelectorProps> = ({
                       {filteredGuests.map(guest => (
                         <div
                           key={guest.id}
-                          className="flex items-center gap-2 p-1.5 hover:bg-muted rounded cursor-pointer"
+                          className="flex items-center gap-2 p-1.5 hover:bg-muted rounded-sm cursor-pointer"
                           onClick={() => toggleGuest(guest.id)}
                         >
                           <Checkbox

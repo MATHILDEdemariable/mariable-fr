@@ -9,7 +9,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Calendar, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
 import { supabase } from '@/integrations/supabase/client';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useWeddingScope } from '@/hooks/useWeddingScope';
 
 // Tâches initiales avec IDs cohérents
@@ -395,7 +395,7 @@ const ChecklistMariage = () => {
 
       <PremiumHeader />
 
-      <main className="flex-grow container mx-auto px-4 py-8 page-content">
+      <main className="grow container mx-auto px-4 py-8 page-content">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center mb-6">
             <Button

@@ -144,14 +144,14 @@ const VibeWedding: React.FC = () => {
                     <div className="flex gap-3">
                       <button
                         onClick={() => window.location.href = '/professionnelsmariable'}
-                        className="px-6 py-2.5 bg-background border border-border text-foreground rounded-lg hover:bg-accent transition-colors font-medium shadow-sm"
+                        className="px-6 py-2.5 bg-background border border-border text-foreground rounded-lg hover:bg-accent transition-colors font-medium shadow-xs"
                       >
                         Voir la sélection complète
                       </button>
                       <button
                         onClick={saveProject}
                         disabled={isSaving}
-                        className="px-6 py-2.5 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-sm"
+                        className="px-6 py-2.5 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-xs"
                       >
                         {isSaving ? '💾 Sauvegarde...' : '💾 Sauvegarder ce projet'}
                       </button>

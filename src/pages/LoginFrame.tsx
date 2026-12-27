@@ -1,6 +1,6 @@
 
 import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import Header from '@/components/Header';
 import ChatbotButton from '@/components/ChatbotButton';
 
@@ -16,7 +16,7 @@ const LoginFrame = () => {
     <div className="min-h-screen flex flex-col bg-white">
       <Header />
       
-      <main className="flex-grow w-full flex items-center justify-center">
+      <main className="grow w-full flex items-center justify-center">
         <div className="text-center">
           <p>Redirection vers le tableau de bord...</p>
         </div>

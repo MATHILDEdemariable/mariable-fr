@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Check, Play } from "lucide-react";
 import proVideoFr from "@/assets/mariable-pro-9x16-FR-mathilde.mp4.asset.json";
 import PremiumHeader from "@/components/home/PremiumHeader";

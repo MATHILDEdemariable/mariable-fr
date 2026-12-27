@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { parseDrinksNote } from '@/lib/parseDrinksNote.functions';
 import { Wand2, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -19,8 +20,7 @@ const DrinksMagicImport: React.FC<Props> = ({ isEnglish, onImport }) => {
     if (note.trim().length < 5) return;
     setIsAnalyzing(true);
     try {
-      const { data, error } = await supabase.functions.invoke('parse-drinks-note', { body: { note } });
-      if (error) throw error;
+      const data = await parseDrinksNote({ data: { note } });
       if (data?.error) throw new Error(data.error);
       const rows: DrinkPlanRow[] = (data?.rows || []).map((row: any) => ({
         id: crypto.randomUUID(), day: row.day || 'Jour 1', moment: row.moment || 'Apéritif', drinkType: row.drinkType || 'Champagne',

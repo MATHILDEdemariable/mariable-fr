@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Check, Lock } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -82,7 +82,7 @@ const Prix = () => {
       
       <PremiumHeader />
       
-      <main className="flex-grow page-content">
+      <main className="grow page-content">
         {/* Hero */}
         <section className="py-16 md:py-20 bg-editorial-olive animate-fade-in">
           <div className="container mx-auto px-4">
@@ -113,14 +113,14 @@ const Prix = () => {
                     <CardContent className="pt-4">
                       <div className="space-y-3">
                         <div className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-editorial-noir mt-1 flex-shrink-0" />
+                          <Check className="w-4 h-4 text-editorial-noir mt-1 shrink-0" />
                           <span className="text-sm text-editorial-noir font-medium">{t('plans.free.allFeatures')}</span>
                         </div>
                         <hr className="border-editorial-noir/10" />
                         <p className="text-xs text-editorial-noir/50 uppercase tracking-wide font-semibold">{t('plans.free.limitsLabel')}</p>
                         {[1,2,3,4].map((n) => (
                           <div key={n} className="flex items-start gap-2">
-                            <Lock className="w-4 h-4 text-editorial-noir/40 mt-1 flex-shrink-0" />
+                            <Lock className="w-4 h-4 text-editorial-noir/40 mt-1 shrink-0" />
                             <span className="text-sm text-editorial-noir/70">{t(`plans.free.limit${n}`)}</span>
                           </div>
                         ))}
@@ -146,16 +146,16 @@ const Prix = () => {
                     <CardContent className="pt-4">
                       <div className="space-y-3">
                         <div className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-editorial-noir mt-1 flex-shrink-0" />
+                          <Check className="w-4 h-4 text-editorial-noir mt-1 shrink-0" />
                           <span className="text-sm text-editorial-noir font-medium">{t('plans.premium.all')}</span>
                         </div>
                         <hr className="border-editorial-noir/10" />
                         <div className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-editorial-noir mt-1 flex-shrink-0" />
+                          <Check className="w-4 h-4 text-editorial-noir mt-1 shrink-0" />
                           <span className="text-sm text-editorial-noir">{t('plans.premium.feature1')}</span>
                         </div>
                         <div className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-editorial-noir mt-1 flex-shrink-0" />
+                          <Check className="w-4 h-4 text-editorial-noir mt-1 shrink-0" />
                           <div>
                             <span className="text-sm text-editorial-noir">{t('plans.premium.feature2')}</span>
                             <p className="text-xs text-editorial-noir/50 mt-1">{t('plans.premium.feature2Detail')}</p>
@@ -163,7 +163,7 @@ const Prix = () => {
                         </div>
                         {[3,4,5,6].map((n) => (
                           <div key={n} className="flex items-start gap-2">
-                            <Check className="w-4 h-4 text-editorial-noir mt-1 flex-shrink-0" />
+                            <Check className="w-4 h-4 text-editorial-noir mt-1 shrink-0" />
                             <span className="text-sm text-editorial-noir">{t(`plans.premium.feature${n}`)}</span>
                           </div>
                         ))}

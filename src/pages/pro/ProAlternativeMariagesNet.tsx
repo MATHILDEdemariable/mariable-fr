@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Check, X } from 'lucide-react';
 import PremiumHeader from '@/components/home/PremiumHeader';

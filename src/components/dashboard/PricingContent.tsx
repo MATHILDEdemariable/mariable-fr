@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Check, Lock } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -53,25 +53,25 @@ const PricingContent = () => {
           <CardContent className="pt-2">
             <div className="space-y-2 mb-4">
               <div className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-foreground mt-0.5 flex-shrink-0" />
+                <Check className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
                 <span className="text-xs text-foreground font-medium">Toutes les fonctionnalités</span>
               </div>
               <hr className="border-border" />
               <p className="text-[10px] text-muted-foreground uppercase tracking-wide font-semibold">Limitations</p>
               <div className="flex items-start gap-2">
-                <Lock className="w-3 h-3 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <Lock className="w-3 h-3 text-muted-foreground mt-0.5 shrink-0" />
                 <span className="text-xs text-muted-foreground">Exports PDF : non inclus</span>
               </div>
               <div className="flex items-start gap-2">
-                <Lock className="w-3 h-3 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <Lock className="w-3 h-3 text-muted-foreground mt-0.5 shrink-0" />
                 <span className="text-xs text-muted-foreground">Guides PDF : non inclus</span>
               </div>
               <div className="flex items-start gap-2">
-                <Lock className="w-3 h-3 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <Lock className="w-3 h-3 text-muted-foreground mt-0.5 shrink-0" />
                 <span className="text-xs text-muted-foreground">IA : 1 génération/outil</span>
               </div>
               <div className="flex items-start gap-2">
-                <Lock className="w-3 h-3 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <Lock className="w-3 h-3 text-muted-foreground mt-0.5 shrink-0" />
                 <span className="text-xs text-muted-foreground">Budget : 3 lignes/catégorie</span>
               </div>
             </div>
@@ -96,12 +96,12 @@ const PricingContent = () => {
           <CardContent className="pt-2">
             <div className="space-y-2 mb-4">
               <div className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-foreground mt-0.5 flex-shrink-0" />
+                <Check className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
                 <span className="text-xs text-foreground font-medium">Tout, sans aucune limitation</span>
               </div>
               <hr className="border-border" />
               <div className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-foreground mt-0.5 flex-shrink-0" />
+                <Check className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
                 <span className="text-xs text-foreground">Exports PDF/tableur illimités</span>
               </div>
               <div className="flex items-start gap-2">
@@ -109,19 +109,19 @@ const PricingContent = () => {
               <p className="text-[10px] text-muted-foreground mt-0.5">Guide jour-J · Organisation débutant · Guide prestataires · Checklist marié(e)s & proches · Checklist mairie & cérémonie</p>
               </div>
               <div className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-foreground mt-0.5 flex-shrink-0" />
+                <Check className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
                 <span className="text-xs text-foreground">IA illimitée</span>
               </div>
               <div className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-foreground mt-0.5 flex-shrink-0" />
+                <Check className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
                 <span className="text-xs text-foreground">Budget illimité</span>
               </div>
               <div className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-foreground mt-0.5 flex-shrink-0" />
+                <Check className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
                 <span className="text-xs text-foreground">Stockage illimité</span>
               </div>
               <div className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-foreground mt-0.5 flex-shrink-0" />
+                <Check className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
                 <span className="text-xs text-foreground">Support prioritaire</span>
               </div>
             </div>

@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 const SearchBar = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -22,7 +22,7 @@ const SearchBar = () => {
   return (
     <div className="w-full max-w-2xl mx-auto">
       <div className="flex gap-2">
-        <div className="relative flex-grow">
+        <div className="relative grow">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="text"

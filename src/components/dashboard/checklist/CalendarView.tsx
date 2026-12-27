@@ -85,7 +85,7 @@ const CalendarView: React.FC<CalendarViewProps> = ({ tasks, onEdit }) => {
                     key={task.id}
                     type="button"
                     onClick={() => onEdit(task)}
-                    className={`block w-full truncate rounded px-1 py-0.5 text-left text-[10px] ${statusColor[task.status]}`}
+                    className={`block w-full truncate rounded-sm px-1 py-0.5 text-left text-[10px] ${statusColor[task.status]}`}
                     title={task.title}
                   >
                     {task.title}

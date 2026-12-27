@@ -27,7 +27,7 @@ const ListView: React.FC<ListViewProps> = ({ tasks, onToggleStatus, onEdit, onDe
       {tasks.map((task) => (
         <div
           key={task.id}
-          className="group flex flex-col gap-2 rounded-lg border bg-card p-4 transition-shadow hover:shadow-sm sm:flex-row sm:items-center sm:justify-between"
+          className="group flex flex-col gap-2 rounded-lg border bg-card p-4 transition-shadow hover:shadow-xs sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex min-w-0 items-start gap-3">
             <button type="button" onClick={() => onToggleStatus(task)} aria-label={t('tasks.actions.toggleStatus')} className="mt-0.5">

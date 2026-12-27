@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useUserProfile } from '@/hooks/useUserProfile';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 interface HeroStatsProps {
   firstName?: string | null;
@@ -151,7 +151,7 @@ const HeroStats: React.FC<HeroStatsProps> = ({
             </div>
             <div className="flex items-center gap-2">
               {isPremium ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#d4af37]/10 text-[#d4af37] text-xs font-semibold rounded">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#d4af37]/10 text-[#d4af37] text-xs font-semibold rounded-sm">
                   <Crown className="w-3 h-3" /> {t('hero.premium')}
                 </span>
               ) : (

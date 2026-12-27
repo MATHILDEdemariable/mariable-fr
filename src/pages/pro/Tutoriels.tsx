@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, CalendarHeart, Eye, EyeOff, Gift, GraduationCap, Library, Lock, MessageCircle, PenLine, Play, Users } from 'lucide-react';

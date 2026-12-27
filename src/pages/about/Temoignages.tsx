@@ -52,7 +52,7 @@ const TemoignagesContent = () => (
     
     <div className="grid md:grid-cols-2 gap-6">
       {testimonials.map((testimonial, index) => (
-        <Card key={index} className="p-6 shadow-sm border border-wedding-black/10 hover:shadow-md transition-shadow">
+        <Card key={index} className="p-6 shadow-xs border border-wedding-black/10 hover:shadow-md transition-shadow">
           <div className="flex items-center mb-4">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star

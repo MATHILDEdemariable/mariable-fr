@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import ContactProModal from "@/components/partenariat/ContactProModal";
 import { ArrowRight, Check, Minus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";

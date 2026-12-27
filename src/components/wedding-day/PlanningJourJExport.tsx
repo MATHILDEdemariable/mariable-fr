@@ -98,7 +98,7 @@ const PlanningJourJExport: React.FC<PlanningJourJExportProps> = ({
         </h2>
         
         <div className="grid grid-cols-3 gap-3" style={{ fontSize: '12px' }}>
-          <div className="p-2 rounded text-center" style={{ backgroundColor: '#f8f6f0', border: '1px solid #e8e5db' }}>
+          <div className="p-2 rounded-sm text-center" style={{ backgroundColor: '#f8f6f0', border: '1px solid #e8e5db' }}>
             <div className="flex items-center justify-center mb-1">
               <Calendar className="h-3 w-3 mr-1" style={{ color: '#7F9474' }} />
               <span className="font-medium">Date</span>
@@ -108,7 +108,7 @@ const PlanningJourJExport: React.FC<PlanningJourJExportProps> = ({
             </div>
           </div>
           
-          <div className="p-2 rounded text-center" style={{ backgroundColor: '#f8f6f0', border: '1px solid #e8e5db' }}>
+          <div className="p-2 rounded-sm text-center" style={{ backgroundColor: '#f8f6f0', border: '1px solid #e8e5db' }}>
             <div className="flex items-center justify-center mb-1">
               <Clock className="h-3 w-3 mr-1" style={{ color: '#7F9474' }} />
               <span className="font-medium">Début</span>
@@ -118,7 +118,7 @@ const PlanningJourJExport: React.FC<PlanningJourJExportProps> = ({
             </div>
           </div>
           
-          <div className="p-2 rounded text-center" style={{ backgroundColor: '#f8f6f0', border: '1px solid #e8e5db' }}>
+          <div className="p-2 rounded-sm text-center" style={{ backgroundColor: '#f8f6f0', border: '1px solid #e8e5db' }}>
             <div className="flex items-center justify-center mb-1">
               <MapPin className="h-3 w-3 mr-1" style={{ color: '#7F9474' }} />
               <span className="font-medium">Événements</span>
@@ -146,7 +146,7 @@ const PlanningJourJExport: React.FC<PlanningJourJExportProps> = ({
             const categoryStyle = getCategoryStyle(event.category || '');
             
             return (
-              <div key={event.id} className="p-2 rounded" style={{ 
+              <div key={event.id} className="p-2 rounded-sm" style={{ 
                 backgroundColor: categoryStyle.bg,
                 border: `1px solid ${categoryStyle.color}`,
                 pageBreakInside: 'avoid'
@@ -158,7 +158,7 @@ const PlanningJourJExport: React.FC<PlanningJourJExportProps> = ({
                       {formatTime(event.startTime)}
                     </span>
                   </div>
-                  <span className="text-xs px-1 py-0.5 rounded" style={{ 
+                  <span className="text-xs px-1 py-0.5 rounded-sm" style={{ 
                     backgroundColor: categoryStyle.color, 
                     color: 'white',
                     fontSize: '9px'
@@ -217,7 +217,7 @@ const PlanningJourJExport: React.FC<PlanningJourJExportProps> = ({
             const totalDuration = categoryEvents.reduce((sum, event) => sum + (event.duration || 0), 0);
             
             return (
-              <div key={category} className="p-2 rounded text-center" style={{ 
+              <div key={category} className="p-2 rounded-sm text-center" style={{ 
                 backgroundColor: categoryStyle.bg,
                 border: `1px solid ${categoryStyle.color}`
               }}>
@@ -247,7 +247,7 @@ const PlanningJourJExport: React.FC<PlanningJourJExportProps> = ({
           Notes importantes
         </h2>
         
-        <div className="p-3 rounded text-xs leading-relaxed" style={{ 
+        <div className="p-3 rounded-sm text-xs leading-relaxed" style={{ 
           backgroundColor: '#f1f7f3', 
           border: '1px solid #e8e5db',
           fontSize: '10px',

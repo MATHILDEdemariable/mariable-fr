@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import VendorCardInProject from './VendorCardInProject';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
@@ -179,7 +179,7 @@ const VibeWeddingResultsImproved: React.FC<VibeWeddingResultsImprovedProps> = ({
 
         {/* KPI Header */}
         <div className="grid grid-cols-2 gap-2">
-          <div className="flex items-center gap-2 p-2 bg-white rounded-lg shadow-sm">
+          <div className="flex items-center gap-2 p-2 bg-white rounded-lg shadow-xs">
             <div className="p-1.5 bg-wedding-olive/10 rounded-full">
               <Users className="w-4 h-4 text-wedding-olive" />
             </div>
@@ -189,7 +189,7 @@ const VibeWeddingResultsImproved: React.FC<VibeWeddingResultsImprovedProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 p-2 bg-white rounded-lg shadow-sm">
+          <div className="flex items-center gap-2 p-2 bg-white rounded-lg shadow-xs">
             <div className="p-1.5 bg-wedding-olive/10 rounded-full">
               <Euro className="w-4 h-4 text-wedding-olive" />
             </div>
@@ -199,7 +199,7 @@ const VibeWeddingResultsImproved: React.FC<VibeWeddingResultsImprovedProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 p-2 bg-white rounded-lg shadow-sm">
+          <div className="flex items-center gap-2 p-2 bg-white rounded-lg shadow-xs">
             <div className="p-1.5 bg-wedding-olive/10 rounded-full">
               <MapPin className="w-4 h-4 text-wedding-olive" />
             </div>
@@ -209,7 +209,7 @@ const VibeWeddingResultsImproved: React.FC<VibeWeddingResultsImprovedProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 p-2 bg-white rounded-lg shadow-sm">
+          <div className="flex items-center gap-2 p-2 bg-white rounded-lg shadow-xs">
             <div className="p-1.5 bg-wedding-olive/10 rounded-full">
               <Calendar className="w-4 h-4 text-wedding-olive" />
             </div>
@@ -394,7 +394,7 @@ const VibeWeddingResultsImproved: React.FC<VibeWeddingResultsImprovedProps> = ({
                     key={idx}
                     className="flex items-start gap-3 p-3 rounded-lg border border-border hover:border-wedding-olive/50 transition-colors"
                   >
-                    <div className="p-1.5 bg-red-100 rounded-full flex-shrink-0">
+                    <div className="p-1.5 bg-red-100 rounded-full shrink-0">
                       <AlertCircle className="w-4 h-4 text-red-600" />
                     </div>
                     <div className="flex-1">

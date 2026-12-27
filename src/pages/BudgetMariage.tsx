@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, FileSearch, Users } from 'lucide-react';
 import SEO from '@/components/SEO';
@@ -130,25 +130,25 @@ const BudgetMariage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsSimulatorOpen(true)}
-                  className="w-full h-14 flex items-center justify-center text-center bg-white/10 backdrop-blur-sm border border-white/70 text-white hover:bg-white hover:text-editorial-noir px-4 uppercase tracking-widest text-xs rounded-none transition-colors"
+                  className="w-full h-14 flex items-center justify-center text-center bg-white/10 backdrop-blur-xs border border-white/70 text-white hover:bg-white hover:text-editorial-noir px-4 uppercase tracking-widest text-xs rounded-none transition-colors"
                 >
                   Estimer mon budget
                 </button>
                 <a
                   href="#analyser-mon-devis"
-                  className="w-full h-14 flex items-center justify-center text-center bg-white/10 backdrop-blur-sm border border-white/70 text-white hover:bg-white hover:text-editorial-noir px-4 uppercase tracking-widest text-xs rounded-none transition-colors"
+                  className="w-full h-14 flex items-center justify-center text-center bg-white/10 backdrop-blur-xs border border-white/70 text-white hover:bg-white hover:text-editorial-noir px-4 uppercase tracking-widest text-xs rounded-none transition-colors"
                 >
                   Analyser mon devis
                 </a>
                 <a
                   href="#trouver-mes-prestataires"
-                  className="w-full h-14 flex items-center justify-center text-center bg-white/10 backdrop-blur-sm border border-white/70 text-white hover:bg-white hover:text-editorial-noir px-4 uppercase tracking-widest text-xs rounded-none transition-colors"
+                  className="w-full h-14 flex items-center justify-center text-center bg-white/10 backdrop-blur-xs border border-white/70 text-white hover:bg-white hover:text-editorial-noir px-4 uppercase tracking-widest text-xs rounded-none transition-colors"
                 >
                   Trouver mes prestataires
                 </a>
                 <Link
                   to="/register-gratuit"
-                  className="w-full h-14 flex items-center justify-center text-center bg-white/10 backdrop-blur-sm border border-white/70 text-white hover:bg-white hover:text-editorial-noir px-4 uppercase tracking-widest text-xs rounded-none transition-colors"
+                  className="w-full h-14 flex items-center justify-center text-center bg-white/10 backdrop-blur-xs border border-white/70 text-white hover:bg-white hover:text-editorial-noir px-4 uppercase tracking-widest text-xs rounded-none transition-colors"
                 >
                   Planifier le jour-J
                 </Link>

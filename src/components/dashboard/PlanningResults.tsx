@@ -238,7 +238,7 @@ const PlanningResults: React.FC = () => {
                 <ul className="space-y-2">
                   {quizResult.objectives.map((objective, index) => (
                     <li key={index} className="flex items-start gap-2">
-                      <CheckCircle className="h-5 w-5 text-wedding-olive flex-shrink-0 mt-0.5" />
+                      <CheckCircle className="h-5 w-5 text-wedding-olive shrink-0 mt-0.5" />
                       <span className="text-sm">{objective}</span>
                     </li>
                   ))}
@@ -271,7 +271,7 @@ const PlanningResults: React.FC = () => {
                   <div className="flex items-start space-x-3">
                     <button
                       onClick={() => toggleTaskCompletion(task.id)}
-                      className={`mt-1 h-5 w-5 rounded border-2 flex items-center justify-center ${
+                      className={`mt-1 h-5 w-5 rounded-sm border-2 flex items-center justify-center ${
                         task.completed
                           ? 'bg-wedding-olive border-wedding-olive text-white'
                           : 'border-gray-300 hover:border-wedding-olive'
@@ -287,7 +287,7 @@ const PlanningResults: React.FC = () => {
                         {task.description}
                       </p>
                       <div className="flex items-center gap-2 mt-2">
-                        <span className={`inline-block px-2 py-1 text-xs rounded ${
+                        <span className={`inline-block px-2 py-1 text-xs rounded-sm ${
                           task.priority === 'haute' ? 'bg-red-100 text-red-800' :
                           task.priority === 'moyenne' ? 'bg-yellow-100 text-yellow-800' :
                           'bg-green-100 text-green-800'

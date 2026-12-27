@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { Eye, PenLine, Mail } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';

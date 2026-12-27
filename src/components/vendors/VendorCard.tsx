@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { MapPin, Euro, ExternalLink, Plus, ShoppingCart, Check } from "lucide-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Database } from "@/integrations/supabase/types";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/components/ui/use-toast";
 import FeaturedImage from "@/components/ui/featured-image";
@@ -185,7 +185,7 @@ const VendorCard: React.FC<VendorCardProps> = ({
         className="overflow-hidden border-editorial-border hover:shadow-md transition-all cursor-pointer h-full flex flex-col rounded-none w-full max-w-full"
         onClick={() => onClick(vendor)}
       >
-        <div className="relative flex-shrink-0">
+        <div className="relative shrink-0">
           <AspectRatio ratio={4 / 5}>
             <FeaturedImage presta={vendor} />
           </AspectRatio>
@@ -231,17 +231,17 @@ const VendorCard: React.FC<VendorCardProps> = ({
           )}
         </div>
 
-        <CardContent className="p-4 flex-grow">
+        <CardContent className="p-4 grow">
           <h3 className="text-lg font-serif mb-1 line-clamp-1 text-editorial-noir">{vendor.nom}</h3>
 
           <div className="flex items-center text-sm text-editorial-gray min-h-[24px]">
-            <MapPin className="h-4 w-4 mr-1 flex-shrink-0" /> 
+            <MapPin className="h-4 w-4 mr-1 shrink-0" /> 
             <span className="line-clamp-1">{location || 'France'}</span>
           </div>
 
           <div className="mt-2 font-medium text-sm min-h-[24px] text-editorial-noir">
             <div className="flex items-center">
-              <Euro className="h-4 w-4 mr-1 flex-shrink-0" />
+              <Euro className="h-4 w-4 mr-1 shrink-0" />
               <span className="line-clamp-1">{getFormattedPrice()}</span>
             </div>
           </div>

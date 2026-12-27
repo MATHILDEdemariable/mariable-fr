@@ -270,7 +270,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       {error && (
         <div className="border border-red-200 bg-red-50 rounded-lg p-3">
           <div className="flex items-start gap-2">
-            <AlertCircle className="h-5 w-5 text-red-500 mt-0.5 flex-shrink-0" />
+            <AlertCircle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
             <div className="space-y-2 flex-1">
               <p className="text-sm text-red-800">{error}</p>
               <Button

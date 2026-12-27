@@ -20,7 +20,7 @@ function Slide({ children, dark = false, id }: { children: React.ReactNode; dark
   return (
     <section
       id={id}
-      className={`w-full md:w-screen md:flex-shrink-0 min-h-screen md:h-screen md:overflow-y-auto flex items-center relative ${
+      className={`w-full md:w-screen md:shrink-0 min-h-screen md:h-screen md:overflow-y-auto flex items-center relative ${
         dark ? 'bg-editorial-noir text-editorial-cream' : 'bg-[#F6F3EC] text-editorial-noir'
       }`}
     >
@@ -115,7 +115,7 @@ export default function SalonDuMariageParis() {
             style={isDesktop ? { transform: `translateX(-${slide * 100}vw)` } : undefined}
           >
             {/* 1 — Couverture */}
-            <section className="w-full md:w-screen md:flex-shrink-0 min-h-screen md:h-screen relative flex items-center justify-center bg-editorial-noir text-editorial-cream overflow-hidden">
+            <section className="w-full md:w-screen md:shrink-0 min-h-screen md:h-screen relative flex items-center justify-center bg-editorial-noir text-editorial-cream overflow-hidden">
               <img src={couvertureImage.url} alt="Couple de mariés" className="absolute inset-0 w-full h-full object-cover opacity-50" />
               <div className="absolute inset-0 bg-gradient-to-b from-editorial-noir/60 via-editorial-noir/30 to-editorial-noir/80" />
               <div className="relative text-center px-6">
@@ -250,7 +250,7 @@ export default function SalonDuMariageParis() {
             </Slide>
 
             {/* 6 — Contact */}
-            <section className="w-full md:w-screen md:flex-shrink-0 min-h-screen md:h-screen relative flex items-center justify-center bg-[#F6F3EC] text-editorial-noir overflow-hidden">
+            <section className="w-full md:w-screen md:shrink-0 min-h-screen md:h-screen relative flex items-center justify-center bg-[#F6F3EC] text-editorial-noir overflow-hidden">
               <div className="relative text-center px-6 max-w-2xl">
                 <Kicker>Prochaine étape</Kicker>
                 <img src={mathildeContactImage.url} alt="Portrait de Mathilde Lambert" className="mx-auto w-40 h-40 md:w-48 md:h-48 object-cover object-top mb-6" loading="lazy" />
@@ -271,7 +271,7 @@ export default function SalonDuMariageParis() {
         </div>
 
         {isDesktop && (
-          <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-editorial-noir/80 text-editorial-cream px-4 py-2 backdrop-blur">
+          <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-editorial-noir/80 text-editorial-cream px-4 py-2 backdrop-blur-sm">
             <button onClick={goToPreviousSlide} disabled={slide === 0} aria-label="Slide précédente" className="p-1 disabled:opacity-30"><ChevronLeft className="h-5 w-5" /></button>
             <span className="text-xs tracking-widest tabular-nums">{slide + 1} / {TOTAL_SLIDES}</span>
             <button onClick={goToNextSlide} disabled={slide === TOTAL_SLIDES - 1} aria-label="Slide suivante" className="p-1 disabled:opacity-30"><ChevronRight className="h-5 w-5" /></button>

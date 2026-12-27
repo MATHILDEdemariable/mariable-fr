@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { ArrowRight, X, ChevronRight, Loader2, Check } from 'lucide-react';
 import PremiumHeader from '@/components/home/PremiumHeader';
 import Footer from '@/components/Footer';
@@ -205,7 +205,7 @@ export default function GuidesShop() {
       <div className="min-h-screen bg-editorial-cream flex flex-col">
         <PremiumHeader />
 
-        <main className="flex-grow">
+        <main className="grow">
           {isEnglish && (
             <div role="status" className="bg-editorial-olive px-6 py-3 text-center text-sm text-primary-foreground">
               🇫🇷 Only the French version of our guides is available for now. English versions are coming soon.
@@ -379,7 +379,7 @@ export default function GuidesShop() {
                 </h2>
               </div>
 
-              <nav aria-label="Sommaire" className="mb-14 bg-editorial-beige/50 border border-editorial-noir/10 rounded p-6">
+              <nav aria-label="Sommaire" className="mb-14 bg-editorial-beige/50 border border-editorial-noir/10 rounded-sm p-6">
                 <p className="uppercase tracking-[0.2em] text-[11px] text-editorial-olive mb-4">Sommaire</p>
                 <ul className="grid sm:grid-cols-2 gap-y-2 gap-x-6">
                   {GUIDE_SECTIONS.map((s) => (
@@ -492,7 +492,7 @@ export default function GuidesShop() {
                 <ul className="space-y-2.5 mb-6">
                   {selectedGuide.summary.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-editorial-olive mt-0.5 flex-shrink-0" />
+                      <Check className="w-4 h-4 text-editorial-olive mt-0.5 shrink-0" />
                       <span className="text-sm text-editorial-noir/80 leading-relaxed">{item}</span>
                     </li>
                   ))}
@@ -538,7 +538,7 @@ export default function GuidesShop() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="vous@email.com"
-                  className="w-full border border-editorial-noir/20 px-4 py-3 mb-4 focus:outline-none focus:border-editorial-olive"
+                  className="w-full border border-editorial-noir/20 px-4 py-3 mb-4 focus:outline-hidden focus:border-editorial-olive"
                   disabled={checkoutLoading}
                 />
                 <button

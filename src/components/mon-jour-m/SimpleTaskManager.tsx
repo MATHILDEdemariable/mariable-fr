@@ -499,9 +499,9 @@ const SimpleTaskManager: React.FC<SimpleTaskManagerProps> = ({ coordination }) =
                                   <GripVertical className="h-4 w-4" />
                                 </div>
                                 
-                                <div className="flex-grow">
+                                <div className="grow">
                                   <div className="flex items-start justify-between mb-3">
-                                    <div className="flex-grow">
+                                    <div className="grow">
                                       <div className="flex items-center gap-2 mb-1">
                                         <h4 className="font-medium">{task.title}</h4>
                                         {task.is_ai_generated && (

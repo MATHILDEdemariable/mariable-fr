@@ -139,7 +139,7 @@ const DevisAnalysisForm: React.FC = () => {
           required
           maxLength={255}
           placeholder="vous@email.com"
-          className="w-full border border-editorial-noir/20 rounded-none px-4 py-3 text-base bg-white focus:outline-none focus:border-wedding-olive min-h-[44px]"
+          className="w-full border border-editorial-noir/20 rounded-none px-4 py-3 text-base bg-white focus:outline-hidden focus:border-wedding-olive min-h-[44px]"
         />
       </div>
 
@@ -152,7 +152,7 @@ const DevisAnalysisForm: React.FC = () => {
           value={categorie}
           onChange={(e) => setCategorie(e.target.value)}
           required
-          className="w-full border border-editorial-noir/20 rounded-none px-4 py-3 text-base bg-white focus:outline-none focus:border-wedding-olive min-h-[44px]"
+          className="w-full border border-editorial-noir/20 rounded-none px-4 py-3 text-base bg-white focus:outline-hidden focus:border-wedding-olive min-h-[44px]"
         >
           <option value="">Choisir une catégorie</option>
           {CATEGORIES.map((item) => (
@@ -190,7 +190,7 @@ const DevisAnalysisForm: React.FC = () => {
           maxLength={1000}
           rows={4}
           placeholder="Date, nombre d'invités, région, ce qui vous interroge dans ce devis…"
-          className="w-full border border-editorial-noir/20 rounded-none px-4 py-3 text-base bg-white focus:outline-none focus:border-wedding-olive"
+          className="w-full border border-editorial-noir/20 rounded-none px-4 py-3 text-base bg-white focus:outline-hidden focus:border-wedding-olive"
         />
       </div>
 

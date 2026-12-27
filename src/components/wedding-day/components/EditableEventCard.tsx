@@ -124,7 +124,7 @@ const EditableEventCard: React.FC<EditableEventCardProps> = ({
               </div>
               
               {/* Actions */}
-              <div className={`flex items-center gap-1 ml-auto ${isMobile ? 'flex-shrink-0' : ''}`}>
+              <div className={`flex items-center gap-1 ml-auto ${isMobile ? 'shrink-0' : ''}`}>
                 {!isEditing ? (
                   <>
                     <Button
@@ -187,7 +187,7 @@ const EditableEventCard: React.FC<EditableEventCardProps> = ({
                 />
               ) : (
                 <h4 
-                  className={`font-semibold cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors truncate ${
+                  className={`font-semibold cursor-pointer hover:bg-gray-50 p-2 rounded-sm transition-colors truncate ${
                     isMobile ? 'text-base pr-8' : 'text-lg'
                   } ${
                     'text-gray-800'
@@ -274,7 +274,7 @@ const EditableEventCard: React.FC<EditableEventCardProps> = ({
                     ) : (
                       event.notes && (
                         <p 
-                          className={`text-gray-600 italic bg-gray-50 p-2 rounded cursor-pointer hover:bg-gray-100 transition-colors ${
+                          className={`text-gray-600 italic bg-gray-50 p-2 rounded-sm cursor-pointer hover:bg-gray-100 transition-colors ${
                             isMobile ? 'text-xs' : 'text-sm'
                           }`}
                           onClick={handleStartEdit}
@@ -289,7 +289,7 @@ const EditableEventCard: React.FC<EditableEventCardProps> = ({
                 
                 {/* Catégorie et highlight badge */}
                 <div className={`flex items-center gap-2 flex-wrap ${isMobile ? 'mt-2' : 'mt-3'}`}>
-                  <span className={`inline-flex items-center rounded font-medium ${
+                  <span className={`inline-flex items-center rounded-sm font-medium ${
                     isMobile ? 'px-2 py-0.5 text-xs' : 'px-2 py-1 text-xs'
                   } ${
                     event.category === 'logistique' ? 'bg-blue-100 text-blue-800' :

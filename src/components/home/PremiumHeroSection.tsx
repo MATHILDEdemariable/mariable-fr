@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import VideoBackground from '@/components/VideoBackground';
 
@@ -45,7 +45,7 @@ const PremiumHeroSection = () => {
               onChange={(e) => setWeddingDate(e.target.value)}
               placeholder={t('hero.datePlaceholder')}
               aria-label={t('hero.datePlaceholder')}
-              className="w-full sm:w-64 px-6 py-4 bg-white/95 text-editorial-noir border-0 rounded-none focus:outline-none focus:ring-2 focus:ring-editorial-olive text-center font-sans placeholder:text-gray-500"
+              className="w-full sm:w-64 px-6 py-4 bg-white/95 text-editorial-noir border-0 rounded-none focus:outline-hidden focus:ring-2 focus:ring-editorial-olive text-center font-sans placeholder:text-gray-500"
             />
           </div>
           <Button 

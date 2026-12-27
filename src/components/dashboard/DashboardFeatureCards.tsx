@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Card, CardContent } from '@/components/ui/card';
 import { 
   CheckSquare, 

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { MapPin, Mail, Phone, ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import VendorContactModal from '@/components/vendors/VendorContactModal';
 
 interface VendorCardInProjectProps {
@@ -38,7 +38,7 @@ const VendorCardInProject: React.FC<VendorCardInProjectProps> = ({ vendor }) => 
       <Card className="p-3 hover:shadow-md transition-shadow">
         <div className="flex gap-3">
           {/* Placeholder pour photo miniature */}
-          <div className="flex-shrink-0 w-16 h-16 bg-wedding-blush/20 rounded-md flex items-center justify-center">
+          <div className="shrink-0 w-16 h-16 bg-wedding-blush/20 rounded-md flex items-center justify-center">
             <span className="text-2xl">💍</span>
           </div>
 

@@ -266,7 +266,7 @@ const ProjectTeamManager: React.FC = () => {
             <Card key={member.id}>
               <CardContent className="p-4">
                 <div className="flex items-start justify-between mb-3">
-                  <div className="flex-grow">
+                  <div className="grow">
                     <h4 className="font-medium mb-1">{member.name}</h4>
                     <Badge variant="secondary" className="mb-2 bg-blue-100 text-blue-800">
                       {member.role}

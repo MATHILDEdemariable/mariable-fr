@@ -1,7 +1,7 @@
 
 import { sanitizeHtml, sanitizeCss } from '@/lib/sanitizeHtml';
 import React from 'react';
-import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
+import { useParams, Link, useNavigate, useLocation } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
@@ -175,7 +175,7 @@ const BlogArticlePage = () => {
     return (
         <>
             <PremiumHeader />
-            <main className="flex-grow flex flex-col items-center justify-center text-center py-20 px-4">
+            <main className="grow flex flex-col items-center justify-center text-center py-20 px-4">
                 <h1 className="text-4xl font-bold mb-4">{t('article.notFoundTitle')}</h1>
                 <p className="text-xl mb-8">{t('article.notFoundText')}</p>
                 <Link to={labelLanguage === 'en' ? '/en/conseilsmariage' : '/conseilsmariage'}>
@@ -295,7 +295,7 @@ const BlogArticlePage = () => {
       </SEO>
       {suppliedArticle && <Helmet><title>{metaTitle}</title></Helmet>}
       <PremiumHeader />
-      <main className="flex-grow bg-gray-50/50 page-content">
+      <main className="grow bg-gray-50/50 page-content">
         <article className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
             <div className="mb-6">
                 <Link to={listPath}>
@@ -315,13 +315,13 @@ const BlogArticlePage = () => {
                     />
                 </div>
             )}
-            <div className="mb-8 text-center bg-white p-8 rounded-lg shadow-sm">
+            <div className="mb-8 text-center bg-white p-8 rounded-lg shadow-xs">
                 <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">{h1Title}</h1>
                 {post.subtitle && <p className="text-xl md:text-2xl text-gray-600">{post.subtitle}</p>}
                 {post.published_at && <p className="text-sm text-gray-500 mt-4">{t('article.publishedOn', { date: new Date(post.published_at).toLocaleDateString(isEnglish ? 'en-US' : 'fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }) })}</p>}
             </div>
 
-            <div className="bg-white p-8 rounded-lg shadow-sm">
+            <div className="bg-white p-8 rounded-lg shadow-xs">
                 {post.custom_styles && (
                     <style dangerouslySetInnerHTML={{ __html: sanitizeCss(post.custom_styles) }} />
                 )}
@@ -362,7 +362,7 @@ const BlogArticlePage = () => {
 
 
             {relatedPosts.length > 0 && (
-                <div className="mt-12 bg-white p-8 rounded-lg shadow-sm">
+                <div className="mt-12 bg-white p-8 rounded-lg shadow-xs">
                     <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('article.related')}</h2>
                     <div className="grid gap-6 md:grid-cols-3">
                         {relatedPosts.map((relatedPost) => (

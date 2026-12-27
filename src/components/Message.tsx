@@ -4,7 +4,7 @@ import { Message as MessageType } from '@/types';
 import { VendorCard } from './VendorCard';
 import { Card, CardContent } from '@/components/ui/card';
 import { VendorRecommendation } from '@/types';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 
 interface MessageProps {
   message: MessageType;

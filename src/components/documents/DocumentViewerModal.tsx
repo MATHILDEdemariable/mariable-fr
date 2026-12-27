@@ -38,7 +38,7 @@ const DocumentViewerModal: React.FC<DocumentViewerModalProps> = ({
       return (
         <iframe
           src={document.file_url}
-          className="w-full h-[70vh] border-0 rounded"
+          className="w-full h-[70vh] border-0 rounded-sm"
           title={document.file_name}
         />
       );
@@ -46,7 +46,7 @@ const DocumentViewerModal: React.FC<DocumentViewerModalProps> = ({
 
     if (['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext || '')) {
       return (
-        <div className="flex items-center justify-center bg-gray-50 rounded p-4">
+        <div className="flex items-center justify-center bg-gray-50 rounded-sm p-4">
           <img
             src={document.file_url}
             alt={document.file_name}
@@ -76,7 +76,7 @@ const DocumentViewerModal: React.FC<DocumentViewerModalProps> = ({
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between gap-4">
             <span className="truncate">{document.file_name}</span>
-            <div className="flex gap-2 flex-shrink-0">
+            <div className="flex gap-2 shrink-0">
               <Button
                 size="sm"
                 variant="outline"

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 const weddingState = vi.hoisted(() => ({ isWeddingCollaborator: false }));
 vi.mock('@/contexts/WeddingContext', () => ({ useWedding: () => weddingState }));
-vi.mock('react-router-dom', () => ({
+vi.mock('@/lib/router-compat', () => ({
   useLocation: () => ({ pathname: '/mon-jour-m/planning' }),
   Link: ({ to, children }: any) => <a href={to}>{children}</a>,
 }));

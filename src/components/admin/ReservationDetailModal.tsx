@@ -236,7 +236,7 @@ const ReservationDetailModal: React.FC<ReservationDetailModalProps> = ({
               <CardContent>
                 <div className="space-y-2">
                   {reservation.uploaded_files.map((file, index) => (
-                    <div key={index} className="flex items-center justify-between p-2 border rounded">
+                    <div key={index} className="flex items-center justify-between p-2 border rounded-sm">
                       <div className="flex items-center gap-2">
                         <FileText className="h-4 w-4 text-muted-foreground" />
                         <span className="text-sm">{file.name || `Document ${index + 1}`}</span>

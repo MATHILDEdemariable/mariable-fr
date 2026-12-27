@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { useUserProfile } from '@/hooks/useUserProfile';
 import { supabase } from '@/integrations/supabase/client';
@@ -313,7 +313,7 @@ const ProjectSummary = () => {
       {/* Install App Banner */}
       <Link
         to="/dashboard/installer-app"
-        className="block bg-gradient-to-r from-wedding-olive to-wedding-olive/80 text-white rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow"
+        className="block bg-gradient-to-r from-wedding-olive to-wedding-olive/80 text-white rounded-xl p-4 shadow-xs hover:shadow-md transition-shadow"
       >
         <div className="flex items-start sm:items-center gap-4">
           <div className="bg-white/15 p-3 rounded-lg shrink-0">

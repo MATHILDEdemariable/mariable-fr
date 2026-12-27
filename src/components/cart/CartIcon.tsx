@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { ShoppingCart, X, Trash2, Euro, Edit2, Check, Users, Download, LayoutDashboard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -134,7 +134,7 @@ const CartIcon = () => {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-6 w-6 text-muted-foreground hover:text-destructive flex-shrink-0"
+                    className="h-6 w-6 text-muted-foreground hover:text-destructive shrink-0"
                     onClick={() => removeItem(item.vendorId)}
                   >
                     <X className="h-3 w-3" />

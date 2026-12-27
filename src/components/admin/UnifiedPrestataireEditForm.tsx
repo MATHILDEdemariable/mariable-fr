@@ -64,7 +64,7 @@ const UnifiedPrestataireEditForm: React.FC<UnifiedPrestataireEditFormProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="px-5 py-2 bg-gray-200 rounded hover:bg-gray-300"
+          className="px-5 py-2 bg-gray-200 rounded-sm hover:bg-gray-300"
         >
           Fermer
         </button>

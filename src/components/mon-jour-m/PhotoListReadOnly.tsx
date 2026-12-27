@@ -215,7 +215,7 @@ const PhotoListReadOnly: React.FC<PhotoListReadOnlyProps> = ({ coordinationId, e
               className={`w-full text-left p-3 border min-h-[56px] ${isDone ? 'bg-muted/60' : 'bg-background'} ${editable ? 'hover:border-wedding-olive' : ''}`}
             >
               <div className="flex items-start gap-3">
-                <div className="flex-shrink-0 mt-0.5">
+                <div className="shrink-0 mt-0.5">
                   <div className={`h-5 w-5 rounded-full flex items-center justify-center ${isDone ? 'bg-wedding-olive' : 'border border-muted-foreground/40'}`}>
                     {isDone && <Check className="h-3 w-3 text-primary-foreground" />}
                   </div>

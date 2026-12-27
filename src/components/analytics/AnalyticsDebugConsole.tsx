@@ -156,7 +156,7 @@ const AnalyticsDebugConsole: React.FC = () => {
         </CardHeader>
         <CardContent className="pt-0">
           {!isInitialized && (
-            <div className="text-xs text-amber-600 mb-2 p-2 bg-amber-50 rounded">
+            <div className="text-xs text-amber-600 mb-2 p-2 bg-amber-50 rounded-sm">
               ⚠️ Analytics non initialisé - certaines fonctions peuvent ne pas fonctionner
             </div>
           )}
@@ -179,7 +179,7 @@ const AnalyticsDebugConsole: React.FC = () => {
                         {formatTimestamp(event.timestamp)}
                       </span>
                     </div>
-                    <div className="bg-gray-50 p-2 rounded text-xs overflow-x-auto">
+                    <div className="bg-gray-50 p-2 rounded-sm text-xs overflow-x-auto">
                       <pre>{JSON.stringify(event.data, null, 2)}</pre>
                     </div>
                     <Separator className="mt-2" />

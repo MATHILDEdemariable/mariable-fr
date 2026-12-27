@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -459,7 +459,7 @@ const AdminPaymentLeads = () => {
                                 <div className="space-y-4">
                                   <div>
                                     <p className="text-sm font-medium mb-2">Message du prospect:</p>
-                                    <p className="text-sm text-muted-foreground p-3 bg-gray-50 rounded">
+                                    <p className="text-sm text-muted-foreground p-3 bg-gray-50 rounded-sm">
                                       {lead.message || 'Aucun message'}
                                     </p>
                                   </div>

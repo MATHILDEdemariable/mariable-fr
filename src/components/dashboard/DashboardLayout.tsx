@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Outlet, useLocation, Link } from 'react-router-dom';
+import { Outlet, useLocation, Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import DashboardSidebar from './DashboardSidebar';
 import ProSidebar from '@/components/pro/ProSidebar';
@@ -111,7 +111,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         <div className="fixed top-[88px] left-4 z-40 flex items-center gap-2">
           {!isProAccount && (
           <Link to="/">
-            <Button variant="outline" size="sm" className="bg-white/90 backdrop-blur-sm shadow-sm hover:bg-premium-sage hover:text-white">
+            <Button variant="outline" size="sm" className="bg-white/90 backdrop-blur-xs shadow-xs hover:bg-premium-sage hover:text-white">
               <Home className="h-4 w-4 mr-1" />
               {t('header.home')}
             </Button>
@@ -120,7 +120,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           {isProAccount && variant !== 'pro' && (
             <>
               <Link to="/pro">
-                <Button size="sm" className="bg-wedding-olive hover:bg-wedding-olive/90 text-white shadow-sm">
+                <Button size="sm" className="bg-wedding-olive hover:bg-wedding-olive/90 text-white shadow-xs">
                   <Heart className="h-4 w-4 mr-1" />
                   {tPro('bar.myProSpace', { defaultValue: 'Mon espace pro' })}
                 </Button>
@@ -130,7 +130,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           )}
           {!isProAccount && (
           <Link to="/professionnelsmariable">
-            <Button variant="outline" size="sm" className="bg-white/90 backdrop-blur-sm shadow-sm hover:bg-premium-sage hover:text-white">
+            <Button variant="outline" size="sm" className="bg-white/90 backdrop-blur-xs shadow-xs hover:bg-premium-sage hover:text-white">
               <Users className="h-4 w-4 mr-1" />
               {t('header.vendorSelection')}
             </Button>
@@ -163,7 +163,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         <div className="flex flex-1 relative">
         {/* Sidebar - only visible on desktop */}
         {!isMobile && (
-          <div className="flex-shrink-0 pt-32" style={{ width: '250px' }}>
+          <div className="shrink-0 pt-32" style={{ width: '250px' }}>
             {variant === 'pro' ? <ProSidebar /> : <DashboardSidebar isReaderMode={isReaderMode} />}
           </div>
         )}

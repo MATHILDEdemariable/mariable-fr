@@ -52,7 +52,7 @@ const StylesManager: React.FC<{ prestataire: Prestataire | null }> = ({ prestata
         {STYLES_LISTE.map((style) => (
           <label
             key={style}
-            className={`flex items-center gap-2 px-2 py-1 rounded bg-gray-100 cursor-pointer ${styles.includes(style) ? "font-bold border border-primary" : ""}`}
+            className={`flex items-center gap-2 px-2 py-1 rounded-sm bg-gray-100 cursor-pointer ${styles.includes(style) ? "font-bold border border-primary" : ""}`}
           >
             <input
               type="checkbox"

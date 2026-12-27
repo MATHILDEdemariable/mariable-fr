@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle, Mail, Phone, Smartphone, Users, Calendar, X, ArrowLeft, Clock, Palette, Building, FileText, CreditCard, ChevronDown, Play } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import FormulaCTAButton from '@/components/pricing/FormulaCTAButton';
 import CoordinatorsPreview from '@/components/coordinators/CoordinatorsPreview';
 const Pricing = () => {
@@ -43,7 +43,7 @@ const Pricing = () => {
       
       <Header />
       
-      <main className="flex-grow">
+      <main className="grow">
         <section className="py-16 md:py-20 bg-white">
           <div className="container mx-auto px-4">
             {/* Back button */}
@@ -451,10 +451,10 @@ const Pricing = () => {
                   {faqData.map(faq => <Card key={faq.id} className="bg-white shadow-md">
                       <CardContent className="p-6">
                         <div className="flex items-start gap-4">
-                          <div className="flex-shrink-0 w-8 h-8 bg-wedding-olive rounded-full flex items-center justify-center">
+                          <div className="shrink-0 w-8 h-8 bg-wedding-olive rounded-full flex items-center justify-center">
                             <ChevronDown className="h-4 w-4 text-white" />
                           </div>
-                          <div className="flex-grow">
+                          <div className="grow">
                             <h3 className="text-lg font-semibold mb-3 text-gray-900">
                               {faq.question}
                             </h3>

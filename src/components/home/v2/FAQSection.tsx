@@ -35,7 +35,7 @@ export default function FAQSection() {
                   className="font-serif text-lg text-editorial-noir"
                   dangerouslySetInnerHTML={{ __html: f.q }}
                 />
-                <Plus className="w-4 h-4 text-editorial-olive flex-shrink-0 transition-transform group-data-[state=open]:rotate-45" />
+                <Plus className="w-4 h-4 text-editorial-olive shrink-0 transition-transform group-data-[state=open]:rotate-45" />
               </CollapsibleTrigger>
               <CollapsibleContent className="text-editorial-gray text-sm leading-relaxed pt-4 pr-8">
                 {f.a}

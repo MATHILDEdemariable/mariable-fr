@@ -1,11 +1,11 @@
 
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Instagram, Mail, Linkedin } from 'lucide-react';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -105,7 +105,7 @@ const EmailCapture = () => {
     <div className="min-h-screen flex flex-col bg-wedding-cream">
       <Header />
       
-      <main className="flex-grow flex items-start justify-center py-16">
+      <main className="grow flex items-start justify-center py-16">
         <div className="max-w-md w-full mx-auto p-8 bg-white rounded-xl shadow-lg">
           <div className="text-center mb-8">
             <img 

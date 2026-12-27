@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link } from '@/lib/router-compat';
 import { Helmet } from 'react-helmet-async';
 import { Download, BookOpen, ArrowRight, Mail } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -78,7 +78,7 @@ export default function MesGuides() {
       <div className="min-h-screen bg-editorial-cream flex flex-col">
         <PremiumHeader />
 
-        <main className="flex-grow container mx-auto px-6 py-16 max-w-4xl">
+        <main className="grow container mx-auto px-6 py-16 max-w-4xl">
           <div className="text-center mb-12">
             <p className="uppercase tracking-[0.3em] text-xs mb-4 text-editorial-olive">Mes guides</p>
             <h1 className="font-serif text-3xl md:text-5xl text-editorial-noir">

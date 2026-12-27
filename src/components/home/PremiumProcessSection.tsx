@@ -2,7 +2,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Sparkles, ClipboardList, Calendar } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 const PremiumProcessSection = () => {
   const { t } = useTranslation('home');
@@ -62,7 +62,7 @@ const PremiumProcessSection = () => {
                     {step.title}
                   </h3>
                   
-                  <p className="text-premium-charcoal mb-8 leading-relaxed flex-grow">
+                  <p className="text-premium-charcoal mb-8 leading-relaxed grow">
                     {step.description}
                   </p>
                   

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from '@/lib/router-compat';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import WeddingRetroplanningEmbed from './WeddingRetroplanningEmbed';
 import RetroplanningManuel from '@/components/retroplanning/RetroplanningManuel';

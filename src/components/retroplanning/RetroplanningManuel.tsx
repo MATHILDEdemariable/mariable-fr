@@ -1,4 +1,5 @@
 import { useWedding } from '@/contexts/WeddingContext';
+import { parseRetroplanningNotes } from '@/lib/parseRetroplanningNotes.functions';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format, startOfMonth, endOfMonth, startOfWeek, endOfWeek, eachDayOfInterval, addMonths, isSameMonth, isToday } from 'date-fns';
@@ -177,10 +178,10 @@ const RetroplanningManuel = () => {
     if (noteText.trim().length < 3) return;
     setIsGenerating(true);
     try {
-      const { data, error } = await supabase.functions.invoke('parse-retroplanning-notes', {
-        body: { noteText: noteText.trim(), weddingDate, language: isEnglish ? 'en' : 'fr' },
+      const data = await parseRetroplanningNotes({
+        data: { noteText: noteText.trim(), weddingDate, language: isEnglish ? 'en' : 'fr' },
       });
-      if (error || data?.error) throw new Error(data?.error || error?.message);
+      if (data?.error) throw new Error(data.error);
       const newSteps: ManualStep[] = (data.steps || []).map((step: Omit<ManualStep, 'id' | 'status'>) => ({ ...step, id: uuidv4(), status: 'pending' }));
       if (!newSteps.length) throw new Error(isEnglish ? 'No steps found' : 'Aucune étape trouvée');
       await persistSteps([...steps, ...newSteps]);

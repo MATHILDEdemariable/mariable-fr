@@ -283,7 +283,7 @@ const CSVUploadTab: React.FC<CSVUploadTabProps> = ({ onSuccess }) => {
           </div>
 
           {parsedUrls.length > 0 && (
-            <div className="max-h-40 overflow-y-auto border rounded p-2 text-sm">
+            <div className="max-h-40 overflow-y-auto border rounded-sm p-2 text-sm">
               {parsedUrls.slice(0, 10).map((parsed, index) => (
                 <div key={index} className={`flex items-center gap-2 py-1 ${
                   parsed.status === 'valid' ? 'text-green-600' :

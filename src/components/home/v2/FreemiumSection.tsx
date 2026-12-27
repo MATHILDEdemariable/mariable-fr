@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Check, Lock, ArrowRight, BookOpen } from 'lucide-react';
 import { useTranslation, Trans } from 'react-i18next';
 
@@ -47,7 +47,7 @@ export default function FreemiumSection({ hideEshopCard = false, bgClassName = '
               <div className="space-y-3 mb-6 flex-1">
                 {freeFeatures.map((f) => (
                   <div key={f} className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-editorial-olive mt-1 flex-shrink-0" />
+                    <Check className="w-4 h-4 text-editorial-olive mt-1 shrink-0" />
                     <span className="text-sm text-editorial-noir">{f}</span>
                   </div>
                 ))}
@@ -57,7 +57,7 @@ export default function FreemiumSection({ hideEshopCard = false, bgClassName = '
                   </p>
                   {freeLimits.map((l) => (
                     <div key={l} className="flex items-start gap-3 mb-2">
-                      <Lock className="w-3.5 h-3.5 text-editorial-noir/40 mt-1 flex-shrink-0" />
+                      <Lock className="w-3.5 h-3.5 text-editorial-noir/40 mt-1 shrink-0" />
                       <span className="text-sm text-editorial-noir/60">{l}</span>
                     </div>
                   ))}
@@ -97,7 +97,7 @@ export default function FreemiumSection({ hideEshopCard = false, bgClassName = '
               <div className="space-y-3 mb-8 flex-1">
                 {premiumFeatures.map((f) => (
                   <div key={f} className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-editorial-olive-light mt-1 flex-shrink-0" />
+                    <Check className="w-4 h-4 text-editorial-olive-light mt-1 shrink-0" />
                     <span className="text-sm text-white">{f}</span>
                   </div>
                 ))}
@@ -116,7 +116,7 @@ export default function FreemiumSection({ hideEshopCard = false, bgClassName = '
           {!hideEshopCard && (
             <div className="mt-8 bg-editorial-beige border border-editorial-noir/10 p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
               <div className="flex items-start gap-4 flex-1">
-                <div className="bg-white border border-editorial-noir/10 p-3 flex-shrink-0">
+                <div className="bg-white border border-editorial-noir/10 p-3 shrink-0">
                   <BookOpen className="w-6 h-6 text-editorial-olive" />
                 </div>
                 <div>

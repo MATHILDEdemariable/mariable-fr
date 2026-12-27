@@ -63,7 +63,7 @@ const PushNotificationToggle: React.FC = () => {
 
       {needsInstallOnIos && status !== 'unsupported' && (
         <div className="rounded-md bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900 flex gap-2">
-          <Smartphone className="w-4 h-4 mt-0.5 flex-shrink-0" />
+          <Smartphone className="w-4 h-4 mt-0.5 shrink-0" />
           <span>
             {t('push.iosInstall', 'Sur iPhone, ajoutez Mariable à votre écran d\'accueil (Partager → Sur l\'écran d\'accueil) pour activer les notifications.')}
           </span>

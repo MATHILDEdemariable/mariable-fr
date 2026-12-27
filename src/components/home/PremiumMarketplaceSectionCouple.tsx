@@ -35,7 +35,7 @@ const PremiumMarketplaceSectionCouple = () => {
           <div className="bg-premium-warm rounded-2xl p-8 mb-12">
             <div className="grid md:grid-cols-4 gap-6">
               {selectionProcess.map((process, index) => <div key={index} className="flex items-center gap-3">
-                  <CheckCircle className="h-6 w-6 text-premium-sage flex-shrink-0" />
+                  <CheckCircle className="h-6 w-6 text-premium-sage shrink-0" />
                   <span className="text-premium-charcoal font-medium text-sm">{process}</span>
                 </div>)}
             </div>

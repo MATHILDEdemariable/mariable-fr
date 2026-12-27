@@ -43,7 +43,7 @@ const InstallAppPage = () => {
         <div className="space-y-4">
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className="flex items-start gap-4 p-4 bg-muted rounded-lg">
-              <div className="flex-shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
+              <div className="shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
                 {n}
               </div>
               <div>
@@ -73,7 +73,7 @@ const InstallAppPage = () => {
         <div className="space-y-4">
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className="flex items-start gap-4 p-4 bg-muted rounded-lg">
-              <div className="flex-shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
+              <div className="shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
                 {n}
               </div>
               <div>
@@ -133,7 +133,7 @@ const InstallAppPage = () => {
               {t('installApp.shareLabel')}
             </p>
             <div className="flex items-center gap-2">
-              <code className="text-sm bg-white px-3 py-2 rounded flex-1 text-wedding-olive break-all">
+              <code className="text-sm bg-white px-3 py-2 rounded-sm flex-1 text-wedding-olive break-all">
                 {shareableUrl}
               </code>
               <Button size="sm" variant="outline" onClick={handleCopyLink}>
@@ -151,7 +151,7 @@ const InstallAppPage = () => {
             <ul className="space-y-3">
               {['why1', 'why2', 'why3', 'why4'].map((k) => (
                 <li key={k} className="flex items-center gap-3">
-                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <Check className="h-5 w-5 text-green-600 shrink-0" />
                   <span dangerouslySetInnerHTML={{ __html: t(`installApp.${k}`) }} />
                 </li>
               ))}

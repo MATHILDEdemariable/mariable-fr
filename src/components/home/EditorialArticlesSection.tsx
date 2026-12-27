@@ -1,6 +1,6 @@
 import React from 'react';
 import { Lightbulb, Shirt, Plane, Camera, Music, Utensils } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 
 const EditorialArticlesSection = () => {
   const categories = [

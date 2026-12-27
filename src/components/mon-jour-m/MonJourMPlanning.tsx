@@ -793,7 +793,7 @@ const MonJourMPlanningContent: React.FC = () => {
                                   <GripVertical className="h-4 w-4" />
                                 </div>
                                 
-                                <div className="flex-grow">
+                                <div className="grow">
                                   <div className="flex items-start justify-between mb-2">
                                     <div>
                                       <h3 className="font-medium mb-1">

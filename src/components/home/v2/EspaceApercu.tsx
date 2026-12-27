@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import carnetMockup from '@/assets/carnet-adresses-mockup.png.asset.json';
 
@@ -61,7 +61,7 @@ export default function EspaceApercu() {
                 <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
                 <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
                 <div className="flex-1 flex justify-center">
-                  <div className="bg-white border border-editorial-noir/10 rounded px-3 py-0.5 text-[10px] text-editorial-noir/60">
+                  <div className="bg-white border border-editorial-noir/10 rounded-sm px-3 py-0.5 text-[10px] text-editorial-noir/60">
                     mariable.fr/dashboard
                   </div>
                 </div>
@@ -178,7 +178,7 @@ export default function EspaceApercu() {
                   key={tool}
                   className="flex items-center gap-3 text-editorial-noir text-base"
                 >
-                  <Check className="w-5 h-5 text-editorial-olive flex-shrink-0" />
+                  <Check className="w-5 h-5 text-editorial-olive shrink-0" />
                   {tool}
                 </li>
               ))}

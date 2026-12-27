@@ -24,7 +24,7 @@ export const FeatureTooltip = ({ feature, onClose }: FeatureTooltipProps) => {
           transform: 'translate(-50%, -50%)',
         }}
       >
-        <Card className="shadow-2xl border-2 border-wedding-olive/20 bg-white/95 backdrop-blur-sm">
+        <Card className="shadow-2xl border-2 border-wedding-olive/20 bg-white/95 backdrop-blur-xs">
           <CardHeader className="pb-3">
             <CardTitle className="text-wedding-olive flex items-center gap-2">
               {feature.title}

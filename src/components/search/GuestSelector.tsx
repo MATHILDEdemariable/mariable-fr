@@ -43,7 +43,7 @@ const GuestSelector: React.FC<GuestSelectorProps> = ({ className, onGuestCountCh
         <Button
           variant="outline"
           className={cn(
-            "flex-1 justify-start border border-wedding-black/10 bg-white font-normal shadow-sm hover:bg-white/80 text-sm",
+            "flex-1 justify-start border border-wedding-black/10 bg-white font-normal shadow-xs hover:bg-white/80 text-sm",
             className
           )}
         >

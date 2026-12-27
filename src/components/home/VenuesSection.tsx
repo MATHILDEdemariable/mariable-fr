@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -124,7 +124,7 @@ const VenuesSection = () => {
         {/* Layout 2 colonnes */}
         <div className="flex gap-4 md:gap-8 overflow-hidden">
           {/* Sidebar gauche - Catégories (desktop only) */}
-          <aside className="hidden lg:block w-[250px] flex-shrink-0">
+          <aside className="hidden lg:block w-[250px] shrink-0">
             <div className="bg-white border border-editorial-border p-6 sticky top-24">
               <h3 className="text-sm uppercase tracking-widest font-medium text-editorial-noir mb-6">
                 {t('venuesSection.categoriesTitle')}
@@ -145,8 +145,8 @@ const VenuesSection = () => {
                 {[...Array(4)].map((_, i) => <div key={i} className="animate-pulse">
                     <div className="aspect-[16/9] bg-gradient-to-br from-editorial-border to-editorial-border/70" />
                     <div className="p-4 bg-white border border-t-0 border-editorial-border">
-                      <div className="h-5 bg-editorial-border rounded w-3/4 mb-2" />
-                      <div className="h-4 bg-editorial-border rounded w-1/2" />
+                      <div className="h-5 bg-editorial-border rounded-sm w-3/4 mb-2" />
+                      <div className="h-4 bg-editorial-border rounded-sm w-1/2" />
                     </div>
                   </div>)}
               </div> : <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 w-full">

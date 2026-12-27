@@ -3,7 +3,7 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { FileText, Download, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 
 interface Document {
   id: string;
@@ -65,7 +65,7 @@ const DocumentsSection: React.FC = () => {
                 className="flex items-center justify-between border rounded-md p-3"
               >
                 <div className="flex items-center space-x-3">
-                  <div className="bg-wedding-olive/10 p-2 rounded">
+                  <div className="bg-wedding-olive/10 p-2 rounded-sm">
                     <FileText className="h-4 w-4 text-wedding-olive" />
                   </div>
                   <div>

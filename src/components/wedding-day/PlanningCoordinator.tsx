@@ -77,7 +77,7 @@ const PlanningCoordinatorContent: React.FC = () => {
       
       {/* Right sidebar - only show on desktop and when on planning tab */}
       {activeTab === "results" && (
-        <div className="hidden xl:block w-80 flex-shrink-0">
+        <div className="hidden xl:block w-80 shrink-0">
           <div className="sticky top-6">
             <AdviceSidebar />
           </div>

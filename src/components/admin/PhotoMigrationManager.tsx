@@ -142,7 +142,7 @@ export const PhotoMigrationManager = () => {
 
         {/* Info sur le processus par batch */}
         {photosToMigrate > 20 && (
-          <div className="text-sm text-muted-foreground bg-blue-50 dark:bg-blue-950/20 p-3 rounded">
+          <div className="text-sm text-muted-foreground bg-blue-50 dark:bg-blue-950/20 p-3 rounded-sm">
             ℹ️ La migration traite 20 photos par exécution. Vous devrez lancer la migration{' '}
             <strong>{Math.ceil(photosToMigrate / 20)} fois</strong> pour migrer toutes les photos.
           </div>
@@ -191,18 +191,18 @@ export const PhotoMigrationManager = () => {
                 <summary className="cursor-pointer font-medium mb-2">
                   Voir les détails ({migrationResults.results.length} prestataires)
                 </summary>
-                <div className="space-y-1 max-h-60 overflow-y-auto border rounded p-2">
+                <div className="space-y-1 max-h-60 overflow-y-auto border rounded-sm p-2">
                   {migrationResults.results.map((result, index) => (
                     <div
                       key={index}
-                      className={`flex items-start gap-2 p-2 rounded ${
+                      className={`flex items-start gap-2 p-2 rounded-sm ${
                         result.success ? 'bg-green-50 dark:bg-green-950/20' : 'bg-red-50 dark:bg-red-950/20'
                       }`}
                     >
                       {result.success ? (
-                        <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
                       ) : (
-                        <XCircle className="h-4 w-4 text-red-600 mt-0.5 flex-shrink-0" />
+                        <XCircle className="h-4 w-4 text-red-600 mt-0.5 shrink-0" />
                       )}
                       <div className="flex-1 min-w-0">
                         <p className="font-medium truncate">{result.name}</p>

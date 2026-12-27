@@ -117,7 +117,7 @@ const FrontStylePrestataireForm: React.FC<{
         name="description"
         value={fields.description ?? ""}
         onChange={handleChange}
-        className="w-full border rounded min-h-[80px] p-2"
+        className="w-full border rounded-sm min-h-[80px] p-2"
       />
 
       <PrestatairePackages fields={fields} handleChange={handleChange} setFields={setFields} />

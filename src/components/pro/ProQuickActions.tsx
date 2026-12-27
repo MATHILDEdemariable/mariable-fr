@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { BookUser, GraduationCap, LifeBuoy, MessageCircle } from 'lucide-react';
 import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';

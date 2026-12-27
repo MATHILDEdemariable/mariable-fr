@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import {
   LayoutDashboard, Calendar, CheckSquare, Calculator, Store, Heart, Settings, LogOut,
@@ -93,7 +93,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isReaderMode = fals
 
   const linkClass = (active: boolean) => cn(
     "flex items-center px-2 sm:px-3 py-2 sm:py-2.5 text-xs sm:text-sm font-medium rounded-md transition-colors",
-    active ? 'bg-wedding-olive text-white shadow-sm' : 'text-gray-600 hover:bg-wedding-olive/10 hover:text-wedding-olive',
+    active ? 'bg-wedding-olive text-white shadow-xs' : 'text-gray-600 hover:bg-wedding-olive/10 hover:text-wedding-olive',
     isReaderMode ? 'pointer-events-none opacity-70' : ''
   );
 

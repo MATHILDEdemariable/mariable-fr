@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { MapPin, Camera, Utensils, Music, Heart, ArrowRight, Users, Sparkles } from 'lucide-react';
 import PremiumHeader from '@/components/home/PremiumHeader';
 import Footer from '@/components/Footer';
@@ -126,7 +126,7 @@ const MariageParis = () => {
               </h2>
               
               <div className="grid md:grid-cols-3 gap-8">
-                <div className="bg-white p-6 rounded-lg shadow-sm border border-wedding-olive/10">
+                <div className="bg-white p-6 rounded-lg shadow-xs border border-wedding-olive/10">
                   <MapPin className="h-8 w-8 text-wedding-olive mb-4" />
                   <h3 className="text-xl font-serif mb-3">Châteaux d'Île-de-France</h3>
                   <p className="text-muted-foreground mb-4">
@@ -141,7 +141,7 @@ const MariageParis = () => {
                   </Link>
                 </div>
                 
-                <div className="bg-white p-6 rounded-lg shadow-sm border border-wedding-olive/10">
+                <div className="bg-white p-6 rounded-lg shadow-xs border border-wedding-olive/10">
                   <MapPin className="h-8 w-8 text-wedding-olive mb-4" />
                   <h3 className="text-xl font-serif mb-3">Lieux atypiques Paris</h3>
                   <p className="text-muted-foreground mb-4">
@@ -156,7 +156,7 @@ const MariageParis = () => {
                   </Link>
                 </div>
                 
-                <div className="bg-white p-6 rounded-lg shadow-sm border border-wedding-olive/10">
+                <div className="bg-white p-6 rounded-lg shadow-xs border border-wedding-olive/10">
                   <MapPin className="h-8 w-8 text-wedding-olive mb-4" />
                   <h3 className="text-xl font-serif mb-3">Restaurants gastronomiques</h3>
                   <p className="text-muted-foreground mb-4">

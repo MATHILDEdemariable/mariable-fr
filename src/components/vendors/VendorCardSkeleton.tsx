@@ -21,11 +21,11 @@ const VendorCardSkeleton: React.FC = () => {
       <CardContent className="p-4">
         <Skeleton className="h-6 w-3/4 mb-2" />
         <div className="flex items-center">
-          <Skeleton className="h-4 w-4 mr-1 rounded" />
+          <Skeleton className="h-4 w-4 mr-1 rounded-sm" />
           <Skeleton className="h-4 w-1/2" />
         </div>
         <div className="mt-2 flex items-center">
-          <Skeleton className="h-4 w-4 mr-1 rounded" />
+          <Skeleton className="h-4 w-4 mr-1 rounded-sm" />
           <Skeleton className="h-4 w-1/3" />
         </div>
       </CardContent>

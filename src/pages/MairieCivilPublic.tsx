@@ -222,7 +222,7 @@ const MairieCivilPublic: React.FC = () => {
                     const Icon = condition.icon;
                     return (
                       <div key={index} className="flex items-start gap-3 p-3 bg-editorial-beige rounded-none">
-                        <Icon className="h-5 w-5 text-wedding-olive mt-0.5 flex-shrink-0" />
+                        <Icon className="h-5 w-5 text-wedding-olive mt-0.5 shrink-0" />
                         <span className="text-sm">{condition.text}</span>
                       </div>
                     );
@@ -344,7 +344,7 @@ const MairieCivilPublic: React.FC = () => {
                         <ul className="space-y-2">
                           {situation.documents.map((doc, docIndex) => (
                             <li key={docIndex} className="flex items-start gap-2 text-sm text-muted-foreground">
-                              <CheckCircle2 className="h-4 w-4 text-wedding-olive mt-0.5 flex-shrink-0" />
+                              <CheckCircle2 className="h-4 w-4 text-wedding-olive mt-0.5 shrink-0" />
                               {doc}
                             </li>
                           ))}
@@ -377,7 +377,7 @@ const MairieCivilPublic: React.FC = () => {
                         <div className="flex-1 pb-2">
                           <div className="flex items-center gap-2 mb-1">
                             <h3 className="font-medium text-foreground">{etape.title}</h3>
-                            <span className="text-xs text-wedding-olive bg-wedding-olive/10 px-2 py-0.5 rounded">
+                            <span className="text-xs text-wedding-olive bg-wedding-olive/10 px-2 py-0.5 rounded-sm">
                               {etape.delai}
                             </span>
                           </div>

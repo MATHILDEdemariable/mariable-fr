@@ -684,7 +684,7 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
       />
 
       {/* Legend */}
-      {!roomConfig.enabled && <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-sm text-xs space-y-1">
+      {!roomConfig.enabled && <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-xs rounded-lg p-3 shadow-xs text-xs space-y-1">
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded-full bg-wedding-olive" />
           <span>{tr('Table ronde','Round table')}</span>
@@ -700,7 +700,7 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
       </div>}
 
       {/* Instructions */}
-      {!roomConfig.enabled && <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-sm text-xs text-muted-foreground max-w-[220px]">
+      {!roomConfig.enabled && <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-xs rounded-lg p-3 shadow-xs text-xs text-muted-foreground max-w-[220px]">
         <p className="font-medium text-foreground mb-2">{tr('Mode Vue Visuelle','Visual view mode')}</p>
         <p className="mb-1">• {tr('Clic maintenu : déplacer une table','Click and hold: move a table')}</p>
         <p className="mb-1">• {tr('Clic simple : modifier la table','Single click: edit the table')}</p>
@@ -804,7 +804,7 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
                     handleGuestClick(guest.id, table.id);
                   }}
                   className={cn(
-                    "absolute rounded-full border-2 shadow-sm flex items-center justify-center font-medium cursor-pointer transition-all duration-200 hover:scale-110",
+                    "absolute rounded-full border-2 shadow-xs flex items-center justify-center font-medium cursor-pointer transition-all duration-200 hover:scale-110",
                     isSelected 
                       ? "bg-wedding-olive text-white border-white ring-2 ring-wedding-olive ring-offset-1 scale-110 z-20 px-2 py-1 min-w-max text-[10px]" 
                       : "bg-white text-premium-olive-dark border-wedding-olive/40 hover:bg-wedding-olive hover:text-white px-2 py-0.5 max-w-[110px] truncate text-[10px] z-10"

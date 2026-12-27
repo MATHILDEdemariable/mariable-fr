@@ -9,7 +9,7 @@ import {
   MapPin, Calculator, Users, Calendar, Info, ChevronRight, ChevronDown, FileText
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useToast } from '@/components/ui/use-toast';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -962,19 +962,19 @@ else budgetsQuery = budgetsQuery.eq('user_id', user.id);
           <div className="space-y-4">
             <h3 className="text-xl font-serif mb-2">Paramètres de votre estimation</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">Nombre d'invités</p>
                 <p>{guestsCount} personnes</p>
               </div>
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">Région</p>
                 <p>{region}</p>
               </div>
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">Saison</p>
                 <p>{season === 'haute' ? 'Haute saison (avril-sept)' : 'Basse saison (oct-mars)'}</p>
               </div>
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">Niveau de prestation</p>
                 <p className="capitalize">{serviceLevel}</p>
               </div>

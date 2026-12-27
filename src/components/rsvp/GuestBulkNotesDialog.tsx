@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { parseGuestNotes } from '@/lib/parseGuestNotes.functions';
 import { Loader2, Sparkles } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -38,8 +39,8 @@ const GuestBulkNotesDialog: React.FC<{ isOpen: boolean; onClose: () => void; onA
   const handleAnalyze = async () => {
     setAnalyzing(true);
     try {
-      const { data, error } = await supabase.functions.invoke('parse-guest-notes', { body: { noteText } });
-      if (error || data?.error) throw new Error(data?.error || error?.message);
+      const data = await parseGuestNotes({ data: { noteText } });
+      if (data?.error) throw new Error(data.error);
       const guests: ParsedGuest[] = (data.guests ?? []).map((g: any) => ({ ...g, selected: true }));
       if (guests.length === 0) toast({ title: 'Aucun invité trouvé dans la note' });
       setParsedGuests(guests);

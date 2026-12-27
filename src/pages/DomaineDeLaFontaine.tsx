@@ -5,7 +5,7 @@ import { Camera, Utensils, Flower2, Music, Heart, Gem, Check, ArrowRight, Phone,
 import SEO from '@/components/SEO';
 import PremiumHeader from '@/components/home/PremiumHeader';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 const heroImage = "https://bgidfcqktsttzlwlumtz.supabase.co/storage/v1/object/public/visuels/DOMAINEFONTAINEPAGE.png";
 
 // Partenaires recommandés du domaine
@@ -383,7 +383,7 @@ const DomaineDeLaFontaine = () => {
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   {/* Info principale */}
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-white flex items-center justify-center flex-shrink-0 border border-editorial-noir/10">
+                    <div className="w-10 h-10 bg-white flex items-center justify-center shrink-0 border border-editorial-noir/10">
                       <partner.icon className="h-5 w-5 text-premium-sage" />
                     </div>
                     <div>

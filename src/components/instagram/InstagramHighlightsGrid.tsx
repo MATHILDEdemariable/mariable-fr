@@ -1,5 +1,5 @@
 import { Instagram } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useInstagramHighlights } from '@/hooks/useInstagramHighlights';
 import { cn } from '@/lib/utils';
 
@@ -42,7 +42,7 @@ const InstagramHighlightsGrid = ({
               href={h.instagram_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block w-[180px] md:w-[220px] flex-shrink-0 snap-center"
+              className="group block w-[180px] md:w-[220px] shrink-0 snap-center"
             >
               <div className="relative aspect-square overflow-hidden bg-editorial-noir/5">
                 <img

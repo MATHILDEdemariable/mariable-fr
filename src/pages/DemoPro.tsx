@@ -85,7 +85,7 @@ const DemoPro = () => {
     url: 'https://mariable.fr/demo-pro',
   };
 
-  const inputClass = 'w-full border-b border-foreground/30 bg-transparent py-3 text-base outline-none focus:border-foreground transition-colors';
+  const inputClass = 'w-full border-b border-foreground/30 bg-transparent py-3 text-base outline-hidden focus:border-foreground transition-colors';
 
   return (
     <div className="min-h-screen bg-[#F8F5EF] text-foreground">
@@ -129,7 +129,7 @@ const DemoPro = () => {
             </div>
           </div>
 
-          <div className="bg-white p-8 sm:p-10 lg:sticky lg:top-28 shadow-sm">
+          <div className="bg-white p-8 sm:p-10 lg:sticky lg:top-28 shadow-xs">
             {isRegistered ? (
               <div className="text-center py-10" role="alert">
                 <CheckCircle2 className="h-14 w-14 mx-auto text-[#63745A] mb-6" aria-hidden />

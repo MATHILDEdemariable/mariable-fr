@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from '@/lib/router-compat';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -239,7 +239,7 @@ const ProfessionnelsMariable = () => {
               <select
                 value={region || 'all'}
                 onChange={(e) => setRegion(e.target.value === 'all' ? null : e.target.value)}
-                className="px-4 py-3 bg-editorial-beige/30 border-0 border-b border-editorial-noir/20 text-sm focus:outline-none focus:border-editorial-noir rounded-none"
+                className="px-4 py-3 bg-editorial-beige/30 border-0 border-b border-editorial-noir/20 text-sm focus:outline-hidden focus:border-editorial-noir rounded-none"
               >
                 <option value="all">{t('guide.allRegions')}</option>
                 {REGIONS.map((reg) => <option key={reg} value={reg}>{reg}</option>)}

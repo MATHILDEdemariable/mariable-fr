@@ -34,7 +34,7 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onToggleStatus, onEdit, onDel
   return (
     <div
       ref={draggable ? setNodeRef : undefined}
-      className={`group rounded-lg border bg-card p-3 shadow-sm transition-shadow hover:shadow-md ${
+      className={`group rounded-lg border bg-card p-3 shadow-xs transition-shadow hover:shadow-md ${
         isDragging && !overlay ? 'opacity-40' : ''
       }`}
     >

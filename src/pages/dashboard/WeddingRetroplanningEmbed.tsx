@@ -11,7 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { format, differenceInMonths, differenceInWeeks, differenceInDays } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { usePremiumAction } from '@/hooks/usePremiumAction';
 import { useAiUsageLimit } from '@/hooks/useAiUsageLimit';
 import { useWeddingScope } from '@/hooks/useWeddingScope';

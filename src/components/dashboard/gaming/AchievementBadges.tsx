@@ -63,7 +63,7 @@ const AchievementBadges: React.FC<AchievementBadgesProps> = ({
                 <div
                   className={`achievement-badge relative w-14 h-14 rounded-xl flex items-center justify-center text-2xl cursor-pointer transition-all
                     ${badge.unlocked 
-                      ? 'unlocked bg-gradient-to-br from-[#d4af37]/20 to-[#d4af37]/10 border-2 border-[#d4af37]/40 shadow-sm' 
+                      ? 'unlocked bg-gradient-to-br from-[#d4af37]/20 to-[#d4af37]/10 border-2 border-[#d4af37]/40 shadow-xs' 
                       : 'locked bg-muted border-2 border-muted'
                     }`}
                 >

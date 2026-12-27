@@ -270,8 +270,8 @@ const CeremoniePage: React.FC = () => {
                     <h4 className="font-medium mb-3 text-sm">{t('laique.prochesRolesTitle')}</h4>
                     <div className="space-y-2">
                       {rolesProches.map((item, index) => (
-                        <div key={index} className="flex items-start gap-2 p-2 bg-muted/50 rounded">
-                          <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                        <div key={index} className="flex items-start gap-2 p-2 bg-muted/50 rounded-sm">
+                          <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                           <div>
                             <p className="text-sm font-medium">{item.role}</p>
                             <p className="text-xs text-muted-foreground">{item.description}</p>
@@ -305,7 +305,7 @@ const CeremoniePage: React.FC = () => {
                     <AccordionContent>
                       <div className="space-y-3 text-sm">
                         {voeuxStructureItems.map((it, i) => (
-                          <div key={i} className="p-2 bg-muted/50 rounded">
+                          <div key={i} className="p-2 bg-muted/50 rounded-sm">
                             <p className="font-medium text-primary">{it.title}</p>
                             <p className="text-muted-foreground">{it.desc}</p>
                           </div>
@@ -372,7 +372,7 @@ const CeremoniePage: React.FC = () => {
                 <div className="space-y-3">
                   {retroplanning.map((item, i) => (
                     <div key={i} className="flex items-start gap-4 p-3 bg-muted/50 rounded-lg">
-                      <span className="px-3 py-1 bg-primary text-white text-sm font-bold rounded shrink-0">{item.delai}</span>
+                      <span className="px-3 py-1 bg-primary text-white text-sm font-bold rounded-sm shrink-0">{item.delai}</span>
                       <p className="text-sm text-muted-foreground">{item.action}</p>
                     </div>
                   ))}
@@ -390,7 +390,7 @@ const CeremoniePage: React.FC = () => {
                       <ul className="space-y-1">
                         {cat.items.map((item, i) => (
                           <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <div className="w-4 h-4 border rounded flex-shrink-0" />{item}
+                            <div className="w-4 h-4 border rounded-sm shrink-0" />{item}
                           </li>
                         ))}
                       </ul>
@@ -640,7 +640,7 @@ const CeremoniePage: React.FC = () => {
                       <ul className="space-y-1">
                         {cat.items.map((item, j) => (
                           <li key={j} className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <div className="w-4 h-4 border rounded flex-shrink-0" />{item}
+                            <div className="w-4 h-4 border rounded-sm shrink-0" />{item}
                           </li>
                         ))}
                       </ul>

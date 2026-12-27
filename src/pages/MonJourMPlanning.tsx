@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from '@/lib/router-compat';
 import MonJourMLayout from '@/components/mon-jour-m/MonJourMLayout';
 import MonJourMPlanningMVP from '@/components/mon-jour-m/MonJourMPlanningMVP';
 import MonJourMConducteur from '@/pages/MonJourMConducteur';

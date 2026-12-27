@@ -1,6 +1,6 @@
 
 import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from '@/lib/router-compat';
 import { trackPageView } from '@/utils/analytics';
 import AnalyticsDebugConsole from './AnalyticsDebugConsole';
 

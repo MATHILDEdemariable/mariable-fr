@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowRight,
@@ -226,7 +226,7 @@ export const PreparationTools: React.FC = () => {
           </header>
 
           <div className="grid grid-cols-2 gap-3 md:gap-5">
-            <div role="img" aria-label={t('preparation.budgetAlt')} className="aspect-[4/3] border border-editorial-noir/10 bg-background p-4 shadow-sm md:p-6">
+            <div role="img" aria-label={t('preparation.budgetAlt')} className="aspect-[4/3] border border-editorial-noir/10 bg-background p-4 shadow-xs md:p-6">
               <p className="font-serif text-lg text-editorial-noir md:text-2xl">Budget</p>
               <div className="mt-5 h-2 w-3/4 bg-editorial-olive" />
               <div className="mt-4 space-y-3">
@@ -235,7 +235,7 @@ export const PreparationTools: React.FC = () => {
                 ))}
               </div>
             </div>
-            <div role="img" aria-label={t('preparation.seatingAlt')} className="mt-8 aspect-[4/3] border border-editorial-noir/10 bg-background p-4 shadow-sm md:mt-14 md:p-6">
+            <div role="img" aria-label={t('preparation.seatingAlt')} className="mt-8 aspect-[4/3] border border-editorial-noir/10 bg-background p-4 shadow-xs md:mt-14 md:p-6">
               <p className="font-serif text-lg text-editorial-noir md:text-2xl">Plan de table</p>
               <div className="mt-4 grid grid-cols-3 gap-2">
                 {Array.from({ length: 6 }).map((_, index) => <div key={index} className="flex aspect-square items-center justify-center rounded-full border border-editorial-olive text-[8px] text-editorial-noir md:text-[10px]">Table {index + 1}</div>)}

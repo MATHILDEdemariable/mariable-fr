@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { UserQuizResult } from '../wedding-assistant/v2/types';
 import { Separator } from '@/components/ui/separator';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useReaderMode } from '@/contexts/ReaderModeContext';
 import { useWeddingScope } from '@/hooks/useWeddingScope';
 

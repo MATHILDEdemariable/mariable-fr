@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { MapPin, Star, MessageSquareHeart, Users, Sparkles, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -141,14 +141,14 @@ const ImmersionMariage = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-foreground/50 via-foreground/40 to-foreground/70" aria-hidden="true" />
 
           <header className="relative z-10 flex items-center gap-3 px-5 pt-5">
-            <img src={immersionLogoWhite.url} alt="Immersion Mariage" className="h-11 w-auto drop-shadow" />
+            <img src={immersionLogoWhite.url} alt="Immersion Mariage" className="h-11 w-auto drop-shadow-sm" />
             <span className="text-background/80 text-lg font-light" aria-hidden="true">×</span>
-            <span className="font-serif text-xl text-background drop-shadow">mariable</span>
+            <span className="font-serif text-xl text-background drop-shadow-sm">mariable</span>
           </header>
 
           <div className="relative z-10 my-auto px-5 py-10 text-background text-center max-w-2xl mx-auto w-full">
             <p className="text-[11px] uppercase tracking-[0.25em] text-background/85 mb-3">Immersion Mariage × Mariable</p>
-            <h1 className="font-serif text-3xl md:text-5xl leading-tight mb-3 drop-shadow">Merci d'avoir vécu l'expérience Immersion Mariage</h1>
+            <h1 className="font-serif text-3xl md:text-5xl leading-tight mb-3 drop-shadow-sm">Merci d'avoir vécu l'expérience Immersion Mariage</h1>
             <p className="text-background/90 text-sm md:text-base mb-6">Retrouvez les prestataires rencontrés, contactez-les en un clic et préparez votre mariage autrement.</p>
             <button
               onClick={() => setIsFeedbackOpen(true)}

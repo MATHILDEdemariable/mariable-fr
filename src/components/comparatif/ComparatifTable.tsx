@@ -232,7 +232,7 @@ const DesktopComparatifView = () => (
           </div>
 
           {/* Mariable */}
-          <div className={`p-4 shadow-sm border ${getStatusColor(comparison.mariable.status)}`}>
+          <div className={`p-4 shadow-xs border ${getStatusColor(comparison.mariable.status)}`}>
             <div className="flex items-start justify-between mb-2">
               <span className="font-semibold text-editorial-noir">{comparison.mariable.value}</span>
               {getStatusIcon(comparison.mariable.status)}

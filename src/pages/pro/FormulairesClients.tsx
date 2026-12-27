@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { generateClientForm } from '@/lib/generateClientForm.functions';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { format } from 'date-fns';
@@ -112,9 +113,9 @@ const FormulairesClients: React.FC = () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
       const language = isEnglish ? 'en' : 'fr';
-      const { data: generated, error: aiError } = await supabase.functions.invoke('generate-client-form', { body: { sourceText: aiSourceText, language } });
-      if (aiError || generated?.error || !generated?.questions?.length) {
-        console.error('❌ generateClientForm failed:', aiError ?? generated?.error);
+      const generated = await generateClientForm({ data: { sourceText: aiSourceText, language } });
+      if (generated?.error || !generated?.questions?.length) {
+        console.error('❌ generateClientForm failed:', generated?.error);
         toast({ title: tr('Génération impossible', 'Could not generate the form'), description: generated?.error, variant: 'destructive' });
         return;
       }

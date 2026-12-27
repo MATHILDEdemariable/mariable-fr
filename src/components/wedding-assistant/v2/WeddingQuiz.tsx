@@ -10,7 +10,7 @@ import { generateQuizResult, saveQuizResult } from './types';
 import { usePersistentQuiz } from '@/hooks/usePersistentQuiz';
 import { useProgressTracking } from '@/hooks/useProgressTracking';
 import { supabase } from '@/integrations/supabase/client';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 interface QuizOption {
   text: string;

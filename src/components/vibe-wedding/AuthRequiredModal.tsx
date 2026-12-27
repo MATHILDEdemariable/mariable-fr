@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import {
   Dialog,
   DialogContent,
@@ -54,7 +54,7 @@ const AuthRequiredModal: React.FC<AuthRequiredModalProps> = ({
           <div className="bg-premium-sage-very-light rounded-lg p-4 space-y-3">
             {benefits.map((benefit, idx) => (
               <div key={idx} className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-full bg-premium-sage/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-full bg-premium-sage/10 flex items-center justify-center shrink-0 mt-0.5">
                   <benefit.icon className="w-4 h-4 text-premium-sage" />
                 </div>
                 <p className="text-sm text-foreground">{benefit.text}</p>

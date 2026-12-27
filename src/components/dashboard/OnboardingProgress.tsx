@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from '@/lib/router-compat';
 import { 
   LayoutDashboard, 
   MessageCircle, 
@@ -124,7 +124,7 @@ const OnboardingProgress: React.FC = () => {
               {/* Connector line between steps (except after the last step) */}
               {index < steps.length - 1 && (
                 <div className={cn(
-                  "h-0.5 flex-grow mx-1 relative z-0",
+                  "h-0.5 grow mx-1 relative z-0",
                   step.completed ? "bg-wedding-olive" : "bg-wedding-cream/60"
                 )} />
               )}

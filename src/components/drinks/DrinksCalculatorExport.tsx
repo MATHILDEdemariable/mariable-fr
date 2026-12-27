@@ -78,12 +78,12 @@ const DrinksCalculatorExport: React.FC<DrinksCalculatorExportProps> = ({
         </h2>
         
         <div className="grid grid-cols-2 gap-3" style={{ fontSize: '13px' }}>
-          <div className="p-2 rounded" style={{ backgroundColor: '#f8f6f0', border: '1px solid #e8e5db' }}>
+          <div className="p-2 rounded-sm" style={{ backgroundColor: '#f8f6f0', border: '1px solid #e8e5db' }}>
             <span className="font-medium">Nombre d'invités :</span>
             <span className="ml-2 font-bold" style={{ color: '#7F9474' }}>{guests}</span>
           </div>
           
-          <div className="p-2 rounded" style={{ backgroundColor: '#f8f6f0', border: '1px solid #e8e5db' }}>
+          <div className="p-2 rounded-sm" style={{ backgroundColor: '#f8f6f0', border: '1px solid #e8e5db' }}>
             <span className="font-medium">Gamme de boissons :</span>
             <span className="ml-2 font-bold" style={{ color: '#7F9474' }}>{tierLabels[tier]}</span>
           </div>
@@ -103,7 +103,7 @@ const DrinksCalculatorExport: React.FC<DrinksCalculatorExportProps> = ({
         
         <div className="space-y-2" style={{ fontSize: '13px' }}>
           {selectedMoments.map((moment) => (
-            <div key={moment} className="flex justify-between items-center p-2 rounded" style={{ 
+            <div key={moment} className="flex justify-between items-center p-2 rounded-sm" style={{ 
               backgroundColor: '#f1f7f3', 
               border: '1px solid #7F9474'
             }}>
@@ -113,7 +113,7 @@ const DrinksCalculatorExport: React.FC<DrinksCalculatorExportProps> = ({
                   - {drinksPerPerson[moment]} verre{drinksPerPerson[moment] > 1 ? 's' : ''} par personne
                 </span>
               </div>
-              <div className="text-xs px-2 py-1 rounded font-medium" style={{ 
+              <div className="text-xs px-2 py-1 rounded-sm font-medium" style={{ 
                 backgroundColor: '#7F9474', 
                 color: 'white' 
               }}>
@@ -137,7 +137,7 @@ const DrinksCalculatorExport: React.FC<DrinksCalculatorExportProps> = ({
         
         <div className="grid grid-cols-3 gap-3 mb-4">
           {totalBottles.champagne > 0 && (
-            <div className="p-3 rounded text-center" style={{ 
+            <div className="p-3 rounded-sm text-center" style={{ 
               backgroundColor: '#f8f6f0', 
               border: '2px solid #d4af37' 
             }}>
@@ -154,7 +154,7 @@ const DrinksCalculatorExport: React.FC<DrinksCalculatorExportProps> = ({
           )}
           
           {totalBottles.wine > 0 && (
-            <div className="p-3 rounded text-center" style={{ 
+            <div className="p-3 rounded-sm text-center" style={{ 
               backgroundColor: '#f8f6f0', 
               border: '2px solid #7F9474' 
             }}>
@@ -171,7 +171,7 @@ const DrinksCalculatorExport: React.FC<DrinksCalculatorExportProps> = ({
           )}
           
           {totalBottles.spirits > 0 && (
-            <div className="p-3 rounded text-center" style={{ 
+            <div className="p-3 rounded-sm text-center" style={{ 
               backgroundColor: '#f8f6f0', 
               border: '2px solid #1a5d40' 
             }}>
@@ -189,7 +189,7 @@ const DrinksCalculatorExport: React.FC<DrinksCalculatorExportProps> = ({
         </div>
 
         {/* Total Cost - Prominent Display */}
-        <div className="text-center p-3 rounded" style={{ 
+        <div className="text-center p-3 rounded-sm" style={{ 
           backgroundColor: '#7F9474', 
           color: 'white' 
         }}>
@@ -213,7 +213,7 @@ const DrinksCalculatorExport: React.FC<DrinksCalculatorExportProps> = ({
           Recommandations de service
         </h2>
         
-        <div className="p-3 rounded text-xs leading-relaxed" style={{ 
+        <div className="p-3 rounded-sm text-xs leading-relaxed" style={{ 
           backgroundColor: '#f1f7f3', 
           border: '1px solid #e8e5db',
           fontSize: '11px',

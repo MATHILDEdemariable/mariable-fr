@@ -44,7 +44,7 @@ export default function PainPointsSection() {
                   transitionDelay: `${i * 100}ms`,
                 }}
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-editorial-olive flex-shrink-0 mt-2" />
+                <span className="w-2.5 h-2.5 rounded-full bg-editorial-olive shrink-0 mt-2" />
                 <p className="text-editorial-noir text-lg leading-relaxed">{p}</p>
               </li>
             ))}

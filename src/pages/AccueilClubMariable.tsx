@@ -8,7 +8,7 @@ import FeatureCardLandaa from '@/components/club-mariable/FeatureCardLandaa';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Check, Sparkles, Star, ArrowRight, Gift, Users, Clock, Shield, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -78,7 +78,7 @@ const AccueilClubMariable = () => {
       <PremiumHeader />
       <SectionNav sections={sections} />
       
-      <main className="flex-grow">
+      <main className="grow">
         {/* Section 1: Hero avec vidéo */}
         <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
           {/* Video Background */}
@@ -161,9 +161,9 @@ const AccueilClubMariable = () => {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.7 + index * 0.1, duration: 0.4 }}
-                    className="flex items-center gap-3 text-left bg-white/5 backdrop-blur-sm rounded-lg px-4 py-3 border border-white/10 hover:bg-white/10 transition-all duration-300"
+                    className="flex items-center gap-3 text-left bg-white/5 backdrop-blur-xs rounded-lg px-4 py-3 border border-white/10 hover:bg-white/10 transition-all duration-300"
                   >
-                    <Check className="h-5 w-5 text-premium-cream flex-shrink-0" />
+                    <Check className="h-5 w-5 text-premium-cream shrink-0" />
                     <span className="text-white">{item}</span>
                   </motion.div>
                 ))}

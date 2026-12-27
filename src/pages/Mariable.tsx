@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 // Force rebuild v2 - resolve stale HMR cache
 import { motion } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { Sparkles, Heart, Star, Quote } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -41,7 +41,7 @@ const HeroSection = () => {
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.5 }} className="flex justify-center px-4">
           <Link to="/register" className="w-full sm:w-auto">
-            <Button size="lg" className="backdrop-blur-sm border border-white/30 px-6 md:px-10 py-5 md:py-6 text-base md:text-lg transition-all w-full sm:w-auto rounded-none bg-editorial-olive text-white hover:bg-editorial-olive/90">
+            <Button size="lg" className="backdrop-blur-xs border border-white/30 px-6 md:px-10 py-5 md:py-6 text-base md:text-lg transition-all w-full sm:w-auto rounded-none bg-editorial-olive text-white hover:bg-editorial-olive/90">
               {t('mariableHero.cta')}
             </Button>
           </Link>

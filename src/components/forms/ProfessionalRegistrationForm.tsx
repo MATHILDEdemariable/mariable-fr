@@ -575,7 +575,7 @@ const ProfessionalRegistrationForm = () => {
                 <img 
                   src={coverPhotoPreview} 
                   alt="Aperçu" 
-                  className="w-24 h-24 object-cover rounded border"
+                  className="w-24 h-24 object-cover rounded-sm border"
                 />
                 <Button
                   type="button"
@@ -614,7 +614,7 @@ const ProfessionalRegistrationForm = () => {
                 <img 
                   src={additionalPhotoPreview} 
                   alt="Aperçu" 
-                  className="w-24 h-24 object-cover rounded border"
+                  className="w-24 h-24 object-cover rounded-sm border"
                 />
                 <Button
                   type="button"

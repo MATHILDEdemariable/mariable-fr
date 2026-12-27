@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from '@/lib/router-compat';
 import ProTutorialModal, { PRO_TUTORIAL_EVENT, PRO_HELP_EVENT } from './ProTutorialModal';
 import { ProblemModal } from '@/components/support/ProblemModal';
 

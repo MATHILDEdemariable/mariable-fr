@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -95,7 +95,7 @@ const ProfessionnelsMariableDashboard = () => {
         </div>
 
         {/* Filtres */}
-        <div className="bg-card rounded-lg shadow-sm p-6 mb-8">
+        <div className="bg-card rounded-lg shadow-xs p-6 mb-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Recherche */}
             <div className="relative">

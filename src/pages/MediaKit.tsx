@@ -58,7 +58,7 @@ function Slide({
   return (
     <section
       id={id}
-      className={`w-full md:w-screen md:flex-shrink-0 min-h-screen md:h-screen md:overflow-y-auto snap-start flex items-center relative ${
+      className={`w-full md:w-screen md:shrink-0 min-h-screen md:h-screen md:overflow-y-auto snap-start flex items-center relative ${
         dark ? 'bg-editorial-noir text-editorial-cream' : 'bg-[#F6F3EC] text-editorial-noir'
       }`}
     >
@@ -534,7 +534,7 @@ export default function MediaKit() {
 
         {/* ============ Desktop slide controls ============ */}
         <div
-          className={`hidden md:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-50 items-center gap-4 bg-editorial-noir/80 backdrop-blur px-5 py-3 transition-opacity duration-300 ${
+          className={`hidden md:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-50 items-center gap-4 bg-editorial-noir/80 backdrop-blur-sm px-5 py-3 transition-opacity duration-300 ${
             showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         >

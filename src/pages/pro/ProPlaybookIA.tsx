@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 import { ArrowRight, BookOpen, CheckCircle2, Download } from 'lucide-react';
@@ -101,7 +101,7 @@ const ProPlaybookIA = () => {
     }
   };
 
-  const inputClass = 'w-full border-b border-editorial-noir/30 bg-transparent py-3 text-base outline-none focus:border-editorial-noir transition-colors';
+  const inputClass = 'w-full border-b border-editorial-noir/30 bg-transparent py-3 text-base outline-hidden focus:border-editorial-noir transition-colors';
   const bookSchema = {
     '@context': 'https://schema.org', '@type': 'Book', name: 'Livre blanc : l’IA pour les Wedding Planners',
     author: { '@type': 'Person', name: 'Mathilde Lambert' }, publisher: { '@type': 'Organization', name: 'Mariable', url: 'https://mariable.fr' },
@@ -136,7 +136,7 @@ const ProPlaybookIA = () => {
               </ol>
             </div>
 
-            <div className="bg-background p-8 shadow-sm sm:p-10 lg:sticky lg:top-28">
+            <div className="bg-background p-8 shadow-xs sm:p-10 lg:sticky lg:top-28">
               {isUnlocked ? (
                 <div className="py-6 text-center" role="alert">
                   <CheckCircle2 className="mx-auto mb-6 h-14 w-14 text-editorial-olive" aria-hidden />

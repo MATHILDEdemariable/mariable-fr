@@ -657,16 +657,16 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
                       </div>
 
                       {(vendor.email || vendor.phone || vendor.location) && (
-                        <div className="mb-4 p-2 bg-gray-50 rounded text-xs">
+                        <div className="mb-4 p-2 bg-gray-50 rounded-sm text-xs">
                           {vendor.email && (
                             <a href={`mailto:${vendor.email}`} className="flex items-start gap-1 mb-1 hover:underline">
-                              <Mail className="h-3 w-3 mt-0.5 flex-shrink-0" />
+                              <Mail className="h-3 w-3 mt-0.5 shrink-0" />
                               <span className="break-all">{vendor.email}</span>
                             </a>
                           )}
                           {vendor.phone && (
                             <a href={`tel:${vendor.phone.replace(/\s/g, '')}`} className="flex items-center gap-1 mb-1 hover:underline">
-                              <Phone className="h-3 w-3 flex-shrink-0" />
+                              <Phone className="h-3 w-3 shrink-0" />
                               <span>{vendor.phone}</span>
                             </a>
                           )}
@@ -866,12 +866,12 @@ const VendorTracking = ({ project_id }: VendorTrackingProps) => {
                             <div className="space-y-1 text-xs">
                               {vendor.email && (
                                 <a href={`mailto:${vendor.email}`} className="flex items-center gap-1 truncate hover:underline" title={vendor.email}>
-                                  <Mail className="h-3 w-3 flex-shrink-0" /><span className="truncate">{vendor.email}</span>
+                                  <Mail className="h-3 w-3 shrink-0" /><span className="truncate">{vendor.email}</span>
                                 </a>
                               )}
                               {vendor.phone && (
                                 <a href={`tel:${vendor.phone.replace(/\s/g, '')}`} className="flex items-center gap-1 hover:underline">
-                                  <Phone className="h-3 w-3 flex-shrink-0" /><span>{vendor.phone}</span>
+                                  <Phone className="h-3 w-3 shrink-0" /><span>{vendor.phone}</span>
                                 </a>
                               )}
                             </div>

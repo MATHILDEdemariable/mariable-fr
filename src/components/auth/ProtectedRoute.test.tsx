@@ -9,7 +9,7 @@ const navigation = vi.hoisted(() => ({
 
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: null, loading: false }) }));
 vi.mock('@/contexts/WeddingContext', () => ({ useWedding: () => ({ accountType: 'b2b', currentWeddingId: null, loading: false }) }));
-vi.mock('react-router-dom', () => ({
+vi.mock('@/lib/router-compat', () => ({
   useLocation: () => navigation.location,
   Navigate: (props: NonNullable<typeof navigation.captured>) => {
     navigation.captured = props;

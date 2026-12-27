@@ -12,7 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { format, differenceInMonths, differenceInWeeks, differenceInDays } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import PremiumHeader from '@/components/home/PremiumHeader';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { usePremiumAction } from '@/hooks/usePremiumAction';
 import PremiumModal from '@/components/premium/PremiumModal';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';

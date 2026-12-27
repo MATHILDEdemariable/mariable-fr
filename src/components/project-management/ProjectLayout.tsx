@@ -1,18 +1,12 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation } from '@/lib/router-compat';
 import { Calendar, Users, FileText, Target } from 'lucide-react';
-import ProjectPlanningContent from './ProjectPlanningContent';
-import ProjectTeamManager from './ProjectTeamManager';
-import ProjectDocuments from './ProjectDocuments';
 import ProjectShareButton from './ProjectShareButton';
-import { useProjectCoordination } from '@/hooks/useProjectCoordination';
 
 const ProjectLayout: React.FC = () => {
   const location = useLocation();
   const currentPath = location.pathname;
-  const { coordination } = useProjectCoordination();
 
   const getActiveTab = () => {
     if (currentPath.includes('/planning')) return 'planning';
@@ -76,12 +70,7 @@ const ProjectLayout: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <Routes>
-          <Route index element={<ProjectPlanningContent coordinationId={coordination?.id || ''} />} />
-          <Route path="planning" element={<ProjectPlanningContent coordinationId={coordination?.id || ''} />} />
-          <Route path="team" element={<ProjectTeamManager />} />
-          <Route path="documents" element={<ProjectDocuments />} />
-        </Routes>
+        <Outlet />
       </div>
     </div>
   );

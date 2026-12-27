@@ -208,7 +208,7 @@ export const ImportExcelDialog = ({ open, onOpenChange, planId, onImported }: Im
               <p className="font-medium mb-2">
                 {tr(`Prévisualisation (${fullData.length} ligne(s) au total) :`, `Preview (${fullData.length} row(s) in total):`)}
               </p>
-              <div className="border rounded p-3 max-h-48 overflow-y-auto bg-muted/30">
+              <div className="border rounded-sm p-3 max-h-48 overflow-y-auto bg-muted/30">
                 {preview.map((row, i) => (
                   <div key={i} className="text-sm py-1 border-b last:border-0">
                     <span className="font-medium">

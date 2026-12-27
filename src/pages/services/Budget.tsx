@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import PremiumHeader from '@/components/home/PremiumHeader';
 import { Card } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -450,7 +450,7 @@ const Budget = () => {
             onClick={() => handleModeSelection('known')}
           >
             <div className="flex items-center gap-3 mb-2 w-full">
-              <Euro className="h-5 w-5 md:h-6 md:w-6 text-wedding-olive flex-shrink-0" />
+              <Euro className="h-5 w-5 md:h-6 md:w-6 text-wedding-olive shrink-0" />
               <span className="text-base md:text-lg font-medium">Je connais mon budget total</span>
             </div>
             <p className="text-xs md:text-sm text-muted-foreground text-left">
@@ -464,7 +464,7 @@ const Budget = () => {
             onClick={() => handleModeSelection('unknown')}
           >
             <div className="flex items-center gap-3 mb-2 w-full">
-              <Calculator className="h-5 w-5 md:h-6 md:w-6 text-wedding-olive flex-shrink-0" />
+              <Calculator className="h-5 w-5 md:h-6 md:w-6 text-wedding-olive shrink-0" />
               <span className="text-base md:text-lg font-medium">Je ne connais pas mon budget</span>
             </div>
             <p className="text-xs md:text-sm text-muted-foreground text-left">
@@ -509,7 +509,7 @@ const Budget = () => {
                     id={`category-${key}`}
                     checked={selectedCategories.includes(key as keyof typeof BUDGET_ALLOCATION_PERCENTAGES)} 
                     onCheckedChange={() => toggleCategory(key as keyof typeof BUDGET_ALLOCATION_PERCENTAGES)}
-                    className="border-2 h-5 w-5 flex-shrink-0"
+                    className="border-2 h-5 w-5 shrink-0"
                   />
                   <div className="flex-1 min-w-0">
                     <Label htmlFor={`category-${key}`} className="text-sm md:text-base font-medium cursor-pointer block">
@@ -657,7 +657,7 @@ const Budget = () => {
                       id={`vendor-${vendor.id}`}
                       checked={selectedVendors.includes(vendor.id as VendorType)} 
                       onCheckedChange={() => toggleVendor(vendor.id as VendorType)}
-                      className="border-2 h-5 w-5 md:h-6 md:w-6 flex-shrink-0"
+                      className="border-2 h-5 w-5 md:h-6 md:w-6 shrink-0"
                     />
                     <Label htmlFor={`vendor-${vendor.id}`} className="text-sm md:text-base cursor-pointer flex-1">
                       {vendor.label}
@@ -691,7 +691,7 @@ const Budget = () => {
                     <RadioGroupItem 
                       id={`level-${level.id}`} 
                       value={level.id} 
-                      className="h-6 w-6 md:h-8 md:w-8 border-2 flex-shrink-0" 
+                      className="h-6 w-6 md:h-8 md:w-8 border-2 shrink-0" 
                     />
                     <Label htmlFor={`level-${level.id}`} className="text-sm md:text-base cursor-pointer flex-1">
                       {level.label}
@@ -773,12 +773,12 @@ const Budget = () => {
                 <div className="flex justify-between items-start mb-1">
                   <div className="flex items-center space-x-2 flex-1 min-w-0">
                     <div 
-                      className="h-3 w-3 rounded-full flex-shrink-0" 
+                      className="h-3 w-3 rounded-full shrink-0" 
                       style={{ backgroundColor: item.color }}
                     />
                     <span className="text-sm md:text-base break-words">{item.name}</span>
                   </div>
-                  <span className="font-medium text-sm md:text-base ml-2 flex-shrink-0">{formatCurrency(item.amount)}</span>
+                  <span className="font-medium text-sm md:text-base ml-2 shrink-0">{formatCurrency(item.amount)}</span>
                 </div>
               </div>
             ))}
@@ -799,19 +799,19 @@ const Budget = () => {
           <div>
             <h3 className="text-lg md:text-2xl font-serif mb-4">Paramètres de votre estimation</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">Nombre d'invités</p>
                 <p>{guestsCount} personnes</p>
               </div>
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">Région</p>
                 <p>{region}</p>
               </div>
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">Saison</p>
                 <p>{season === 'haute' ? 'Haute saison (avril-sept)' : 'Basse saison (oct-mars)'}</p>
               </div>
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">Niveau de prestation</p>
                 <p className="capitalize">{serviceLevel}</p>
               </div>

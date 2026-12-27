@@ -2,7 +2,7 @@ import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { 
   Search, 
   Wrench, 
@@ -111,7 +111,7 @@ const GuideStartupContent = () => {
                 </Badge>
 
                 <div className="flex items-start gap-3 mb-3">
-                  <div className="p-2 rounded-lg bg-premium-sage flex-shrink-0">
+                  <div className="p-2 rounded-lg bg-premium-sage shrink-0">
                     <service.icon className="h-5 w-5 text-white" />
                   </div>
                   <div>
@@ -155,7 +155,7 @@ const GuideStartupContent = () => {
             >
               <Card className="h-full hover:shadow-md hover:border-premium-sage/40 transition-all duration-300 cursor-pointer">
                 <CardContent className="p-3 flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-premium-sage flex-shrink-0">
+                  <div className="p-2 rounded-lg bg-premium-sage shrink-0">
                     <tool.icon className="h-4 w-4 text-white" />
                   </div>
                   <div>

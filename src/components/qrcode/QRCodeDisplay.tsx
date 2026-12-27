@@ -88,7 +88,7 @@ export const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({ qrCode, onDelete }
             rel="noopener noreferrer"
             className="flex items-center gap-2 hover:text-wedding-olive transition-colors"
           >
-            <ExternalLink className="h-4 w-4 flex-shrink-0" />
+            <ExternalLink className="h-4 w-4 shrink-0" />
             <span className="truncate">{qrCode.url}</span>
           </a>
         </div>

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Loader2 } from 'lucide-react';
 import { useVendorsMap } from '@/hooks/useVendorsMap';
 
@@ -60,11 +60,11 @@ const VendorsMap = ({ category, region, search }: Props) => {
     <div className="w-full">
       <div className="flex flex-wrap items-center gap-4 mb-3 text-xs text-editorial-noir/70">
         <span className="flex items-center gap-2">
-          <span className="inline-block w-3 h-3 rounded-full bg-[#B8935B] border-2 border-white shadow" />
+          <span className="inline-block w-3 h-3 rounded-full bg-[#B8935B] border-2 border-white shadow-sm" />
           Club Mariable
         </span>
         <span className="flex items-center gap-2">
-          <span className="inline-block w-3 h-3 rounded-full bg-wedding-olive border-2 border-white shadow" />
+          <span className="inline-block w-3 h-3 rounded-full bg-wedding-olive border-2 border-white shadow-sm" />
           Prestataire
         </span>
         <span className="ml-auto italic">{vendors.length} prestataires géolocalisés</span>

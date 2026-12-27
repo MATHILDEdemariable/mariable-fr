@@ -91,7 +91,7 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
             <ul className="space-y-3">
               {results.level.objectives.map((objective, index) => (
                 <li key={index} className="flex items-start gap-3">
-                  <div className="h-2 w-2 rounded-full bg-wedding-olive mt-2 flex-shrink-0" />
+                  <div className="h-2 w-2 rounded-full bg-wedding-olive mt-2 shrink-0" />
                   <span className="text-sm md:text-base leading-relaxed">
                     {objective}
                   </span>

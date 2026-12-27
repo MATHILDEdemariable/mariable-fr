@@ -37,7 +37,7 @@ const AdviceSidebar: React.FC = () => {
                 <ul className="space-y-2">
                   {(Array.isArray(tips) ? tips : []).map((tip, tipIndex) => (
                     <li key={tipIndex} className="text-xs text-gray-600 leading-relaxed flex items-start gap-2">
-                      <span className="w-1 h-1 bg-wedding-olive rounded-full mt-1.5 flex-shrink-0"></span>
+                      <span className="w-1 h-1 bg-wedding-olive rounded-full mt-1.5 shrink-0"></span>
                       {tip}
                     </li>
                   ))}
@@ -59,7 +59,7 @@ const AdviceSidebar: React.FC = () => {
           <ul className="space-y-2">
             {(Array.isArray(quickChecklist) ? quickChecklist : []).map((item, index) => (
               <li key={index} className="text-xs text-gray-600 leading-relaxed flex items-start gap-2">
-                <span className="w-1 h-1 bg-blue-500 rounded-full mt-1.5 flex-shrink-0"></span>
+                <span className="w-1 h-1 bg-blue-500 rounded-full mt-1.5 shrink-0"></span>
                 {item}
               </li>
             ))}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -267,7 +267,7 @@ export default function AvantJourJPublic() {
                             : 'bg-card border-border'
                         }`}
                       >
-                        <div className="flex-shrink-0 mt-0.5">
+                        <div className="shrink-0 mt-0.5">
                           {isCompleted ? (
                             <CheckCircle2 className="h-5 w-5 text-green-600" />
                           ) : (
@@ -283,7 +283,7 @@ export default function AvantJourJPublic() {
                               {task.label}
                             </p>
                             
-                            <div className="flex items-center gap-2 flex-shrink-0">
+                            <div className="flex items-center gap-2 shrink-0">
                               {task.icon && (
                                 <span className="text-lg">{task.icon}</span>
                               )}

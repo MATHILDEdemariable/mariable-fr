@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate } from '@/lib/router-compat';
 
 // Redirection SEO : l'article a été transféré vers la zone blog.
 const ContentCreatorMariage = () => {

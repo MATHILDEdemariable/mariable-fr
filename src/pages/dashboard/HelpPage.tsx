@@ -91,7 +91,7 @@ const HelpPage: React.FC = () => {
               const Icon = FEATURE_ICONS[index] || FileText;
               return (
                 <div key={index} className="flex gap-3 p-3 rounded-lg border bg-card">
-                  <div className="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                  <div className="shrink-0 w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
                     <Icon className="h-5 w-5 text-primary" />
                   </div>
                   <div className="space-y-1">

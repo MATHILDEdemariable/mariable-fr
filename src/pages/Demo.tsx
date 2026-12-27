@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from '@/lib/router-compat';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Database } from '@/integrations/supabase/types';
@@ -336,7 +336,7 @@ const Demo = () => {
     <div className="min-h-screen flex flex-col bg-white">
       <Header />
       
-      <main className="flex-grow">
+      <main className="grow">
         <div className="relative h-[60vh] w-full">
           <img
             src={mainImage}
@@ -348,7 +348,7 @@ const Demo = () => {
 
         <div className="container max-w-6xl px-4 py-8">
           <div className="flex flex-col lg:flex-row gap-8">
-            <div className="flex-grow space-y-6">
+            <div className="grow space-y-6">
               <div>
                 <h1 className="text-3xl font-serif mb-2">{vendor?.nom}</h1>
                 <div className="flex items-center text-muted-foreground gap-2 mb-4">

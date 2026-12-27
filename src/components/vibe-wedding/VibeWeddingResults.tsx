@@ -123,7 +123,7 @@ const VibeWeddingResults: React.FC<VibeWeddingResultsProps> = ({ project }) => {
           {/* KPI Header */}
           <div className="grid grid-cols-2 gap-3 p-4 bg-gradient-to-br from-wedding-olive/5 to-white rounded-lg border">
             <motion.div 
-              className="flex items-center gap-3 p-3 bg-white rounded-lg shadow-sm"
+              className="flex items-center gap-3 p-3 bg-white rounded-lg shadow-xs"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
@@ -138,7 +138,7 @@ const VibeWeddingResults: React.FC<VibeWeddingResultsProps> = ({ project }) => {
             </motion.div>
 
             <motion.div 
-              className="flex items-center gap-3 p-3 bg-white rounded-lg shadow-sm"
+              className="flex items-center gap-3 p-3 bg-white rounded-lg shadow-xs"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
@@ -153,7 +153,7 @@ const VibeWeddingResults: React.FC<VibeWeddingResultsProps> = ({ project }) => {
             </motion.div>
 
             <motion.div 
-              className="flex items-center gap-3 p-3 bg-white rounded-lg shadow-sm"
+              className="flex items-center gap-3 p-3 bg-white rounded-lg shadow-xs"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
@@ -168,7 +168,7 @@ const VibeWeddingResults: React.FC<VibeWeddingResultsProps> = ({ project }) => {
             </motion.div>
 
             <motion.div 
-              className="flex items-center gap-3 p-3 bg-white rounded-lg shadow-sm"
+              className="flex items-center gap-3 p-3 bg-white rounded-lg shadow-xs"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}

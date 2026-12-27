@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import AdminLayout from '@/components/admin/AdminLayout';
 import CarnetAdressesAdmin from '@/components/admin/CarnetAdressesAdmin';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 const CarnetAdressesPage: React.FC = () => {
   const { isAuthenticated, isLoading } = useAdminAuth();

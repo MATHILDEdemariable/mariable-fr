@@ -7,7 +7,7 @@ import HeroSection from '@/components/home/HeroSection';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, Check, Star, Clock, Target, DollarSign, Settings } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 
 const LandingJourJ = () => {
   const [displayedText, setDisplayedText] = useState('');
@@ -52,7 +52,7 @@ const LandingJourJ = () => {
       <SEO />
       <Header />
       
-      <main className="flex-grow">
+      <main className="grow">
         {/* Hero Section with Video Background */}
         <HeroSection />
 
@@ -74,7 +74,7 @@ const LandingJourJ = () => {
               
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-left mb-12">
                 <div className="flex items-start gap-3">
-                  <Clock className="w-8 h-8 text-wedding-olive flex-shrink-0 mt-1" />
+                  <Clock className="w-8 h-8 text-wedding-olive shrink-0 mt-1" />
                   <div>
                     <h3 className="font-medium mb-2">Plus rapide</h3>
                     <p className="text-gray-700 text-sm">
@@ -84,7 +84,7 @@ const LandingJourJ = () => {
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <Target className="w-8 h-8 text-wedding-olive flex-shrink-0 mt-1" />
+                  <Target className="w-8 h-8 text-wedding-olive shrink-0 mt-1" />
                   <div>
                     <h3 className="font-medium mb-2">Plus simple</h3>
                     <p className="text-gray-700 text-sm">
@@ -94,7 +94,7 @@ const LandingJourJ = () => {
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <DollarSign className="w-8 h-8 text-wedding-olive flex-shrink-0 mt-1" />
+                  <DollarSign className="w-8 h-8 text-wedding-olive shrink-0 mt-1" />
                   <div>
                     <h3 className="font-medium mb-2">Moins cher</h3>
                     <p className="text-gray-700 text-sm">
@@ -104,7 +104,7 @@ const LandingJourJ = () => {
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <Settings className="w-8 h-8 text-wedding-olive flex-shrink-0 mt-1" />
+                  <Settings className="w-8 h-8 text-wedding-olive shrink-0 mt-1" />
                   <div>
                     <h3 className="font-medium mb-2">100% personnalisable</h3>
                     <p className="text-gray-700 text-sm">

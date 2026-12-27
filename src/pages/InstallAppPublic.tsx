@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Smartphone, Share, PlusSquare, MoreVertical, Check, Apple, Chrome } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -34,7 +34,7 @@ const InstallAppPublic = () => {
       <CardContent className="space-y-6">
         <div className="space-y-4">
           <div className="flex items-start gap-4 p-4 bg-muted rounded-lg">
-            <div className="flex-shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
+            <div className="shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
               1
             </div>
             <div>
@@ -46,7 +46,7 @@ const InstallAppPublic = () => {
           </div>
 
           <div className="flex items-start gap-4 p-4 bg-muted rounded-lg">
-            <div className="flex-shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
+            <div className="shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
               2
             </div>
             <div>
@@ -58,7 +58,7 @@ const InstallAppPublic = () => {
           </div>
 
           <div className="flex items-start gap-4 p-4 bg-muted rounded-lg">
-            <div className="flex-shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
+            <div className="shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
               3
             </div>
             <div>
@@ -70,7 +70,7 @@ const InstallAppPublic = () => {
           </div>
 
           <div className="flex items-start gap-4 p-4 bg-muted rounded-lg">
-            <div className="flex-shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
+            <div className="shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
               4
             </div>
             <div>
@@ -96,7 +96,7 @@ const InstallAppPublic = () => {
       <CardContent className="space-y-6">
         <div className="space-y-4">
           <div className="flex items-start gap-4 p-4 bg-muted rounded-lg">
-            <div className="flex-shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
+            <div className="shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
               1
             </div>
             <div>
@@ -108,7 +108,7 @@ const InstallAppPublic = () => {
           </div>
 
           <div className="flex items-start gap-4 p-4 bg-muted rounded-lg">
-            <div className="flex-shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
+            <div className="shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
               2
             </div>
             <div>
@@ -120,7 +120,7 @@ const InstallAppPublic = () => {
           </div>
 
           <div className="flex items-start gap-4 p-4 bg-muted rounded-lg">
-            <div className="flex-shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
+            <div className="shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
               3
             </div>
             <div>
@@ -132,7 +132,7 @@ const InstallAppPublic = () => {
           </div>
 
           <div className="flex items-start gap-4 p-4 bg-muted rounded-lg">
-            <div className="flex-shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
+            <div className="shrink-0 w-8 h-8 bg-wedding-olive text-white rounded-full flex items-center justify-center font-bold">
               4
             </div>
             <div>
@@ -218,19 +218,19 @@ const InstallAppPublic = () => {
             <CardContent>
               <ul className="grid sm:grid-cols-2 gap-3">
                 <li className="flex items-center gap-3">
-                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <Check className="h-5 w-5 text-green-600 shrink-0" />
                   <span><strong>Accès instantané</strong> - Un tap pour y accéder</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <Check className="h-5 w-5 text-green-600 shrink-0" />
                   <span><strong>Mode plein écran</strong> - Interface optimisée</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <Check className="h-5 w-5 text-green-600 shrink-0" />
                   <span><strong>Toujours à portée</strong> - Sur votre écran d'accueil</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <Check className="h-5 w-5 text-green-600 shrink-0" />
                   <span><strong>100% gratuit</strong> - Pas de téléchargement App Store</span>
                 </li>
               </ul>

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Check } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import CarnetAdressesModal from './CarnetAdressesModal';
 
 const ThreeStepsSection = () => {
@@ -23,9 +23,9 @@ const ThreeStepsSection = () => {
 
           <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {/* CARD 1 - Réserver */}
-            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 bg-white border border-editorial-noir/10 shadow-sm">
+            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 bg-white border border-editorial-noir/10 shadow-xs">
               <CardContent className="p-8 flex flex-col h-full min-h-[400px]">
-                <div className="flex-grow">
+                <div className="grow">
                   <h2 className="text-2xl md:text-3xl font-bold text-editorial-noir mb-4">
                     Réserver
                   </h2>
@@ -59,9 +59,9 @@ const ThreeStepsSection = () => {
             </Card>
 
             {/* CARD 2 - Organiser */}
-            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 bg-white border border-editorial-noir/10 shadow-sm">
+            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 bg-white border border-editorial-noir/10 shadow-xs">
               <CardContent className="p-8 flex flex-col h-full min-h-[400px]">
-                <div className="flex-grow">
+                <div className="grow">
                   <h2 className="text-2xl md:text-3xl font-bold text-editorial-noir mb-4">
                     Organiser
                   </h2>
@@ -101,9 +101,9 @@ const ThreeStepsSection = () => {
             </Card>
 
             {/* CARD 3 - Coordonner le jour J */}
-            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 bg-white border border-editorial-noir/10 shadow-sm">
+            <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 bg-white border border-editorial-noir/10 shadow-xs">
               <CardContent className="p-8 flex flex-col h-full min-h-[400px]">
-                <div className="flex-grow">
+                <div className="grow">
                   <h2 className="text-2xl md:text-3xl font-bold text-editorial-noir mb-4">
                     Coordonner le jour J
                   </h2>

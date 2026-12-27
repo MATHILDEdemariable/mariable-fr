@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { ArrowRight, Instagram } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

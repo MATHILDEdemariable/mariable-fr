@@ -61,7 +61,7 @@ const PremiumConciergerie = () => {
           {services.map((service) => (
             <div 
               key={service.id}
-              className="flex-shrink-0 w-[320px] md:w-[400px] snap-start group cursor-pointer"
+              className="shrink-0 w-[320px] md:w-[400px] snap-start group cursor-pointer"
               onClick={service.ctaAction}
             >
               {/* Image container */}

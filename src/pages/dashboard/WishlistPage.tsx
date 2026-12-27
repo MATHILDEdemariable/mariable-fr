@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { MapPin, Euro, Heart, Trash2, ExternalLink } from 'lucide-react';
 import { Database } from '@/integrations/supabase/types';
 import { toast } from '@/components/ui/use-toast';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 
 type Prestataire = Database['public']['Tables']['prestataires_rows']['Row'];

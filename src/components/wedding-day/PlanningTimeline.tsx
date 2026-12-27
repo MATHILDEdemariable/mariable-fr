@@ -135,7 +135,7 @@ const PlanningTimeline: React.FC<PlanningTimelineProps> = ({ events }) => {
                       )}
                     </div>
                     
-                    <span className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium ${
+                    <span className={`inline-flex items-center px-2 py-1 rounded-sm text-xs font-medium ${
                       event.category === 'logistique' ? 'bg-blue-100 text-blue-800' :
                       event.category === 'préparatifs_final' ? 'bg-pink-100 text-pink-800' :
                       event.category === 'cérémonie' ? 'bg-wedding-olive/20 text-wedding-olive' :

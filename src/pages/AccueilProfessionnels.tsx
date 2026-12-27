@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Slider } from '@/components/ui/slider';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Check, Star, ArrowRight, Building2, Palette, TrendingDown, TrendingUp, Target, CreditCard, BarChart3, Gift, Clock, Shield, ChevronLeft, ChevronRight, Phone, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -82,7 +82,7 @@ const AccueilProfessionnels = () => {
       
       <PremiumHeader />
       
-      <main className="flex-grow">
+      <main className="grow">
         {/* Section 1: Hero B2B */}
         <section className="relative py-24 md:py-36 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
           <div className="absolute inset-0">
@@ -138,7 +138,7 @@ const AccueilProfessionnels = () => {
                   size="lg"
                   variant="outline"
                   onClick={() => navigate('/devenir-partenaire')}
-                  className="border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm px-8 py-7 text-lg hover:scale-105 transition-all duration-300"
+                  className="border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-xs px-8 py-7 text-lg hover:scale-105 transition-all duration-300"
                 >
                   <Palette className="mr-2 h-5 w-5" />
                   Marque: Diviser mon CAC par 2
@@ -162,7 +162,7 @@ const AccueilProfessionnels = () => {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.9 + index * 0.1 }}
-                    className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full backdrop-blur-sm"
+                    className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full backdrop-blur-xs"
                   >
                     <Check className="h-4 w-4 text-premium-sage" /> {stat.label}
                   </motion.span>
@@ -201,7 +201,7 @@ const AccueilProfessionnels = () => {
                           transition={{ delay: index * 0.1 }}
                           className="flex items-start gap-3 group"
                         >
-                          <X className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
+                          <X className="h-5 w-5 text-red-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                           <span className="text-muted-foreground">{probleme}</span>
                         </motion.div>
                       ))}
@@ -240,7 +240,7 @@ const AccueilProfessionnels = () => {
                           transition={{ delay: index * 0.1 }}
                           className="flex items-start gap-3 group"
                         >
-                          <X className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
+                          <X className="h-5 w-5 text-red-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                           <span className="text-muted-foreground">{probleme}</span>
                         </motion.div>
                       ))}
@@ -359,7 +359,7 @@ const AccueilProfessionnels = () => {
                             transition={{ delay: index * 0.1 }}
                             className="flex items-start gap-4 p-5 bg-gradient-to-r from-slate-50 to-white rounded-xl hover:shadow-md transition-all duration-300 group"
                           >
-                            <div className="flex-shrink-0 w-12 h-12 rounded-full bg-premium-sage/10 flex items-center justify-center text-premium-sage group-hover:bg-premium-sage group-hover:text-white transition-all duration-300">
+                            <div className="shrink-0 w-12 h-12 rounded-full bg-premium-sage/10 flex items-center justify-center text-premium-sage group-hover:bg-premium-sage group-hover:text-white transition-all duration-300">
                               {benefice.icon}
                             </div>
                             <div>
@@ -400,7 +400,7 @@ const AccueilProfessionnels = () => {
                             transition={{ delay: index * 0.1 }}
                             className="flex items-start gap-4 p-5 bg-gradient-to-r from-slate-50 to-white rounded-xl hover:shadow-md transition-all duration-300 group"
                           >
-                            <div className="flex-shrink-0 w-12 h-12 rounded-full bg-premium-sage/10 flex items-center justify-center text-premium-sage group-hover:bg-premium-sage group-hover:text-white transition-all duration-300">
+                            <div className="shrink-0 w-12 h-12 rounded-full bg-premium-sage/10 flex items-center justify-center text-premium-sage group-hover:bg-premium-sage group-hover:text-white transition-all duration-300">
                               {benefice.icon}
                             </div>
                             <div>
@@ -665,7 +665,7 @@ const AccueilProfessionnels = () => {
             
             <div className="flex flex-wrap justify-center gap-6 text-slate-400 mb-12">
               {['Sans risque', 'Sans investissement', 'Test gratuit 6 mois'].map((item, index) => (
-                <span key={index} className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full backdrop-blur-sm">
+                <span key={index} className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full backdrop-blur-xs">
                   <Check className="h-4 w-4 text-premium-sage" /> {item}
                 </span>
               ))}
@@ -684,7 +684,7 @@ const AccueilProfessionnels = () => {
                 size="lg"
                 variant="outline"
                 onClick={() => navigate('/devenir-partenaire')}
-                className="border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm px-10 py-7 text-lg hover:scale-105 transition-all duration-300"
+                className="border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-xs px-10 py-7 text-lg hover:scale-105 transition-all duration-300"
               >
                 <Palette className="mr-2 h-5 w-5" />
                 Marques: Demander une démo

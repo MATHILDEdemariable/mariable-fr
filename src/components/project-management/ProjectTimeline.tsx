@@ -102,9 +102,9 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                         )}
 
                         {/* Contenu principal */}
-                        <div className="flex-grow min-w-0">
+                        <div className="grow min-w-0">
                           <div className="flex items-start justify-between gap-4 mb-3">
-                            <div className="flex-grow">
+                            <div className="grow">
                               <h4 className="font-medium text-gray-900 mb-2">
                                 {event.title}
                               </h4>

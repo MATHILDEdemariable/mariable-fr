@@ -48,7 +48,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               />
               <Label 
                 htmlFor={option.id}
-                className="flex-grow cursor-pointer text-sm md:text-base leading-relaxed"
+                className="grow cursor-pointer text-sm md:text-base leading-relaxed"
               >
                 {option.text}
               </Label>

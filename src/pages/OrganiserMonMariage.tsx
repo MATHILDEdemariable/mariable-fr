@@ -5,7 +5,7 @@ import EditorialCarousels from '@/components/home/editorial/EditorialCarousels';
 import BlogCarouselEditorial from '@/components/home/editorial/BlogCarouselEditorial';
 import { SelectionLockProvider } from '@/components/home/editorial/SelectionLockModal';
 import coupleVideo from '@/assets/mariable-couple-9x16-voix.mp4.asset.json';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import SEO from '@/components/SEO';
 import EditorialHeader from '@/components/home/editorial/EditorialHeader';

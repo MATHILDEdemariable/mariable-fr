@@ -106,17 +106,17 @@ const ProjectTaskList: React.FC<ProjectTaskListProps> = ({
           >
             <CardContent className="p-4">
               <div className="flex items-start justify-between">
-                <div className="flex items-start gap-3 flex-grow">
+                <div className="flex items-start gap-3 grow">
                   {selectionMode && (
                     <input
                       type="checkbox"
                       checked={selectedEvents.includes(event.id)}
                       onChange={(e) => onSelectionChange(event.id, e.target.checked)}
-                      className="mt-1 h-4 w-4 text-blue-600 rounded border-gray-300"
+                      className="mt-1 h-4 w-4 text-blue-600 rounded-sm border-gray-300"
                     />
                   )}
                   
-                  <div className="flex-grow min-w-0">
+                  <div className="grow min-w-0">
                     <div className="flex items-start justify-between mb-2">
                       <h4 className="font-medium text-gray-900 mb-1">
                         {event.title}

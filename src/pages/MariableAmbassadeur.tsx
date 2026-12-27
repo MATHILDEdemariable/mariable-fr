@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Slider } from '@/components/ui/slider';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Check, Star, ArrowRight, Building2, TrendingUp, Clock, Shield, BarChart3, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import VirtuousCircleSection from '@/components/mariable/VirtuousCircleSection';
@@ -67,7 +67,7 @@ const MariableAmbassadeur = () => {
       
       <PremiumHeader />
       
-      <main className="flex-grow">
+      <main className="grow">
         {/* Section 1: Hero */}
         <section className="relative py-24 md:py-36 overflow-hidden bg-editorial-olive">
           <div className="absolute inset-0 bg-gradient-to-b from-editorial-olive/30 via-transparent to-editorial-olive/20" />
@@ -82,7 +82,7 @@ const MariableAmbassadeur = () => {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 px-4 py-2 mb-8"
+                className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs border border-white/30 px-4 py-2 mb-8"
               >
                 <Building2 className="h-4 w-4 text-white" />
                 <span className="font-medium text-white">Pour les lieux de réception</span>
@@ -161,7 +161,7 @@ const MariableAmbassadeur = () => {
                           transition={{ delay: index * 0.1 }}
                           className="flex items-start gap-3 group"
                         >
-                          <X className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
+                          <X className="h-5 w-5 text-red-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                           <span className="text-muted-foreground">{probleme}</span>
                         </motion.div>
                       ))}
@@ -203,7 +203,7 @@ const MariableAmbassadeur = () => {
                         transition={{ delay: index * 0.1 }}
                         className="flex items-start gap-4 p-5 bg-gradient-to-r from-slate-50 to-white hover:shadow-md transition-all duration-300 group"
                       >
-                        <div className="flex-shrink-0 w-12 h-12 bg-editorial-beige/50 flex items-center justify-center text-editorial-noir group-hover:bg-editorial-noir group-hover:text-white transition-all duration-300">
+                        <div className="shrink-0 w-12 h-12 bg-editorial-beige/50 flex items-center justify-center text-editorial-noir group-hover:bg-editorial-noir group-hover:text-white transition-all duration-300">
                           {benefice.icon}
                         </div>
                         <div>

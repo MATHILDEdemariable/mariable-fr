@@ -24,9 +24,9 @@ const FRENCH_REGIONS = [
 
 const RegionSelector: React.FC<RegionSelectorProps> = ({ onSelectRegion }) => {
   return (
-    <div className="my-4 p-5 bg-gradient-to-br from-wedding-blush/20 to-wedding-olive/10 rounded-xl border-2 border-wedding-blush/30 shadow-sm">
+    <div className="my-4 p-5 bg-gradient-to-br from-wedding-blush/20 to-wedding-olive/10 rounded-xl border-2 border-wedding-blush/30 shadow-xs">
       <div className="flex items-center gap-3 mb-4">
-        <div className="p-2 bg-white rounded-lg shadow-sm">
+        <div className="p-2 bg-white rounded-lg shadow-xs">
           <MapPin className="w-5 h-5 text-wedding-olive" />
         </div>
         <div>

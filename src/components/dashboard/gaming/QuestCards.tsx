@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Zap, Clock, CheckCircle2 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 
 interface Quest {
@@ -69,7 +69,7 @@ const QuestCards: React.FC<QuestCardsProps> = ({ tasks = [] }) => {
             className={`quest-card ${quest.priority} ${quest.completed ? 'opacity-60' : ''}`}
           >
             <div className="flex items-start gap-3">
-              <div className="text-2xl flex-shrink-0">{quest.icon}</div>
+              <div className="text-2xl shrink-0">{quest.icon}</div>
               
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">

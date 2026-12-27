@@ -37,7 +37,7 @@ const CouplesCarousel = () => {
           {duplicatedAvatars.map((avatar, index) => (
             <div
               key={index}
-              className="flex-shrink-0 mx-1.5"
+              className="shrink-0 mx-1.5"
             >
               <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-white/30 hover:border-premium-cream hover:scale-110 transition-all duration-300">
                 <img

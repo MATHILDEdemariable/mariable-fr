@@ -335,7 +335,7 @@ const ProjectAISuggestionsModal: React.FC<ProjectAISuggestionsModalProps> = ({
                         className="mt-1"
                       />
                       
-                      <div className="flex-grow min-w-0">
+                      <div className="grow min-w-0">
                         <div className="flex items-start justify-between mb-1">
                           <h5 className="font-medium text-sm">{task.title}</h5>
                           <div className="flex items-center gap-1 ml-2">

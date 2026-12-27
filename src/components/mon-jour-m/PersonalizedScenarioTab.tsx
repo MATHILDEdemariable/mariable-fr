@@ -343,7 +343,7 @@ Instructions spécifiques :
         <Card className="bg-blue-50 border-blue-200">
           <CardContent className="p-4">
             <div className="flex items-start gap-3">
-              <AlertCircle className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
+              <AlertCircle className="h-5 w-5 text-blue-600 mt-0.5 shrink-0" />
               <div className="flex-1">
                 <h4 className="font-medium text-blue-800 mb-3">{t('scenario.ceremonyTime')}</h4>
                 <div className="space-y-2">

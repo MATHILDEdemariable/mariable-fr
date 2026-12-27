@@ -28,7 +28,7 @@ export default function DifferentiatorSection() {
             <ul className="space-y-4">
               {others.map((o) => (
                 <li key={o} className="flex items-start gap-3 text-editorial-gray">
-                  <X className="w-4 h-4 mt-1 flex-shrink-0" />
+                  <X className="w-4 h-4 mt-1 shrink-0" />
                   <span>{o}</span>
                 </li>
               ))}
@@ -41,7 +41,7 @@ export default function DifferentiatorSection() {
             <ul className="space-y-4">
               {mariable.map((m) => (
                 <li key={m} className="flex items-start gap-3 text-editorial-noir">
-                  <Check className="w-4 h-4 mt-1 flex-shrink-0 text-editorial-olive" />
+                  <Check className="w-4 h-4 mt-1 shrink-0 text-editorial-olive" />
                   <span>{m}</span>
                 </li>
               ))}

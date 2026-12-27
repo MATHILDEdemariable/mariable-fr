@@ -3,7 +3,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MapPin, Euro, Star, Phone, Mail } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import VendorContactModal from '@/components/vendors/VendorContactModal';
 
@@ -55,7 +55,7 @@ const VendorCardHomepage: React.FC<VendorCardHomepageProps> = ({ vendor }) => {
             {vendor.partner && (
               <Badge 
                 variant="default" 
-                className="absolute top-3 left-3 bg-wedding-olive/90 backdrop-blur-sm text-white shadow-lg"
+                className="absolute top-3 left-3 bg-wedding-olive/90 backdrop-blur-xs text-white shadow-lg"
               >
                 ✓ Certifié
               </Badge>
@@ -74,7 +74,7 @@ const VendorCardHomepage: React.FC<VendorCardHomepageProps> = ({ vendor }) => {
 
             {hasLocation && (
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <MapPin className="w-4 h-4 flex-shrink-0" />
+                <MapPin className="w-4 h-4 shrink-0" />
                 <span className="line-clamp-1">{vendor.ville}, {vendor.region}</span>
               </div>
             )}

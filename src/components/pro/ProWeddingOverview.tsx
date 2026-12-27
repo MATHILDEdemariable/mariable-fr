@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import {
   Calendar, Users, Heart, Table, Wine, FileText, Home, CalendarRange, Calculator,

@@ -87,7 +87,7 @@ const TimeReferenceModal: React.FC<TimeReferenceModalProps> = ({
         
         <div className="space-y-4">
           <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
-            <Info className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+            <Info className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
             <div className="text-sm text-blue-800">
               <p className="font-medium mb-1">À quoi sert l'heure de référence ?</p>
               <p>Cette heure sert de base pour calculer automatiquement tous les créneaux de votre planning. Par exemple, si vous définissez 15h00 comme heure de cérémonie, les préparatifs seront programmés avant, et le cocktail après.</p>

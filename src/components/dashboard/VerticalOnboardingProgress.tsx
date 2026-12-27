@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from '@/lib/router-compat';
 import { 
   LayoutDashboard, 
   MessageCircle, 
@@ -127,7 +127,7 @@ const VerticalOnboardingProgress: React.FC = () => {
             </div>
             
             {step.external && (
-              <div className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
+              <div className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-sm">
                 Externe
               </div>
             )}

@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 const DrinksCalculatorWidget: React.FC = () => {
   const { t } = useTranslation('weddingDay');
   return (
-    <Card className="shadow-sm">
+    <Card className="shadow-xs">
       <CardHeader className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-2">
         <CardTitle className="font-serif">{t('drinks.widgetTitle')}</CardTitle>
         <div className="mt-2 sm:mt-0">

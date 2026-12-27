@@ -32,7 +32,7 @@ const GuideDuJourJ = () => {
       <div className="min-h-screen flex flex-col bg-premium-warm">
         <PremiumHeader />
         
-        <main className="flex-grow container mx-auto px-4 py-12 page-content">
+        <main className="grow container mx-auto px-4 py-12 page-content">
           <div className="max-w-6xl mx-auto">
             {/* En-tête */}
             <div className="text-center mb-8">

@@ -54,7 +54,7 @@ const PrestataireCRMFilters: React.FC<PrestataireCRMFiltersProps> = ({
   ];
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-sm border mb-6">
+    <div className="bg-white p-6 rounded-lg shadow-xs border mb-6">
       <div className="flex items-center gap-2 mb-4">
         <Filter className="h-5 w-5 text-wedding-olive" />
         <h3 className="font-semibold text-lg">Filtres CRM</h3>

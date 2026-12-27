@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Languages, Lock, Mail, Maximize, MessageCircle, Minimize, PenLine } from 'lucide-react';
@@ -93,7 +93,7 @@ const TONE_CLASSES: Record<SlideTone, string> = {
 
 function Slide({ children, tone = 'light', id }: { children: React.ReactNode; tone?: SlideTone; id: string }) {
   return (
-    <section id={id} className={`w-full md:w-screen md:flex-shrink-0 min-h-screen md:h-screen md:overflow-y-auto flex items-center relative ${TONE_CLASSES[tone]}`}>
+    <section id={id} className={`w-full md:w-screen md:shrink-0 min-h-screen md:h-screen md:overflow-y-auto flex items-center relative ${TONE_CLASSES[tone]}`}>
       <div className="w-full container mx-auto px-6 py-20 md:py-14">{children}</div>
     </section>
   );
@@ -210,7 +210,7 @@ export default function ProDeck() {
             style={isDesktop ? { transform: `translateX(-${slide * 100}vw)` } : undefined}
           >
             {/* 1 — Cover */}
-            <section id="cover" className="w-full md:w-screen md:flex-shrink-0 min-h-screen md:h-screen grid md:grid-cols-2 bg-editorial-noir text-editorial-cream">
+            <section id="cover" className="w-full md:w-screen md:shrink-0 min-h-screen md:h-screen grid md:grid-cols-2 bg-editorial-noir text-editorial-cream">
               <div className="flex flex-col justify-center px-6 md:px-16 py-20 md:py-14 order-2 md:order-1">
                 <Kicker tone="dark">{t('mariableProForWeddingPlannersDayOfCoordinators')}</Kicker>
                 <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] mb-8">{t('thePrivateCockpitBehindBeautifullyRunWeddings')}</h1>
@@ -429,7 +429,7 @@ export default function ProDeck() {
         </div>
 
         {isDesktop && (
-          <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-editorial-noir/80 text-editorial-cream px-4 py-2 backdrop-blur">
+          <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-editorial-noir/80 text-editorial-cream px-4 py-2 backdrop-blur-sm">
             <button onClick={goToPreviousSlide} disabled={slide === 0} aria-label={t('previousSlide')} className="p-1 disabled:opacity-30"><ChevronLeft className="h-5 w-5" /></button>
             <span className="text-xs tracking-widest tabular-nums">{slide + 1} / {TOTAL_SLIDES}</span>
             <button onClick={goToNextSlide} disabled={slide === TOTAL_SLIDES - 1} aria-label={t('nextSlide')} className="p-1 disabled:opacity-30"><ChevronRight className="h-5 w-5" /></button>

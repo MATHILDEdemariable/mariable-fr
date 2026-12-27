@@ -238,7 +238,7 @@ const MairieCivilPage: React.FC = () => {
                 const Icon = CONDITION_ICONS[index] || Calendar;
                 return (
                   <div key={index} className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
-                    <Icon className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <Icon className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                     <span className="text-sm">{text}</span>
                   </div>
                 );
@@ -349,7 +349,7 @@ const MairieCivilPage: React.FC = () => {
                     <ul className="space-y-2">
                       {situation.documents.map((doc, docIndex) => (
                         <li key={docIndex} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                          <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                           {doc}
                         </li>
                       ))}

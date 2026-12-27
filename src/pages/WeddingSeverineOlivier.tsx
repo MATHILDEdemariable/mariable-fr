@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from '@/lib/router-compat';
 import { Helmet } from 'react-helmet-async';
 import { Menu, X, MapPin, Clock, Calendar, Heart, Home, Mail, Phone, ExternalLink, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -124,7 +124,7 @@ const WeddingSeverineOlivier: React.FC = () => {
       </Helmet>
 
       {/* Header Sticky */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xs border-b border-gray-100 shadow-xs">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <button 
             onClick={() => scrollToSection('accueil')}
@@ -264,7 +264,7 @@ const WeddingSeverineOlivier: React.FC = () => {
                 {weddingData.vipSchedule.map((item, index) => (
                   <div 
                     key={index} 
-                    className="flex items-center gap-4 p-4 bg-white rounded-lg shadow-sm"
+                    className="flex items-center gap-4 p-4 bg-white rounded-lg shadow-xs"
                   >
                     <div className="text-2xl">{item.icon}</div>
                     <div className="flex-1">

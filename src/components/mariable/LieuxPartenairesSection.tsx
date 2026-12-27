@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Building2, Palette, CheckCircle, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -72,7 +72,7 @@ const LieuxPartenairesSection = () => {
                   <div className="space-y-3 pt-2">
                     {lieuxBenefits.map((benefit, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <CheckCircle className="w-4 h-4 text-premium-sage mt-0.5 flex-shrink-0" />
+                        <CheckCircle className="w-4 h-4 text-premium-sage mt-0.5 shrink-0" />
                         <span className="text-sm text-muted-foreground">{benefit}</span>
                       </div>
                     ))}
@@ -115,7 +115,7 @@ const LieuxPartenairesSection = () => {
                   <div className="space-y-3 pt-2">
                     {partenairesBenefits.map((benefit, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <CheckCircle className="w-4 h-4 text-premium-sage mt-0.5 flex-shrink-0" />
+                        <CheckCircle className="w-4 h-4 text-premium-sage mt-0.5 shrink-0" />
                         <span className="text-sm text-muted-foreground">{benefit}</span>
                       </div>
                     ))}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Helmet } from 'react-helmet-async';
 import PremiumHeader from '@/components/home/PremiumHeader';
 import Footer from '@/components/Footer';
@@ -80,7 +80,7 @@ const AlbumPhotoPartage: React.FC = () => {
 
       <PremiumHeader />
 
-      <main className="flex-grow">
+      <main className="grow">
         {/* Hero */}
         <section className="container mx-auto px-4 md:px-8 pt-12 pb-14 md:pt-20 md:pb-20">
           <div className="max-w-3xl">
@@ -193,7 +193,7 @@ const AlbumPhotoPartage: React.FC = () => {
                 },
               ].map(({ Icon, title, text }) => (
                 <div key={title} className="flex gap-4 border border-editorial-noir/10 p-6">
-                  <Icon className="w-5 h-5 text-wedding-olive flex-shrink-0 mt-1" strokeWidth={1.4} />
+                  <Icon className="w-5 h-5 text-wedding-olive shrink-0 mt-1" strokeWidth={1.4} />
                   <div>
                     <h3 className="font-serif text-lg text-editorial-noir mb-1">{title}</h3>
                     <p className="text-sm text-editorial-noir/70 leading-relaxed">{text}</p>

@@ -83,7 +83,7 @@ export const PlanningGuidePopup: React.FC = () => {
             
             <div className="space-y-3">
               <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                <Calendar className="h-5 w-5 text-wedding-olive mt-0.5 flex-shrink-0" />
+                <Calendar className="h-5 w-5 text-wedding-olive mt-0.5 shrink-0" />
                 <div>
                   <h4 className="font-medium text-sm">Ajouter des événements</h4>
                   <p className="text-xs text-gray-600">
@@ -93,7 +93,7 @@ export const PlanningGuidePopup: React.FC = () => {
               </div>
               
               <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                <Users className="h-5 w-5 text-wedding-olive mt-0.5 flex-shrink-0" />
+                <Users className="h-5 w-5 text-wedding-olive mt-0.5 shrink-0" />
                 <div>
                   <h4 className="font-medium text-sm">Assigner des personnes</h4>
                   <p className="text-xs text-gray-600">
@@ -103,7 +103,7 @@ export const PlanningGuidePopup: React.FC = () => {
               </div>
               
               <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                <Clock className="h-5 w-5 text-wedding-olive mt-0.5 flex-shrink-0" />
+                <Clock className="h-5 w-5 text-wedding-olive mt-0.5 shrink-0" />
                 <div>
                   <h4 className="font-medium text-sm">Gérer les horaires</h4>
                   <p className="text-xs text-gray-600">
@@ -113,7 +113,7 @@ export const PlanningGuidePopup: React.FC = () => {
               </div>
               
               <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                <CheckCircle className="h-5 w-5 text-wedding-olive mt-0.5 flex-shrink-0" />
+                <CheckCircle className="h-5 w-5 text-wedding-olive mt-0.5 shrink-0" />
                 <div>
                   <h4 className="font-medium text-sm">Partager votre planning</h4>
                   <p className="text-xs text-gray-600">

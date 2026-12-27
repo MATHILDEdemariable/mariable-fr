@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import PremiumHeader from '@/components/home/PremiumHeader';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -176,7 +176,7 @@ const Paiement = () => {
       
       <PremiumHeader />
       
-      <main className="flex-grow">
+      <main className="grow">
         <section className="py-16 md:py-20 bg-white">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
@@ -236,7 +236,7 @@ const Paiement = () => {
                         "Stockage étendu et support prioritaire",
                       ].map((feature) => (
                         <div key={feature} className="flex items-start gap-3">
-                          <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+                          <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 shrink-0" />
                           <p className="text-sm text-gray-700">{feature}</p>
                         </div>
                       ))}
@@ -272,7 +272,7 @@ const Paiement = () => {
                           type="email"
                           id="email"
                           name="email"
-                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-wedding-olive focus:border-transparent"
+                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-wedding-olive focus:border-transparent"
                           placeholder="votre@email.com"
                           required
                           disabled={isSaving || isLoading}
@@ -287,7 +287,7 @@ const Paiement = () => {
                           type="text"
                           id="name"
                           name="name"
-                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-wedding-olive focus:border-transparent"
+                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-wedding-olive focus:border-transparent"
                           placeholder="Votre nom complet"
                           required
                           disabled={isSaving || isLoading}
@@ -302,7 +302,7 @@ const Paiement = () => {
                           type="tel"
                           id="phone"
                           name="phone"
-                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-wedding-olive focus:border-transparent"
+                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-wedding-olive focus:border-transparent"
                           placeholder="+33 6 12 34 56 78"
                           required
                           disabled={isSaving || isLoading}
@@ -320,7 +320,7 @@ const Paiement = () => {
                           type="date"
                           id="wedding-date"
                           name="wedding-date"
-                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-wedding-olive focus:border-transparent"
+                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-wedding-olive focus:border-transparent"
                           required
                           disabled={isSaving || isLoading}
                         />

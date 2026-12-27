@@ -8,7 +8,7 @@ const GuideMariableFrame = () => {
     <div className="min-h-screen flex flex-col bg-white">
       <Header />
       
-      <main className="flex-grow w-full">
+      <main className="grow w-full">
         <div className="w-full h-full">
           <iframe 
             src="https://leguidemariable.softr.app/" 

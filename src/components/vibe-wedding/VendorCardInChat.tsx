@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { MapPin, Star, Euro, Mail, Phone, ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import VendorContactModal from '@/components/vendors/VendorContactModal';
 
 interface VendorCardInChatProps {
@@ -49,7 +49,7 @@ const VendorCardInChat: React.FC<VendorCardInChatProps> = ({ vendor }) => {
             }}
           />
           {vendor.categorie && (
-            <div className="absolute top-2 left-2 bg-wedding-olive text-white px-2 py-1 rounded text-xs font-medium">
+            <div className="absolute top-2 left-2 bg-wedding-olive text-white px-2 py-1 rounded-sm text-xs font-medium">
               {vendor.categorie}
             </div>
           )}

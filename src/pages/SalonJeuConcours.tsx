@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Helmet } from 'react-helmet-async';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -59,7 +59,7 @@ const SalonJeuConcours = () => {
             <CardContent className="space-y-4">
               <div className="space-y-3">
                 <div className="flex items-start gap-3 p-3 bg-wedding-olive/5 rounded-lg">
-                  <Instagram className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <Instagram className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                   <div>
                     <p className="font-semibold text-foreground">Étape 1 : Suivez-nous</p>
                     <p className="text-sm text-muted-foreground">Suivez le compte Instagram @mariable.fr et le compte @labox.lesjoliesfeuillesles</p>
@@ -76,7 +76,7 @@ const SalonJeuConcours = () => {
                 </div>
 
                 <div className="flex items-start gap-3 p-3 bg-wedding-sage/5 rounded-lg">
-                  <Gift className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <Gift className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                   <div>
                     <p className="font-semibold text-foreground">Étape 2 : Taggez 2 personnes</p>
                     <p className="text-sm text-muted-foreground">Taggez votre mari/femme ou vos témoins sur la publication "Salon du Mariage"</p>
@@ -84,7 +84,7 @@ const SalonJeuConcours = () => {
                 </div>
 
                 <div className="flex items-start gap-3 p-3 bg-wedding-olive/5 rounded-lg">
-                  <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                   <div>
                     <p className="font-semibold text-foreground">Étape 3 : Venez-nous voir au stand 74 ou complétez le formulaire ci-joint</p>
                     <p className="text-sm text-muted-foreground">Inscrivez-vous gratuitement sur mariable.fr</p>
@@ -99,7 +99,7 @@ const SalonJeuConcours = () => {
                 </div>
 
                 <div className="flex items-start gap-3 p-3 bg-wedding-sage/5 rounded-lg">
-                  <Calendar className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <Calendar className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                   <div>
                     <p className="font-semibold text-foreground">Tirage au sort</p>
                     <p className="text-sm text-muted-foreground">Le tirage aura lieu le <strong>dimanche 21 septembre</strong></p>

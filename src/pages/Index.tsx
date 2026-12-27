@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Smartphone, ArrowRight } from 'lucide-react';
 import SEO from '@/components/SEO';
 import Footer from '@/components/Footer';
@@ -97,7 +97,7 @@ const Index = () => {
       
       <PremiumHeader />
       
-      <main className="flex-grow">
+      <main className="grow">
         {/* Push Notifications opt-in banner */}
         <div className="container mx-auto px-4 pt-4">
           <PushNotificationBanner />
@@ -110,7 +110,7 @@ const Index = () => {
             className="flex items-center justify-between gap-4 bg-wedding-cream/60 border border-wedding-olive/20 px-4 py-3 md:px-6 md:py-4 hover:bg-wedding-cream transition-colors group"
           >
             <div className="flex items-center gap-3">
-              <Smartphone className="h-5 w-5 md:h-6 md:w-6 text-wedding-olive flex-shrink-0" />
+              <Smartphone className="h-5 w-5 md:h-6 md:w-6 text-wedding-olive shrink-0" />
               <div>
                 <p className="font-serif text-sm md:text-base text-wedding-olive leading-tight">
                   Installez l'application sans téléchargement

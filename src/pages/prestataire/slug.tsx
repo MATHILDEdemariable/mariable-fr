@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Session } from "@supabase/supabase-js";
@@ -177,7 +177,7 @@ const SinglePrestataire = () => {
       <PremiumHeader />
 
       {/* Sticky Back bar — sous le header pour éviter qu'il soit caché */}
-      <div className="sticky top-16 md:top-20 z-30 bg-white/95 backdrop-blur border-b border-editorial-noir/10">
+      <div className="sticky top-16 md:top-20 z-30 bg-white/95 backdrop-blur-sm border-b border-editorial-noir/10">
         <div className="container max-w-5xl mx-auto px-4 py-3">
           <Button
             variant="ghost"
@@ -191,7 +191,7 @@ const SinglePrestataire = () => {
         </div>
       </div>
 
-      <main className="flex-grow">
+      <main className="grow">
         {/* Hero Photo full width */}
         <div className="relative h-[60vh] md:h-[75vh] w-full overflow-hidden bg-editorial-noir">
           <img src={mainImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60" />

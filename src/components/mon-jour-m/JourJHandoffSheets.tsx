@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { Table, Wine, Sparkles, Users, Heart, Building2, UtensilsCrossed, CheckCircle2, Clock, Loader2, FileDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';

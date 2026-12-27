@@ -5,7 +5,7 @@ import { Camera, Utensils, Flower2, Music, Heart, Check, ArrowRight, Phone, Mail
 import SEO from '@/components/SEO';
 import PremiumHeader from '@/components/home/PremiumHeader';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 
 const heroImage = "https://bgidfcqktsttzlwlumtz.supabase.co/storage/v1/object/public/prestataires-photos/393cefaa-0946-457b-8f61-d3b471e7dde1/34cbf103-defd-41bd-94db-ef846182c915-image_-_2025-10-12T120419.624.jpg";
 

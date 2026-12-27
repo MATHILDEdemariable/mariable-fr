@@ -59,7 +59,7 @@ const ProDashboardMockup = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted">
       {/* Header */}
-      <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-10">
+      <header className="border-b bg-card/50 backdrop-blur-xs sticky top-0 z-10">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
@@ -185,7 +185,7 @@ const ProDashboardMockup = () => {
             
             <div className="space-y-4">
               {upcomingPayments.map((payment, index) => (
-                <div key={index} className="p-4 border-l-4 border-primary bg-muted/30 rounded">
+                <div key={index} className="p-4 border-l-4 border-primary bg-muted/30 rounded-sm">
                   <p className="font-semibold mb-1">{payment.client}</p>
                   <p className="text-sm text-muted-foreground mb-2">{payment.type}</p>
                   <div className="flex items-center justify-between">

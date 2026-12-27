@@ -29,7 +29,7 @@ const PlanningStepIndicator: React.FC<PlanningStepIndicatorProps> = ({
             <React.Fragment key={index}>
               <div
                 className={cn(
-                  "flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 transition-all duration-300 flex-shrink-0",
+                  "flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 transition-all duration-300 shrink-0",
                   index < currentStep || completedSteps[index]
                     ? "bg-wedding-olive border-wedding-olive text-white"
                     : index === currentStep

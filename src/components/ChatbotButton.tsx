@@ -23,7 +23,7 @@ const ChatbotButton = () => {
                   <X size={18} />
                 </Button>
               </div>
-              <div className="flex-grow overflow-hidden">
+              <div className="grow overflow-hidden">
                 <ChatInterface isSimpleInput={false} initialMessage="" guidedModeOnly={true} isHomeGuide={true} />
               </div>
             </div>

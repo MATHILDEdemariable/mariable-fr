@@ -213,7 +213,7 @@ const ProjectTaskEditModal: React.FC<ProjectTaskEditModalProps> = ({
                         }));
                       }
                     }}
-                    className="rounded"
+                    className="rounded-sm"
                   />
                   <span className="text-sm">{member.name} ({member.role})</span>
                 </label>

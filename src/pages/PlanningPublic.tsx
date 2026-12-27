@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams } from '@/lib/router-compat';
 import { Helmet } from 'react-helmet-async';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -421,7 +421,7 @@ const PlanningPublic: React.FC = () => {
 
       <div className="min-h-screen bg-gray-50">
         {/* En-tête */}
-        <div className="bg-white shadow-sm border-b">
+        <div className="bg-white shadow-xs border-b">
           <div className="container mx-auto px-4 md:px-6 py-4 md:py-6">
             <div className="flex items-start justify-between gap-4 mb-5">
               <div className="flex flex-col items-start gap-2" data-testid="planner-branding">
@@ -597,7 +597,7 @@ const PlanningPublic: React.FC = () => {
                         const hasDescription = task.description && task.description.trim().length > 0;
                         
                         return (
-                          <div key={task.id} className="p-3 md:p-4 border rounded-lg bg-white shadow-sm">
+                          <div key={task.id} className="p-3 md:p-4 border rounded-lg bg-white shadow-xs">
                             {/* Layout mobile : colonne - Layout desktop : ligne */}
                             <div className="flex flex-col md:flex-row md:items-start gap-3 md:gap-4">
                               {/* Partie gauche : titre, status et heure */}
@@ -613,7 +613,7 @@ const PlanningPublic: React.FC = () => {
                                    {task.start_time && (
                                      <div className="flex items-center gap-1 mt-1 md:hidden">
                                        <Clock className="h-3 w-3 text-editorial-noir" />
-                                       <div className="text-sm font-semibold text-editorial-noir bg-gray-100 px-2 py-1 rounded">
+                                       <div className="text-sm font-semibold text-editorial-noir bg-gray-100 px-2 py-1 rounded-sm">
                                          {formatTime(task.start_time)}
                                          {task.end_time && (
                                            <span className="text-gray-600 ml-1">
@@ -655,7 +655,7 @@ const PlanningPublic: React.FC = () => {
                                  {task.start_time && (
                                    <div className="hidden md:flex md:items-center md:justify-end md:gap-1">
                                      <Clock className="h-4 w-4 text-editorial-noir" />
-                                     <div className="text-base font-semibold text-editorial-noir bg-gray-100 px-2 py-1 rounded">
+                                     <div className="text-base font-semibold text-editorial-noir bg-gray-100 px-2 py-1 rounded-sm">
                                        {formatTime(task.start_time)}
                                        {task.end_time && (
                                          <span className="text-gray-600 ml-1">

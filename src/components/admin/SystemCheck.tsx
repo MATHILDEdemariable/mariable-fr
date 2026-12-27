@@ -239,7 +239,7 @@ const SystemCheck: React.FC = () => {
                   {result.details && (
                     <div className="space-y-1">
                       {result.details.map((detail, i) => (
-                        <div key={i} className="text-xs font-mono bg-muted p-2 rounded">
+                        <div key={i} className="text-xs font-mono bg-muted p-2 rounded-sm">
                           {detail}
                         </div>
                       ))}
@@ -296,7 +296,7 @@ const SystemCheck: React.FC = () => {
             <AlertTriangle className="h-4 w-4" />
             <AlertDescription>
               <strong>Pour exécuter les tests complets :</strong>
-              <div className="mt-2 space-y-1 font-mono text-sm bg-muted p-3 rounded">
+              <div className="mt-2 space-y-1 font-mono text-sm bg-muted p-3 rounded-sm">
                 <div>./scripts/run-checks.sh</div>
                 <div>npm run verify-links</div>
                 <div>npm run health</div>

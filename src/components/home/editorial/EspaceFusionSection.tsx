@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Calendar, Wallet, Users, LayoutGrid, ClipboardList, Wine, Sparkles } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 
 /**
@@ -120,7 +120,7 @@ export default function EspaceFusionSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-8 max-w-5xl mx-auto mb-14 md:mb-16">
           {features.map(({ key, Icon }) => (
             <div key={key} className="flex gap-4">
-              <Icon className="w-5 h-5 text-wedding-olive flex-shrink-0 mt-1" strokeWidth={1.4} />
+              <Icon className="w-5 h-5 text-wedding-olive shrink-0 mt-1" strokeWidth={1.4} />
               <div>
                 <h3 className="font-serif text-lg text-editorial-noir leading-tight mb-1">
                   {t(`espace.features.${key}.title`)}

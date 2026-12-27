@@ -488,7 +488,7 @@ const PrestatairesAdmin = () => {
 
 
   return (
-    <div className="p-4 bg-white rounded-lg shadow">
+    <div className="p-4 bg-white rounded-lg shadow-sm">
       <Tabs defaultValue="list" className="w-full">
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="list" className="flex items-center gap-2">
@@ -703,7 +703,7 @@ const PrestatairesAdmin = () => {
                     type="checkbox"
                     checked={selectedItems.size === filteredPrestataires.length && filteredPrestataires.length > 0}
                     onChange={handleSelectAll}
-                    className="rounded"
+                    className="rounded-sm"
                   />
                 </TableHead>
                 <TableHead className="w-20">Image</TableHead>
@@ -724,7 +724,7 @@ const PrestatairesAdmin = () => {
                       type="checkbox"
                       checked={selectedItems.has(presta.id)}
                       onChange={() => handleSelectItem(presta.id)}
-                      className="rounded"
+                      className="rounded-sm"
                     />
                   </TableCell>
                   <TableCell>

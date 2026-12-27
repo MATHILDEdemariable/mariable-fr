@@ -45,15 +45,15 @@ const PremiumModal: React.FC<PremiumModalProps> = ({
             </h4>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li className="flex items-start gap-2">
-                <FileText className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                <FileText className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                 <span>Export illimité de vos PDF personnalisés</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckSquare className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                <CheckSquare className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                 <span>Accès complet aux checklists et guides</span>
               </li>
               <li className="flex items-start gap-2">
-                <Bot className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                <Bot className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                 <span>Utilisation IA sans limite pour les checklist et le rétroplanning</span>
               </li>
             </ul>

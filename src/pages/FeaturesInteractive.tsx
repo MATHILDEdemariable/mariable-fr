@@ -10,7 +10,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ChevronDown, ChevronUp, Heart, DollarSign, CheckCircle, Calendar, Sparkles, Users, UserCheck, Home, QrCode } from 'lucide-react';
 import { ComparatifTable } from '@/components/comparatif/ComparatifTable';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 const FeaturesInteractive = () => {
   const isMobile = useIsMobile();
   const [expandedMenus, setExpandedMenus] = useState<string[]>([]);

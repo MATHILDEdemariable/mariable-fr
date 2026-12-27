@@ -227,7 +227,7 @@ const PhotoCompressionManager: React.FC = () => {
               {results.slice(-10).reverse().map((result, index) => (
                 <div
                   key={index}
-                  className="flex items-center justify-between text-sm p-2 rounded bg-muted"
+                  className="flex items-center justify-between text-sm p-2 rounded-sm bg-muted"
                 >
                   <span className="flex items-center gap-2">
                     {result.success ? (

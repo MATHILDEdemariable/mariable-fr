@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink, Copy } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';

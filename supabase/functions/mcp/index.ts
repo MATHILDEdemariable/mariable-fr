@@ -3,10 +3,10 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.20.1";
 
 // src/lib/mcp/tools/search-prestataires.ts
-import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.1";
 
 // src/lib/mcp/supabase.ts
 import { createClient } from "npm:@supabase/supabase-js@^2.49.4";
@@ -92,7 +92,7 @@ var search_prestataires_default = defineTool({
 });
 
 // src/lib/mcp/tools/list-blog-posts.ts
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z as z2 } from "npm:zod@^3.23.8";
 var list_blog_posts_default = defineTool2({
   name: "list_blog_posts",
@@ -119,7 +119,7 @@ var list_blog_posts_default = defineTool2({
 });
 
 // src/lib/mcp/tools/get-my-profile.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.1";
 var get_my_profile_default = defineTool3({
   name: "get_my_profile",
   title: "Mon profil Mariable",
@@ -143,7 +143,7 @@ var get_my_profile_default = defineTool3({
 });
 
 // src/lib/mcp/tools/list-my-wedding-projects.ts
-import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z as z3 } from "npm:zod@^3.23.8";
 var list_my_wedding_projects_default = defineTool4({
   name: "list_my_wedding_projects",
@@ -170,7 +170,7 @@ var list_my_wedding_projects_default = defineTool4({
 });
 
 // src/lib/mcp/tools/weddings.ts
-import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z as z5 } from "npm:zod@^3.23.8";
 
 // src/lib/mcp/helpers.ts
@@ -393,7 +393,7 @@ var getWeddingSummary = defineTool5({
 var weddings_default = [listWeddings, createWedding, updateWedding, getWeddingSummary];
 
 // src/lib/mcp/tools/address-book.ts
-import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z as z6 } from "npm:zod@^3.23.8";
 var CONTACT_COLUMNS = "id, company_name, contact_name, category, email, phone, city, website, instagram, notes, source";
 var contactFields = {
@@ -496,7 +496,7 @@ var addContactToJourJ = defineTool6({
 var address_book_default = [listContacts, addContact, updateContact, addContactToJourJ];
 
 // src/lib/mcp/tools/guests.ts
-import { defineTool as defineTool7 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool7 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z as z7 } from "npm:zod@^3.23.8";
 var GUEST_COLUMNS = "id, guest_first_name, guest_last_name, guest_email, guest_phone, guest_type, rsvp_status, notes, source";
 var rsvpStatus = z7.enum(["pending", "confirmed", "declined"]);
@@ -593,7 +593,7 @@ var updateGuest = defineTool7({
 var guests_default = [listGuests, addGuests, updateGuest];
 
 // src/lib/mcp/tools/seating.ts
-import { defineTool as defineTool8 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool8 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z as z8 } from "npm:zod@^3.23.8";
 var getSeatingPlan = defineTool8({
   name: "get_seating_plan",
@@ -697,7 +697,7 @@ var assignGuestToTable = defineTool8({
 var seating_default = [getSeatingPlan, createSeatingTable, assignGuestToTable];
 
 // src/lib/mcp/tools/budget.ts
-import { defineTool as defineTool9 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool9 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z as z9 } from "npm:zod@^3.23.8";
 var BUDGET_CATEGORY_NAMES = [
   "Lieu de r\xE9ception",
@@ -805,7 +805,7 @@ var updateBudgetExpense = defineTool9({
 var budget_default = [getBudget, addBudgetExpense, updateBudgetExpense];
 
 // src/lib/mcp/tools/vendors.ts
-import { defineTool as defineTool10 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool10 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z as z10 } from "npm:zod@^3.23.8";
 var VENDOR_STATUSES = ["\xE0 contacter", "contact\xE9s", "en attente", "r\xE9ponse re\xE7ue", "\xE0 valider", "annuler", "valid\xE9"];
 var VENDOR_COLUMNS = "id, vendor_name, category, status, email, phone, website, instagram, location, budget, notes, user_notes, source";
@@ -873,7 +873,7 @@ var updateVendor = defineTool10({
 var vendors_default = [listVendors, addVendor, updateVendor];
 
 // src/lib/mcp/tools/tasks.ts
-import { defineTool as defineTool11 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool11 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z as z11 } from "npm:zod@^3.23.8";
 var TASK_CATEGORIES = ["invites", "budget", "lieu", "traiteur", "image", "decorations", "jour-j", "tenues", "beaute", "autres"];
 var TASK_COLUMNS = "id, title, description, category, completed, status, due_date, responsible";
@@ -990,7 +990,7 @@ var addTaskTemplate = defineTool11({
 var tasks_default = [listTasks, addTask, updateTask, listTaskTemplates, addTaskTemplate];
 
 // src/lib/mcp/tools/jour-j.ts
-import { defineTool as defineTool12 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool12 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z as z12 } from "npm:zod@^3.23.8";
 var STEP_COLUMNS = "id, title, description, start_time, duration, event_day, assigned_to, status, position";
 var TEAM_COLUMNS = "id, name, role, type, email, phone, instagram, notes";
@@ -1147,7 +1147,7 @@ var getInstagramTags = defineTool12({
 var jour_j_default = [getJourJ, addJourJStep, updateJourJStep, addTeamMember, updateTeamMember, getInstagramTags];
 
 // src/lib/mcp/tools/delete-item.ts
-import { defineTool as defineTool13 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { defineTool as defineTool13 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z as z13 } from "npm:zod@^3.23.8";
 var DELETABLE_TABLES = {
   address_book_contact: "pro_address_book",
@@ -1206,5 +1206,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.20.0/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.20.1/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));

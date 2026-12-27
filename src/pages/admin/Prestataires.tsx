@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import PrestatairesAdmin from "@/components/admin/FormPrestataires";
 import VendorContactsAdmin from "@/components/admin/VendorContactsAdmin";
 import InstagramHighlightsAdmin from "@/components/admin/InstagramHighlightsAdmin";

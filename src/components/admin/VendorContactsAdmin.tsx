@@ -172,7 +172,7 @@ const VendorContactsAdmin = () => {
   const pendingCount = contacts.filter(c => c.status === 'pending').length;
 
   return (
-    <div className="p-4 bg-white rounded-lg shadow">
+    <div className="p-4 bg-white rounded-lg shadow-sm">
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <div>

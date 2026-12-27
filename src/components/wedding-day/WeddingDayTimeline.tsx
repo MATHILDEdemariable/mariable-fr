@@ -65,7 +65,7 @@ export const WeddingDayTimeline: React.FC<WeddingDayTimelineProps> = ({ schedule
                 }`}>
                   {getEventIcon(event.type)}
                 </div>
-                <div className="w-px h-full bg-slate-200 my-2 flex-grow"></div>
+                <div className="w-px h-full bg-slate-200 my-2 grow"></div>
               </div>
               
               <div className="flex-1 space-y-2">

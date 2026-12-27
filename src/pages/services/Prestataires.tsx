@@ -3,7 +3,7 @@ import React from 'react';
 import ServiceTemplate from '../ServiceTemplate';
 import { Button } from '@/components/ui/button';
 import { BookOpen, Search, MapPin, Camera, Utensils, Music } from 'lucide-react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from '@/lib/router-compat';
 import SEO from '@/components/SEO';
 
 const PrestataireContent = () => {
@@ -46,7 +46,7 @@ const PrestataireContent = () => {
       <h3 className="text-xl font-serif mt-6 mb-3">Un algorithme intelligent pour vous aider à organiser votre mariage sans wedding planner</h3>
       
       <div className="flex flex-col md:flex-row gap-4 items-start mb-8">
-        <div className="flex-grow">
+        <div className="grow">
           <p className="mb-4">
             Notre algorithme intelligent analyse vos préférences et vous propose uniquement 
             des prestataires qui correspondent à vos critères. Plus besoin de passer des heures 

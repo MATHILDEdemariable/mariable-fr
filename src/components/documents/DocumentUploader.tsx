@@ -138,7 +138,7 @@ const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onUploadComplete, d
         <h3 className="font-medium mb-2">{t('documentUploader.title')}</h3>
         <div className="text-sm text-muted-foreground mb-4 space-y-2">
           {isPremium ? (
-            <span className="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">
+            <span className="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-sm text-xs">
               {t('documentUploader.premiumBadge')}
             </span>
           ) : (
@@ -147,7 +147,7 @@ const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onUploadComplete, d
                 {t('documentUploader.documentsCount', { used: documentCount, max: MAX_FREE_DOCUMENTS })}
               </span>
               {isLimitReached && (
-                <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-800 px-2 py-1 rounded text-xs">
+                <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-800 px-2 py-1 rounded-sm text-xs">
                   <Lock className="w-3 h-3" />
                   {t('documentUploader.limitReached')}
                 </span>

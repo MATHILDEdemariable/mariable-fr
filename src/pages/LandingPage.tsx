@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { Helmet } from 'react-helmet-async';
 import { Layout, Calendar, Calculator, Briefcase, Folder, ArrowRight, CheckCircle, XCircle, HelpCircle, Users, Clock, DollarSign, Wine, Calendar as CalendarIcon, Star, Shield, Award, Zap, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -43,7 +43,7 @@ const TypewriterEffect = ({ text }: { text: string }) => {
 };
 
 const BenefitCard = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
-  <div className="flex flex-col items-center bg-white p-6 rounded-lg shadow text-center">
+  <div className="flex flex-col items-center bg-white p-6 rounded-lg shadow-sm text-center">
     <div className="w-14 h-14 bg-wedding-olive/10 rounded-full flex items-center justify-center mb-4">
       <Icon className="h-7 w-7 text-wedding-olive" />
     </div>
@@ -57,7 +57,7 @@ const TestimonialCard = ({ name, role, content, imageSrc }: { name: string, role
     <CardContent className="p-6">
       <div className="flex items-start space-x-4">
         {imageSrc && (
-          <div className="flex-shrink-0">
+          <div className="shrink-0">
             <div className="w-14 h-14 rounded-full overflow-hidden bg-wedding-light">
               <img src={imageSrc} alt={name} className="w-full h-full object-cover" />
             </div>
@@ -229,7 +229,7 @@ const LandingPage = () => {
 
       <Header />
 
-      <main className="flex-grow">
+      <main className="grow">
         {/* Section 1: Hero Section */}
         <section className="relative py-16 md:py-20 bg-cover bg-center bg-no-repeat min-h-[60vh] md:min-h-[70vh] flex items-center" 
           style={{ backgroundImage: "url('/lovable-uploads/9b1d88ec-ed12-4818-ba94-bf11f036a875.png')" }}>
@@ -274,9 +274,9 @@ const LandingPage = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
               {/* Aide à la planification - Fixed height and button alignment */}
-              <div className="bg-white p-8 rounded-lg shadow-sm border flex flex-col min-h-[280px]">
+              <div className="bg-white p-8 rounded-lg shadow-xs border flex flex-col min-h-[280px]">
                 <h3 className="text-xl font-serif mb-4 text-wedding-olive">Aide à la planification</h3>
-                <p className="text-muted-foreground mb-6 flex-grow">
+                <p className="text-muted-foreground mb-6 grow">
                   Un accompagnement complet de la conception à la réalisation de votre mariage, avec des outils personnalisés et une méthode éprouvée.
                 </p>
                 <Button 
@@ -290,9 +290,9 @@ const LandingPage = () => {
               </div>
 
               {/* Le guide Mariable - Fixed height and button alignment */}
-              <div className="bg-white p-8 rounded-lg shadow-sm border flex flex-col min-h-[280px]">
+              <div className="bg-white p-8 rounded-lg shadow-xs border flex flex-col min-h-[280px]">
                 <h3 className="text-xl font-serif mb-4 text-wedding-olive">Le guide Mariable</h3>
-                <p className="text-muted-foreground mb-6 flex-grow">
+                <p className="text-muted-foreground mb-6 grow">
                   Une sélection rigoureuse de prestataires premium, testés et approuvés pour garantir la qualité de votre mariage.
                 </p>
                 <Button 
@@ -331,7 +331,7 @@ const LandingPage = () => {
                   {mariableExperience.map((item, index) => (
                     <div key={index} className="grid grid-cols-2 gap-4 py-4 border-b border-gray-100 last:border-b-0">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-wedding-olive/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <div className="w-8 h-8 bg-wedding-olive/10 rounded-lg flex items-center justify-center shrink-0">
                           <item.icon className="h-4 w-4 text-wedding-olive" />
                         </div>
                         <span className="font-medium text-wedding-olive">{item.title}</span>

@@ -991,7 +991,7 @@ else existingQuery = existingQuery.eq('user_id', userData.user.id);
         guestsCount={Number(budgetData?.guests_count) || 100}
         onImport={handleImportFromCatalog}
       />
-      <Card className="border shadow-sm max-w-full overflow-hidden">
+      <Card className="border shadow-xs max-w-full overflow-hidden">
       <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-white sticky top-0 z-10 border-b p-3 sm:p-6">
         <CardTitle className="text-lg sm:text-xl font-serif">{t('detailed.title')}</CardTitle>
         <div className="flex gap-1 sm:gap-2 flex-wrap w-full sm:w-auto">

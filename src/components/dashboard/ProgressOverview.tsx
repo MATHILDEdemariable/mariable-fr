@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { CheckCircle2, Circle, CheckSquare, Coins, Store, Calendar, Loader2 } from 'lucide-react';
@@ -77,7 +77,7 @@ const ProgressOverview: React.FC = () => {
               onClick={(e) => handleItemClick(item.path, e)}
               className={cn(
                 "flex items-center gap-3 py-2 px-3 rounded-lg cursor-pointer transition-all",
-                "hover:bg-wedding-olive/10 hover:shadow-sm",
+                "hover:bg-wedding-olive/10 hover:shadow-xs",
                 item.completed ? "bg-wedding-olive/5" : "hover:bg-gray-50"
               )}
             >
@@ -101,7 +101,7 @@ const ProgressOverview: React.FC = () => {
                 </span>
               </div>
               {item.completed && (
-                <div className="text-xs bg-wedding-olive/10 text-wedding-olive px-2 py-1 rounded">
+                <div className="text-xs bg-wedding-olive/10 text-wedding-olive px-2 py-1 rounded-sm">
                   Complété
                 </div>
               )}

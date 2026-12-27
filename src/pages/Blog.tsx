@@ -10,7 +10,7 @@ import PremiumHeader from '@/components/home/PremiumHeader';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import { Helmet } from 'react-helmet-async';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { Calendar, ArrowRight, Clock, ChevronLeft } from 'lucide-react';
 import InstagramHighlightsGrid from '@/components/instagram/InstagramHighlightsGrid';
 

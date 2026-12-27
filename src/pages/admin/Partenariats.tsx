@@ -1,6 +1,6 @@
 import { escapeCsvCell } from '@/lib/csvSecurity';
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
 import { supabase } from '@/integrations/supabase/client';
@@ -190,7 +190,7 @@ const AdminPartenariats = () => {
           </Button>
         </div>
 
-        <div className="bg-white rounded-lg shadow">
+        <div className="bg-white rounded-lg shadow-sm">
           {loading ? (
             <div className="flex justify-center items-center h-64">
               <p>Chargement des demandes...</p>
@@ -254,7 +254,7 @@ const AdminPartenariats = () => {
                       {request.message ? (
                         <div className="max-w-xs">
                           <div className="flex items-start gap-2">
-                            <MessageSquare className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
+                            <MessageSquare className="w-4 h-4 text-gray-400 mt-0.5 shrink-0" />
                             <p className="text-sm text-gray-600 line-clamp-2">
                               {request.message}
                             </p>

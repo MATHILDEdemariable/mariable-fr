@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import SEO from '@/components/SEO';
 import PremiumHeader from '@/components/home/PremiumHeader';
 import Footer from '@/components/Footer';

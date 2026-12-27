@@ -7,6 +7,7 @@
  */
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { staticPages } from "../src/data/sitemapStaticPages";
 
 const BASE_URL = "https://mariable.fr";
 const SUPABASE_URL =
@@ -17,75 +18,7 @@ const SUPABASE_ANON_KEY =
 
 
 
-interface StaticPage {
-  url: string;
-  priority: string;
-  changefreq: string;
-  lastmod?: string;
-}
 
-const staticPages: StaticPage[] = [
-  { url: "/", priority: "1.0", changefreq: "daily" },
-  { url: "/accueil", priority: "0.9", changefreq: "weekly" },
-  { url: "/vibewedding", priority: "0.7", changefreq: "monthly" },
-  { url: "/domainedelafontaine", priority: "0.6", changefreq: "monthly" },
-  { url: "/services/budget", priority: "0.9", changefreq: "monthly" },
-  { url: "/prix", priority: "0.9", changefreq: "monthly" },
-  { url: "/comparatif", priority: "0.8", changefreq: "monthly" },
-  { url: "/checklist-mariage", priority: "0.9", changefreq: "monthly" },
-  { url: "/retroplanning", priority: "0.8", changefreq: "monthly" },
-  { url: "/detail-coordination-jourm", priority: "0.9", changefreq: "monthly" },
-  { url: "/conseilsmariage", priority: "0.9", changefreq: "weekly" },
-  { url: "/fonctionnalites", priority: "0.7", changefreq: "monthly" },
-  { url: "/pro-solutions", priority: "1.0", changefreq: "weekly" },
-  { url: "/en/pro-solutions", priority: "0.9", changefreq: "weekly" },
-  { url: "/en/conseilsmariage", priority: "0.9", changefreq: "weekly" },
-  { url: "/conseils-professionnels", priority: "0.8", changefreq: "weekly" },
-  { url: "/en/conseils-professionnels", priority: "0.8", changefreq: "weekly" },
-  { url: "/simulateur-temps-wedding-planner", priority: "0.8", changefreq: "monthly" },
-  { url: "/demo-pro", priority: "0.7", changefreq: "monthly" },
-  { url: "/pro/alternative-mariages-net", priority: "0.8", changefreq: "monthly" },
-  { url: "/pro/ia-organisation-mariage", priority: "0.8", changefreq: "monthly" },
-  { url: "/partenariat", priority: "0.7", changefreq: "monthly" },
-  { url: "/guide-jour-j", priority: "0.7", changefreq: "monthly" },
-  { url: "/guide-debutant", priority: "0.7", changefreq: "monthly" },
-  { url: "/guidecoordinationjour-j", priority: "0.6", changefreq: "monthly" },
-  { url: "/ceremonie-laique", priority: "0.7", changefreq: "monthly" },
-  { url: "/mariage-civil", priority: "0.7", changefreq: "monthly" },
-  { url: "/ceremonie-catholique", priority: "0.7", changefreq: "monthly" },
-  { url: "/content-creator-mariage", priority: "0.6", changefreq: "monthly" },
-  { url: "/mariage-provence", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-paris", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-auvergne-rhone-alpes", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-nouvelle-aquitaine", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-bretagne", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-normandie", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-occitanie", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-pays-de-la-loire", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-centre-val-de-loire", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-hauts-de-france", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-bourgogne-franche-comte", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-grand-est", priority: "0.8", changefreq: "monthly" },
-  { url: "/mariage-corse", priority: "0.8", changefreq: "monthly" },
-  { url: "/about/approche", priority: "0.8", changefreq: "yearly" },
-  { url: "/about/temoignages", priority: "0.8", changefreq: "yearly" },
-  { url: "/contact", priority: "0.8", changefreq: "yearly" },
-  { url: "/planning-personnalise", priority: "0.7", changefreq: "monthly" },
-  { url: "/coordinateurs-mariage", priority: "0.7", changefreq: "monthly" },
-  
-  { url: "/coordination-jour-j", priority: "0.7", changefreq: "monthly" },
-  { url: "/pro/feuille-de-route-jour-j", priority: "0.9", changefreq: "weekly" },
-  { url: "/en/pro/wedding-day-timeline", priority: "0.9", changefreq: "weekly" },
-  { url: "/outils-planning-mariage", priority: "0.7", changefreq: "monthly" },
-  { url: "/to-do-list-mariage", priority: "0.6", changefreq: "monthly" },
-  { url: "/liste-preparatif-mariage", priority: "0.6", changefreq: "monthly" },
-  { url: "/landing-generale", priority: "0.6", changefreq: "monthly" },
-  { url: "/installer-app", priority: "0.5", changefreq: "yearly" },
-  { url: "/cgv", priority: "0.5", changefreq: "yearly" },
-  { url: "/cgv-couples", priority: "0.4", changefreq: "yearly" },
-  { url: "/contact/faq", priority: "0.5", changefreq: "yearly" },
-  { url: "/sitemap", priority: "0.4", changefreq: "monthly" },
-];
 
 interface Row {
   slug: string | null;

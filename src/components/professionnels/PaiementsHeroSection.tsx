@@ -83,11 +83,11 @@ const PaiementsHeroSection = () => {
                 <p className="text-xs text-muted-foreground mt-2">Mariage prévu le 15 juin 2025</p>
               </div>
               <div className="flex gap-2 pt-2">
-                <div className="flex-1 bg-green-100 rounded p-2 text-center">
+                <div className="flex-1 bg-green-100 rounded-sm p-2 text-center">
                   <p className="text-xs text-muted-foreground">Reçu</p>
                   <p className="text-sm font-semibold">1 200 €</p>
                 </div>
-                <div className="flex-1 bg-gray-100 rounded p-2 text-center">
+                <div className="flex-1 bg-gray-100 rounded-sm p-2 text-center">
                   <p className="text-xs text-muted-foreground">Solde à venir</p>
                   <p className="text-sm font-semibold">2 800 €</p>
                 </div>

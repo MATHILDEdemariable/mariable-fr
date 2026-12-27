@@ -33,7 +33,7 @@ const PrestatairePrimaryInfo: React.FC<PrestatairePrimaryInfoProps> = ({ fields,
             value={fields.categorie ?? ""}
             onChange={handleChange}
             required
-            className="w-full border rounded px-3 py-2"
+            className="w-full border rounded-sm px-3 py-2"
           >
             <option value="">Choisir une catégorie</option>
             {PRESTATAIRE_CATEGORIES.map((cat) => (
@@ -47,7 +47,7 @@ const PrestatairePrimaryInfo: React.FC<PrestatairePrimaryInfoProps> = ({ fields,
             value={currentRegion}
             onChange={handleRegionChange}
             required
-            className="w-full border rounded px-3 py-2"
+            className="w-full border rounded-sm px-3 py-2"
           >
             <option value="">Choisir une région</option>
             {PRESTATAIRE_REGIONS.map((reg) => (

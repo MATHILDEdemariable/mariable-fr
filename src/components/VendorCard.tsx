@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { VendorRecommendation } from '@/types';
 import { ExternalLink, MapPin, Euro, UserPlus } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
 interface VendorCardProps {

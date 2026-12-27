@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import PremiumHeader from '@/components/home/PremiumHeader';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { ComparatifTable } from '@/components/comparatif/ComparatifTable';
 import SEOSchemaEnhanced from '@/components/SEOSchemaEnhanced';
 

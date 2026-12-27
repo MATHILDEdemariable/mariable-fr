@@ -1,7 +1,7 @@
 
 import React, { useState, useRef, useEffect, ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 interface ItemProps {
   label: string | ReactNode;
@@ -63,7 +63,7 @@ export const HeaderDropdown: React.FC<DropdownProps> = ({
     <div ref={ref} className={`relative ${className}`} tabIndex={-1}>
       <button
         type="button"
-        className={`flex items-center gap-1 font-medium px-4 py-2 rounded-md text-black focus:outline-none transition bg-transparent ${
+        className={`flex items-center gap-1 font-medium px-4 py-2 rounded-md text-black focus:outline-hidden transition bg-transparent ${
           open || active ? "bg-wedding-cream" : ""
         }`}
         onClick={() => setOpen((o) => !o)}

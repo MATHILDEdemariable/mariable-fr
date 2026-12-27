@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from '@/lib/router-compat';
 import ReactMarkdown from 'react-markdown';
 import { X, Send, RotateCcw, MapPin } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -199,7 +199,7 @@ const CopilotWidget = () => {
           rows={1}
           maxLength={1500}
           aria-label="Votre question"
-          className="flex-1 resize-none border border-input bg-background px-3 py-2 text-base sm:text-sm max-h-28 focus:outline-none focus:ring-1 focus:ring-ring"
+          className="flex-1 resize-none border border-input bg-background px-3 py-2 text-base sm:text-sm max-h-28 focus:outline-hidden focus:ring-1 focus:ring-ring"
         />
         <Button type="submit" size="icon" disabled={!draft.trim() || isLoading || isLimitReached} aria-label="Envoyer" className="h-10 w-10 shrink-0">
           <Send className="h-4 w-4" />

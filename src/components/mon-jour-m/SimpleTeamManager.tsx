@@ -343,7 +343,7 @@ const SimpleTeamManager: React.FC<SimpleTeamManagerProps> = ({ coordination }) =
                      {member.photo_url && (
                        <img src={member.photo_url} alt={member.name} className="h-14 w-14 mr-3 shrink-0 rounded-full object-cover object-top border" loading="lazy" />
                      )}
-                     <div className="flex-grow">
+                     <div className="grow">
                        <h4 className="font-medium mb-1">{member.name}</h4>
                        <div className="flex items-center gap-2 mb-2">
                          <Badge variant="secondary" className="flex items-center gap-1">

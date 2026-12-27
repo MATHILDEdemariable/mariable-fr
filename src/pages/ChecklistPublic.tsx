@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from '@/lib/router-compat';
 import { Helmet } from 'react-helmet-async';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -138,7 +138,7 @@ const ChecklistPublic: React.FC = () => {
 
       <div className="min-h-screen bg-gray-50">
         {/* En-tête */}
-        <div className="bg-white shadow-sm border-b">
+        <div className="bg-white shadow-xs border-b">
           <div className="container mx-auto px-4 md:px-6 py-4 md:py-6">
             <div className="text-center">
               <h1 className="text-xl md:text-3xl font-serif text-gray-800 mb-2">

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { CheckSquare, Calculator, Users, Search, FileText, Smartphone, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 
 const PremiumToolsCoordinationSection = () => {
@@ -109,7 +109,7 @@ const PremiumToolsCoordinationSection = () => {
                   
                   {/* Notification */}
                   <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4">
-                    <div className="bg-white border border-editorial-noir/10 p-2 sm:p-3 shadow-sm">
+                    <div className="bg-white border border-editorial-noir/10 p-2 sm:p-3 shadow-xs">
                       <div className="flex items-center gap-2">
                         <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-500 rounded-full animate-pulse"></div>
                         <p

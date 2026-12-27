@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import {
@@ -356,7 +356,7 @@ const Agence = () => {
           onClick={prev}
           disabled={current === 0}
           aria-label="Slide précédente"
-          className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm transition-all disabled:opacity-20 disabled:cursor-not-allowed"
+          className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center bg-white/10 hover:bg-white/20 text-white backdrop-blur-xs transition-all disabled:opacity-20 disabled:cursor-not-allowed"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
@@ -364,7 +364,7 @@ const Agence = () => {
           onClick={next}
           disabled={current === total - 1}
           aria-label="Slide suivante"
-          className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm transition-all disabled:opacity-20 disabled:cursor-not-allowed"
+          className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center bg-white/10 hover:bg-white/20 text-white backdrop-blur-xs transition-all disabled:opacity-20 disabled:cursor-not-allowed"
         >
           <ChevronRight className="w-6 h-6" />
         </button>

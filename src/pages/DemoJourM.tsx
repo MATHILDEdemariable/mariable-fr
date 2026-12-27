@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowLeft, Smartphone, Users, Calendar, Clock } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 
 const DemoJourM = () => {
   useEffect(() => {
@@ -22,7 +22,7 @@ const DemoJourM = () => {
       
       <Header />
       
-      <main className="flex-grow">
+      <main className="grow">
         <section className="py-16 md:py-20 bg-white">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">

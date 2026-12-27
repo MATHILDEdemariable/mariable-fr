@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { FileText, Download, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -106,13 +106,13 @@ const GuidesSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow group"
+              className="bg-white rounded-lg p-6 shadow-xs hover:shadow-md transition-shadow group"
             >
               {/* Icône */}
               <div className="text-4xl mb-4">{guide.icon}</div>
 
               {/* Badge Gratuit */}
-              <span className="inline-block text-xs uppercase tracking-widest text-[#3D5A3D] font-medium bg-[#3D5A3D]/10 px-2 py-1 rounded mb-3">
+              <span className="inline-block text-xs uppercase tracking-widest text-[#3D5A3D] font-medium bg-[#3D5A3D]/10 px-2 py-1 rounded-sm mb-3">
                 Gratuit
               </span>
 

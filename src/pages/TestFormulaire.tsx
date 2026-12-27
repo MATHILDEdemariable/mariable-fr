@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -397,7 +397,7 @@ const TestFormulaire = () => {
               {currentQuestion.options.map((option) => (
                 <div key={option.value} className="flex items-center space-x-2 p-4 rounded-lg border hover:bg-wedding-cream/10 transition-colors">
                   <RadioGroupItem value={option.value} id={option.value} />
-                  <Label htmlFor={option.value} className="flex-grow cursor-pointer">
+                  <Label htmlFor={option.value} className="grow cursor-pointer">
                     {option.label}
                   </Label>
                 </div>

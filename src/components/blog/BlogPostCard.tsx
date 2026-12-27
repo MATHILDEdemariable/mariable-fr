@@ -4,7 +4,7 @@ import { BlogPost } from '@/types/blog';
 import { Button } from '@/components/ui/button';
 import { ArrowDown } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 
 const BlogPostCard: React.FC<{ post: BlogPost }> = ({ post }) => {
   const title = post.h1_title || post.title;

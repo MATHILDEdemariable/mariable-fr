@@ -460,7 +460,7 @@ const CeremonieCatholiquePublic: React.FC = () => {
                       <ul className="space-y-1">
                         {cat.items.map((item, i) => (
                           <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <div className="w-4 h-4 border rounded flex-shrink-0" />
+                            <div className="w-4 h-4 border rounded-sm shrink-0" />
                             {item}
                           </li>
                         ))}

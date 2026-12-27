@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -224,7 +224,7 @@ const JourMVue: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* En-tête */}
-      <div className="bg-white shadow-sm border-b">
+      <div className="bg-white shadow-xs border-b">
         <div className="container mx-auto px-4 py-6">
           <div className="text-center">
             <h1 className="text-3xl font-serif text-wedding-black mb-2">
@@ -375,10 +375,10 @@ const JourMVue: React.FC = () => {
                  {filteredTasks.length > 0 ? (
                    <div className="space-y-3 md:space-y-4">
                      {filteredTasks.map((task) => (
-                       <div key={task.id} className="p-3 md:p-4 border rounded-lg bg-white shadow-sm">
+                       <div key={task.id} className="p-3 md:p-4 border rounded-lg bg-white shadow-xs">
                   <div className="flex flex-col gap-4">
                             <div className="flex items-start gap-3 min-w-0 flex-1">
-                              <div className="flex-shrink-0 mt-1">
+                              <div className="shrink-0 mt-1">
                                 {getStatusIcon(task.status)}
                               </div>
                               <div className="flex-1 min-w-0">
@@ -482,13 +482,13 @@ const JourMVue: React.FC = () => {
                            <div className="space-y-2 text-xs md:text-sm text-gray-600">
                              {member.email && (
                                <div className="flex items-start gap-2">
-                                 <Mail className="h-3 w-3 md:h-4 md:w-4 mt-0.5 flex-shrink-0" />
+                                 <Mail className="h-3 w-3 md:h-4 md:w-4 mt-0.5 shrink-0" />
                                  <span className="break-all leading-tight">{member.email}</span>
                                </div>
                              )}
                              {member.phone && (
                                <div className="flex items-center gap-2">
-                                 <Phone className="h-3 w-3 md:h-4 md:w-4 flex-shrink-0" />
+                                 <Phone className="h-3 w-3 md:h-4 md:w-4 shrink-0" />
                                  <a href={`tel:${member.phone}`} className="text-blue-600 hover:underline break-all">
                                    {member.phone}
                                  </a>
@@ -496,7 +496,7 @@ const JourMVue: React.FC = () => {
                              )}
                              {member.instagram && (
                                <a href={`https://instagram.com/${member.instagram}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-wedding-olive hover:underline">
-                                 <Camera className="h-3 w-3 md:h-4 md:w-4 flex-shrink-0" />
+                                 <Camera className="h-3 w-3 md:h-4 md:w-4 shrink-0" />
                                  @{member.instagram}
                                </a>
                              )}
@@ -540,13 +540,13 @@ const JourMVue: React.FC = () => {
                            <div className="space-y-2 text-xs md:text-sm text-gray-600">
                              {member.email && (
                                <div className="flex items-start gap-2">
-                                 <Mail className="h-3 w-3 md:h-4 md:w-4 mt-0.5 flex-shrink-0" />
+                                 <Mail className="h-3 w-3 md:h-4 md:w-4 mt-0.5 shrink-0" />
                                  <span className="break-all leading-tight">{member.email}</span>
                                </div>
                              )}
                              {member.phone && (
                                <div className="flex items-center gap-2">
-                                 <Phone className="h-3 w-3 md:h-4 md:w-4 flex-shrink-0" />
+                                 <Phone className="h-3 w-3 md:h-4 md:w-4 shrink-0" />
                                  <a href={`tel:${member.phone}`} className="text-blue-600 hover:underline break-all">
                                    {member.phone}
                                  </a>
@@ -554,12 +554,12 @@ const JourMVue: React.FC = () => {
                              )}
                              {member.instagram && (
                                <a href={`https://instagram.com/${member.instagram}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-wedding-olive hover:underline">
-                                 <Camera className="h-3 w-3 md:h-4 md:w-4 flex-shrink-0" />
+                                 <Camera className="h-3 w-3 md:h-4 md:w-4 shrink-0" />
                                  @{member.instagram}
                                </a>
                              )}
                              {member.notes && (
-                               <div className="mt-2 p-2 bg-gray-50 rounded text-xs leading-relaxed">
+                               <div className="mt-2 p-2 bg-gray-50 rounded-sm text-xs leading-relaxed">
                                  <strong className="block mb-1">Notes:</strong> 
                                  <span className="break-words">{member.notes}</span>
                                </div>

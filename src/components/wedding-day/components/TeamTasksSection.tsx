@@ -701,7 +701,7 @@ const TeamTasksSection: React.FC = () => {
                       {hiddenTasks.map((task) => (
                         <div
                           key={task.id}
-                          className="flex items-center gap-2 p-2 rounded bg-gray-50 border border-gray-200"
+                          className="flex items-center gap-2 p-2 rounded-sm bg-gray-50 border border-gray-200"
                         >
                           <span className="text-sm text-gray-600 flex-1">{task.title}</span>
                           <Button

@@ -1,6 +1,6 @@
 import React from 'react';
 import PremiumHeader from '@/components/home/PremiumHeader';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Instagram, Mail, Linkedin, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -17,7 +17,7 @@ const ServiceTemplate: React.FC<ServiceTemplateProps> = ({ title, description, c
       {children}
       <PremiumHeader />
       
-      <main className="flex-grow py-16 container bg-white page-content">
+      <main className="grow py-16 container bg-white page-content">
         <div className="max-w-4xl mx-auto">
           <div className="mb-6">
             <Link to="/">

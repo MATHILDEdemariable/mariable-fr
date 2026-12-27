@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Helmet } from 'react-helmet-async';
 import { ChevronLeft, ChevronDown, Calendar, Users, Table, Wine, FileText, Home, CalendarRange, Calculator, UserCheck, Store, Globe, Heart, Images, Lock, Share2, CheckCircle2 } from 'lucide-react';
 import { ModeBadge, MockupBanner } from './ApercuEspacePro';

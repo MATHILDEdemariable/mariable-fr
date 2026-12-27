@@ -211,14 +211,14 @@ const BudgetCalculator: React.FC = () => {
       <div className="space-y-3 sm:space-y-4">
         <Button variant="outline" className="w-full h-auto p-3 sm:p-4 md:p-6 flex flex-col items-start text-left hover:bg-wedding-cream/20 overflow-hidden" onClick={() => handleModeSelection('known')}>
           <div className="flex items-center gap-2 sm:gap-3 mb-2 w-full">
-            <Euro className="h-5 w-5 text-wedding-olive flex-shrink-0" />
+            <Euro className="h-5 w-5 text-wedding-olive shrink-0" />
             <span className="text-sm sm:text-base md:text-lg font-medium break-words">{t('budgetCalc.knowMyBudget')}</span>
           </div>
           <p className="text-xs md:text-sm text-muted-foreground text-left break-words">{t('budgetCalc.knowMyBudgetDesc')}</p>
         </Button>
         <Button variant="outline" className="w-full h-auto p-3 sm:p-4 md:p-6 flex flex-col items-start text-left hover:bg-wedding-cream/20 overflow-hidden" onClick={() => handleModeSelection('unknown')}>
           <div className="flex items-center gap-2 sm:gap-3 mb-2 w-full">
-            <Calculator className="h-5 w-5 text-wedding-olive flex-shrink-0" />
+            <Calculator className="h-5 w-5 text-wedding-olive shrink-0" />
             <span className="text-sm sm:text-base md:text-lg font-medium break-words">{t('budgetCalc.dontKnowMyBudget')}</span>
           </div>
           <p className="text-xs md:text-sm text-muted-foreground text-left break-words">{t('budgetCalc.dontKnowMyBudgetDesc')}</p>
@@ -425,10 +425,10 @@ const BudgetCalculator: React.FC = () => {
               <div key={index} className="border-b pb-3 last:border-b-0">
                 <div className="flex justify-between items-start mb-1">
                   <div className="flex items-center space-x-2 flex-1 min-w-0">
-                    <div className="h-3 w-3 rounded-full flex-shrink-0" style={{ backgroundColor: item.color }} />
+                    <div className="h-3 w-3 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
                     <span className="text-sm md:text-base break-words">{item.name}</span>
                   </div>
-                  <span className="font-medium text-sm md:text-base ml-2 flex-shrink-0">
+                  <span className="font-medium text-sm md:text-base ml-2 shrink-0">
                     {formatCurrency(item.amount)}
                   </span>
                 </div>
@@ -444,19 +444,19 @@ const BudgetCalculator: React.FC = () => {
           <div>
             <h3 className="text-lg md:text-2xl font-serif mb-4">{t('budgetCalc.estimateParamsTitle')}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">{t('budgetCalc.guestsParam')}</p>
                 <p>{guestsCount} {t('budgetCalc.guestsUnit')}</p>
               </div>
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">{t('budgetCalc.regionParam')}</p>
                 <p>{region}</p>
               </div>
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">{t('budgetCalc.seasonParam')}</p>
                 <p>{season === 'haute' ? t('budgetCalc.highSeasonShort') : t('budgetCalc.lowSeasonShort')}</p>
               </div>
-              <div className="border p-3 rounded">
+              <div className="border p-3 rounded-sm">
                 <p className="text-sm font-medium">{t('budgetCalc.levelParam')}</p>
                 <p className="capitalize">{serviceLevel}</p>
               </div>

@@ -160,7 +160,7 @@ const TasksTab: React.FC = () => {
               type="button"
               onClick={() => setView(key)}
               className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm transition-colors ${
-                view === key ? 'bg-background shadow-sm font-medium' : 'text-muted-foreground hover:text-foreground'
+                view === key ? 'bg-background shadow-xs font-medium' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               {icon}

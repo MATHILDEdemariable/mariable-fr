@@ -6,7 +6,7 @@ const NewsletterEmbed = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <PremiumHeader />
-      <main className="flex-grow w-full pt-16">
+      <main className="grow w-full pt-16">
         <iframe 
           src="https://2mscw76h.mule.page/" 
           width="100%" 

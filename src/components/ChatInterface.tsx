@@ -9,7 +9,7 @@ import Message from './Message';
 import { sendMessage, getInitialOptions, getLocationOptions, handleOptionSelected, getHomeGuideOptions } from '@/services/chatService';
 import { v4 as uuidv4 } from 'uuid';
 import { useToast } from "@/hooks/use-toast";
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from '@/lib/router-compat';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 interface ChatInterfaceProps {
@@ -460,7 +460,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             onChange={(e) => setInputValue(e.target.value)}
             placeholder={isMobile ? "Décrivez votre mariage idéal..." : "Décrivez votre mariage idéal ou ce que vous recherchez..."}
             disabled={isLoading}
-            className="flex-grow border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-full py-3 md:py-4 pl-4 md:pl-6 text-sm"
+            className="grow border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-full py-3 md:py-4 pl-4 md:pl-6 text-sm"
           />
           <Button 
             type="submit" 
@@ -483,7 +483,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         </p>
       </div>
       
-      <div className="flex-grow p-0 relative overflow-hidden">
+      <div className="grow p-0 relative overflow-hidden">
         <ScrollArea ref={scrollAreaRef} className="h-full p-2 md:p-4">
           <div className="space-y-3">
             {messages.map((message) => (
@@ -585,7 +585,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Continuez la conversation..."
               disabled={isLoading}
-              className="flex-grow text-sm"
+              className="grow text-sm"
             />
             <Button 
               type="submit" 

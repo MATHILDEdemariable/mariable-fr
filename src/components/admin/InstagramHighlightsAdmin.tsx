@@ -213,7 +213,7 @@ const InstagramHighlightsAdmin = () => {
                   <img
                     src={form.image_url}
                     alt="Aperçu"
-                    className="h-24 w-24 object-cover rounded border"
+                    className="h-24 w-24 object-cover rounded-sm border"
                     onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                   />
                 </div>
@@ -300,18 +300,18 @@ const InstagramHighlightsAdmin = () => {
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
               {highlights.map((h) => (
-                <div key={h.id} className="border rounded overflow-hidden group relative">
+                <div key={h.id} className="border rounded-sm overflow-hidden group relative">
                   <img src={h.image_url} alt="" className="w-full aspect-square object-cover" />
                   <div className="p-2 text-xs">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] px-1.5 py-0.5 bg-editorial-beige rounded">{h.context}</span>
+                      <span className="text-[10px] px-1.5 py-0.5 bg-editorial-beige rounded-sm">{h.context}</span>
                       {!h.active && <span className="text-[10px] text-red-600">inactif</span>}
                     </div>
                     <p className="text-[10px] text-muted-foreground">Ordre: {h.display_order}</p>
                   </div>
                   <div className="absolute inset-x-0 top-0 flex justify-between p-1 opacity-0 group-hover:opacity-100 transition">
                     <a href={h.instagram_url} target="_blank" rel="noopener noreferrer"
-                       className="bg-white/90 p-1 rounded">
+                       className="bg-white/90 p-1 rounded-sm">
                       <ExternalLink className="h-3 w-3" />
                     </a>
                     <div className="flex gap-1">

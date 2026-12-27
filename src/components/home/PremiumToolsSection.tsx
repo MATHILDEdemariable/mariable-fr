@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckSquare, Calculator, Users, Home, FileText } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 
 const PremiumToolsSection = () => {
@@ -69,7 +69,7 @@ const PremiumToolsSection = () => {
               >
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className={`p-3 rounded-xl bg-gradient-to-r ${tool.gradient} flex-shrink-0`}>
+                    <div className={`p-3 rounded-xl bg-gradient-to-r ${tool.gradient} shrink-0`}>
                       <tool.icon className="feature-icon h-6 w-6 text-white" />
                     </div>
                     <div>
@@ -98,17 +98,17 @@ const PremiumToolsSection = () => {
 
               <div className="p-6 space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-4 h-4 bg-green-500 rounded"></div>
+                  <div className="w-4 h-4 bg-green-500 rounded-sm"></div>
                   <span className="text-premium-charcoal">{t("tools.mockup.task1")}</span>
                   <Badge className="ml-auto bg-green-100 text-green-700">{t("tools.mockup.status1")}</Badge>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-4 h-4 bg-premium-sage rounded"></div>
+                  <div className="w-4 h-4 bg-premium-sage rounded-sm"></div>
                   <span className="text-premium-charcoal">{t("tools.mockup.task2")}</span>
                   <Badge className="ml-auto bg-orange-100 text-orange-700">{t("tools.mockup.status2")}</Badge>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-4 h-4 bg-premium-light rounded"></div>
+                  <div className="w-4 h-4 bg-premium-light rounded-sm"></div>
                   <span className="text-premium-charcoal/60">{t("tools.mockup.task3")}</span>
                   <Badge className="ml-auto bg-gray-100 text-gray-600">{t("tools.mockup.status3")}</Badge>
                 </div>

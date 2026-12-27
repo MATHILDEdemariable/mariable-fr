@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import proVideoFr from "@/assets/mariable-pro-9x16-FR-mathilde.mp4.asset.json";
@@ -379,7 +379,7 @@ const LogicielWeddingPlanner = ({ englishPage = false }: { englishPage?: boolean
                 [dashboardSeatingShot.url, isEnglish ? "Seating plan" : "Plan de table"],
                 [dashboardPlanningShot.url, isEnglish ? "Checklist & planning" : "Checklist & rétroplanning"],
               ].map(([src, label]) => (
-                <figure key={label} className="border border-editorial-noir/10 bg-background p-2 shadow-sm">
+                <figure key={label} className="border border-editorial-noir/10 bg-background p-2 shadow-xs">
                   <img src={src} alt={isEnglish ? `Mariable preview: ${label}` : `Aperçu Mariable : ${label}`} loading="lazy" className="aspect-[4/3] w-full object-contain" />
                   <figcaption className="px-1 pt-2 text-xs uppercase tracking-widest text-editorial-noir/60">{label}</figcaption>
                 </figure>

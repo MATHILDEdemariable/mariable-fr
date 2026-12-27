@@ -50,7 +50,7 @@ const ProPremiumModal: React.FC<ProPremiumModalProps> = ({ open, onOpenChange })
           {Array.isArray(includedItems) &&
             includedItems.map((item, index) => (
               <li key={index} className="flex items-start gap-2">
-                <Check className="h-4 w-4 text-wedding-olive flex-shrink-0 mt-0.5" />
+                <Check className="h-4 w-4 text-wedding-olive shrink-0 mt-0.5" />
                 <span>{item}</span>
               </li>
             ))}
@@ -89,7 +89,7 @@ const ProPremiumModal: React.FC<ProPremiumModalProps> = ({ open, onOpenChange })
                   {Array.isArray(eligibleItems) &&
                     eligibleItems.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <Check className="h-4 w-4 text-wedding-olive flex-shrink-0 mt-0.5" />
+                        <Check className="h-4 w-4 text-wedding-olive shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}

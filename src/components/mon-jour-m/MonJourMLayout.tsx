@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Calendar, Users, FileText, Lightbulb, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -62,7 +62,7 @@ const MonJourMLayout: React.FC<MonJourMLayoutProps> = ({ children, coordinationI
                   to="/mon-jour-m/equipe" 
                   className={`flex flex-col items-center justify-center gap-1 sm:gap-2 rounded-md py-2 sm:py-2.5 px-1 sm:px-3 text-xs sm:text-sm min-h-[50px] sm:min-h-[44px] touch-manipulation transition-all duration-200 ${
                     currentPath.includes('/equipe') 
-                      ? 'bg-wedding-olive text-white shadow-sm' 
+                      ? 'bg-wedding-olive text-white shadow-xs' 
                       : 'text-gray-600 hover:bg-white hover:text-wedding-olive'
                   }`}
                 >
@@ -73,7 +73,7 @@ const MonJourMLayout: React.FC<MonJourMLayoutProps> = ({ children, coordinationI
                   to="/mon-jour-m/planning" 
                   className={`flex flex-col items-center justify-center gap-1 sm:gap-2 rounded-md py-2 sm:py-2.5 px-1 sm:px-3 text-xs sm:text-sm min-h-[50px] sm:min-h-[44px] touch-manipulation transition-all duration-200 ${
                     currentPath.includes('/planning') 
-                      ? 'bg-wedding-olive text-white shadow-sm' 
+                      ? 'bg-wedding-olive text-white shadow-xs' 
                       : 'text-gray-600 hover:bg-white hover:text-wedding-olive'
                   }`}
                 >
@@ -84,7 +84,7 @@ const MonJourMLayout: React.FC<MonJourMLayoutProps> = ({ children, coordinationI
                   to="/mon-jour-m/documents" 
                   className={`flex flex-col items-center justify-center gap-1 sm:gap-2 rounded-md py-2 sm:py-2.5 px-1 sm:px-3 text-xs sm:text-sm min-h-[50px] sm:min-h-[44px] touch-manipulation transition-all duration-200 ${
                     currentPath.includes('/documents') 
-                      ? 'bg-wedding-olive text-white shadow-sm' 
+                      ? 'bg-wedding-olive text-white shadow-xs' 
                       : 'text-gray-600 hover:bg-white hover:text-wedding-olive'
                   }`}
                 >
@@ -95,7 +95,7 @@ const MonJourMLayout: React.FC<MonJourMLayoutProps> = ({ children, coordinationI
                   to="/mon-jour-m/conseils" 
                   className={`flex flex-col items-center justify-center gap-1 sm:gap-2 rounded-md py-2 sm:py-2.5 px-1 sm:px-3 text-xs sm:text-sm min-h-[50px] sm:min-h-[44px] touch-manipulation transition-all duration-200 ${
                     currentPath.includes('/conseils') 
-                      ? 'bg-wedding-olive text-white shadow-sm' 
+                      ? 'bg-wedding-olive text-white shadow-xs' 
                       : 'text-gray-600 hover:bg-white hover:text-wedding-olive'
                   }`}
                 >

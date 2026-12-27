@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -359,7 +359,7 @@ const AdminSatisfactionUtilisateurs = () => {
                         )}
                       </TableCell>
                       <TableCell>
-                        <span className="text-xs bg-muted px-2 py-1 rounded">
+                        <span className="text-xs bg-muted px-2 py-1 rounded-sm">
                           {feedback.page_courante || 'Non spécifié'}
                         </span>
                       </TableCell>

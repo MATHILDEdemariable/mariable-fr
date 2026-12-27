@@ -7,7 +7,7 @@ import { PlanningResult } from './types';
 import { supabase } from '@/integrations/supabase/client';
 import { Sparkles, Loader2 } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 interface EmailCaptureFormProps {
   quizResult: PlanningResult;

@@ -365,11 +365,11 @@ const CustomPagesManager: React.FC = () => {
                     <CardTitle className="flex items-center gap-2">
                       {page.title}
                       {!page.is_active && (
-                        <span className="px-2 py-1 text-xs bg-muted rounded">Inactive</span>
+                        <span className="px-2 py-1 text-xs bg-muted rounded-sm">Inactive</span>
                       )}
                     </CardTitle>
                     <div className="flex items-center gap-2 mt-1">
-                      <p className="text-sm font-mono bg-muted px-2 py-1 rounded">
+                      <p className="text-sm font-mono bg-muted px-2 py-1 rounded-sm">
                         mariable.fr/proposition/{page.slug}
                       </p>
                        <Button

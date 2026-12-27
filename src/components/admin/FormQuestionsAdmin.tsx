@@ -282,7 +282,7 @@ const FormQuestion = ({ question, mode, onClose, onSave }: FormQuestionProps) =>
         </label>
         <select
           id="inputType"
-          className="border rounded px-2 py-1"
+          className="border rounded-sm px-2 py-1"
           value={inputType}
           onChange={(e) => setInputType(e.target.value as any)}
         >

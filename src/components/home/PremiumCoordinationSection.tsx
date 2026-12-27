@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Smartphone, Wifi, Users, Clock, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation, Trans } from 'react-i18next';
 
 const PremiumCoordinationSection = () => {
@@ -112,7 +112,7 @@ const PremiumCoordinationSection = () => {
 
           <div className="space-y-8 order-1 lg:order-2">
             {features.map((feature, index) => <div key={index} className="flex items-start gap-4 section-reveal stagger-item">
-                <div className="p-3 bg-gradient-to-r from-premium-sage via-premium-sage-medium to-premium-sage-light rounded-xl flex-shrink-0">
+                <div className="p-3 bg-gradient-to-r from-premium-sage via-premium-sage-medium to-premium-sage-light rounded-xl shrink-0">
                   <feature.icon className="feature-icon h-6 w-6 text-white" />
                 </div>
                 <div>

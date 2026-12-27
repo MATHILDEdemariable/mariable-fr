@@ -135,7 +135,7 @@ const VendorDocumentsDialog: React.FC<VendorDocumentsDialogProps> = ({ vendorNam
             <p className="py-4 text-center text-sm text-muted-foreground">{tr('Aucun document pour le moment', 'No documents yet')}</p>
           ) : documents.map(document => (
             <div key={document.id} className="flex items-center gap-2 border p-2">
-              <FileText className="h-4 w-4 flex-shrink-0 text-wedding-olive" />
+              <FileText className="h-4 w-4 shrink-0 text-wedding-olive" />
               <a href={document.file_url} target="_blank" rel="noopener noreferrer" className="flex-1 truncate text-sm hover:underline" title={document.file_name}>
                 {document.file_name}
               </a>

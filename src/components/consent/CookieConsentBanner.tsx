@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
@@ -97,7 +97,7 @@ const CookieConsentBanner = () => {
       tabIndex={-1}
       role="region"
       aria-label={texts.title}
-      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl border border-border bg-background p-5 text-foreground shadow-lg outline-none md:inset-x-auto md:right-6 md:bottom-6"
+      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl border border-border bg-background p-5 text-foreground shadow-lg outline-hidden md:inset-x-auto md:right-6 md:bottom-6"
     >
       <h2 className="font-serif text-lg">{texts.title}</h2>
       <p className="mt-2 text-sm text-muted-foreground">

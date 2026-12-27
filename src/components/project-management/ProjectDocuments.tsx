@@ -267,12 +267,12 @@ const ProjectDocuments: React.FC = () => {
               <Card key={document.id}>
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between">
-                    <div className="flex items-start gap-4 flex-grow">
-                      <div className="flex-shrink-0">
+                    <div className="flex items-start gap-4 grow">
+                      <div className="shrink-0">
                         <FileText className="h-8 w-8 text-blue-600" />
                       </div>
                       
-                      <div className="flex-grow min-w-0">
+                      <div className="grow min-w-0">
                         <h4 className="font-medium text-gray-900 mb-1">
                           {document.title}
                         </h4>

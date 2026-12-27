@@ -165,7 +165,7 @@ const CeremoniePublic: React.FC = () => {
             <SectionTitle icon={Heart}>Les Fondamentaux</SectionTitle>
             <div className="grid md:grid-cols-3 gap-5">
               {fondamentaux.map((item, index) => (
-                <div key={index} className="bg-white p-5 shadow-sm flex items-start gap-3">
+                <div key={index} className="bg-white p-5 shadow-xs flex items-start gap-3">
                   <item.icon className="h-5 w-5 text-[#63745a] mt-0.5 shrink-0" />
                   <div>
                     <p className="font-medium text-sm text-editorial-black">{item.label}</p>
@@ -183,7 +183,7 @@ const CeremoniePublic: React.FC = () => {
             <SectionTitle icon={Clock}>Déroulement Type (45-60 min)</SectionTitle>
             <div className="space-y-3">
               {deroulementEtapes.map((etape) => (
-                <div key={etape.numero} className="flex gap-4 items-start p-4 bg-white shadow-sm hover:shadow-md transition-shadow">
+                <div key={etape.numero} className="flex gap-4 items-start p-4 bg-white shadow-xs hover:shadow-md transition-shadow">
                   <div className="w-8 h-8 bg-[#63745a] text-white flex items-center justify-center text-sm font-bold shrink-0">
                     {etape.numero}
                   </div>
@@ -203,7 +203,7 @@ const CeremoniePublic: React.FC = () => {
             <SectionTitle icon={Mic}>Choisir son Officiant</SectionTitle>
             <div className="grid md:grid-cols-3 gap-5">
               {typesOfficiants.map((officiant, index) => (
-                <div key={index} className="bg-white p-5 shadow-sm">
+                <div key={index} className="bg-white p-5 shadow-xs">
                   <h4 className="font-serif text-lg text-editorial-black mb-4 pb-3 border-b border-[#63745a]/20">{officiant.type}</h4>
                   <div className="space-y-3">
                     <div>
@@ -241,7 +241,7 @@ const CeremoniePublic: React.FC = () => {
             <SectionTitle icon={TreePine}>Idées de Rituels Symboliques</SectionTitle>
             <Accordion type="single" collapsible className="w-full space-y-2">
               {rituels.map((rituel, index) => (
-                <AccordionItem key={index} value={`rituel-${index}`} className="bg-white shadow-sm border-none px-5">
+                <AccordionItem key={index} value={`rituel-${index}`} className="bg-white shadow-xs border-none px-5">
                   <AccordionTrigger className="hover:no-underline">
                     <span className="font-serif text-editorial-black">{rituel.nom}</span>
                   </AccordionTrigger>
@@ -267,7 +267,7 @@ const CeremoniePublic: React.FC = () => {
             <SectionTitle icon={Users}>Impliquer les Proches</SectionTitle>
             <div className="grid md:grid-cols-2 gap-4 mb-8">
               {rolesProches.map((item, index) => (
-                <div key={index} className="flex items-start gap-3 p-5 bg-white shadow-sm">
+                <div key={index} className="flex items-start gap-3 p-5 bg-white shadow-xs">
                   <CheckCircle2 className="h-5 w-5 text-[#63745a] mt-0.5 shrink-0" />
                   <div>
                     <p className="font-medium text-editorial-black">{item.role}</p>
@@ -276,7 +276,7 @@ const CeremoniePublic: React.FC = () => {
                 </div>
               ))}
             </div>
-            <div className="bg-white p-6 shadow-sm">
+            <div className="bg-white p-6 shadow-xs">
               <p className="font-serif text-lg text-editorial-black mb-4">Alternatives pour les timides</p>
               <ul className="grid md:grid-cols-2 gap-3">
                 {alternativesTimides.map((alt, index) => (
@@ -294,7 +294,7 @@ const CeremoniePublic: React.FC = () => {
         <section className="py-16 bg-premium-beige">
           <div className="container max-w-4xl mx-auto px-4">
             <SectionTitle icon={Music}>Programmation Musicale</SectionTitle>
-            <div className="overflow-x-auto bg-white shadow-sm">
+            <div className="overflow-x-auto bg-white shadow-xs">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-[#63745a] text-white">
@@ -323,7 +323,7 @@ const CeremoniePublic: React.FC = () => {
             <SectionTitle icon={Sun}>Rétroplanning de Préparation</SectionTitle>
             <div className="space-y-3">
               {retroplanning.map((item, index) => (
-                <div key={index} className="flex gap-4 items-start p-4 bg-white shadow-sm border-l-4 border-[#63745a]">
+                <div key={index} className="flex gap-4 items-start p-4 bg-white shadow-xs border-l-4 border-[#63745a]">
                   <div className="font-bold text-[#63745a] min-w-[50px]">{item.delai}</div>
                   <p className="text-editorial-black/70">{item.action}</p>
                 </div>
@@ -338,7 +338,7 @@ const CeremoniePublic: React.FC = () => {
             <SectionTitle icon={CheckCircle2}>Checklist Jour J</SectionTitle>
             <div className="grid md:grid-cols-2 gap-6">
               {checklistJourJ.map((cat, index) => (
-                <div key={index} className="bg-white p-6 shadow-sm">
+                <div key={index} className="bg-white p-6 shadow-xs">
                   <h4 className="font-serif text-lg text-editorial-black mb-4 pb-2 border-b border-[#63745a]/20">{cat.categorie}</h4>
                   <ul className="space-y-2.5">
                     {cat.items.map((item, i) => (

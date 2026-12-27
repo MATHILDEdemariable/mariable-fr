@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams, useNavigate, Link } from 'react-router-dom';
+import { useSearchParams, useNavigate, Link } from '@/lib/router-compat';
 import { Helmet } from 'react-helmet-async';
 import { Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -64,7 +64,7 @@ export default function MesGuidesPending() {
 
       <div className="min-h-screen bg-editorial-cream flex flex-col">
         <PremiumHeader />
-        <main className="flex-grow container mx-auto px-6 py-24 max-w-lg text-center">
+        <main className="grow container mx-auto px-6 py-24 max-w-lg text-center">
           {error ? (
             <>
               <h1 className="font-serif text-2xl text-editorial-noir mb-4">Livraison en cours</h1>

@@ -44,7 +44,7 @@ const DocumentCard: React.FC<DocumentCardProps> = ({ document, onDelete, onViewS
     <Card>
       <CardContent className="p-4">
         <div className="flex items-start gap-3">
-          <FileText className="h-8 w-8 text-wedding-olive flex-shrink-0" />
+          <FileText className="h-8 w-8 text-wedding-olive shrink-0" />
           
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-2 mb-2">

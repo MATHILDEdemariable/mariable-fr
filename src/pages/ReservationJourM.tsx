@@ -12,7 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { ArrowLeft } from 'lucide-react';
 
 const ReservationJourM = () => {
@@ -108,7 +108,7 @@ const ReservationJourM = () => {
       
       <Header />
       
-      <main className="flex-grow py-8">
+      <main className="grow py-8">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
             <Button asChild variant="outline" size="sm">

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from '@/lib/router-compat';
 import { Helmet } from 'react-helmet-async';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -286,7 +286,7 @@ const PlanningPublicProject: React.FC = () => {
 
       <div className="min-h-screen bg-gray-50">
         {/* En-tête */}
-        <div className="bg-white shadow-sm border-b">
+        <div className="bg-white shadow-xs border-b">
           <div className="container mx-auto px-4 md:px-6 py-4 md:py-6">
             <div className="text-center">
               <h1 className="text-xl md:text-3xl font-serif text-wedding-black mb-2">
@@ -430,7 +430,7 @@ const PlanningPublicProject: React.FC = () => {
                   {filteredTasks.length > 0 ? (
                     <div className="space-y-4">
                       {filteredTasks.map((task) => (
-                        <div key={task.id} className="p-4 border rounded-lg bg-white shadow-sm">
+                        <div key={task.id} className="p-4 border rounded-lg bg-white shadow-xs">
                           <div className="flex items-start gap-4">
                             <div className="flex items-center gap-2 min-w-0 flex-1">
                               {getStatusIcon(task.status)}
@@ -456,7 +456,7 @@ const PlanningPublicProject: React.FC = () => {
                               {task.start_time && (
                                 <div className="flex items-center justify-end gap-1 mb-2">
                                   <Clock className="h-4 w-4 text-primary" />
-                                  <div className="text-base font-semibold text-primary bg-primary/10 px-2 py-1 rounded">
+                                  <div className="text-base font-semibold text-primary bg-primary/10 px-2 py-1 rounded-sm">
                                     {formatTime(task.start_time)}
                                     {task.end_time && (
                                       <span className="text-primary/70 ml-1">

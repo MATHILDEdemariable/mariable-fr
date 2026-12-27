@@ -108,7 +108,7 @@ const VirtuousCircleSection = () => {
                     <div className={`w-14 h-14 md:w-16 md:h-16 ${node.color} flex items-center justify-center shadow-lg`}>
                       <node.icon className="w-7 h-7 md:w-8 md:h-8 text-white" />
                     </div>
-                    <span className="text-xs md:text-sm font-semibold text-editorial-noir bg-white px-2 py-0.5 shadow-sm">
+                    <span className="text-xs md:text-sm font-semibold text-editorial-noir bg-white px-2 py-0.5 shadow-xs">
                       {node.label}
                     </span>
                   </div>
@@ -131,7 +131,7 @@ const VirtuousCircleSection = () => {
                 transition={{ delay: index * 0.15, duration: 0.5 }}
                 className="flex items-start gap-4"
               >
-                <div className="relative flex-shrink-0">
+                <div className="relative shrink-0">
                   <div className="w-12 h-12 bg-editorial-olive/10 flex items-center justify-center">
                     <step.icon className="w-6 h-6 text-editorial-olive" />
                   </div>

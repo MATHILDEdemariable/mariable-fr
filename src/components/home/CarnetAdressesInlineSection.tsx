@@ -10,7 +10,7 @@ import { CheckCircle, Heart, Send, Users, Calendar, MessageSquare, Phone, Gift, 
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { trackEvent } from '@/utils/analytics';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 interface FormData {
   email: string;
   whatsapp: string;
@@ -202,24 +202,24 @@ const CarnetAdressesInlineSection = () => {
                           </div>
                           <ul className="space-y-1 text-sm text-premium-charcoal">
                             <li className="flex items-center gap-2">
-                              <Check className="h-4 w-4 text-premium-sage flex-shrink-0" />
+                              <Check className="h-4 w-4 text-premium-sage shrink-0" />
                               Liste de prestataires personnalisée    
                             </li>
                             <li className="flex items-center gap-2">
-                              <Check className="h-4 w-4 text-premium-sage flex-shrink-0" />
+                              <Check className="h-4 w-4 text-premium-sage shrink-0" />
                               Envoyés sous 72H par WhatsApp
                             </li>
                             <li className="flex items-center gap-2">
-                              <Check className="h-4 w-4 text-premium-sage flex-shrink-0" />
+                              <Check className="h-4 w-4 text-premium-sage shrink-0" />
                               Vérification de disponibilité à votre date
                             </li>
                             <li className="flex items-center gap-2">
-                              <Check className="h-4 w-4 text-premium-sage flex-shrink-0" />
+                              <Check className="h-4 w-4 text-premium-sage shrink-0" />
                               Envoi des prix & formules
                             </li>
                             
                             <li className="flex items-center gap-2">
-                              <Check className="h-4 w-4 text-premium-sage flex-shrink-0" />
+                              <Check className="h-4 w-4 text-premium-sage shrink-0" />
                               Accompagnement WhatsApp jusqu'à trouver VOS prestataires parfaits
                             </li>
                           </ul>
@@ -255,7 +255,7 @@ const CarnetAdressesInlineSection = () => {
                     <CheckCircle className="h-4 w-4 text-premium-sage" />
                     Région de votre mariage *
                   </Label>
-                  <select id="region" name="region" required value={formData.region} onChange={handleInputChange} className="w-full rounded-none border border-editorial-olive/30 bg-white px-3 py-2 text-sm focus:border-editorial-olive focus:outline-none focus:ring-2 focus:ring-editorial-olive/20">
+                  <select id="region" name="region" required value={formData.region} onChange={handleInputChange} className="w-full rounded-none border border-editorial-olive/30 bg-white px-3 py-2 text-sm focus:border-editorial-olive focus:outline-hidden focus:ring-2 focus:ring-editorial-olive/20">
                     <option value="">Sélectionnez une région</option>
                     {regions.map(region => <option key={region} value={region}>{region}</option>)}
                   </select>
@@ -275,7 +275,7 @@ const CarnetAdressesInlineSection = () => {
                     <Label htmlFor="nombre_invites" className="text-premium-charcoal font-semibold mb-2">
                       Nombre d'invités
                     </Label>
-                    <select id="nombre_invites" name="nombre_invites" value={formData.nombre_invites} onChange={handleInputChange} className="w-full rounded-none border border-editorial-olive/30 bg-white px-3 py-2 text-sm focus:border-editorial-olive focus:outline-none focus:ring-2 focus:ring-editorial-olive/20">
+                    <select id="nombre_invites" name="nombre_invites" value={formData.nombre_invites} onChange={handleInputChange} className="w-full rounded-none border border-editorial-olive/30 bg-white px-3 py-2 text-sm focus:border-editorial-olive focus:outline-hidden focus:ring-2 focus:ring-editorial-olive/20">
                       <option value="">Choisir</option>
                       <option value="Moins de 50">Moins de 50</option>
                       <option value="50-100">50-100</option>
@@ -288,7 +288,7 @@ const CarnetAdressesInlineSection = () => {
                     <Label htmlFor="budget_approximatif" className="text-premium-charcoal font-semibold mb-2">
                       Budget mariage total
                     </Label>
-                    <select id="budget_approximatif" name="budget_approximatif" value={formData.budget_approximatif} onChange={handleInputChange} className="w-full rounded-none border border-editorial-olive/30 bg-white px-3 py-2 text-sm focus:border-editorial-olive focus:outline-none focus:ring-2 focus:ring-editorial-olive/20">
+                    <select id="budget_approximatif" name="budget_approximatif" value={formData.budget_approximatif} onChange={handleInputChange} className="w-full rounded-none border border-editorial-olive/30 bg-white px-3 py-2 text-sm focus:border-editorial-olive focus:outline-hidden focus:ring-2 focus:ring-editorial-olive/20">
                       <option value="">Choisir</option>
                       <option value="Moins de 10 000€">Moins de 10 000€</option>
                       <option value="10 000€ - 20 000€">10 000€ - 20 000€</option>

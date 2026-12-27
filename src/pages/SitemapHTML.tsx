@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, MapPin, Calendar, Users, FileText } from 'lucide-react';
@@ -68,7 +68,7 @@ const SitemapHTML: React.FC = () => {
                   {page.description}
                 </p>
               </div>
-              <ExternalLink className="h-4 w-4 text-muted-foreground ml-2 flex-shrink-0" />
+              <ExternalLink className="h-4 w-4 text-muted-foreground ml-2 shrink-0" />
             </div>
           ))}
         </div>

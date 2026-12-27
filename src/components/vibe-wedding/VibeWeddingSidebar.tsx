@@ -72,7 +72,7 @@ const VibeWeddingSidebar: React.FC<VibeWeddingSidebarProps> = ({
                   `}
                 >
                   <div className="flex items-start gap-2">
-                    <MessageSquare className="w-4 h-4 mt-0.5 text-premium-sage flex-shrink-0" />
+                    <MessageSquare className="w-4 h-4 mt-0.5 text-premium-sage shrink-0" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
                         <p className="text-sm font-medium truncate flex-1">{conv.title}</p>

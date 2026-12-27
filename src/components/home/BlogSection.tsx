@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -46,9 +46,9 @@ const BlogSection = () => {
             {[...Array(3)].map((_, i) => (
               <div key={i} className="animate-pulse">
                 <div className="aspect-[4/3] bg-gradient-to-br from-[#E8E8E8] to-[#D0D0D0] mb-4" />
-                <div className="h-3 bg-[#E8E8E8] rounded w-20 mb-2" />
-                <div className="h-5 bg-[#E8E8E8] rounded w-full mb-2" />
-                <div className="h-4 bg-[#E8E8E8] rounded w-3/4" />
+                <div className="h-3 bg-[#E8E8E8] rounded-sm w-20 mb-2" />
+                <div className="h-5 bg-[#E8E8E8] rounded-sm w-full mb-2" />
+                <div className="h-4 bg-[#E8E8E8] rounded-sm w-3/4" />
               </div>
             ))}
           </div>

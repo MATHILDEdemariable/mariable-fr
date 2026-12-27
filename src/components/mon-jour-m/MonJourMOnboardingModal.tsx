@@ -136,7 +136,7 @@ const MonJourMOnboardingModal: React.FC<MonJourMOnboardingModalProps> = ({
 
         <DialogDescription asChild>
           <div className="space-y-6 mt-4">
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <div className="bg-white rounded-xl p-6 shadow-xs border border-gray-100">
               <p className="text-gray-700 whitespace-pre-line leading-relaxed text-base">
                 {currentStepData.content}
               </p>

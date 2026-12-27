@@ -141,7 +141,7 @@ const PhotoManager: React.FC<PhotoManagerProps> = ({ prestataire, onUpdate }) =>
                         <div {...provided.dragHandleProps}>
                           <GripVertical className="w-5 h-5" />
                         </div>
-                        <img src={photo.thumbnail_url || photo.url} alt="" className="w-16 h-16 object-cover rounded" />
+                        <img src={photo.thumbnail_url || photo.url} alt="" className="w-16 h-16 object-cover rounded-sm" />
                         <div className="flex-1">Photo {index + 1}</div>
                         <Button
                           size="sm"

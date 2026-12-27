@@ -6,7 +6,7 @@ import DashboardLayout from '@/components/dashboard/DashboardLayout';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from '@/components/ui/button';
 import { Clock, Trophy, RotateCcw, Target, Loader2 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -174,7 +174,7 @@ const PlanningResultatsPersonnalises: React.FC = () => {
                   <ul className="space-y-3">
                     {result.objectives.map((objective, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <div className="h-2 w-2 rounded-full bg-wedding-olive mt-2 flex-shrink-0" />
+                        <div className="h-2 w-2 rounded-full bg-wedding-olive mt-2 shrink-0" />
                         <span className="text-sm md:text-base leading-relaxed">{objective}</span>
                       </li>
                     ))}

@@ -102,7 +102,7 @@ export const OnboardingTour: React.FC = () => {
                 </Button>
               </div>
               <DialogTitle className="flex items-center gap-3 text-left">
-                <div className="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                <div className="shrink-0 w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
                   <currentStepData.icon className="h-5 w-5 text-primary" />
                 </div>
                 <span className="text-lg font-semibold">

@@ -199,7 +199,7 @@ const AITaskSelectionModal: React.FC<AITaskSelectionModalProps> = ({
                         className="mt-1"
                       />
                       
-                      <div className="flex-grow space-y-2">
+                      <div className="grow space-y-2">
                         <div className="flex items-center justify-between">
                           <h4 className="font-medium text-sm">{task.title}</h4>
                           <div className="flex items-center gap-1 text-xs text-muted-foreground">

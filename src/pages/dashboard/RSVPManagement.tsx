@@ -12,7 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Plus, Loader2, Trash2 } from 'lucide-react';
 import RSVPEventCard from '@/components/dashboard/RSVPEventCard';
 import GuestPageCustomizer from '@/components/rsvp/GuestPageCustomizer';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import slugify from '@/utils/slugify';
 import { useWeddingScope } from '@/hooks/useWeddingScope';
 import { useUserProfile } from '@/hooks/useUserProfile';

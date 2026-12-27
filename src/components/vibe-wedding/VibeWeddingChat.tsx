@@ -6,7 +6,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import AuthRequiredModal from './AuthRequiredModal';
 import VendorCardInChat from './VendorCardInChat';
 import RegionSelector from './RegionSelector';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useAuth } from '@/contexts/AuthContext';
 

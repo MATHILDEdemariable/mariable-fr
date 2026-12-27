@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -151,7 +151,7 @@ const ReaderView: React.FC = () => {
       </div>
 
       {/* Header */}
-      <div className="bg-white/80 backdrop-blur-sm border-b">
+      <div className="bg-white/80 backdrop-blur-xs border-b">
         <div className="max-w-4xl mx-auto px-4 py-6">
           <div className="text-center">
             <h1 className="text-3xl font-serif text-wedding-olive mb-2">
@@ -165,7 +165,7 @@ const ReaderView: React.FC = () => {
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
         {/* Wedding Details Card */}
-        <Card className="bg-white/90 backdrop-blur-sm">
+        <Card className="bg-white/90 backdrop-blur-xs">
           <CardHeader>
             <CardTitle className="font-serif text-wedding-olive flex items-center gap-2">
               <Heart className="h-5 w-5 text-pink-500" />
@@ -207,7 +207,7 @@ const ReaderView: React.FC = () => {
         </Card>
 
         {/* Progress Overview */}
-        <Card className="bg-white/90 backdrop-blur-sm">
+        <Card className="bg-white/90 backdrop-blur-xs">
           <CardHeader>
             <CardTitle className="font-serif text-wedding-olive">
               Avancement des préparatifs

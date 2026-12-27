@@ -1,0 +1,430 @@
+{
+ "functions": [
+  {
+   "name": "admin-set-pro-premium",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "ai-wedding-planner",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "album-confirm-upload",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "album-media-url",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal",
+   "outcome": "left"
+  },
+  {
+   "name": "album-public-info",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "album-request-upload",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "analyze-moodboard-colors",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal",
+   "outcome": "left"
+  },
+  {
+   "name": "auth-email-hook",
+   "classification": "webhook receiver",
+   "signal": "verifies auth hook webhook signature",
+   "outcome": "left"
+  },
+  {
+   "name": "budget-deposit-reminders",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations (trigger/pg_cron via invoke_internal_function)",
+   "outcome": "left"
+  },
+  {
+   "name": "cancel-subscription",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal",
+   "outcome": "left"
+  },
+  {
+   "name": "compress-photo",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "compress-with-tinypng",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "copilote-ia",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "couple-onboarding-sequence",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations (trigger/pg_cron via invoke_internal_function)",
+   "outcome": "left"
+  },
+  {
+   "name": "create-checkout-session",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "create-ebook-checkout",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "create-pro-checkout",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "create-pro-portal",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "daily-user-report",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations (trigger/pg_cron via invoke_internal_function)",
+   "outcome": "left"
+  },
+  {
+   "name": "fix-blog-articles-styles",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal",
+   "outcome": "left"
+  },
+  {
+   "name": "generate-checklist-ai",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "generate-client-form",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); only needs LOVABLE_API_KEY + caller JWT",
+   "outcome": "migrated"
+  },
+  {
+   "name": "generate-sitemap",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal (URL listed in public/robots.txt)",
+   "outcome": "left"
+  },
+  {
+   "name": "generate-wedding-retroplanning",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "get-ebook-download-url",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "get-jour-m-reservations",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "get-usage-stats",
+   "classification": "internal-only",
+   "signal": "called from 3 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "get-user-analysis",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "get-users",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "google-venues-scraper",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "mcp",
+   "classification": "MCP server",
+   "signal": "generated MCP JSON-RPC server (URL used by external AI clients)",
+   "outcome": "left"
+  },
+  {
+   "name": "migrate-google-photos",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "notify-devis-analyse",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — needs secret(s) absent from Lovable Secrets: RESEND",
+   "outcome": "left"
+  },
+  {
+   "name": "notify-immersion-lead",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — needs secret(s) absent from Lovable Secrets: RESEND",
+   "outcome": "left"
+  },
+  {
+   "name": "notify-new-payment-lead",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — needs secret(s) absent from Lovable Secrets: RESEND",
+   "outcome": "left"
+  },
+  {
+   "name": "notify-new-professional",
+   "classification": "cron target",
+   "signal": "called by another edge function / internal nonce: register-professional",
+   "outcome": "left"
+  },
+  {
+   "name": "notify-new-registration",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations (trigger/pg_cron via invoke_internal_function)",
+   "outcome": "left"
+  },
+  {
+   "name": "notify-partenariat-contact",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); not translated this turn — needs secret(s) absent from Lovable Secrets: RESEND",
+   "outcome": "left"
+  },
+  {
+   "name": "notify-vendor-message",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations (trigger/pg_cron via invoke_internal_function)",
+   "outcome": "left"
+  },
+  {
+   "name": "notifyNewContact",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations (trigger/pg_cron via invoke_internal_function)",
+   "outcome": "left"
+  },
+  {
+   "name": "notifyNewPrestataire",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal",
+   "outcome": "left"
+  },
+  {
+   "name": "notifyNewProspect",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations (trigger/pg_cron via invoke_internal_function)",
+   "outcome": "left"
+  },
+  {
+   "name": "notifyNewReservationJourM",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations (trigger/pg_cron via invoke_internal_function)",
+   "outcome": "left"
+  },
+  {
+   "name": "notifyValidate",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations (trigger/pg_cron via invoke_internal_function)",
+   "outcome": "left"
+  },
+  {
+   "name": "parse-drinks-note",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); only needs LOVABLE_API_KEY + caller JWT",
+   "outcome": "migrated"
+  },
+  {
+   "name": "parse-guest-notes",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); only needs LOVABLE_API_KEY + caller JWT",
+   "outcome": "migrated"
+  },
+  {
+   "name": "parse-retroplanning-notes",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); only needs LOVABLE_API_KEY + caller JWT",
+   "outcome": "migrated"
+  },
+  {
+   "name": "pro-onboarding-sequence",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations (trigger/pg_cron via invoke_internal_function)",
+   "outcome": "left"
+  },
+  {
+   "name": "pro-trial-reminders",
+   "classification": "cron target",
+   "signal": "referenced in supabase/migrations (trigger/pg_cron via invoke_internal_function)",
+   "outcome": "left"
+  },
+  {
+   "name": "push-send",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal",
+   "outcome": "left"
+  },
+  {
+   "name": "push-subscribe",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "push-unsubscribe",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "register-professional",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "reply-contact-request",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — needs secret(s) absent from Lovable Secrets: RESEND",
+   "outcome": "left"
+  },
+  {
+   "name": "send-auth-email",
+   "classification": "webhook receiver",
+   "signal": "verifies standardwebhooks signature (auth email hook)",
+   "outcome": "left"
+  },
+  {
+   "name": "send-couple-collaboration-invite",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); not translated this turn — needs secret(s) absent from Lovable Secrets: RESEND",
+   "outcome": "left"
+  },
+  {
+   "name": "send-demo-registration-email",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — needs secret(s) absent from Lovable Secrets: RESEND",
+   "outcome": "left"
+  },
+  {
+   "name": "send-deposit-reminder",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — needs secret(s) absent from Lovable Secrets: RESEND",
+   "outcome": "left"
+  },
+  {
+   "name": "send-ebook-email",
+   "classification": "cron target",
+   "signal": "called by another edge function / internal nonce: stripe-webhook",
+   "outcome": "left"
+  },
+  {
+   "name": "send-inscription-email",
+   "classification": "Deno-only dependency",
+   "signal": "Deno SMTP client import with no drop-in npm equivalent",
+   "outcome": "left"
+  },
+  {
+   "name": "send-problem-report",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); not translated this turn — needs secret(s) absent from Lovable Secrets: RESEND",
+   "outcome": "left"
+  },
+  {
+   "name": "send-wedding-wrapup",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — needs secret(s) absent from Lovable Secrets: RESEND",
+   "outcome": "left"
+  },
+  {
+   "name": "send-welcome-couple-email",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal",
+   "outcome": "left"
+  },
+  {
+   "name": "send-welcome-premium-email",
+   "classification": "cron target",
+   "signal": "called by another edge function / internal nonce: stripe-webhook",
+   "outcome": "left"
+  },
+  {
+   "name": "send-welcome-pro-email",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal",
+   "outcome": "left"
+  },
+  {
+   "name": "send-whitepaper-email",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — needs secret(s) absent from Lovable Secrets: RESEND",
+   "outcome": "left"
+  },
+  {
+   "name": "stripe-webhook",
+   "classification": "webhook receiver",
+   "signal": "verifies stripe-signature header",
+   "outcome": "left"
+  },
+  {
+   "name": "translate-blog-post",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal",
+   "outcome": "left"
+  },
+  {
+   "name": "update-premium-status",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "vibe-wedding-ai",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  },
+  {
+   "name": "wedding-vendor-matcher",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); not translated this turn — uses the service-role key / privileged checks, kept on Supabase until verified on the new runtime",
+   "outcome": "left"
+  }
+ ]
+}

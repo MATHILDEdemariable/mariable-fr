@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/router-compat';
 import { ArrowRight, Instagram, LogOut, UserRound, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LanguageToggle from '@/components/LanguageToggle';
@@ -96,7 +96,7 @@ const EditorialHeader: React.FC<Props> = ({ transparent = false, languagePrefere
   const isOverlay = transparent && !scrolled;
   const headerBackground = isOverlay
     ? 'bg-transparent border-transparent'
-    : 'bg-background/95 backdrop-blur-sm border-editorial-noir/10';
+    : 'bg-background/95 backdrop-blur-xs border-editorial-noir/10';
   const headerText = isOverlay ? 'text-primary-foreground' : 'text-editorial-noir';
 
   return (

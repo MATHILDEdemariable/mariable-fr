@@ -44,7 +44,7 @@ const MathildeExampleModal: React.FC<MathildeExampleModalProps> = ({ isOpen, onC
                 key={index} 
                 className="flex items-start gap-3 p-3 rounded-lg bg-muted/50 hover:bg-muted/80 transition-colors"
               >
-                <div className={`p-2 rounded-full bg-white shadow-sm ${item.color}`}>
+                <div className={`p-2 rounded-full bg-white shadow-xs ${item.color}`}>
                   <Icon className="h-4 w-4" />
                 </div>
                 <div className="flex-1">

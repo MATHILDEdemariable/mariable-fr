@@ -189,7 +189,7 @@ const MonJourMEventCard: React.FC<MonJourMEventCardProps> = ({
                   
                   {/* Actions mobile compactes */}
                   {!selectionMode && (
-                    <div className="flex items-center gap-1 flex-shrink-0">
+                    <div className="flex items-center gap-1 shrink-0">
                       {!isEditing ? (
                         <Button
                           variant="ghost"
@@ -567,7 +567,7 @@ const MonJourMEventCard: React.FC<MonJourMEventCardProps> = ({
                       />
                     ) : (
                       event.notes && (
-                        <p className="text-sm text-gray-600 italic bg-gray-50 p-2 rounded">
+                        <p className="text-sm text-gray-600 italic bg-gray-50 p-2 rounded-sm">
                           💡 {event.notes}
                         </p>
                       )

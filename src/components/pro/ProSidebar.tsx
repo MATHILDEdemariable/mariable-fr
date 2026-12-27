@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { Building2, CalendarHeart, Sun, BarChart3, Settings, LogOut, BookUser, GraduationCap, LifeBuoy, Smartphone, ExternalLink, Library, ClipboardList, BadgeCheck, Crown, Sparkles, MessageCircle } from 'lucide-react';
 import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';
@@ -29,7 +29,7 @@ const ProSidebar: React.FC = () => {
   const linkClass = (active: boolean) =>
     cn(
       'flex items-center px-3 py-2.5 text-sm font-medium rounded-md transition-colors',
-      active ? 'bg-wedding-olive text-white shadow-sm' : 'text-gray-600 hover:bg-wedding-olive/10 hover:text-wedding-olive'
+      active ? 'bg-wedding-olive text-white shadow-xs' : 'text-gray-600 hover:bg-wedding-olive/10 hover:text-wedding-olive'
     );
 
   const SectionLabel: React.FC<{ label: string }> = ({ label }) => (

@@ -114,7 +114,7 @@ export const WeddingDayForm = ({ onSubmit }: WeddingDayFormProps) => {
               control={form.control}
               name="hasPhotoSession"
               render={({ field }) => (
-                <FormItem className="flex items-start space-x-3 space-y-0 rounded-md border p-3 shadow-sm"
+                <FormItem className="flex items-start space-x-3 space-y-0 rounded-md border p-3 shadow-xs"
                   data-selected={field.value ? "true" : "false"}
                   data-highlight="true">
                   <FormControl>
@@ -135,7 +135,7 @@ export const WeddingDayForm = ({ onSubmit }: WeddingDayFormProps) => {
               control={form.control}
               name="hasCoupleEntrance"
               render={({ field }) => (
-                <FormItem className="flex items-start space-x-3 space-y-0 rounded-md border p-3 shadow-sm"
+                <FormItem className="flex items-start space-x-3 space-y-0 rounded-md border p-3 shadow-xs"
                   data-selected={field.value ? "true" : "false"}
                   data-highlight="true">
                   <FormControl>
@@ -156,7 +156,7 @@ export const WeddingDayForm = ({ onSubmit }: WeddingDayFormProps) => {
               control={form.control}
               name="hasOtherAnimations"
               render={({ field }) => (
-                <FormItem className="flex items-start space-x-3 space-y-0 rounded-md border p-3 shadow-sm"
+                <FormItem className="flex items-start space-x-3 space-y-0 rounded-md border p-3 shadow-xs"
                   data-selected={field.value ? "true" : "false"}
                   data-highlight="true">
                   <FormControl>
@@ -177,7 +177,7 @@ export const WeddingDayForm = ({ onSubmit }: WeddingDayFormProps) => {
               control={form.control}
               name="hasWeddingCake"
               render={({ field }) => (
-                <FormItem className="flex items-start space-x-3 space-y-0 rounded-md border p-3 shadow-sm"
+                <FormItem className="flex items-start space-x-3 space-y-0 rounded-md border p-3 shadow-xs"
                   data-selected={field.value ? "true" : "false"}
                   data-highlight="true">
                   <FormControl>
@@ -198,7 +198,7 @@ export const WeddingDayForm = ({ onSubmit }: WeddingDayFormProps) => {
               control={form.control}
               name="hasFirstDance"
               render={({ field }) => (
-                <FormItem className="flex items-start space-x-3 space-y-0 rounded-md border p-3 shadow-sm"
+                <FormItem className="flex items-start space-x-3 space-y-0 rounded-md border p-3 shadow-xs"
                   data-selected={field.value ? "true" : "false"}
                   data-highlight="true">
                   <FormControl>

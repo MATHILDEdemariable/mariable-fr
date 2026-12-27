@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Loader2, Send, MessageSquare } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/components/ui/use-toast';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 interface VendorMessageModalProps {
   isOpen: boolean;
