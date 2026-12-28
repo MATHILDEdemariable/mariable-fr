@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import { PlanningEvent } from '../wedding-day/types/planningTypes';
 import MonJourMEventCard from './MonJourMEventCard';
 import { addMinutes, parseISO } from 'date-fns';

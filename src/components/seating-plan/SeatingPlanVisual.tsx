@@ -181,34 +181,36 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
 
   // Extract first name from full name
 
-  // Handle guest click for seat swapping
-  const handleGuestClick = async (guestId: string, tableId: string) => {
+  // Échange de places entre deux invités, y compris entre deux tables différentes
+  const swapGuests = async (firstGuestId: string, secondGuestId: string) => {
+    const guest1 = guests.find(g => g.id === firstGuestId);
+    const guest2 = guests.find(g => g.id === secondGuestId);
+    if (!guest1 || !guest2 || guest1.id === guest2.id) return;
+    try {
+      const results = await Promise.all([
+        supabase.from('seating_assignments').update({ table_id: guest2.table_id, seat_number: guest2.seat_number }).eq('id', guest1.id),
+        supabase.from('seating_assignments').update({ table_id: guest1.table_id, seat_number: guest1.seat_number }).eq('id', guest2.id)
+      ]);
+      const failed = results.find((r) => r.error);
+      if (failed?.error) throw failed.error;
+      toast({ title: tr('Places échangées', 'Seats swapped'), description: `${guest1.guest_name} ⇄ ${guest2.guest_name}` });
+      onTablePositionUpdate();
+    } catch (error) {
+      console.error('❌ Échange de places échoué:', error);
+      toast({ title: tr('Erreur', 'Error'), description: tr("Impossible d'échanger les places", 'Unable to swap seats'), variant: 'destructive' });
+    }
+  };
+
+  // Clic (ou appui sur mobile) : premier invité sélectionné, second invité = échange
+  const handleGuestClick = async (guestId: string, _tableId: string) => {
     if (selectedGuest === null) {
-      // First click: select this guest
       setSelectedGuest(guestId);
     } else if (selectedGuest === guestId) {
-      // Same guest clicked: deselect
       setSelectedGuest(null);
     } else {
-      // Autre invité : échange de places, y compris entre deux tables différentes
-      const guest1 = guests.find(g => g.id === selectedGuest);
-      const guest2 = guests.find(g => g.id === guestId);
-      if (guest1 && guest2) {
-        try {
-          const results = await Promise.all([
-            supabase.from('seating_assignments').update({ table_id: guest2.table_id, seat_number: guest2.seat_number }).eq('id', guest1.id),
-            supabase.from('seating_assignments').update({ table_id: guest1.table_id, seat_number: guest1.seat_number }).eq('id', guest2.id)
-          ]);
-          const failed = results.find((r) => r.error);
-          if (failed?.error) throw failed.error;
-          toast({ title: tr('Places échangées', 'Seats swapped'), description: `${guest1.guest_name} ⇄ ${guest2.guest_name}` });
-          onTablePositionUpdate();
-        } catch (error) {
-          console.error('❌ Échange de places échoué:', error);
-          toast({ title: tr('Erreur', 'Error'), description: tr("Impossible d'échanger les places", 'Unable to swap seats'), variant: 'destructive' });
-        }
-      }
+      const firstGuestId = selectedGuest;
       setSelectedGuest(null);
+      await swapGuests(firstGuestId, guestId);
     }
   };
 
@@ -798,7 +800,14 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
                   draggable
                   onDragStart={(e) => { e.stopPropagation(); e.dataTransfer.setData('text/plain', guest.id); e.dataTransfer.effectAllowed = 'move'; }}
                   onMouseDown={(e) => e.stopPropagation()}
-                  
+                  onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = 'move'; }}
+                  onDrop={(e) => {
+                    // Invité glissé sur un autre invité : échange direct des deux places
+                    e.preventDefault(); e.stopPropagation();
+                    const droppedGuestId = e.dataTransfer.getData('text/plain');
+                    setSelectedGuest(null);
+                    if (droppedGuestId && droppedGuestId !== guest.id) swapGuests(droppedGuestId, guest.id);
+                  }}
                   onClick={(e) => {
                     e.stopPropagation();
                     handleGuestClick(guest.id, table.id);

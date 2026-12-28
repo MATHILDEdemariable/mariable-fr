@@ -1,5 +1,5 @@
 import { classifyDietaryRestriction, DIETARY_FAMILIES } from '@/lib/dietaryFamilies';
-import { Draggable } from 'react-beautiful-dnd';
+import { Draggable } from '@hello-pangea/dnd';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { User, Baby, Star, Utensils, X } from 'lucide-react';

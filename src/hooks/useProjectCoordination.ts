@@ -36,6 +36,8 @@ export const useProjectCoordination = (): UseProjectCoordinationReturn => {
 
   // Cleanup function
   useEffect(() => {
+    // Remis à vrai à chaque montage : React remonte les effets une seconde fois en développement
+    mountedRef.current = true;
     return () => {
       mountedRef.current = false;
     };

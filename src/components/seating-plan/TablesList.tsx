@@ -1,4 +1,4 @@
-import { Droppable } from 'react-beautiful-dnd';
+import { Droppable } from '@hello-pangea/dnd';
 import TableCard from './TableCard';
 import { SeatingTable, SeatingAssignment } from '@/types/seating';
 import { Card } from '@/components/ui/card';
