@@ -5,8 +5,8 @@
 - [x] Remplacer le glisser-déposer abandonné par sa version maintenue React 19, sans changer les usages
 - [x] Préserver le clic/appui pour échanger et permettre le dépôt sur un invité en vue visuelle
 - [x] Étendre les traces d’activité à tous les modules partagés, sans changer les droits
-- [ ] Ajouter les compteurs des mariés par mariage sur /pro et l’ouverture du détail
-- [ ] Vérifier les interactions ordinateur et téléphone, les compteurs et les tests
+- [x] Ajouter les compteurs des mariés par mariage sur /pro et l’ouverture du détail
+- [x] Vérifier avec des données fictives : chargement Jour J / Liste photos, souris et tactile, compteurs /pro et ouverture du détail ; 106 tests passent
 - [ ] Confirmer les parcours avec des comptes réels (session externe indisponible)
 
 ## Nettoyage avant application mobile — 27 décembre 2026

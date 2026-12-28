@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useWedding } from '@/contexts/WeddingContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { ACTIVITY_START, isUnreadWeddingActivity, weddingActivityModuleLabel, type WeddingActivityLog } from '@/lib/weddingActivity';
+import { ACTIVITY_START, isUnreadWeddingActivity, weddingActivityDayGroup, weddingActivityModuleLabel, type WeddingActivityLog } from '@/lib/weddingActivity';
 
 /** Per-wedding activity; /pro's consolidated list opens this same detail. */
 const WeddingActivityBell = () => {
@@ -99,11 +99,14 @@ const WeddingActivityBell = () => {
         {loading && <p role="status" className="mt-6 text-sm">{english ? 'Loading activity…' : 'Chargement de l’activité…'}</p>}
         {failed && <p role="alert" className="mt-6 text-sm">{english ? 'Activity could not be loaded.' : 'Impossible de charger l’activité.'} <button className="underline min-h-[44px]" onClick={handleOpen}>{english ? 'Retry' : 'Réessayer'}</button></p>}
         {!loading && !failed && logs.length === 0 && <p className="text-sm text-muted-foreground mt-6">{english ? 'No changes yet.' : 'Aucune modification pour le moment.'}</p>}
-        <ul className="mt-4 space-y-3">{logs.map(log => {
+        <ul className="mt-4 space-y-3">{logs.map((log, index) => {
+          const group = weddingActivityDayGroup(log.created_at, english);
+          const prior = logs[index - 1];
+          const showGroup = !prior || weddingActivityDayGroup(prior.created_at, english) !== group;
           const isNew = isUnreadWeddingActivity(log, userId, lastSeenAt);
           const who = log.actor_id === userId ? (english ? 'You' : 'Vous') : (log.actor_name || (log.actor_role === 'pro' ? (english ? 'Your wedding planner' : 'Votre wedding planner') : (english ? 'The couple' : 'Les mariés')));
           const roleLabel = log.actor_id === userId ? '' : log.actor_role === 'pro' ? ' (Wedding planner)' : (english ? ' (Couple)' : ' (Mariés)');
-          return <li key={log.id}><div className={`border-l-2 pl-3 py-1 ${isNew ? 'border-wedding-olive' : 'border-border'}`}>
+          return <li key={log.id}>{showGroup && <p className="text-[11px] uppercase tracking-wider text-muted-foreground mt-4 mb-2">{group}</p>}<div className={`border-l-2 pl-3 py-1 ${isNew ? 'border-wedding-olive' : 'border-border'}`}>
             <p className="text-sm"><strong>{who}</strong>{roleLabel} {log.summary}</p>
             <p className="text-xs text-muted-foreground">{weddingActivityModuleLabel(log.module, english)} • {new Date(log.created_at).toLocaleString(english ? 'en-GB' : 'fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
           </div></li>;

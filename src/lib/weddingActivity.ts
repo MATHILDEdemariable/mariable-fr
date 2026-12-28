@@ -14,8 +14,19 @@ const MODULE_LABELS: Record<string, [string, string]> = {
   ceremony: ['Cérémonie & mairie', 'Ceremony & civil wedding'], documents: ['Documents du mariage', 'Wedding documents'], drinks: ['Boissons', 'Drinks'],
   accommodations: ['Hébergements', 'Accommodations'], music: ['Musique / DJ', 'Music / DJ'], catering: ['Traiteur & matériel', 'Catering & equipment'],
   decor: ['Décoration', 'Decor'], key_people: ['Trombinoscope', "Who's who"], handoff: ['Validations Jour J', 'Wedding day approvals'],
+  settings: ['Réglages du mariage', 'Wedding settings'], meetings: ['Comptes rendus', 'Meeting notes'],
   photos: ['Liste de photos', 'Photo list'], checklist: ['Planning & tâches', 'Planning & tasks'], retroplanning: ['Rétroplanning', 'Wedding planning timeline'], guest_page: ['Page invités', 'Guest page'],
 };
 export function weddingActivityModuleLabel(module: string, english: boolean) {
   return MODULE_LABELS[module]?.[english ? 1 : 0] ?? module;
+}
+
+export function weddingActivityDayGroup(value: string, english: boolean) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const day = new Date(value); day.setHours(0, 0, 0, 0);
+  const diff = Math.round((today.getTime() - day.getTime()) / 86400000);
+  if (diff === 0) return english ? 'Today' : "Aujourd’hui";
+  if (diff === 1) return english ? 'Yesterday' : 'Hier';
+  if (diff < 7) return english ? 'This week' : 'Cette semaine';
+  return english ? 'Older' : 'Plus ancien';
 }

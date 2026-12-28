@@ -239,8 +239,9 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
     onTablePositionUpdate();
   };
 
-  const handleMouseDown = (e: React.MouseEvent, tableId: string) => {
+  const handleMouseDown = (e: React.PointerEvent, tableId: string) => {
     e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
     movedRef.current = false;
     downPointRef.current = { x: e.clientX, y: e.clientY };
     const rect = (e.target as HTMLElement).closest('.table-shape')?.getBoundingClientRect();
@@ -253,7 +254,7 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
     setDraggingTable(tableId);
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handleMouseMove = (e: React.PointerEvent) => {
     if (!draggingTable || !containerRef.current) return;
 
     // Simple clic = moins de 4 px de mouvement : pas de déplacement
@@ -630,9 +631,9 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
       ref={containerRef}
       className="relative bg-gradient-to-br from-editorial-cream to-white cursor-crosshair"
       style={{ width: canvasW, height: canvasH, transform: `scale(${zoom})`, transformOrigin: '0 0' }}
-      onMouseMove={handleMouseMove}
-      onMouseUp={handleMouseUp}
-      onMouseLeave={handleMouseUp}
+      onPointerMove={handleMouseMove}
+      onPointerUp={handleMouseUp}
+      onPointerCancel={handleMouseUp}
     >
       {roomConfig.enabled && (
         <svg className="absolute inset-0 pointer-events-none" width="100%" height="100%" aria-hidden="true">
@@ -666,9 +667,9 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
         return (
           <div
             key={element.id}
-            className={cn("table-shape absolute flex flex-col items-center justify-center text-[11px] font-medium text-center border-2 border-dashed border-wedding-olive bg-editorial-olive-light/70 cursor-grab select-none", isSelected ? "z-40 ring-2 ring-wedding-olive ring-offset-2 border-solid" : "z-[5]")}
+            className={cn("table-shape absolute flex flex-col items-center justify-center text-[11px] font-medium text-center border-2 border-dashed border-wedding-olive bg-editorial-olive-light/70 cursor-grab select-none touch-none", isSelected ? "z-40 ring-2 ring-wedding-olive ring-offset-2 border-solid" : "z-[5]")}
             style={{ left: position.x - (elW * ppm) / 2, top: position.y - (elH * ppm) / 2, width: elW * ppm, height: elH * ppm }}
-            onMouseDown={(e) => { setSelectedItem(key); handleMouseDown(e, key); }}
+            onPointerDown={(e) => { setSelectedItem(key); handleMouseDown(e, key); }}
             title={tr('Cliquez pour modifier', 'Click to edit')}
           >
             <span>{tr(config.fr, config.en)}</span>
@@ -747,7 +748,7 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
             {/* Table shape */}
             <div
               className={cn(
-                "table-shape relative flex flex-col items-center justify-center cursor-grab active:cursor-grabbing",
+                "table-shape relative flex flex-col items-center justify-center cursor-grab active:cursor-grabbing touch-none",
                 table.shape === 'serpentine' ? "" : cn("shadow-lg border-2", getTableShape(table.shape)),
                 table.shape !== 'serpentine' && (isFull
                   ? "bg-wedding-olive text-white border-premium-olive-dark"
@@ -760,7 +761,7 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
                 height: size.height,
                 ...(table.shape === 'serpentine' ? {} : { backgroundColor: table.color || (isFull ? undefined : '#fff') })
               }}
-              onMouseDown={(e) => {
+              onPointerDown={(e) => {
                 if (selectedGuest) { e.preventDefault(); moveSelectedGuestToTable(table.id); return; }
                 setSelectedItem(table.id); handleMouseDown(e, table.id);
               }}
@@ -799,7 +800,7 @@ const SeatingPlanVisual: React.FC<SeatingPlanVisualProps> = ({
                   key={guest.id}
                   draggable
                   onDragStart={(e) => { e.stopPropagation(); e.dataTransfer.setData('text/plain', guest.id); e.dataTransfer.effectAllowed = 'move'; }}
-                  onMouseDown={(e) => e.stopPropagation()}
+                  onPointerDown={(e) => e.stopPropagation()}
                   onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = 'move'; }}
                   onDrop={(e) => {
                     // Invité glissé sur un autre invité : échange direct des deux places
