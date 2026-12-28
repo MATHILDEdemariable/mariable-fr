@@ -20,6 +20,7 @@ import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import ProSeasonOverview from '@/components/pro/ProSeasonOverview';
 import ProFeuilleDeRoute from '@/components/pro/ProFeuilleDeRoute';
+import ProCoupleActivity from '@/components/pro/ProCoupleActivity';
 import proHeroPhoto from '@/assets/editorial/couple-rires-chateau.png.asset.json';
 import ProTrialGate from '@/components/pro/ProTrialGate';
 import FicheGuidePrompt from '@/components/pro/FicheGuidePrompt';
@@ -400,6 +401,7 @@ const MesMariages: React.FC = () => {
           </button>
         )}
 
+        {!loading && <ProCoupleActivity weddings={clientWeddings} onOpenWedding={handleOpenWedding} />}
         {!loading && <ProFeuilleDeRoute weddings={clientWeddings} onOpenWedding={handleOpenWedding} />}
 
         {/* Mes mariages */}

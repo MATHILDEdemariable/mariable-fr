@@ -1,12 +1,21 @@
 # Roadmap
 
+## Réparations & activité — 28 décembre 2026
+- [x] Réparer le chargement Jour J / Liste photos et la coordination Projet
+- [x] Remplacer le glisser-déposer abandonné par sa version maintenue React 19, sans changer les usages
+- [x] Préserver le clic/appui pour échanger et permettre le dépôt sur un invité en vue visuelle
+- [x] Étendre les traces d’activité à tous les modules partagés, sans changer les droits
+- [ ] Ajouter les compteurs des mariés par mariage sur /pro et l’ouverture du détail
+- [ ] Vérifier les interactions ordinateur et téléphone, les compteurs et les tests
+- [ ] Confirmer les parcours avec des comptes réels (session externe indisponible)
+
 ## Nettoyage avant application mobile — 27 décembre 2026
 - [x] Retirer 14 anciennes pages et les fichiers qui n’étaient plus utilisés nulle part
 - [x] Rediriger /accueil, /landing-generale et /detail-coordination-jourm (301) et les sortir du plan du site
 - [x] Retirer les paquets inutilisés (airtable, uuid) et quatre services sans appelant
 - [x] Terminer les corrections de la mise à niveau ; 217 pages répondent, pages protégées renvoyées vers la connexion avec leur adresse de retour, 100 tests passent
 - [ ] Vérifier dans un compte connecté : tableau de bord, espace Pro, Jour J (connexion de test indisponible)
-- [ ] Plus tard : remplacer l’ancienne bibliothèque de glisser-déposer (12 écrans la utilisent encore)
+- [x] Remplacer la bibliothèque de glisser-déposer abandonnée par sa version maintenue compatible React 19
 
 ## SEO conseils professionnels et page Jour J FR/EN — 27 décembre 2026
 - [x] Corriger le sitemap et son générateur pour les articles Pro EN
