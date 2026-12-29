@@ -19,6 +19,7 @@ import SEO from '@/components/SEO';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { trackUserRegistration, trackMetaRegistration } from '@/utils/analytics';
 import { useAuth } from '@/contexts/AuthContext';
+import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 import registerHeroPhoto from '@/assets/editorial/mariee-bouquet-mer.png.asset.json';
 
 const Register = () => {
@@ -266,6 +267,22 @@ const Register = () => {
                       <span className="block text-xs text-muted-foreground mt-0.5">{option.hint}</span>
                     </button>
                   ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <GoogleSignInButton
+                  label={t('register.continueWithGoogle')}
+                  errorLabel={t('login.googleError')}
+                  nextPath={redirectPath || '/dashboard'}
+                  signupChoices={{ accountType, preferredLanguage }}
+                  disabled={isLoading}
+                />
+                <p className="text-xs text-muted-foreground text-center">{t('register.googleTerms')}</p>
+                <div className="flex items-center gap-3 pt-2 text-xs uppercase tracking-widest text-muted-foreground">
+                  <span className="h-px flex-1 bg-border" aria-hidden="true" />
+                  {t('register.orDivider')}
+                  <span className="h-px flex-1 bg-border" aria-hidden="true" />
                 </div>
               </div>
 

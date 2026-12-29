@@ -7,6 +7,7 @@ import ProPricingPlans from '@/components/pro/ProPricingPlans';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import DeleteAccountSection from '@/components/account/DeleteAccountSection';
 import { getProTrialDaysLeft } from '@/lib/proTrial';
 
 const Abonnement: React.FC = () => {
@@ -104,6 +105,8 @@ const Abonnement: React.FC = () => {
             <Button asChild variant="outline" className="rounded-none"><a href="https://wa.me/33760108189" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4 mr-2" />WhatsApp · 07 60 10 81 89</a></Button>
           </div>
         </div>
+
+        <DeleteAccountSection isProAccount />
       </section>
     </DashboardLayout>
   );

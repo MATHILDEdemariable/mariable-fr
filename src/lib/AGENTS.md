@@ -1,0 +1,2 @@
+
+- Account self-deletion goes through the `deleteMyAccount` server function (identity from the verified token only) → `public.delete_account_data` (service-role only; wipes owned weddings, reassigns rows a collaborator added to someone else's wedding to its owner, refuses admins) → auth user removal; the Pro-subscription block lives in `src/lib/accountDeletionRules.ts` — many tables have no cascading FK, so deleting the auth user alone would fail or leave orphans.

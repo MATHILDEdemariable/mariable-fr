@@ -13,6 +13,8 @@ import { supabase } from '@/integrations/supabase/client';
 import SEO from '@/components/SEO';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useAuth } from '@/contexts/AuthContext';
+import GoogleSignInButton, { GOOGLE_SIGNUP_STORAGE_KEY } from '@/components/auth/GoogleSignInButton';
+import { trackUserRegistration, trackMetaRegistration } from '@/utils/analytics';
 import loginPhotoAsset from '@/assets/home/diner-chateau.png.asset.json';
 
 // Survit au démontage de la page : bloque une boucle /login ↔ page protégée
@@ -59,6 +61,40 @@ const Login = () => {
     // Un compte professionnel arrive sur son espace pro, pas sur un mariage
     const resolveDestination = async () => {
       let isProfessionalAccount = user.user_metadata?.["account_type"] === 'b2b';
+
+      // Nouveau compte créé avec Google : Google ne transmet ni type de compte ni prénom/nom séparés
+      const isNewGoogleAccount = user.app_metadata?.["provider"] === 'google'
+        && Date.now() - new Date(user.created_at).getTime() < 10 * 60 * 1000;
+      let signupChoices: { accountType?: string; preferredLanguage?: string } | null = null;
+      try {
+        const storedChoices = sessionStorage.getItem(GOOGLE_SIGNUP_STORAGE_KEY);
+        sessionStorage.removeItem(GOOGLE_SIGNUP_STORAGE_KEY);
+        signupChoices = storedChoices ? JSON.parse(storedChoices) : null;
+      } catch {
+        signupChoices = null;
+      }
+      if (isNewGoogleAccount) {
+        try {
+          const fullName = String(user.user_metadata?.["full_name"] ?? user.user_metadata?.["name"] ?? '').trim();
+          const firstName = String(user.user_metadata?.["given_name"] ?? fullName.split(' ')[0] ?? '').trim();
+          const lastName = String(user.user_metadata?.["family_name"] ?? fullName.split(' ').slice(1).join(' ')).trim();
+          const wantsProAccount = signupChoices?.accountType === 'b2b';
+          const { error: profileError } = await (supabase as any).from('profiles').update({
+            ...(firstName ? { first_name: firstName } : {}),
+            ...(lastName ? { last_name: lastName } : {}),
+            ...(signupChoices ? { account_type: wantsProAccount ? 'b2b' : 'b2c', preferred_language: signupChoices.preferredLanguage === 'en' ? 'en' : 'fr' } : {}),
+          }).eq('id', user.id);
+          if (profileError) throw profileError;
+          // Un pro crée lui-même ses mariages : on retire le mariage par défaut d'un compte couple
+          if (wantsProAccount) await (supabase as any).from('weddings').delete().eq('id', user.id).eq('is_default', true);
+          if (signupChoices) {
+            trackMetaRegistration(wantsProAccount ? 'b2b' : 'b2c');
+            trackUserRegistration('google');
+          }
+        } catch (error) {
+          console.error('❌ Login: finalisation du compte Google impossible', error);
+        }
+      }
       try {
         const { data } = await (supabase as any)
           .from('profiles')
@@ -257,6 +293,18 @@ const Login = () => {
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   {t('login.submit')}
                 </Button>
+
+                <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-muted-foreground">
+                  <span className="h-px flex-1 bg-border" aria-hidden="true" />
+                  {t('login.orDivider')}
+                  <span className="h-px flex-1 bg-border" aria-hidden="true" />
+                </div>
+                <GoogleSignInButton
+                  label={t('login.continueWithGoogle')}
+                  errorLabel={t('login.googleError')}
+                  nextPath={hasExplicitRedirect ? redirectPath : null}
+                  disabled={isLoading}
+                />
               </form>
             )}
           </CardContent>

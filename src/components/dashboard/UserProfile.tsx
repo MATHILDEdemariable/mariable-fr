@@ -11,6 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useUserProfile } from '@/hooks/useUserProfile';
 import { useWedding } from '@/contexts/WeddingContext';
 import StripeButton from '@/components/premium/StripeButton';
+import DeleteAccountSection from '@/components/account/DeleteAccountSection';
 import PushNotificationToggle from '@/components/dashboard/PushNotificationToggle';
 
 
@@ -231,6 +232,8 @@ const UserProfile: React.FC = () => {
                 <LogOut size={16} /> {t('profile.logout')}
               </Button>
             </div>
+
+            <DeleteAccountSection isProAccount={isPro} />
 
           </div>
         ) : (

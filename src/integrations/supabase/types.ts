@@ -5166,6 +5166,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      delete_account_data: { Args: { _user_id: string }; Returns: Json }
       generate_coordination_slug: {
         Args: { coordination_id?: string; title_input: string }
         Returns: string
