@@ -1,5 +1,11 @@
 # Roadmap
 
+## Informations abonnement Pro — 30 décembre 2026
+- [x] Placer la résiliation sous Mon abonnement, avant les formules, avec contact par e-mail
+- [x] Afficher la création du compte, le début Stripe, la fréquence et les dates réelles Stripe / échéance manuelle
+- [x] Vérifier les règles de dates et de propriété (5 tests), l'affichage FR/EN à 1280/390 px avec données simulées (échéance manuelle, renouvellement, résiliation programmée, indisponibilité Stripe), 115 tests passent et compilation OK
+- [ ] Confirmer les dates et le portail sur un compte Stripe réel (session externe indisponible)
+
 ## Réparations & activité — 28 décembre 2026
 - [x] Réparer le chargement Jour J / Liste photos et la coordination Projet
 - [x] Remplacer le glisser-déposer abandonné par sa version maintenue React 19, sans changer les usages
