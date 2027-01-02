@@ -2784,6 +2784,42 @@ export type Database = {
         }
         Relationships: []
       }
+      pro_onboarding_progress: {
+        Row: {
+          banner_dismissed: boolean
+          completed_steps: string[]
+          created_at: string
+          updated_at: string
+          user_id: string
+          welcome_seen: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          banner_dismissed?: boolean
+          completed_steps?: string[]
+          created_at?: string
+          updated_at?: string
+          user_id: string
+          welcome_seen?: boolean
+        }
+        Update: {
+          banner_dismissed?: boolean
+          completed_steps?: string[]
+          created_at?: string
+          updated_at?: string
+          user_id?: string
+          welcome_seen?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pro_onboarding_progress_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pro_satisfaction_feedback: {
         Row: {
           comment: string | null
