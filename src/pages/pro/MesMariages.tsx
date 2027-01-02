@@ -20,6 +20,8 @@ import { buildProSupportWhatsAppUrl } from '@/lib/proSupportContact';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import ProSeasonOverview from '@/components/pro/ProSeasonOverview';
 import ProFeuilleDeRoute from '@/components/pro/ProFeuilleDeRoute';
+import ProOnboardingBanner from '@/components/pro/ProOnboardingBanner';
+import { useProOnboarding } from '@/hooks/useProOnboarding';
 import ProCoupleActivity from '@/components/pro/ProCoupleActivity';
 import proHeroPhoto from '@/assets/editorial/couple-rires-chateau.png.asset.json';
 import ProTrialGate from '@/components/pro/ProTrialGate';
@@ -47,6 +49,7 @@ const emptyForm: ProProfileForm = {
 
 const MesMariages: React.FC = () => {
   const navigate = useNavigate();
+  const onboarding = useProOnboarding();
   const { toast } = useToast();
   const { t, i18n } = useTranslation('pro');
   const {
@@ -317,8 +320,8 @@ const MesMariages: React.FC = () => {
     },
     {
       icon: GraduationCap,
-      title: isEnglish ? 'Tutorial & guide' : 'Tuto & guide',
-      text: isEnglish ? 'Get started in 3 steps' : 'Prendre en main en 3 étapes',
+      title: isEnglish ? 'Getting started' : 'Bien démarrer',
+      text: isEnglish ? 'Six short guided missions' : 'Six petites missions guidées',
       onClick: openProTutorial,
     },
     {
@@ -351,7 +354,7 @@ const MesMariages: React.FC = () => {
 
   return (
     <DashboardLayout variant="pro">
-      <FicheGuidePrompt />
+      {(onboarding.data?.banner_dismissed || onboarding.completed.length === 6) && <FicheGuidePrompt />}
       <Helmet>
         <title>{t('meta.title')}</title>
         <meta name="description" content={t('meta.description')} />
@@ -359,6 +362,7 @@ const MesMariages: React.FC = () => {
 
       <ProTrialGate>
       <div className="max-w-5xl mx-auto space-y-8">
+        <ProOnboardingBanner />
         {/* En-tête éditorial */}
         <header id="aujourdhui" className="relative overflow-hidden min-h-[300px] flex items-end scroll-mt-32">
           <img src={proHeroPhoto.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[center_40%]" />

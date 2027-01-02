@@ -1,6 +1,6 @@
 
 - Pro-wide tools (address book, tutorial, help) live in the /pro space via ProSidebar + ProSupportHost; per-wedding tools stay inside each wedding's dashboard — the pro picks a wedding first.
-- Pro tutorial entry points navigate to `/pro/tutoriels` (no automatic modal); ProSupportHost keeps only the address-book mini-guide on its page and enables the dedicated WhatsApp contact only for pro help; the tested contact URL lives in proSupportContact to avoid changing other support entry points.
+- Pro tutorial entry points navigate to `/pro/tutoriels`; ProSupportHost presents the first-visit welcome and keeps the address-book mini-guide on its page. Onboarding state lives in `pro_onboarding_progress` under owner-only RLS so progress survives devices. The tested pro WhatsApp contact stays in proSupportContact.
 - Wedding collaboration: invited couples are linked via `wedding_collaborators` + `is_wedding_collaborator()`; editable modules get FOR ALL policies, others SELECT-only, so read-only is enforced by RLS — and shared-module queries filter on `wedding_id` (not `user_id`) when a wedding is selected.
 - Per-member Jour J links reuse the public planning URL with `?membre=<team id>`; no extra token — keeps the simple clickable-link sharing.
 - Guest page (RSVP) theming lives in `wedding_rsvp_events.customization` with preset palettes/fonts from `src/data/guestPageThemes.ts`; never free-form CSS, to keep mobile layout safe.

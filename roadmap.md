@@ -1,5 +1,10 @@
 # Roadmap
 
+## Prise en main Pro — 2 janvier 2027
+- [ ] Remplacer Tutoriels par six missions FR/EN, deux espaces, démo Jour J et droits conservés
+- [ ] Ajouter accueil première visite, bannière /pro et progression personnelle persistante
+- [ ] Tester les règles, sauvegarde, parcours FR/EN ordinateur/mobile et compilation
+
 ## Informations abonnement Pro — 30 décembre 2026
 - [x] Placer la résiliation sous Mon abonnement, avant les formules, avec contact par e-mail
 - [x] Afficher la création du compte, le début Stripe, la fréquence et les dates réelles Stripe / échéance manuelle

@@ -1,0 +1,1 @@
+ALTER POLICY "Professionals manage their own onboarding" ON public.pro_onboarding_progress USING ((SELECT auth.uid()) = user_id AND EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = (SELECT auth.uid()) AND p.account_type = 'b2b')) WITH CHECK ((SELECT auth.uid()) = user_id AND EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = (SELECT auth.uid()) AND p.account_type = 'b2b'));
