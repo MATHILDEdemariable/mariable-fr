@@ -7,7 +7,7 @@ import { ProblemModal } from '@/components/support/ProblemModal';
 export const openProTutorial = () => window.dispatchEvent(new Event(PRO_TUTORIAL_EVENT));
 export const openProHelp = () => window.dispatchEvent(new Event(PRO_HELP_EVENT));
 
-/** Monté une fois dans l'espace pro : tutoriel (auto à la 1re visite) + aide Mathilde/Calendly. */
+/** Accueil première visite, guide sur sa page, mini-guide du carnet et aide pro. */
 const ProSupportHost: React.FC = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();

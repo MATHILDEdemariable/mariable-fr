@@ -1,9 +1,10 @@
 # Roadmap
 
 ## Prise en main Pro — 2 janvier 2027
-- [ ] Remplacer Tutoriels par six missions FR/EN, deux espaces, démo Jour J et droits conservés
-- [ ] Ajouter accueil première visite, bannière /pro et progression personnelle persistante
-- [ ] Tester les règles, sauvegarde, parcours FR/EN ordinateur/mobile et compilation
+- [x] Remplacer Tutoriels par six missions FR/EN, deux espaces, démo Jour J et droits conservés
+- [x] Ajouter accueil première visite, bannière /pro et progression personnelle persistante
+- [x] Tester les règles (5 tests), parcours FR/EN à 1280/390 px avec données fictives : progression, rechargement, erreur de sauvegarde, droits, démo, bannière, langue et ouverture du mariage exemple ; 120 tests passent, compilation OK
+- [ ] Confirmer la sauvegarde et la première arrivée avec un compte Pro réel : session externe indisponible
 
 ## Informations abonnement Pro — 30 décembre 2026
 - [x] Placer la résiliation sous Mon abonnement, avant les formules, avec contact par e-mail

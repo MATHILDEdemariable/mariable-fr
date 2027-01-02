@@ -169,7 +169,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         )}
 
         {/* Main content area - with bottom padding for mobile nav */}
-        <div className="flex-1 flex justify-start items-start transition-all duration-300">
+        <div className="flex-1 min-w-0 flex justify-start items-start transition-all duration-300">
           <main className={`w-full px-2 sm:px-3 lg:px-4 ${isMobile ? 'pt-4 pb-24' : 'pt-44 pb-6'}`} data-page-root>
             {isMobile && showMobileBanner && (
               <div className="mb-4 p-3 bg-editorial-beige border border-editorial-noir/10 flex items-start gap-3">
